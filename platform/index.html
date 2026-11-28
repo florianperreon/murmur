@@ -401,7 +401,9 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .resume .badge svg{width:15px;height:15px;flex:none}
 .resume .b-alerte{background:#FCE4E2;color:#B3261E}.resume .b-vigilance{background:#FFF1C2;color:#7A5300}.resume .b-document{background:#E6EDFD;color:#1F4FB8}.resume .b-indispo{background:#ECEEF1;color:#535E72}.resume .b-sans{background:#DDF3E5;color:#146C3A}
 .resume .txt{font-size:.92rem;color:var(--doux);line-height:1.4}
-.apercu .resume .tuile:not(.offert) .badge,.apercu .resume .tuile:not(.offert) .txt{filter:blur(6px);user-select:none}
+.resume .impact{font-size:.9rem;line-height:1.4;color:var(--encre);border-top:1px solid var(--trait);padding-top:8px;margin-top:2px;width:100%}.resume .impact b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--doux);margin-bottom:2px}
+.apercu .resume .tuile:not(.offert) .badge,.apercu .resume .tuile:not(.offert) .txt,.apercu .resume .tuile:not(.offert) .impact{filter:blur(6px);user-select:none}
+.apercu #voyants .ligne:not(.offert) small{filter:blur(5px);user-select:none}
 .apercu .resume .tuile:not(.offert) .badge{background:var(--trait)!important;color:var(--doux)!important}
 .apercu .resume .tuile:not(.offert) .th::after{content:" 🔒";font-size:.85em}
 
@@ -1243,12 +1245,19 @@ const IC_OK='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r
 const IC_DOC='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5.2L12.5 5v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 8.5h4.5M6 11h4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const IC_NA='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.5 1.7c-.6.3-.8.6-.8 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>';
 const BADGE={alerte:[IC_ATT,'Alerte'],vigilance:[IC_ATT,'Attention'],document:[IC_DOC,'Document à demander'],indispo:[IC_NA,'Donnée indisponible'],sans:[IC_OK,'Aucun problème détecté']};
+function impact(c,n=170){
+  const court=t=>{t=String(t||'');return t.length>n?t.slice(0,n-3).replace(/\s+\S*$/,'')+'…':t};
+  if(c.niv==='sans')return 'Rien à signaler dans les données publiques.';
+  if(c.niv==='indispo')return 'Aucune donnée publique : demandez le diagnostic au vendeur.';
+  return c.effet?court(c.effet):court(c.constat&&c.constat[0]);
+}
 function renderResume(C){
   const par=Object.fromEntries(C.map(c=>[c.titre,c])),court=t=>{t=String(t||'');return t.length>110?t.slice(0,107).replace(/\s+\S*$/,'')+'…':t};
   $('#resume').innerHTML=THEMES.map(([nom,tits])=>{const cs=tits.map(t=>par[t]).filter(Boolean);if(!cs.length)return'';
     const pire=[...cs].sort((a,b)=>RANG[a.niv]-RANG[b.niv])[0],[ic,lib]=BADGE[pire.niv];
     const txt=pire.niv==='sans'?'Rien à signaler dans les données publiques.':pire.niv==='indispo'?'Les données publiques ne disent rien ici : demandez le diagnostic.':court(pire.constat&&pire.constat[0]||pire.effet);
-    return `<div class="tuile${cs.some(c=>c.offert)?' offert':''}"><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(txt)}</span></div>`}).join('');
+    const imp=['alerte','vigilance','document'].includes(pire.niv)&&pire.effet?`<span class="impact"><b>Ce que ça peut faire</b>${esc(impact(pire,150))}</span>`:'';
+    return `<div class="tuile${cs.some(c=>c.offert)?' offert':''}"><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(txt)}</span>${imp}</div>`}).join('');
 }
 /* La maison, zone par zone : chaque chapitre a sa pièce sur le schéma, colorée selon son niveau */
 const ZCOUL={alerte:['#F7A399','#C2382C'],vigilance:['#FFD84D','#B98900'],document:['#BCD0F8','#2F5BD3'],indispo:['#E6E8EC','#A3ABB6'],sans:['#E9ECEF','#C3C9D1'],gris:['#E6E8EC','#C3C9D1']};
@@ -1257,7 +1266,8 @@ function renderMaison(C){
   const vis=c=>!ap||c.offert,niv=t=>{const c=par[t];return !c?'gris':vis(c)?c.niv:'gris'};
   const f=t=>ZCOUL[niv(t)][0],k=t=>ZCOUL[niv(t)][1];
   const z=(t,inner)=>{const c=par[t];if(!c)return inner;const lib=vis(c)?NIVX[c.niv]:'Inclus dans le rapport complet';
-    return `<g class="zone" data-ch="${esc(t)}" tabindex="0" role="link" aria-label="${esc(t)} : ${esc(lib)}"><title>${esc(t)} · ${esc(lib)}</title>${inner}</g>`};
+    const quoi=vis(c)&&c.niv!=='sans'?' : '+impact(c,200):'';
+    return `<g class="zone" data-ch="${esc(t)}" tabindex="0" role="link" aria-label="${esc(t)} : ${esc(lib)}${esc(quoi)}"><title>${esc(t)} · ${esc(lib)}${esc(quoi)}</title>${inner}</g>`};
   const repere=(t,x,y)=>{const c=par[t];if(!c||!vis(c)||!['alerte','vigilance','document'].includes(c.niv))return'';
     return `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${ZCOUL[c.niv][1]}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${ZCOUL[c.niv][1]}">${c.n}</text></g>`};
   const S='Le sol',M='Murs et structure',T='Toiture',FE='Fenêtres',EL='Électricité',CH='Chauffage et eau chaude',AE='Aération',PA='Plomb et amiante',EU='Eaux usées',EN='Énergie',UR='Règles de la commune';
@@ -1290,7 +1300,7 @@ function renderMaison(C){
 function renderSommaire(){
   const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();renderResume(C);renderMaison(C);
   $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres.`;
-  $('#voyants').innerHTML=C.map(c=>`<a class="ligne${c.offert?' offert':''}" href="#${c.id}" data-ch="${esc(c.titre)}"><b>${c.n}. ${esc(c.titre)}</b><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></a>`).join('');$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
+  $('#voyants').innerHTML=C.map(c=>`<a class="ligne${c.offert?' offert':''}" href="#${c.id}" data-ch="${esc(c.titre)}"><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></a>`).join('');$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
 const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
 function renderChapitres(){
@@ -1813,7 +1823,7 @@ function verrouiller(on){
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#resume .tuile:not(.offert) .badge,#resume .tuile:not(.offert) .txt,#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#resume .tuile:not(.offert) .badge,#resume .tuile:not(.offert) .txt,#resume .tuile:not(.offert) .impact,#voyants .ligne:not(.offert) small,#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
