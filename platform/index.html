@@ -303,7 +303,7 @@ async function bati(ctx){
   const [ffo,topo,rnc,dvf,risq]=await Promise.all([t('batiment_groupe_ffo_bat'),t('batiment_groupe_bdtopo_bat'),t('batiment_groupe_rnc'),t('batiment_groupe_dvf_open_representatif'),t('batiment_groupe_risques')]);
   R.bdnb={ffo,topo,rnc,dvf,risq};
   const an=ffo&&ffo.annee_construction?+ffo.annee_construction:(R.anneeDpe||null);
-  const cap=s=>s?String(s).charAt(0)+String(s).slice(1).toLowerCase():null;
+  const cap=s=>s&&!/^ind[ée]termin/i.test(s)?String(s).charAt(0)+String(s).slice(1).toLowerCase():null;
   const usage=ffo&&ffo.usage_niveau_1_txt;
   let h='<div class="chiffres">'+chiffre('Construit en',an||'Inconnu',an?epoque(an):'')+chiffre('Murs',cap(ffo&&ffo.mat_mur_txt)||'Inconnu','')+chiffre('Toiture',cap(ffo&&ffo.mat_toit_txt)||'Inconnue','')+chiffre('Niveaux',ffo&&ffo.nb_niveau?ffo.nb_niveau:'Inconnu',topo&&topo.max_hauteur?'hauteur '+Math.round(topo.max_hauteur)+' m':'')+chiffre('Logements',ffo&&ffo.nb_log?ffo.nb_log:(rnc?Math.round(rnc.nb_log):'Inconnu'),usage||'')+'</div>';
   const pts=[];
@@ -317,7 +317,7 @@ async function bati(ctx){
   fill('bati',h);
   voyant('bati',an?(an<1949?'verif':'info'):'inconnu',an?`Construit en ${an}${rnc?', en copropriété':''}. ${an<1949?'Plomb et amiante à contrôler.':an<1997?'Amiante à contrôler.':'Construction récente.'}`:'Année de construction inconnue.');
 }
-function epoque(a){return a<1915?'bâti ancien':a<1949?'entre-deux-guerres':a<1975?'reconstruction et Trente Glorieuses':a<2000?'premières normes thermiques':a<2013?'années 2000':'normes récentes (RT 2012 et après)'}
+function epoque(a){return a<1915?'bâti ancien':a<1940?'entre-deux-guerres':a<1975?'après-guerre, avant les normes thermiques':a<2000?'premières normes thermiques':a<2013?'années 2000':'normes récentes (RT 2012 et après)'}
 
 /* Sol, argiles et état des risques */
 const NOMS={inondation:'Inondation',remonteeNappe:'Remontée de nappe',risqueCotier:'Risque côtier',seisme:'Séisme',mouvementTerrain:'Mouvement de terrain',reculTraitCote:'Recul du trait de côte',retraitGonflementArgile:'Argiles',avalanche:'Avalanche',feuForet:'Feu de forêt',eruptionVolcanique:'Volcan',cyclone:'Cyclone',radon:'Radon',icpe:'Installations industrielles',nucleaire:'Nucléaire',canalisationsMatieresDangereuses:'Canalisations dangereuses',pollutionSols:'Pollution des sols',ruptureBarrage:'Rupture de barrage',risqueMinier:'Risque minier'};
@@ -402,8 +402,8 @@ async function energie(ctx){
 async function prix(ctx){
   const an=new Date().getFullYear()-4;
   const rech=async d=>{const bb=[ctx.lon-d*1.45,ctx.lat-d,ctx.lon+d*1.45,ctx.lat+d].map(v=>v.toFixed(5)).join(',');
-    const get=c=>j(`https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?in_bbox=${bb}&anneemut_min=${an}&codtypbien=${c}&page_size=500`,40000).then(r=>r.features||[]).catch(()=>[]);
-    const [m,a]=await Promise.all([get(111),get(121)]);return m.map(f=>[f,'maison']).concat(a.map(f=>[f,'appartement']))};
+    const get=(c,y)=>j(`https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?in_bbox=${bb}&anneemut_min=${y}&anneemut_max=${y}&codtypbien=${c}&page_size=500`,40000).then(r=>r.features||[]).catch(()=>[]);
+    const ys=[an,an+1,an+2,an+3];const res=await Promise.all(ys.flatMap(y=>[get(111,y).then(fs=>fs.map(f=>[f,'maison'])),get(121,y).then(fs=>fs.map(f=>[f,'appartement']))]));return res.flat()};
   let d=ctx.mode==='commune'?.012:.0045,raw=await rech(d);
   if(raw.length<15&&ctx.mode!=='commune'){d=.012;raw=await rech(d)}
   const ventes=raw.map(([f,t])=>{const p=f.properties,v=+p.valeurfonc,s=+p.sbati;const c=centre(f.geometry);return{t,v,s,pm2:s>=12?v/s:null,date:p.datemut,an:+p.anneemut,lat:c&&c[1],lon:c&&c[0]}}).filter(x=>x.pm2&&x.pm2>400&&x.pm2<25000&&x.v>15000);
@@ -419,7 +419,7 @@ async function prix(ctx){
   let h=`<div class="chiffres" style="margin-bottom:14px">${chiffre('Prix médian, '+lib,eur(median(base.map(x=>x.pm2)))+'/m²',`${base.length} ventes à moins de ${rayon}`)}${chiffre('Fourchette courante',nf.format(Math.round(q(base.map(x=>x.pm2),.25)/10)*10)+' à '+nf.format(Math.round(q(base.map(x=>x.pm2),.75)/10)*10)+' €','la moitié des ventes')}${evo!=null?chiffre('Évolution '+preA+'-'+derA,(evo>0?'+':'')+evo.toFixed(1).replace('.',',')+' %','médiane annuelle, '+lib):''}${chiffre('Prix médian d’un bien',eur(median(base.map(x=>x.v))),lib+', toutes surfaces')}</div>`;
   h+=`<div class="fig"><svg id="g-prix" aria-label="Ventes par date et prix au mètre carré"></svg></div><div class="legende"><span><i class="pt" style="background:var(--cordeau)"></i>Maison</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement</span><span>Trait : médiane de l’année, ${lib}</span></div>`;
   const rec=[...base].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
-  h+=`<h3 style="margin-top:18px">Dernières ventes de ${lib} à proximité</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Surface</th><th class="n">Prix</th><th class="n">€/m²</th></tr></thead><tbody>${rec.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString('fr-FR')}</td><td>${x.t}</td><td class="n">${Math.round(x.s)} m²</td><td class="n">${eur(x.v)}</td><td class="n">${eur(x.pm2)}</td></tr>`).join('')}</tbody></table></div>`;
+  h+=`<h3 style="margin-top:18px">Dernières ventes ${lib==='appartements'?'d’appartements':'de '+lib} à proximité</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Surface</th><th class="n">Prix</th><th class="n">€/m²</th></tr></thead><tbody>${rec.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString('fr-FR')}</td><td>${x.t}</td><td class="n">${Math.round(x.s)} m²</td><td class="n">${eur(x.v)}</td><td class="n">${eur(x.pm2)}</td></tr>`).join('')}</tbody></table></div>`;
   fill('prix',h);
   const s=$('#g-prix');const lo=q(ventes.map(x=>x.pm2),.02),hi=q(ventes.map(x=>x.pm2),.98);
   const t0=new Date(preA,0,1).getTime(),t1=new Date(derA,11,31).getTime();
@@ -453,7 +453,7 @@ async function env(ctx){
   const seveso=icL.filter(i=>i.statutSeveso&&/seuil/i.test(i.statutSeveso));
   const nbSis=sis?sis.results||0:0,nbCav=cav?cav.results||0:0,nbMvt=mvt?mvt.results||0:0;
   const rc=radon&&radon.data&&radon.data[0]?+radon.data[0].classe_potentiel:null,sz=sism&&sism.data&&sism.data[0]?sism.data[0].zone_sismicite:null;
-  let h=`<div class="chiffres">${chiffre('Anciens sites industriels',casL.length,'à moins de 500 m'+(proches?', dont '+proches+' à moins de 150 m':''))}${chiffre('Sols pollués connus (SIS)',nbSis,'à moins de 1 km')}${chiffre('Installations classées',icL.length,'à moins de 1 km'+(seveso.length?', dont '+seveso.length+' Seveso':''))}${chiffre('Cavités, mouvements',nbCav+nbMvt,'recensés à moins de 1 km')}${chiffre('Radon',rc?['','Faible','Faible, avec facteurs aggravants','Significatif'][rc]:'Inconnu','potentiel de la commune')}${chiffre('Sismicité',sz?sz.replace(/^\d - /,''):'Inconnue','zone '+(sz?sz[0]:'?')+' sur 5')}</div>`;
+  let h=`<div class="chiffres">${chiffre('Anciens sites industriels',casL.length,'à moins de 500 m'+(proches?', dont '+proches+' à moins de 150 m':''))}${chiffre('Sols pollués connus (SIS)',nbSis,'à moins de 1 km')}${chiffre('Installations classées',icL.length,'à moins de 1 km'+(seveso.length?', dont '+seveso.length+' Seveso':''))}${chiffre('Cavités, mouvements',nbCav+nbMvt,'recensés à moins de 1 km')}${chiffre('Radon',rc?['','Faible','Faible, avec facteurs aggravants','Significatif'][rc]:'Inconnu','potentiel de la commune')}${chiffre('Sismicité',sz?(t=>t.charAt(0)+t.slice(1).toLowerCase())(sz.replace(/^\d - /,'')).replace('Moderee','Modérée').replace('Tres faible','Très faible'):'Inconnue','zone '+(sz?sz[0]:'?')+' sur 5')}</div>`;
   const pts=[];
   if(proches)pts.push(['w',`${proches} ancien${proches>1?'s':''} site${proches>1?'s':''} industriel${proches>1?'s':''} à moins de 150 m : un sol pollué n’est pas certain, mais à vérifier pour un jardin potager ou un sous-sol.`]);
   if(nbSis)pts.push(['w',`${nbSis} secteur${nbSis>1?'s':''} d’information sur les sols à moins de 1 km : pollution avérée, l’État impose des études avant de construire dessus.`]);
