@@ -3,26 +3,26 @@
 // Vérifiées le 28/11/2026 depuis un navigateur (CORS) : Géorisques, BRGM, API Carto (IGN), ADEME, BDNB.
 import { lire } from './contexte.js';
 
-const GEORISQUES = 'https://www.georisques.gouv.fr/api/v1';
+export const GEORISQUES = 'https://www.georisques.gouv.fr/api/v1';
 const BRGM = 'https://geoservices.brgm.fr';
 const CARTO = 'https://apicarto.ign.fr/api';
-const ADEME = 'https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines';
-const BDNB = 'https://api.bdnb.io/v1/bdnb/donnees';
+export const ADEME = 'https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines';
+export const BDNB = 'https://api.bdnb.io/v1/bdnb/donnees';
 const DELAI = 12000; // ms par source ; les réponses arrivent d'ordinaire en 1 à 3 s
 
 // --- Lecture prudente des valeurs ---
-const inattendu = () => new Error('Réponse inattendue');
-const objet = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
-function mot(v, max = 160) {
+export const inattendu = () => new Error('Réponse inattendue');
+export const objet = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null);
+export function mot(v, max = 160) {
   const t = typeof v === 'string' || typeof v === 'number' ? String(v).replace(/\s+/g, ' ').trim() : '';
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 }
-function nombre(v) {
+export function nombre(v) {
   const n = typeof v === 'string' && v.trim() ? Number(v.replace(',', '.')) : v;
   return typeof n === 'number' && Number.isFinite(n) ? n : null;
 }
-const entre = (v, min, max) => { const n = nombre(v); return n !== null && n >= min && n <= max ? n : null; };
-const annee = (v) => { const n = entre(v, 1000, new Date().getFullYear() + 1); return n && Math.floor(n); };
+export const entre = (v, min, max) => { const n = nombre(v); return n !== null && n >= min && n <= max ? n : null; };
+export const annee = (v) => { const n = entre(v, 1000, new Date().getFullYear() + 1); return n && Math.floor(n); };
 function jour(v) {
   const d = typeof v === 'string' || typeof v === 'number' ? new Date(v) : null;
   return d && Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : null;
@@ -31,19 +31,19 @@ export const lienSur = (v) => {
   try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : null; } catch { return null; }
 };
 // Géorisques et les services cartographiques rendent une liste ; toute autre forme est une panne.
-function listeDe(r, cle = 'data') {
+export function listeDe(r, cle = 'data') {
   if (!objet(r) || !Array.isArray(r[cle])) throw inattendu();
   return r[cle].filter(objet);
 }
 
 // Distance en mètres entre le point du rapport et le point le plus proche d'une géométrie.
-function metres(ctx, lat, lon) {
+export function metres(ctx, lat, lon) {
   if (nombre(lat) === null || nombre(lon) === null) return null;
   const t = Math.PI / 180;
   const a = Math.sin((lat - ctx.lat) * t / 2) ** 2 + Math.cos(ctx.lat * t) * Math.cos(lat * t) * Math.sin((lon - ctx.lon) * t / 2) ** 2;
   return 6371e3 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
-function distanceGeometrie(ctx, geometrie) {
+export function distanceGeometrie(ctx, geometrie) {
   let min = null;
   const suivre = (c) => {
     if (!Array.isArray(c)) return;
@@ -54,8 +54,8 @@ function distanceGeometrie(ctx, geometrie) {
 }
 const plusProche = (liste) => liste.filter((d) => d !== null).sort((a, b) => a - b)[0] ?? null;
 
-const enMetropole = ({ lat, lon }) => lat > 41 && lat < 51.5 && lon > -5.5 && lon < 10;
-const point = (ctx) => `latlon=${ctx.lon},${ctx.lat}`;
+export const enMetropole = ({ lat, lon }) => lat > 41 && lat < 51.5 && lon > -5.5 && lon < 10;
+export const point = (ctx) => `latlon=${ctx.lon},${ctx.lat}`;
 const geom = (ctx) => `geom=${encodeURIComponent(JSON.stringify({ type: 'Point', coordinates: [ctx.lon, ctx.lat] }))}`;
 
 // --- Géorisques ---

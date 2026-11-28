@@ -1,0 +1,34 @@
+/* Liste de visite : de grandes lignes à toucher d'un pouce. */
+.visite-liste { display: grid; gap: 20px 32px; }
+@media (min-width: 760px) { .visite-liste:has(.visite-colonne + .visite-colonne) { grid-template-columns: 1fr 1fr; } }
+.visite-colonne { min-width: 0; padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; overflow-wrap: anywhere; }
+.visite-colonne h3 { font-size: 1.3rem; }
+.visite-colonne h4 { margin: 18px 0 2px; font: 600 1rem/1.4 var(--police); }
+.visite-colonne h4 .note { font-weight: 400; }
+.coches { list-style: none; margin: 0; padding: 0; }
+.coches li + li { border-top: 1px solid var(--trait); }
+.coches label { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0; cursor: pointer; }
+.coches input { width: 24px; height: 24px; accent-color: var(--accent); }
+.coches label:has(:checked) span { color: var(--doux); text-decoration: line-through; }
+.visite-etat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 0 12px; }
+.visite-etat p { margin: 0; }
+.visite-etat .perdues { color: var(--urgent); font-weight: 600; }
+.visite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.visite-actions .bouton:disabled { opacity: .5; cursor: default; }
+.visite-copie { margin-top: 12px; }
+.visite-copie textarea { min-height: 12em; }
+
+@media (max-width: 600px) {
+  .visite-colonne { padding: 16px; }
+  .visite-actions .bouton { flex: 1; }
+}
+@media print {
+  .visite-actions, .visite-copie, .visite-etat, #visite > .note { display: none !important; }
+  .visite-liste { display: block; }
+  .visite-colonne { padding: 0; border: 0; margin-bottom: 12pt; }
+  .visite-colonne h4 { margin-top: 6pt; break-after: avoid; }
+  .coches li { break-inside: avoid; }
+  .coches li + li { border: 0; }
+  .coches label { min-height: 0; padding: 2pt 0; gap: 8pt; }
+  .coches input { width: 12pt; height: 12pt; }
+}

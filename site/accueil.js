@@ -1,6 +1,7 @@
 import { config } from './config.js';
 import { compter } from './db.js';
 import { compterDeparts } from './departs.js';
+import { brancherAnnonce } from './annonce-collee.js';
 import { brancherRecherche } from './rapport-recherche.js';
 import { fragmentAdresse, fragmentLien } from './rapport-fragment.js';
 
@@ -15,7 +16,7 @@ compter('vue_accueil');
 compterDeparts();
 
 // L'adresse passe dans le fragment : le navigateur ne l'envoie à aucun serveur.
-brancherRecherche({
+brancherAnnonce(brancherRecherche({
   surAdresse: (adresse) => { location.href = `rapport.html#${fragmentAdresse(adresse)}`; },
   surLien: (lien) => { location.href = `rapport.html#${fragmentLien(lien)}`; },
-});
+}));

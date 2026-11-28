@@ -55,6 +55,9 @@ dt { font-weight: 600; } dd { margin: 2px 0 14px; }
 .fin h2 { margin-bottom: 24px; }
 footer { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; border-top: 1px solid var(--trait); }
 footer p { max-width: 65ch; margin: 0 0 8px; }
+.pied-liens { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 10px; }
+.pied-liens a { padding: 10px 0; }
+.parcours footer { max-width: 680px; }
 
 .parcours .haut, .parcours main { max-width: 680px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 .parcours main > section { padding: 32px 0; }

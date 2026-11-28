@@ -9,8 +9,11 @@ démo : tout s'affiche, rien n'est envoyé.
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
 | `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et recherche d'une adresse |
 | `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
+| `annonce-collee.js`, `annonce-lecture.js`, `annonce-recherche.js` | Texte d'annonce collé : lu dans le navigateur, adresses probables par les DPE (ADEME) |
 | `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
+| `rapport-visite.js`, `rapport-visite.css` | Liste de visite à cocher ; `documentsLus` y ajoute les documents |
+| `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `departs.js` | Comptage des départs vers l'envoi de photos |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
@@ -21,9 +24,10 @@ démo : tout s'affiche, rien n'est envoyé.
 | `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
 | `design-system.html`, `.js`, `.css` | Charte et composants, affichés aux admins |
 | `retour-google.html`, `.js` | Retour de la connexion Google |
+| `legal.html`, `legal.css` | Mentions légales, données personnelles, conditions d’utilisation |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
-| `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
+| `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Mise en forme commune |
 

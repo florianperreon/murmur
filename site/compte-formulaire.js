@@ -58,7 +58,8 @@ export function monter(conteneur, { surConnecte, redirection = false }) {
     creer('label', { className: 'champ' }, 'E-mail', email),
     creer('label', { className: 'champ' }, 'Mot de passe ', aide, mdp),
     creer('label', { className: 'accord' }, voir, creer('span', { textContent: 'Afficher le mot de passe' })),
-    message, creer('p', { className: 'action' }, bouton));
+    message, creer('p', { className: 'action' }, bouton),
+    creer('p', { className: 'note', innerHTML: 'Avant de continuer, vous pouvez lire <a href="legal.html#confidentialite" target="_blank">ce que deviennent vos données</a> et les <a href="legal.html#cgu" target="_blank">conditions d’utilisation</a>.' }));
 
   // ---------- Google ----------
 
