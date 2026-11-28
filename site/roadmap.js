@@ -761,9 +761,14 @@ function lacher(colonne) {
   finirGlisse();
   if (!taches.has(id)) return alerter(ABSENTE);
   const liste = cartes(colonne).filter((t) => t.id !== id);
-  // Les bloquées sont en tête à l'écran seulement : une autre carte se place devant une carte qui n'est pas bloquée.
-  const suivante = bonneColonne ? apres.find((x) => liste.some((t) => t.id === x && (bloquee(taches.get(id)) || !bloquee(t)))) : undefined;
-  deplacer(id, colonne, suivante ? liste.findIndex((t) => t.id === suivante) : liste.length);
+  const [carte, place] = [taches.get(id), (x) => liste.findIndex((t) => t.id === x)];
+  // Les bloquées sont en tête à l'écran seulement : la carte se place devant la première du même groupe sous le
+  // repère ; sans elle, après la dernière du groupe, et devant la carte qui suit si l'ordre le permet.
+  const groupe = liste.filter((t) => bloquee(t) === bloquee(carte));
+  const [suivante, autre] = [apres.find((x) => groupe.some((t) => t.id === x)), apres.find((x) => place(x) >= 0)];
+  if (!bonneColonne) deplacer(id, colonne, liste.length);
+  else if (suivante) deplacer(id, colonne, place(suivante));
+  else deplacer(id, colonne, Math.max(autre ? place(autre) : liste.length, groupe.length ? liste.indexOf(groupe.at(-1)) + 1 : 0));
 }
 document.addEventListener('dragend', () => {
   if (glisse && refusee) dire(reserve(refusee));
