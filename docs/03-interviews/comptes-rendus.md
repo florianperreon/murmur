@@ -13,12 +13,41 @@ que plusieurs entretiens ne concordent pas.
 |---|---|---|---|
 | [Florian : Nicolas](#florian--nicolas) | Agent immobilier | 28/11 | 15 min, par téléphone |
 | [Florian : Philippe](#florian--philippe) | Acheteur expérimenté, investisseur locatif | 28/11 | 21 min, par téléphone |
+| [L'expert : une agente immobilière](#lexpert--une-agente-immobilière) | Agente immobilière | 28/11 | Trois questions |
+| [L'expert : Sophie](#lexpert--sophie) | Acheteuse | 28/11 | Échange informel |
+| [Tom : un acheteur](#tom--un-acheteur) | Acheteur, futur vendeur | 28/11 | Notes |
+| [Tom : un courtier en assurance](#tom--un-courtier-en-assurance) | Courtier en assurance | 28/11 | Notes |
+| [L'expert : la demande d'un agent, par SMS](#lexpert--la-demande-dun-agent-par-sms) | Signal de terrain, pas un entretien | — | — |
 
 ## Ce qui revient d'un entretien à l'autre
 
-- **Les découvertes se font en démontant.** Les deux personnes interrogées le disent : ce qui coûte cher apparaît quand on abat une cloison ou qu'on soulève un plancher. Ni un diagnostic, ni une visite, ni une photo ne le montrent. Notre promesse reste « alerter », pas « tout voir ».
-- **L'information ne circule pas du vendeur vers l'acheteur.** Pour l'agent, le vendeur ne sait pas ; pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.
-- **Personne ne paie aujourd'hui pour vérifier.** L'agent fait venir des artisans gratuitement ; l'acheteur expérimenté vérifie lui-même.
+État au 28/11, 13 h : six entretiens et un signal de terrain.
+
+- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom) :
+  trois acheteurs sur trois. Reporté dans `hypotheses.md` pour H1 et H2, avec
+  la réserve que ce sont des proches, dont deux connus pour avoir eu un
+  problème.
+- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par
+  Tom, le courtier). Ce qui les gêne le plus : le financement, les délais
+  administratifs, le vol. À garder en tête pour P3 et pour le pitch.
+- **Faire confiance, puis déchanter** (Sophie, Philippe, l'acheteur vu par Tom).
+  Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à
+  personne. P2 décrit l'avant, pas l'après.
+- **Les découvertes se font en démontant** (Nicolas, Philippe). Ni un
+  diagnostic, ni une visite, ni une photo ne les montrent. Notre promesse reste
+  « alerter », pas « tout voir ».
+- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe).
+  Pour l'agent, le vendeur ne sait pas ; pour l'acheteur expérimenté, le vendeur
+  n'a pas intérêt à en dire trop.
+- **Les agents n'ont pas tous l'expertise** (l'agente, le SMS, Nicolas à
+  l'inverse). L'agente dit ne pas être experte, un agent envoie des photos à un
+  expert ; Nicolas, formé au bâtiment, se débrouille seul.
+- **Côté assurance, une piste et un frein** (Philippe, le courtier). L'idée
+  d'une assurance d'achat existe en partie, sous la forme d'une garantie de
+  revente. Mais l'assureur n'a pas besoin de connaître le bien : la fausse
+  déclaration le protège.
+- **Personne ne paie aujourd'hui pour vérifier** (Nicolas, Philippe). La
+  question du prix n'a encore été posée proprement à personne.
 
 ## Modèle
 
@@ -195,3 +224,198 @@ la fois.
 - Un acheteur sans expérience du bâtiment décrit-il les mêmes surprises ?
 - L'assurance d'achat : un assureur y voit-il un produit possible ?
 - Les convocations d'assemblée sont-elles faciles à obtenir avant une offre ?
+
+## L'expert : une agente immobilière
+
+**Agente immobilière, mandataire d'un réseau · samedi 28/11, 12 h 11 · trois questions**
+
+Trois questions posées par l'expert, réponses notées par lui. Son prénom n'a pas été relevé. **Biais à garder en tête :** les questions annoncent le sujet (« les points de vigilance vous intéressent-ils ? »), donc un oui était attendu.
+
+### À retenir
+
+1. **Elle dit ne pas avoir l'expertise.** Elle repère les défauts par expérience, mais ne peut ni les deviner ni les affirmer. Appuie H28.
+2. **Savoir avant sert à fixer le prix.** Plus les points de vigilance sont connus tôt, plus l'évaluation et le prix proposé sont justes. Appuie H30.
+3. **Elle se dit intéressée.** Elle les juge indispensables à un meilleur service. Réponse à une question orientée : à confirmer.
+
+### Ce qui a été dit
+
+- **Avant ou après la vente.** Les connaître en amont lui permet d'affiner son évaluation et de proposer le prix le plus juste.
+- **Comment elle les découvre aujourd'hui.** Par son expérience. Elle précise ne pas être experte du sujet.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| H28 — Questions techniques sans réponse | Appuie | Elle reconnaît ne pas pouvoir affirmer ce qu'elle voit. |
+| H30 — Argument de mandat | Appuie | Connaître l'état du bien l'aide à défendre un prix juste. |
+| H29 — L'agent craint un rapport alarmant | Contredit, à confirmer | Elle se dit demandeuse, mais la question appelait un oui. |
+| H32 — Le payeur est le professionnel | Rien | Question non posée. |
+
+Ce que ça apporte : Elle répond à la question laissée ouverte après Nicolas : sans formation dans le bâtiment, un agent ne sait pas lire seul l'état d'un bien.
+
+Limite : Trois questions fermées ou orientées : un signal d'intérêt, pas une preuve.
+
+### Questions non posées
+
+Toute la trame agence en entonnoir (G1 à G15), le prix, la note sur 10.
+
+### À creuser
+
+- Que fait-elle quand elle a un doute : artisan, expert, rien ?
+- Paierait-elle pour un avis, et le répercuterait-elle ?
+
+## L'expert : Sophie
+
+**Acheteuse · samedi 28/11 au matin · échange informel**
+
+Une question posée par l'expert au petit-déjeuner, complétée par ce qu'il en a rapporté à l'équipe en fin de matinée. **Biais à garder en tête :** une seule question, fermée, et un récit de seconde main.
+
+### À retenir
+
+1. **Confiance totale, puis de grosses surprises.** Elle faisait entièrement confiance aux professionnels de la vente. Confirme P2.
+2. **Elle n'en avait pas conscience en achetant.** Les problèmes sont apparus après, des fissures notamment, avec plus d'un an de difficultés. Confirme P1.
+3. **La vigilance vient après.** Elle dit qu'elle sera désormais très vigilante. Le sujet compte une fois qu'on l'a vécu : éclaire P3.
+
+### Ce qui a été dit
+
+- **Ce qu'elle reproche.** Elle en veut aux agents immobiliers, qu'elle voit vendre à tout prix. C'est d'elle que vient l'expression « conflit de valeur », reprise pour P2.
+- **Ce que ça lui a coûté.** Plus d'un an de démarches et des sommes qu'elle juge importantes. Rapporté par l'expert, sans montant.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Confirme | Elle ne s'attendait à rien de tel. |
+| P2 — Confiance dans les professionnels | Confirme | Confiance totale avant l'achat. |
+| P3 — Le sujet compte pour l'acheteur | Nuance | Il compte pour elle maintenant, après coup. |
+| H1 — Problème fréquent | Confirme | Découvertes après l'achat. |
+| H2 — Problème coûteux | Confirme | Plus d'un an de difficultés ; montant non relevé. |
+
+Ce que ça apporte : C'est le profil que vise P1 à P3 : une primo-accédante qui a fait confiance et l'a payé.
+
+Limite : Un échange de quelques phrases : à refaire avec la trame acheteur complète.
+
+### Questions non posées
+
+Toute la trame acheteur : ce qu'elle a regardé, ce qu'elle a vérifié, la note sur 10, se rassurer, le prix.
+
+### À creuser
+
+- Qu'avait-elle regardé avant d'acheter, et qui l'accompagnait ?
+- Combien les surprises lui ont-elles coûté ?
+- Aurait-elle payé pour un avis avant son offre ?
+
+## Tom : un acheteur
+
+**Propriétaire, projet de vente d'ici quatre à cinq ans · samedi 28/11 · trame acheteur**
+
+Entretien mené par Tom, rendu sous forme de notes. Le prénom n'a pas été relevé. **Biais à garder en tête :** des notes brèves, sans le détail de ce qui s'est mal passé ni de montant.
+
+### À retenir
+
+1. **Toutes ses transactions ont mal tourné.** Achats comme ventes. Les problèmes ont été découverts tard et se sont réglés au tribunal, pour un coût qu'il juge très élevé. Confirme H1 et H2.
+2. **Il ne fait confiance à personne.** Ni au notaire, ni à l'agent immobilier. Contredit P2.
+3. **L'état du bien n'est pas dans ses critères.** Il cite l'emplacement : quartier, commerces, calme. Il n'a consulté que le titre de propriété et le DPE. Appuie P1.
+4. **Ce qui l'embête le plus : les délais administratifs.** Trop de normes et de démarches, selon lui. Notre sujet n'est pas son premier souci : nuance P3.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Appuie | L'état du bien n'apparaît pas dans ce qu'il regarde. |
+| P2 — Confiance dans les professionnels | Contredit | Il ne se fie ni au notaire ni à l'agent. |
+| P3 — Le sujet compte pour l'acheteur | Nuance | Ce qui le gêne le plus est l'administratif. |
+| H1 — Problème fréquent | Confirme | Toutes ses expériences se sont mal passées. |
+| H2 — Problème coûteux | Confirme | Tribunal et coût très élevé ; montant non relevé. |
+| H5 — Sources gratuites non utilisées | Appuie | Deux documents consultés, aucune source publique citée. |
+
+Ce que ça apporte : Un troisième acheteur pour qui les surprises ont coûté cher, et le premier qui dit ne se fier à aucun professionnel.
+
+Limite : On ne sait pas si ses litiges portaient sur l'état du bâtiment : c'est la première chose à lui redemander.
+
+### Questions non posées
+
+La nature des problèmes rencontrés, la note sur 10, « Se rassurer », le prix.
+
+### À creuser
+
+- Ses litiges portaient-ils sur le bâtiment, la surface, le voisinage, autre chose ?
+- S'il ne fait confiance à personne, à qui se fierait-il pour un avis ?
+- Vendeur dans quelques années : que compte-t-il préparer ?
+
+## Tom : un courtier en assurance
+
+**Courtier, dossiers habitation · samedi 28/11 · variante assureur**
+
+Entretien mené par Tom, rendu sous forme de notes. Il met en relation des clients et des compagnies ; il ne prend plus de particuliers, pour éviter les complications. **Biais à garder en tête :** un courtier, pas une compagnie, et ce qu'il dit du droit est son propos, non vérifié.
+
+### À retenir
+
+1. **L'état du bien n'entre pas dans la souscription.** Il part du client : garanties, service, prix selon le profil. L'expertise vient après un sinistre, au-delà d'un certain montant. Confirme la première moitié de PA1.
+2. **Ce qui coûte n'est pas le bâti.** La garantie la plus coûteuse est le vol. Son dernier gros dossier : un arbre tombé sur un toit pendant une tempête. Contredit PA2.
+3. **L'assureur se protège autrement.** Un sinistre antérieur au contrat n'est pas pris en charge et entraîne la résiliation pour fausse déclaration. Appuie H40 : il n'a pas besoin de savoir avant.
+4. **Pas de sur-mesure pour les particuliers.** Les produits grand public ne s'adaptent pas bien par bien ; seuls leviers, une majoration ou une indemnisation en valeur réduite. Complique PA3.
+
+### Ce qui a été dit
+
+- **Les litiges qui reviennent en protection juridique.** La surface (loi Carrez), la fosse septique non conforme, le voisinage, les mises aux normes, la copropriété. Aucun ne porte sur la structure du bâtiment.
+- **Le suivi d'un gros sinistre.** Un point toutes les six semaines environ : relogement, avancement des travaux. Plusieurs mois de travaux pour le dossier cité.
+- **Une garantie rare.** Certains contrats couvrent l'écart entre prix d'achat et prix de revente en cas de revente forcée à perte. À rapprocher de l'idée d'assurance d'achat venue de Philippe.
+- **Ce qui est obligatoire, selon lui.** La responsabilité civile et l'incendie ; le vol est facultatif mais presque toujours dans les formules.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| PA1 — Il ne connaît pas l'état du bien, et a intérêt à le savoir | Nuance | Il ne le connaît pas, c'est confirmé ; rien ne montre qu'il y voie un intérêt. |
+| PA2 — Cette méconnaissance lui coûte cher | Contredit | Les coûts cités sont le vol et la tempête. |
+| PA3 — Il veut proposer l'analyse à son client | Rien, plutôt négatif | Pas de sur-mesure en grand public ; question non posée directement. |
+| H40 — Il préfère ne pas savoir | Appuie | La fausse déclaration lui suffit à écarter un sinistre antérieur. |
+| H35 — Litiges d'achat en protection juridique | Nuance | Ces litiges existent, mais sur la surface, l'assainissement, le voisinage, pas sur la structure. |
+| H36 — Une offre existe déjà | Appuie | Il cite une garantie de revente à perte. |
+
+Ce que ça apporte : La liste des litiges de protection juridique dit ce que les acheteurs contestent vraiment : surface, fosse septique, voisinage, normes, copropriété. À couvrir dans le rapport.
+
+Limite : Il a quitté le marché des particuliers : il décrit ce marché de l'extérieur.
+
+### Questions non posées
+
+« Pourquoi pas d'expertise préalable pour une maison individuelle ? », le prix, la note sur 10.
+
+### À creuser
+
+- Pourquoi a-t-il arrêté les particuliers : quelles complications exactement ?
+- La garantie de revente : qui la propose, à quel prix, avec quelle vérification du bien ?
+- Une majoration selon l'état du bien : sur quelle base la calculerait-il ?
+
+## L'expert : la demande d'un agent, par SMS
+
+**Signal de terrain, pas un entretien · agent immobilier · date du message non précisée**
+
+Un message reçu par l'expert en tant qu'expert, qu'il a transmis à l'équipe le 28/11. Nous le résumons sans le citer.
+
+### À retenir
+
+1. **Un agent demande un avis sur photos, avant la vente.** Il a une maison à vendre avec de nombreuses fissures, surtout sur le mur d'une grosse cheminée, et envoie des photos.
+2. **Il n'a personne d'autre sous la main.** Son maçon ne répond pas depuis la veille : il se tourne vers un expert qu'il connaît.
+3. **C'est notre usage, déjà pratiqué.** Un professionnel, des photos, un avis d'expert à distance, avant la mise en vente.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| H28 — Questions techniques sans réponse | Appuie | Face à des fissures, l'agent ne sait pas conclure seul. |
+| H32 — Le payeur est le professionnel | Rien | Rien n'indique s'il comptait payer cet avis. |
+
+Ce que ça apporte : Le besoin existe sans qu'on le suscite, et il passe déjà par l'envoi de photos à un expert.
+
+Limite : Un seul message, venu du réseau de notre expert : il ne dit rien du prix ni de la fréquence.
+
+### Questions non posées
+
+Sans objet.
+
+### À creuser
+
+- Combien de demandes de ce type l'expert reçoit-il par mois ?
+- Sont-elles payées, et combien ?

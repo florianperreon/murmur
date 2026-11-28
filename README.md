@@ -15,7 +15,7 @@ connaissent (acheteur, assureur, agent immo…).
 - [x] Formuler les hypothèses (acheteurs) → [docs/02-hypotheses/hypotheses.md](docs/02-hypotheses/hypotheses.md)
 - [x] Étude de marché, phase 1 → [synthese-phase-1.md](docs/04-etude-marche/synthese-phase-1.md)
 - [x] Étude de marché, phase 2 : client / utilisateur, analogues, obligations légales, expertises, problèmes courants → [synthese-phase-2.md](docs/04-etude-marche/synthese-phase-2.md)
-- [ ] Interviews terrain → [docs/03-interviews/](docs/03-interviews/) · 2 comptes rendus : [comptes-rendus.md](docs/03-interviews/comptes-rendus.md)
+- [ ] Interviews terrain → [docs/03-interviews/](docs/03-interviews/) · 6 comptes rendus et 1 signal de terrain : [comptes-rendus.md](docs/03-interviews/comptes-rendus.md)
 - [ ] Solution / MVP → [docs/05-solution/](docs/05-solution/)
 - [ ] Business model / Lean Canvas → [docs/06-business-model/](docs/06-business-model/)
 - [ ] Pitch → [docs/07-pitch/](docs/07-pitch/)
@@ -40,6 +40,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11, 11 h 30 | Le rapport montre aussi les sujets « évidents » qui rassurent l'acheteur (H33) | Remarque d'un mentor : ne pas oublier la part affective d'un premier achat |
 | 28/11 | Agence immobilière : entretien en entonnoir, dix questions (G1 à G5, G7, G8, G10, G12, G15) | Partir du général et ne parler de l'état du bien qu'à la fin, pour voir s'il vient spontanément |
 | 28/11, 12 h | Les comptes rendus d'interviews sont publiés, rangés « Intervieweur : prénom », sans donnée identifiante ; les verdicts ne remontent dans `hypotheses.md` que lorsque plusieurs entretiens concordent | Partager vite ce que chacun apprend, sur un site public, sans conclure sur un seul entretien |
+| 28/11, 13 h | H1 et H2 reçoivent un premier résultat : 3 acheteurs sur 3 décrivent des surprises coûteuses ; statut laissé à « à tester » | Trois entretiens concordent, mais ce sont des proches, dont deux connus pour avoir eu un problème |
 
 ## Organisation du dépôt
 

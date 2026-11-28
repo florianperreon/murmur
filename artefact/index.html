@@ -402,7 +402,8 @@ table.dv a,.cases a,.plain a.s{color:var(--accent);text-decoration:none}
 .cr table.tc td:nth-child(2){width:180px;white-space:nowrap}
 .cr table.tc td:last-child{width:auto}
 .cr .steps4 .k{margin-bottom:6px}
-@media (max-width:620px){.script .cr{padding:0 14px 18px}}
+@media (max-width:900px){.cr .steps4,#comptes-rendus-grid,.tab[data-tab="comptes-rendus"] .path,.tab[data-tab="comptes-rendus"] .kpis{grid-template-columns:1fr 1fr !important}}
+@media (max-width:620px){.script .cr{padding:0 14px 18px}.cr .steps4,.tab[data-tab="comptes-rendus"] .path,.tab[data-tab="comptes-rendus"] .kpis{grid-template-columns:1fr !important}}
 .script .qs{padding:0 16px 14px}
 ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .qs li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:start;background:var(--surface2);border-radius:16px;padding:12px 14px}
@@ -474,7 +475,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 
 <header class="top">
   <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
-  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 12h45</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
+  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 13h10</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
 </header>
 
 <div class="navwrap">
@@ -1730,21 +1731,19 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 <div class="ttl"><h2>Comptes rendus d'interviews</h2><p>Un bloc par entretien, rangé « Intervieweur : prénom », avec ce qui compte pour nos hypothèses. Un seul entretien donne un signal, pas une validation. Le texte de référence est <code>docs/03-interviews/comptes-rendus.md</code>.</p></div>
 <section class="card">
   <h2>Où on en est</h2>
-  <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
-    <div class="kpi hot"><div class="v num">2</div><div class="l">entretiens rendus</div></div>
-    <div class="kpi"><div class="v num">1</div><div class="l">agent immobilier</div></div>
-    <div class="kpi"><div class="v num">1</div><div class="l">acheteur expérimenté, investisseur, qui a aussi vendu</div></div>
-    <div class="kpi"><div class="v num">10</div><div class="l">interviews visées, objectif de vendredi soir</div></div>
+  <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+    <div class="kpi hot"><div class="v num">6</div><div class="l">entretiens rendus, dont deux très courts</div></div>
+    <div class="kpi"><div class="v num">3</div><div class="l">acheteurs</div></div>
+    <div class="kpi"><div class="v num">2</div><div class="l">agents immobiliers</div></div>
+    <div class="kpi"><div class="v num">1</div><div class="l">courtier en assurance</div></div>
+    <div class="kpi"><div class="v num">1</div><div class="l">signal de terrain : un agent demande un avis par SMS</div></div>
   </div>
   <p style="font-size:13.5px;color:var(--muted)">Pour ajouter le vôtre : un bloc ici et une section dans <code>comptes-rendus.md</code>, sur le même modèle. Page publique : prénom seul, pas de nom de famille ni de détail qui permette de reconnaître la personne.</p>
 </section>
 <section class="card">
   <h2>Ce qui revient d'un entretien à l'autre</h2>
-  <div class="path">
-    <div><b>2 entretiens sur 2</b><span>Les découvertes se font en démontant</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Ce qui coûte cher apparaît quand on abat une cloison ou qu'on soulève un plancher. Ni diagnostic, ni visite, ni photo ne le montrent : notre promesse reste « alerter », pas « tout voir ».</p></div>
-    <div><b>2 entretiens sur 2</b><span>L'information ne passe pas du vendeur à l'acheteur</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.</p></div>
-    <div><b>2 entretiens sur 2</b><span>Personne ne paie aujourd'hui pour vérifier</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">L'agent fait venir des artisans gratuitement ; l'acheteur expérimenté vérifie lui-même.</p></div>
-  </div>
+  <p class="sub">Six entretiens et un signal de terrain, samedi 13 h. Les deux premiers points sont les plus solides.</p>
+  <div class="path" style="grid-template-columns:repeat(4,1fr)"><div><b>Philippe, Sophie, l'acheteur vu par Tom</b><span>Les surprises coûtent cher</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Trois acheteurs sur trois. Reporté dans hypotheses.md pour H1 et H2, avec une réserve : ce sont des proches, dont deux connus pour avoir eu un problème.</p></div><div><b>Nicolas, l'acheteur vu par Tom, le courtier</b><span>Notre sujet n'est le premier souci de personne</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Ce qui les gêne le plus : le financement, les délais administratifs, le vol. À garder en tête pour P3 et pour le pitch.</p></div><div><b>Sophie, Philippe, l'acheteur vu par Tom</b><span>Faire confiance, puis déchanter</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à personne. P2 décrit l'avant, pas l'après.</p></div><div><b>Nicolas, Philippe</b><span>Les découvertes se font en démontant</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Ni diagnostic, ni visite, ni photo ne les montrent : notre promesse reste « alerter », pas « tout voir ».</p></div><div><b>Nicolas, Philippe</b><span>L'information ne passe pas du vendeur à l'acheteur</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.</p></div><div><b>L'agente, le SMS · Nicolas à l'inverse</b><span>Les agents n'ont pas tous l'expertise</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">L'agente dit ne pas être experte, un agent envoie des photos à un expert. Nicolas, formé au bâtiment, se débrouille seul.</p></div><div><b>Philippe, le courtier</b><span>Côté assurance, une piste et un frein</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">L'assurance d'achat existe en partie, sous la forme d'une garantie de revente. Mais la fausse déclaration protège déjà l'assureur.</p></div><div><b>Nicolas, Philippe</b><span>Personne ne paie aujourd'hui pour vérifier</span><p style="font-size:13.5px;color:var(--muted);margin-top:8px">La question du prix n'a encore été posée proprement à personne.</p></div></div>
 </section>
 <details class="script" id="cr-florian-nicolas">
   <summary><span class="k">F</span><span class="st">Florian : Nicolas<small>Agent immobilier · samedi 28/11 · 15 minutes par téléphone · trame agence en entonnoir</small></span></summary>
@@ -1781,7 +1780,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
     </ul>
   </div>
 </details>
-<details class="script" id="cr-florian-philippe" open>
+<details class="script" id="cr-florian-philippe">
   <summary><span class="k">F</span><span class="st">Florian : Philippe<small>Acheteur expérimenté, investisseur locatif · samedi 28/11 · 21 minutes par téléphone · trame acheteur</small></span></summary>
   <div class="cr">
     <p class="who">Plusieurs achats, maisons et appartements, qu'il rénove en partie lui-même ; il a aussi vendu. <b>Biais à garder en tête :</b> il sait lire un bâtiment et monte lui-même sur un toit, ce n'est pas l'acheteur moyen ; c'est un contact personnel de Florian ; le projet lui a été présenté avant la dernière question, sur le prix.</p>
@@ -1815,6 +1814,131 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
       <li>Un acheteur sans expérience du bâtiment décrit-il les mêmes surprises ?</li>
       <li>L'assurance d'achat : un assureur y voit-il un produit possible ?</li>
       <li>Les convocations d'assemblée sont-elles faciles à obtenir avant une offre ?</li>
+    </ul>
+  </div>
+</details>
+<details class="script" id="cr-expert-agente">
+  <summary><span class="k">R</span><span class="st">L'expert : une agente immobilière<small>Agente immobilière, mandataire d'un réseau · samedi 28/11, 12 h 11 · trois questions</small></span></summary>
+  <div class="cr">
+    <p class="who">Trois questions posées par l'expert, réponses notées par lui. Son prénom n'a pas été relevé. <b>Biais à garder en tête :</b> les questions annoncent le sujet (« les points de vigilance vous intéressent-ils ? »), donc un oui était attendu.</p>
+    <h3>À retenir</h3>
+    <div class="steps4" style="grid-template-columns:repeat(3,1fr)"><div><span class="k">1</span><b>Elle dit ne pas avoir l'expertise</b>Elle repère les défauts par expérience, mais ne peut ni les deviner ni les affirmer. Appuie H28.</div><div><span class="k">2</span><b>Savoir avant sert à fixer le prix</b>Plus les points de vigilance sont connus tôt, plus l'évaluation et le prix proposé sont justes. Appuie H30.</div><div><span class="k">3</span><b>Elle se dit intéressée</b>Elle les juge indispensables à un meilleur service. Réponse à une question orientée : à confirmer.</div></div>
+    <h3>Ce qui a été dit</h3>
+    <ul class="plain">
+      <li><b>Avant ou après la vente.</b> Les connaître en amont lui permet d'affiner son évaluation et de proposer le prix le plus juste.</li>
+      <li><b>Comment elle les découvre aujourd'hui.</b> Par son expérience. <small>Elle précise ne pas être experte du sujet.</small></li>
+    </ul>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>H28 · Questions techniques sans réponse</td><td><span class="pill g">Appuie</span></td><td>Elle reconnaît ne pas pouvoir affirmer ce qu'elle voit.</td></tr><tr><td>H30 · Argument de mandat</td><td><span class="pill g">Appuie</span></td><td>Connaître l'état du bien l'aide à défendre un prix juste.</td></tr><tr><td>H29 · L'agent craint un rapport alarmant</td><td><span class="pill w">Contredit, à confirmer</span></td><td>Elle se dit demandeuse, mais la question appelait un oui.</td></tr><tr><td>H32 · Le payeur est le professionnel</td><td><span class="pill w">Rien</span></td><td>Question non posée.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>CE QUE ÇA APPORTE</b>Elle répond à la question laissée ouverte après Nicolas : sans formation dans le bâtiment, un agent ne sait pas lire seul l'état d'un bien.</div>
+      <div class="bef"><b>LIMITE</b>Trois questions fermées ou orientées : un signal d'intérêt, pas une preuve.</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">Toute la trame agence en entonnoir (G1 à G15), le prix, la note sur 10.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Que fait-elle quand elle a un doute : artisan, expert, rien ?</li>
+      <li>Paierait-elle pour un avis, et le répercuterait-elle ?</li>
+    </ul>
+  </div>
+</details>
+<details class="script" id="cr-expert-sophie">
+  <summary><span class="k">R</span><span class="st">L'expert : Sophie<small>Acheteuse · samedi 28/11 au matin · échange informel</small></span></summary>
+  <div class="cr">
+    <p class="who">Une question posée par l'expert au petit-déjeuner, complétée par ce qu'il en a rapporté à l'équipe en fin de matinée. <b>Biais à garder en tête :</b> une seule question, fermée, et un récit de seconde main.</p>
+    <h3>À retenir</h3>
+    <div class="steps4" style="grid-template-columns:repeat(3,1fr)"><div><span class="k">1</span><b>Confiance totale, puis de grosses surprises</b>Elle faisait entièrement confiance aux professionnels de la vente. Confirme P2.</div><div><span class="k">2</span><b>Elle n'en avait pas conscience en achetant</b>Les problèmes sont apparus après, des fissures notamment, avec plus d'un an de difficultés. Confirme P1.</div><div><span class="k">3</span><b>La vigilance vient après</b>Elle dit qu'elle sera désormais très vigilante. Le sujet compte une fois qu'on l'a vécu : éclaire P3.</div></div>
+    <h3>Ce qui a été dit</h3>
+    <ul class="plain">
+      <li><b>Ce qu'elle reproche.</b> Elle en veut aux agents immobiliers, qu'elle voit vendre à tout prix. <small>C'est d'elle que vient l'expression « conflit de valeur », reprise pour P2.</small></li>
+      <li><b>Ce que ça lui a coûté.</b> Plus d'un an de démarches et des sommes qu'elle juge importantes. <small>Rapporté par l'expert, sans montant.</small></li>
+    </ul>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>P1 · Pas de conscience au moment d'acheter</td><td><span class="pill g">Confirme</span></td><td>Elle ne s'attendait à rien de tel.</td></tr><tr><td>P2 · Confiance dans les professionnels</td><td><span class="pill g">Confirme</span></td><td>Confiance totale avant l'achat.</td></tr><tr><td>P3 · Le sujet compte pour l'acheteur</td><td><span class="pill w">Nuance</span></td><td>Il compte pour elle maintenant, après coup.</td></tr><tr><td>H1 · Problème fréquent</td><td><span class="pill g">Confirme</span></td><td>Découvertes après l'achat.</td></tr><tr><td>H2 · Problème coûteux</td><td><span class="pill g">Confirme</span></td><td>Plus d'un an de difficultés ; montant non relevé.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>CE QUE ÇA APPORTE</b>C'est le profil que vise P1 à P3 : une primo-accédante qui a fait confiance et l'a payé.</div>
+      <div class="bef"><b>LIMITE</b>Un échange de quelques phrases : à refaire avec la trame acheteur complète.</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">Toute la trame acheteur : ce qu'elle a regardé, ce qu'elle a vérifié, la note sur 10, se rassurer, le prix.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Qu'avait-elle regardé avant d'acheter, et qui l'accompagnait ?</li>
+      <li>Combien les surprises lui ont-elles coûté ?</li>
+      <li>Aurait-elle payé pour un avis avant son offre ?</li>
+    </ul>
+  </div>
+</details>
+<details class="script" id="cr-tom-acheteur">
+  <summary><span class="k">T</span><span class="st">Tom : un acheteur<small>Propriétaire, projet de vente d'ici quatre à cinq ans · samedi 28/11 · trame acheteur</small></span></summary>
+  <div class="cr">
+    <p class="who">Entretien mené par Tom, rendu sous forme de notes. Le prénom n'a pas été relevé. <b>Biais à garder en tête :</b> des notes brèves, sans le détail de ce qui s'est mal passé ni de montant.</p>
+    <h3>À retenir</h3>
+    <div class="steps4"><div><span class="k">1</span><b>Toutes ses transactions ont mal tourné</b>Achats comme ventes. Les problèmes ont été découverts tard et se sont réglés au tribunal, pour un coût qu'il juge très élevé. Confirme H1 et H2.</div><div><span class="k">2</span><b>Il ne fait confiance à personne</b>Ni au notaire, ni à l'agent immobilier. Contredit P2.</div><div><span class="k">3</span><b>L'état du bien n'est pas dans ses critères</b>Il cite l'emplacement : quartier, commerces, calme. Il n'a consulté que le titre de propriété et le DPE. Appuie P1.</div><div><span class="k">4</span><b>Ce qui l'embête le plus : les délais administratifs</b>Trop de normes et de démarches, selon lui. Notre sujet n'est pas son premier souci : nuance P3.</div></div>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>P1 · Pas de conscience au moment d'acheter</td><td><span class="pill g">Appuie</span></td><td>L'état du bien n'apparaît pas dans ce qu'il regarde.</td></tr><tr><td>P2 · Confiance dans les professionnels</td><td><span class="pill b">Contredit</span></td><td>Il ne se fie ni au notaire ni à l'agent.</td></tr><tr><td>P3 · Le sujet compte pour l'acheteur</td><td><span class="pill w">Nuance</span></td><td>Ce qui le gêne le plus est l'administratif.</td></tr><tr><td>H1 · Problème fréquent</td><td><span class="pill g">Confirme</span></td><td>Toutes ses expériences se sont mal passées.</td></tr><tr><td>H2 · Problème coûteux</td><td><span class="pill g">Confirme</span></td><td>Tribunal et coût très élevé ; montant non relevé.</td></tr><tr><td>H5 · Sources gratuites non utilisées</td><td><span class="pill g">Appuie</span></td><td>Deux documents consultés, aucune source publique citée.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>CE QUE ÇA APPORTE</b>Un troisième acheteur pour qui les surprises ont coûté cher, et le premier qui dit ne se fier à aucun professionnel.</div>
+      <div class="bef"><b>LIMITE</b>On ne sait pas si ses litiges portaient sur l'état du bâtiment : c'est la première chose à lui redemander.</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">La nature des problèmes rencontrés, la note sur 10, « Se rassurer », le prix.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Ses litiges portaient-ils sur le bâtiment, la surface, le voisinage, autre chose ?</li>
+      <li>S'il ne fait confiance à personne, à qui se fierait-il pour un avis ?</li>
+      <li>Vendeur dans quelques années : que compte-t-il préparer ?</li>
+    </ul>
+  </div>
+</details>
+<details class="script" id="cr-tom-courtier">
+  <summary><span class="k">T</span><span class="st">Tom : un courtier en assurance<small>Courtier, dossiers habitation · samedi 28/11 · variante assureur</small></span></summary>
+  <div class="cr">
+    <p class="who">Entretien mené par Tom, rendu sous forme de notes. Il met en relation des clients et des compagnies ; il ne prend plus de particuliers, pour éviter les complications. <b>Biais à garder en tête :</b> un courtier, pas une compagnie, et ce qu'il dit du droit est son propos, non vérifié.</p>
+    <h3>À retenir</h3>
+    <div class="steps4"><div><span class="k">1</span><b>L'état du bien n'entre pas dans la souscription</b>Il part du client : garanties, service, prix selon le profil. L'expertise vient après un sinistre, au-delà d'un certain montant. Confirme la première moitié de PA1.</div><div><span class="k">2</span><b>Ce qui coûte n'est pas le bâti</b>La garantie la plus coûteuse est le vol. Son dernier gros dossier : un arbre tombé sur un toit pendant une tempête. Contredit PA2.</div><div><span class="k">3</span><b>L'assureur se protège autrement</b>Un sinistre antérieur au contrat n'est pas pris en charge et entraîne la résiliation pour fausse déclaration. Appuie H40 : il n'a pas besoin de savoir avant.</div><div><span class="k">4</span><b>Pas de sur-mesure pour les particuliers</b>Les produits grand public ne s'adaptent pas bien par bien ; seuls leviers, une majoration ou une indemnisation en valeur réduite. Complique PA3.</div></div>
+    <h3>Ce qui a été dit</h3>
+    <ul class="plain">
+      <li><b>Les litiges qui reviennent en protection juridique.</b> La surface (loi Carrez), la fosse septique non conforme, le voisinage, les mises aux normes, la copropriété. <small>Aucun ne porte sur la structure du bâtiment.</small></li>
+      <li><b>Le suivi d'un gros sinistre.</b> Un point toutes les six semaines environ : relogement, avancement des travaux. <small>Plusieurs mois de travaux pour le dossier cité.</small></li>
+      <li><b>Une garantie rare.</b> Certains contrats couvrent l'écart entre prix d'achat et prix de revente en cas de revente forcée à perte. <small>À rapprocher de l'idée d'assurance d'achat venue de Philippe.</small></li>
+      <li><b>Ce qui est obligatoire, selon lui.</b> La responsabilité civile et l'incendie ; le vol est facultatif mais presque toujours dans les formules.</li>
+    </ul>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>PA1 · Il ne connaît pas l'état du bien, et a intérêt à le savoir</td><td><span class="pill w">Nuance</span></td><td>Il ne le connaît pas, c'est confirmé ; rien ne montre qu'il y voie un intérêt.</td></tr><tr><td>PA2 · Cette méconnaissance lui coûte cher</td><td><span class="pill b">Contredit</span></td><td>Les coûts cités sont le vol et la tempête.</td></tr><tr><td>PA3 · Il veut proposer l'analyse à son client</td><td><span class="pill w">Rien, plutôt négatif</span></td><td>Pas de sur-mesure en grand public ; question non posée directement.</td></tr><tr><td>H40 · Il préfère ne pas savoir</td><td><span class="pill g">Appuie</span></td><td>La fausse déclaration lui suffit à écarter un sinistre antérieur.</td></tr><tr><td>H35 · Litiges d'achat en protection juridique</td><td><span class="pill w">Nuance</span></td><td>Ces litiges existent, mais sur la surface, l'assainissement, le voisinage, pas sur la structure.</td></tr><tr><td>H36 · Une offre existe déjà</td><td><span class="pill g">Appuie</span></td><td>Il cite une garantie de revente à perte.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>CE QUE ÇA APPORTE</b>La liste des litiges de protection juridique dit ce que les acheteurs contestent vraiment : surface, fosse septique, voisinage, normes, copropriété. À couvrir dans le rapport.</div>
+      <div class="bef"><b>LIMITE</b>Il a quitté le marché des particuliers : il décrit ce marché de l'extérieur.</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">« Pourquoi pas d'expertise préalable pour une maison individuelle ? », le prix, la note sur 10.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Pourquoi a-t-il arrêté les particuliers : quelles complications exactement ?</li>
+      <li>La garantie de revente : qui la propose, à quel prix, avec quelle vérification du bien ?</li>
+      <li>Une majoration selon l'état du bien : sur quelle base la calculerait-il ?</li>
+    </ul>
+  </div>
+</details>
+<details class="script" id="cr-expert-sms">
+  <summary><span class="k">R</span><span class="st">L'expert : la demande d'un agent, par SMS<small>Signal de terrain, pas un entretien · agent immobilier · date du message non précisée</small></span></summary>
+  <div class="cr">
+    <p class="who">Un message reçu par l'expert en tant qu'expert, qu'il a transmis à l'équipe le 28/11. Nous le résumons sans le citer.</p>
+    <h3>À retenir</h3>
+    <div class="steps4" style="grid-template-columns:repeat(3,1fr)"><div><span class="k">1</span><b>Un agent demande un avis sur photos, avant la vente</b>Il a une maison à vendre avec de nombreuses fissures, surtout sur le mur d'une grosse cheminée, et envoie des photos.</div><div><span class="k">2</span><b>Il n'a personne d'autre sous la main</b>Son maçon ne répond pas depuis la veille : il se tourne vers un expert qu'il connaît.</div><div><span class="k">3</span><b>C'est notre usage, déjà pratiqué</b>Un professionnel, des photos, un avis d'expert à distance, avant la mise en vente.</div></div>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>H28 · Questions techniques sans réponse</td><td><span class="pill g">Appuie</span></td><td>Face à des fissures, l'agent ne sait pas conclure seul.</td></tr><tr><td>H32 · Le payeur est le professionnel</td><td><span class="pill w">Rien</span></td><td>Rien n'indique s'il comptait payer cet avis.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>CE QUE ÇA APPORTE</b>Le besoin existe sans qu'on le suscite, et il passe déjà par l'envoi de photos à un expert.</div>
+      <div class="bef"><b>LIMITE</b>Un seul message, venu du réseau de notre expert : il ne dit rien du prix ni de la fréquence.</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">Sans objet.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Combien de demandes de ce type l'expert reçoit-il par mois ?</li>
+      <li>Sont-elles payées, et combien ?</li>
     </ul>
   </div>
 </details>
