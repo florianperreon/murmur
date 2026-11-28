@@ -29,6 +29,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11 | Hypothèses d'abord testées sur les 4 segments acheteurs | Ils arrivent en tête de la matrice segments × impacts (20 à 23 points sur 24) |
 | 28/11 | Données brutes et notes d'interviews gardées hors du dépôt | Le dépôt est public : droits d'auteur des sources, données personnelles |
 | 28/11 | Tout nouveau dossier à la racine a son lien dans `index.html` | Retrouver chaque dossier depuis la page d'accueil du site |
+| 28/11 | Une trame d'interview par cible, question par question : acheteur, acheteur en cours, vendeur, assureur | La dérouler sans hésiter, et se recadrer quand l'échange part dans tous les sens |
 
 ## Organisation du dépôt
 
@@ -37,7 +38,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | `index.html` | Page GitHub Pages |
 | `docs/01-probleme/` | Brainstorming (photo et transcription), énoncés du problème par segment |
 | `docs/02-hypotheses/` | Hypothèses, comment les tester, recrutement des interviews |
-| `docs/03-interviews/` | Modèle d'interview ; les notes vont dans `notes/`, **non publié** |
+| `docs/03-interviews/` | Trame d'interview par cible (`trame.md`), modèle de fiche de notes ; les notes vont dans `notes/`, **non publié** |
 | `docs/04-etude-marche/` | Brief, synthèses des phases 1 et 2, bibliographie, notes par axe (`notes/`) |
 | `docs/05-solution/` à `07-pitch/` | Étapes à venir |
 | `data/grilles/` | Tableaux produits par l'étude (concurrents, client / utilisateur, analogues, obligations, expertises, problèmes…) |

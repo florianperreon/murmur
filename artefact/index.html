@@ -377,6 +377,41 @@ table.dv a,.cases a,.plain a.s{color:var(--accent);text-decoration:none}
 @media (max-width:560px){.cases{grid-template-columns:1fr}}
 @media (max-width:900px){.opener,.guide{grid-template-columns:1fr}}
 
+.rl span{background:var(--slab-tile);color:var(--slab-ink);font-size:13.5px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pick a{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.pick a:hover{background:var(--accent-soft)}
+.pick a:focus-visible,.script>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pick a>b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-size:17px}
+.pick span{font-weight:700;font-size:14.5px;line-height:1.3}
+.pick small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.script{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);scroll-margin-top:130px}
+.script>summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;padding:20px 26px;border-radius:24px}
+.script>summary::-webkit-details-marker{display:none}
+.script>summary::after{content:"+";margin-left:auto;font-weight:800;font-size:24px;color:var(--muted);line-height:1}
+.script[open]>summary::after{content:"–"}
+.script>summary .k{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:19px}
+.script>summary .st{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.script>summary small{display:block;font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0;margin-top:3px}
+.script .intro,.script .then{margin:0 26px 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.script .intro{background:var(--surface2);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.script .then{margin:0 26px 20px}
+.script .qs{padding:0 16px 14px}
+ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.qs li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:start;background:var(--surface2);border-radius:16px;padding:12px 14px}
+.qs li.blk{display:block;background:none;padding:12px 6px 2px;font-size:12px;font-weight:700;color:var(--accent)}
+.qs .c{font-weight:800;font-size:13px;background:var(--surface);color:var(--muted);border-radius:10px;padding:6px 0;text-align:center;line-height:1.2}
+.qs .c i{font-style:normal;display:block;font-size:12px}
+.qs li.star .c{background:var(--accent);color:var(--accent-ink)}
+.qs .qq{font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.qs .x{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:5px}
+.qs .x b{font-size:11.5px;color:var(--ink);margin-right:7px}
+.qs .hy{font-size:11.5px;font-weight:700;background:var(--surface);color:var(--muted);border-radius:99px;padding:4px 10px;max-width:130px;text-align:center;line-height:1.25}
+.qs li.star .hy{color:var(--accent)}
+.ttl code,.sub code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--surface2);border-radius:6px;padding:1px 5px}
+@media (max-width:900px){.pick{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.script{scroll-margin-top:240px}.pick{grid-template-columns:1fr}.qs li{grid-template-columns:46px 1fr}.qs .hy{grid-column:2;justify-self:start;max-width:none}.script>summary{padding:16px}.script .qs{padding:0 8px 10px}.script .intro,.script .then{margin-left:16px;margin-right:16px}}
+
 .navwrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;flex-direction:column;gap:8px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tabs a{padding:10px 18px;border-radius:99px;font-weight:700;font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap;background:var(--surface);box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
@@ -430,7 +465,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 
 <header class="top">
   <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
-  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, point de 10h40</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
+  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, point de 10h45</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
 </header>
 
 <div class="navwrap">
@@ -1433,11 +1468,11 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
   <h2>Contacts par personne de l'équipe</h2>
   <div class="byp">
     <div><h3>Florian</h3><ul class="plain">
-      <li>Son père, qui vend une maison en ce moment <small>vendeur. Lui faire raconter la fissure non déclarée</small></li>
-      <li>Loubna, plusieurs achats : résidence principale et locatif <small>acheteuse</small></li>
-      <li>Mickael Parrot, ami en litige sur une garantie décennale <small>acheteur</small></li>
-      <li>David G <small>profil à préciser</small></li>
-      <li>Son voisin Nico <small>à confirmer</small></li>
+      <li>Un proche qui vend une maison en ce moment <small>vendeur, script V</small></li>
+      <li>Une connaissance, plusieurs achats : résidence principale et locatif <small>acheteuse, script A</small></li>
+      <li>Un ami en litige sur une garantie décennale <small>acheteur, script A</small></li>
+      <li>Un contact <small>profil à préciser</small></li>
+      <li>Un voisin <small>à confirmer</small></li>
     </ul></div>
     <div><h3>L'expert</h3><ul class="plain">
       <li>Un proche qu'il a aidé à acheter <small>acheteur. Question : « si je n'avais pas été là ? »</small></li>
@@ -1471,118 +1506,199 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 </section>
 
 <section class="tab" data-tab="interview">
-<div class="ttl"><h2>Trame d'interview</h2><p>La méthode donnée par Maxime : ne pas biaiser, partir large, resserrer.</p></div>
+<div class="ttl"><h2>Trame d'interview</h2><p>Une trame par cible, à lire question par question. Méthode de Maxime : ne pas biaiser, partir large, resserrer. Le texte de référence est <code>docs/03-interviews/trame.md</code>.</p></div>
 <section class="opener">
   <div class="say">
-    <span class="lab">Pour aborder quelqu'un</span>
-    <q>Bonjour, on participe à un sprint créatif : on doit construire une entreprise en un week-end, sur un sujet autour de l'immobilier. Vous auriez quelques minutes pour répondre à mes questions ?</q>
-    <span class="lab">Juste après, pour obtenir du vrai</span>
-    <q>Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent.</q>
+    <span class="lab">La règle</span>
+    <q>Lire la question telle quelle, écouter, relancer, passer à la suivante.</q>
+    <span class="lab">Perdu ? Une relance, ou la question suivante</span>
+    <div class="chips rl"><span>« C'est-à-dire ? »</span><span>« Pourquoi ? »</span><span>« Et ensuite ? »</span><span>« Combien ? »</span><span>« Racontez-moi la dernière fois. »</span></div>
   </div>
   <div class="never">
-    <span class="lab">À ne jamais dire en ouverture</span>
-    <p><b>Le projet, ni les mots « mauvaises surprises », « défauts », « risques ».</b></p>
-    <p>Si on les prononce, la personne répondra qu'elle y fait attention. Le signal recherché est qu'elle en parle d'elle-même, ou pas du tout.</p>
+    <span class="lab">À ne jamais dire</span>
+    <p><b>« Mauvaises surprises », « défauts », « risques », avant que la personne le fasse.</b></p>
+    <p>Sinon elle répondra qu'elle y fait attention. Le signal recherché est qu'elle en parle d'elle-même, ou pas du tout.</p>
+    <p><b>« Vous utiliseriez ? », « vous paieriez ? »</b> Tout le monde répond oui.</p>
   </div>
 </section>
-<section class="guide">
-  <article class="step">
-    <div class="hd"><span class="k">1</span><div><h3>Situer</h3><div class="goal">30 secondes</div></div></div>
-    <ul><li>Vous avez un projet d'achat ou de vente en ce moment ?</li><li>Maison ou appartement ?</li></ul>
-    <div class="note">Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ?</div>
-  </article>
-  <article class="step core">
-    <div class="hd"><span class="k">2</span><div><h3>La question ouverte</h3><div class="goal">Le cœur de l'entretien</div></div></div>
-    <ul><li>Qu'est-ce que vous regardez quand vous achetez un bien ?</li><li>Quels points sont importants pour vous ?</li></ul>
-    <div class="note"><b>À noter à chaque fois :</b> l'état technique du bien sort-il spontanément, oui ou non ? Surface et nombre de chambres ne comptent pas.</div>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">3</span><div><h3>Tirer le fil</h3><div class="goal">Si un contrôle est évoqué</div></div></div>
-    <ul><li>C'est-à-dire ? Vous vérifiez quoi exactement ?</li><li>Comment faites-vous pour l'identifier ?</li><li>Quels documents avez-vous regardés ? À qui avez-vous fait confiance ?</li></ul>
-    <div class="note">Si un proche compétent l'a aidé : « S'il n'avait pas été là, vous auriez fait comment ? »</div>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">4</span><div><h3>Le vécu</h3><div class="goal">Sans dire « mauvaise » expérience</div></div></div>
-    <ul><li>Vous avez des expériences d'achat ou de vente à me raconter ? Comment ça s'est passé ?</li><li>À quoi c'était dû ? Comment l'avez-vous découvert ?</li><li>Comment l'avez-vous traité ? Quelle incidence sur votre vie ?</li></ul>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">5</span><div><h3>Mesurer</h3><div class="goal">Trier l'important du reste</div></div></div>
-    <ul><li>Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ?</li><li>Sur 10, ça vous embête à combien ?</li></ul>
-    <div class="scale"><span class="lo">0 à 5 : pas important</span><span class="mid">7 : neutre</span><span class="hi">9 ou 10 : vrai problème</span></div>
-  </article>
-  <article class="step pm">
-    <div class="hd"><span class="k">6</span><div><h3>Montrer la solution</h3><div class="goal">Samedi après-midi seulement</div></div></div>
-    <ul><li>Qu'est-ce qui ferait que vous ne l'utiliseriez pas ?</li><li>Si un voisin avait ce problème, vous lui recommanderiez ?</li></ul>
-    <div class="note">Ne jamais demander « vous l'achèteriez ? » : tout le monde répond oui. Viser un engagement réel, filmé.</div>
-  </article>
-  <article class="step" style="grid-column:1/-1">
-    <div class="hd"><span class="k">7</span><div><h3>Garder le contact</h3><div class="goal">Toujours finir par là</div></div></div>
-    <ul><li>Souhaitez-vous être tenu informé de la suite du projet ?</li><li>Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ?</li></ul>
-    <div class="note"><b>Noter mail + téléphone</b>, avec le prénom et le profil (acheteur, vendeur, assureur). Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</div>
-  </article>
+<section class="card">
+  <h2>Mode d'emploi</h2>
+  <div class="steps4">
+    <div><b>★ = version 5 minutes</b>Sur le terrain, ne poser que les questions marquées ★.</div>
+    <div><b>À deux</b>L'un pose les questions, l'autre note les phrases exactes.</div>
+    <div><b>20 % de parole</b>Ne pas défendre l'idée, ne pas la présenter avant la fin.</div>
+    <div><b>Juste après</b>Remplir la fiche de notes dans les cinq minutes, hors du dépôt public.</div>
+  </div>
 </section>
-<div class="grid3">
+<section class="card">
+  <h2>Ouverture, pour tout le monde</h2>
+  <ol class="qs">
+    <li><span class="c">O1</span><div><p class="qq">« Bonjour, on participe à un sprint créatif : on doit construire une entreprise en un week-end, sur un sujet autour de l'immobilier. Vous auriez quelques minutes pour répondre à mes questions ? »</p><span class="x"><b>Relance</b>Si non : remercier, ne pas insister.</span></div></li>
+    <li><span class="c">O2</span><div><p class="qq">« Je peux prendre des notes ? Je ne garde que votre prénom. »</p><span class="x"><b>Relance</b>Si on enregistre : « Et enregistrer, pour ne rien oublier ? »</span><span class="x"><b>Noter</b>Accord : oui ou non.</span></div></li>
+    <li><span class="c">O3</span><div><p class="qq">« Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent. »</p></div></li>
+    <li><span class="c">O4</span><div><p class="qq">« Vous avez acheté un logement ou un local récemment, vous êtes en train d'acheter, ou vous vendez ? »</p><span class="x"><b>Relance</b>A acheté depuis 2023 : script A. Achat en cours : script B. Vend ou a vendu : script V. A acheté et vendu : script A, puis V à partir de V3. Rien de tout ça : « Vous connaissez quelqu'un dans ce cas ? », puis remercier.</span><span class="x"><b>Noter</b>Le script choisi.</span></div></li>
+  </ol>
+  <h3>Aller au script</h3>
+  <div class="pick">
+    <a href="#interview" data-open="script-A"><b>A</b><span>Acheteur qui a acheté<small>A acheté un logement ou un local depuis 2023</small></span></a>
+    <a href="#interview" data-open="script-B"><b>B</b><span>Acheteur en cours<small>Cherche, visite, ou a une offre en cours</small></span></a>
+    <a href="#interview" data-open="script-V"><b>V</b><span>Propriétaire vendeur<small>Vend en ce moment, ou a vendu récemment</small></span></a>
+    <a href="#interview" data-open="script-P"><b>P</b><span>Assureur, protection juridique<small>Un professionnel, sur rendez-vous ou par notre réseau</small></span></a>
+  </div>
+</section>
+<details class="script" id="script-A" open>
+  <summary><span class="k">A</span><span class="st">Acheteur qui a acheté<small>A acheté un logement ou un local depuis 2023 · 15 minutes, 5 minutes avec les ★ · 20 questions, dont 7 ★</small></span></summary>
+  <ol class="qs">
+    <li class="blk">Situer</li>
+    <li class="star"><span class="c">A1<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Vous avez acheté quand ? »</p><span class="x"><b>Noter</b>Mois et année. Avant 2023 : ne poser que les ★.</span></div></li>
+    <li class="star"><span class="c">A2<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« C'était pour y vivre, pour le louer, ou un local pour travailler ? »</p><span class="x"><b>Relance</b>« Maison ou appartement ? Ancien ou neuf ? »</span><span class="x"><b>Noter</b>Le profil. Investisseur : ajouter A18. Local pro : ajouter A20.</span></div></li>
+    <li><span class="c">A3</span><div><p class="qq">« Vous habitiez loin du bien quand vous l'avez acheté ? »</p><span class="x"><b>Noter</b>Si oui : ajouter A19.</span></div></li>
+    <li class="blk">Avant l'offre</li>
+    <li class="star"><span class="c">A4<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Quand vous avez choisi ce bien, qu'est-ce que vous avez regardé ? »</p><span class="x"><b>Relance</b>« Et quoi d'autre ? », deux fois, sans rien suggérer.</span><span class="x"><b>Noter</b>L'état du bâtiment vient-il tout seul, oui ou non ? Surface, prix et quartier ne comptent pas.</span></div><span class="hy">H3</span></li>
+    <li class="star"><span class="c">A5<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Avant de faire votre offre, qu'est-ce qui vous inquiétait ? »</p><span class="x"><b>Relance</b>« Pourquoi ? »</span><span class="x"><b>Noter</b>Ses mots exacts.</span></div><span class="hy">H3</span></li>
+    <li><span class="c">A6</span><div><p class="qq">« Qu'avez-vous vérifié, et comment ? »</p><span class="x"><b>Relance</b>« Quelqu'un vous a aidé ? » Si c'est un proche qui s'y connaît : « S'il n'avait pas été là, vous auriez fait comment ? »</span><span class="x"><b>Noter</b>Ce qui a été vérifié, par qui.</span></div><span class="hy">H3</span></li>
+    <li><span class="c">A7</span><div><p class="qq">« Avez-vous pensé à faire venir un expert ou un artisan avant d'acheter ? »</p><span class="x"><b>Relance</b>« Pourquoi oui, pourquoi non ? » Si oui : « Combien, et en combien de temps ? »</span><span class="x"><b>Noter</b>La raison du renoncement : prix, délai, pas pensé, autre.</span></div><span class="hy">H7</span></li>
+    <li><span class="c">A8</span><div><p class="qq">« Où avez-vous cherché des informations sur le bien ? »</p><span class="x"><b>Relance</b>Seulement après sa réponse : « Géorisques, ça vous dit quelque chose ? Vous l'avez utilisé ? Qu'en avez-vous tiré ? »</span><span class="x"><b>Noter</b>Les sources citées d'elle-même. Géorisques : connu, utilisé, ou ni l'un ni l'autre.</span></div><span class="hy">H5</span></li>
+    <li><span class="c">A9</span><div><p class="qq">« Les diagnostics, vous les avez reçus avant ou après votre offre ? »</p><span class="x"><b>Relance</b>« Qu'est-ce que vous en avez retenu ? »</span><span class="x"><b>Noter</b>Avant ou après. Compris ou non.</span></div><span class="hy">H4</span></li>
+    <li><span class="c">A10</span><div><p class="qq">« Dans cette vente, à qui faisiez-vous confiance ? »</p><span class="x"><b>Relance</b>« Pourquoi lui ? »</span><span class="x"><b>Noter</b>La personne citée et la raison.</span></div><span class="hy">H4</span></li>
+    <li><span class="c">A11</span><div><p class="qq">« Combien de temps entre la première visite et votre offre ? »</p><span class="x"><b>Noter</b>En jours.</span></div><span class="hy">H8</span></li>
+    <li><span class="c">A12</span><div><p class="qq">« Vous avez négocié le prix ? »</p><span class="x"><b>Relance</b>« Sur quel argument ? De combien ? »</span><span class="x"><b>Noter</b>L'argument : un défaut du bien, ou autre chose. Le montant.</span></div><span class="hy">H9</span></li>
+    <li class="blk">Après l'achat</li>
+    <li class="star"><span class="c">A13<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Depuis l'achat, avez-vous découvert quelque chose que vous auriez voulu savoir avant ? »</p><span class="x"><b>Relance</b>Si non : « Rien du tout, même petit ? », puis passer à A16. Si oui : A14.</span><span class="x"><b>Noter</b>Oui ou non, et quoi.</span></div><span class="hy">H1</span></li>
+    <li class="star"><span class="c">A14<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Racontez-moi. Comment l'avez-vous découvert ? »</p><span class="x"><b>Relance</b>« Combien ça vous a coûté ? Qu'est-ce que ça a changé pour vous ? »</span><span class="x"><b>Noter</b>Le montant en euros. La conséquence : travaux, revente, conflit, déménagement.</span></div><span class="hy">H2</span></li>
+    <li><span class="c">A15</span><div><p class="qq">« À votre avis, pourquoi ça n'a pas été vu avant ? »</p><span class="x"><b>Relance</b>« Pourquoi ? », jusqu'à trois fois.</span><span class="x"><b>Noter</b>Qui aurait dû le voir, selon elle.</span></div><span class="hy">H4</span></li>
+    <li class="blk">Mesurer</li>
+    <li class="star"><span class="c">A16<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Dans tout cet achat, qu'est-ce qui vous a le plus embêté ? Sur 10, à combien ? »</p><span class="x"><b>Noter</b>Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important.</span></div></li>
+    <li><span class="c">A17</span><div><p class="qq">« Avant d'acheter, combien avez-vous dépensé pour vous renseigner : expert, artisan, diagnostic en plus ? »</p><span class="x"><b>Noter</b>Le montant, même zéro.</span></div><span class="hy">H6</span></li>
+    <li class="blk">En plus, selon le profil</li>
+    <li><span class="c">A18</span><div><p class="qq">« Investisseur : combien de biens avez-vous étudiés avant d'en acheter un ? Comment les compariez-vous ? »</p><span class="x"><b>Noter</b>Le nombre de biens. L'outil ou la méthode.</span></div><span class="hy">H11</span></li>
+    <li><span class="c">A19</span><div><p class="qq">« Achat à distance : en achetant sans être sur place, qu'est-ce qui a été le plus difficile ? »</p><span class="x"><b>Noter</b>Ce qui vient en premier.</span></div><span class="hy">H10</span></li>
+    <li><span class="c">A20</span><div><p class="qq">« Local pro : après l'achat ou le bail, y a-t-il eu des mises aux normes à faire ? Vous le saviez avant ? »</p><span class="x"><b>Noter</b>Lesquelles, et découvertes quand.</span></div><span class="hy">H12</span></li>
+  </ol>
+  <p class="then">Puis la clôture, plus bas.</p>
+</details>
+<details class="script" id="script-B">
+  <summary><span class="k">B</span><span class="st">Acheteur en cours<small>Cherche, visite, ou a une offre en cours · 10 minutes, 5 minutes avec les ★ · 12 questions, dont 5 ★</small></span></summary>
+  <ol class="qs">
+    <li class="blk">Situer</li>
+    <li class="star"><span class="c">B1<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Vous en êtes où : vous cherchez, vous visitez, ou vous avez déjà fait une offre ? »</p><span class="x"><b>Noter</b>L'étape.</span></div></li>
+    <li class="star"><span class="c">B2<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« C'est pour y vivre, pour louer, ou un local pour travailler ? »</p><span class="x"><b>Relance</b>« Vous cherchez depuis combien de temps ? »</span><span class="x"><b>Noter</b>Le profil, la durée.</span></div></li>
+    <li class="blk">Le dernier bien visité</li>
+    <li class="star"><span class="c">B3<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Sur le dernier bien que vous avez visité, qu'est-ce que vous avez regardé ? »</p><span class="x"><b>Relance</b>« Et quoi d'autre ? », deux fois, sans rien suggérer.</span><span class="x"><b>Noter</b>L'état du bâtiment vient-il tout seul, oui ou non ?</span></div><span class="hy">H3</span></li>
+    <li class="star"><span class="c">B4<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Qu'est-ce qui vous inquiète sur ce bien ? »</p><span class="x"><b>Relance</b>« Pourquoi ? »</span><span class="x"><b>Noter</b>Ses mots exacts.</span></div><span class="hy">H3</span></li>
+    <li><span class="c">B5</span><div><p class="qq">« Qu'allez-vous vérifier avant de faire une offre ? Comment, et avec qui ? »</p><span class="x"><b>Relance</b>Si c'est un proche qui s'y connaît : « Sans lui, vous feriez comment ? »</span><span class="x"><b>Noter</b>Ce qui sera vérifié, par qui.</span></div><span class="hy">H3</span></li>
+    <li><span class="c">B6</span><div><p class="qq">« Avez-vous pensé à faire venir un expert ou un artisan ? »</p><span class="x"><b>Relance</b>« Pourquoi oui, pourquoi non ? »</span><span class="x"><b>Noter</b>La raison : prix, délai, pas pensé, autre.</span></div><span class="hy">H7</span></li>
+    <li><span class="c">B7</span><div><p class="qq">« Où cherchez-vous vos informations sur les biens ? »</p><span class="x"><b>Relance</b>Seulement après sa réponse : « Géorisques, ça vous dit quelque chose ? Vous l'avez utilisé ? »</span><span class="x"><b>Noter</b>Les sources citées d'elle-même. Géorisques : connu, utilisé, ou ni l'un ni l'autre.</span></div><span class="hy">H5</span></li>
+    <li><span class="c">B8</span><div><p class="qq">« Les diagnostics de ce bien, vous les avez déjà ? »</p><span class="x"><b>Relance</b>« Qu'en avez-vous retenu ? À qui faites-vous confiance dans cette vente ? »</span><span class="x"><b>Noter</b>Reçus ou non. Compris ou non. La personne de confiance.</span></div><span class="hy">H4</span></li>
+    <li><span class="c">B9</span><div><p class="qq">« Entre une visite et une offre, vous vous donnez combien de temps ? »</p><span class="x"><b>Noter</b>En jours.</span></div><span class="hy">H8</span></li>
+    <li><span class="c">B10</span><div><p class="qq">« Combien de biens avez-vous visités ? Comment les comparez-vous ? »</p><span class="x"><b>Noter</b>Le nombre. L'outil ou la méthode.</span></div><span class="hy">H11</span></li>
+    <li class="blk">Mesurer</li>
+    <li class="star"><span class="c">B11<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Dans cette recherche, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? »</p><span class="x"><b>Noter</b>Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important.</span></div></li>
+    <li><span class="c">B12</span><div><p class="qq">« Jusqu'ici, avez-vous dépensé quelque chose pour vous renseigner sur un bien ? »</p><span class="x"><b>Relance</b>« Combien ? Pour quoi ? »</span><span class="x"><b>Noter</b>Le montant, même zéro.</span></div><span class="hy">H6</span></li>
+  </ol>
+  <p class="then">Puis la clôture, plus bas.</p>
+</details>
+<details class="script" id="script-V">
+  <summary><span class="k">V</span><span class="st">Propriétaire vendeur<small>Vend en ce moment, ou a vendu récemment · 10 minutes, 5 minutes avec les ★ · 12 questions, dont 5 ★</small></span></summary>
+  <ol class="qs">
+    <li class="blk">Situer</li>
+    <li class="star"><span class="c">V1<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Vous vendez en ce moment, ou vous avez vendu récemment ? »</p><span class="x"><b>Relance</b>« Quel type de bien ? Depuis quand est-il en vente ? »</span><span class="x"><b>Noter</b>En cours ou vendu. Le type de bien.</span></div></li>
+    <li><span class="c">V2</span><div><p class="qq">« Vous passez par une agence, ou vous vendez vous-même ? »</p><span class="x"><b>Noter</b>Agence ou direct.</span></div></li>
+    <li class="blk">Préparer la vente</li>
+    <li class="star"><span class="c">V3<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Qu'avez-vous préparé pour mettre le bien en vente ? »</p><span class="x"><b>Relance</b>« Et quoi d'autre ? »</span><span class="x"><b>Noter</b>Seulement les diagnostics obligatoires, ou davantage.</span></div><span class="hy">N'a que les diagnostics</span></li>
+    <li><span class="c">V4</span><div><p class="qq">« Dans les diagnostics, qu'est-ce que vous avez retenu ? Quelque chose vous a surpris ? »</p><span class="x"><b>Noter</b>Ce qu'il en a compris.</span></div><span class="hy">N'a que les diagnostics</span></li>
+    <li><span class="c">V5</span><div><p class="qq">« Avant de mettre en vente, avez-vous fait vérifier quelque chose en plus de l'obligatoire ? »</p><span class="x"><b>Relance</b>« Pourquoi oui, pourquoi non ? »</span><span class="x"><b>Noter</b>La raison, mot pour mot.</span></div><span class="hy">Veut-il savoir ?</span></li>
+    <li><span class="c">V6</span><div><p class="qq">« Quels travaux avez-vous faits dans ce bien ? Par une entreprise, ou vous-même ? »</p><span class="x"><b>Relance</b>« Vous avez gardé les factures et les assurances des entreprises ? »</span><span class="x"><b>Noter</b>Les travaux faits soi-même. Papiers disponibles ou non. Ne pas parler de responsabilité.</span></div><span class="hy">Sa responsabilité</span></li>
+    <li class="blk">Face aux acheteurs</li>
+    <li class="star"><span class="c">V7<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Pendant les visites, quelles questions vous pose-t-on sur l'état du bien ? »</p><span class="x"><b>Relance</b>« Lesquelles vous mettent en difficulté ? »</span><span class="x"><b>Noter</b>Les questions qui reviennent, celles qui gênent.</span></div><span class="hy">Rassurer l'acheteur</span></li>
+    <li class="star"><span class="c">V8<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Le prix a-t-il été négocié ? »</p><span class="x"><b>Relance</b>« Sur quel argument ? De combien ? »</span><span class="x"><b>Noter</b>L'argument et le montant.</span></div><span class="hy">Prix négocié</span></li>
+    <li><span class="c">V9</span><div><p class="qq">« Une offre ou une vente est-elle déjà tombée à l'eau ? »</p><span class="x"><b>Relance</b>« Qu'est-ce qui s'est passé ? »</span><span class="x"><b>Noter</b>La cause.</span></div><span class="hy">Vente qui capote</span></li>
+    <li><span class="c">V10</span><div><p class="qq">« Après une vente, avez-vous déjà eu des nouvelles de l'acheteur à propos du bien ? »</p><span class="x"><b>Relance</b>« Racontez-moi. »</span><span class="x"><b>Noter</b>Le sujet, la suite donnée. Seulement pour ceux qui ont déjà vendu.</span></div><span class="hy">Recours après la vente</span></li>
+    <li class="blk">Mesurer</li>
+    <li class="star"><span class="c">V11<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Dans cette vente, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? »</p><span class="x"><b>Noter</b>Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important.</span></div></li>
+    <li><span class="c">V12</span><div><p class="qq">« En dehors de l'agence et des diagnostics, avez-vous dépensé quelque chose pour préparer la vente ? »</p><span class="x"><b>Relance</b>« Combien ? Pour quoi ? »</span><span class="x"><b>Noter</b>Le montant, même zéro.</span></div></li>
+  </ol>
+  <p class="then">Puis la clôture, plus bas.</p>
+</details>
+<details class="script" id="script-P">
+  <summary><span class="k">P</span><span class="st">Assureur, protection juridique<small>Un professionnel, sur rendez-vous ou par notre réseau · 15 minutes, 5 minutes avec les ★ · 10 questions, dont 4 ★</small></span></summary>
+  <p class="intro">Accroche à la place de O1 : « Bonjour, [prénom] m'a donné votre contact. On participe à un Startup Weekend, sur un sujet autour de l'immobilier et de l'assurance habitation. Vous auriez quinze minutes pour me parler de votre métier ? Rien à vendre. » Ne jamais évoquer une expertise en cours.</p>
+  <ol class="qs">
+    <li class="blk">Situer</li>
+    <li class="star"><span class="c">P1<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Quel est votre rôle ? Sur quels contrats ou quels dossiers habitation travaillez-vous ? »</p><span class="x"><b>Noter</b>Le poste, le périmètre.</span></div></li>
+    <li class="blk">Ce qu'on sait du bien</li>
+    <li class="star"><span class="c">P2<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Quand vous assurez un logement, que savez-vous du bien à ce moment-là ? »</p><span class="x"><b>Relance</b>« D'où vient l'information ? »</span><span class="x"><b>Noter</b>Ce qui est connu, et par quelle source.</span></div><span class="hy">Connaît mal le bien</span></li>
+    <li><span class="c">P3</span><div><p class="qq">« À quel moment quelqu'un de chez vous voit-il le bien pour la première fois ? »</p><span class="x"><b>Noter</b>Avant ou après un sinistre.</span></div><span class="hy">Expertise après le sinistre</span></li>
+    <li class="blk">Ce que ça coûte</li>
+    <li class="star"><span class="c">P4<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Quels dossiers habitation vous coûtent le plus cher ? »</p><span class="x"><b>Relance</b>« Racontez-moi le dernier. »</span><span class="x"><b>Noter</b>Le type de sinistre, le montant.</span></div><span class="hy">Sinistres plus lourds</span></li>
+    <li><span class="c">P5</span><div><p class="qq">« Dans ce dossier, qu'est-ce qui aurait pu être su avant ? Par qui ? »</p><span class="x"><b>Relance</b>« Pourquoi ça ne l'a pas été ? »</span><span class="x"><b>Noter</b>Ce qui manquait, et à quel moment.</span></div><span class="hy">Connaît mal le bien</span></li>
+    <li><span class="c">P6</span><div><p class="qq">« Quels litiges avec vos assurés reviennent le plus souvent ? »</p><span class="x"><b>Relance</b>Protection juridique : « Après un achat immobilier, quels litiges voyez-vous le plus ? »</span><span class="x"><b>Noter</b>Les deux ou trois premiers.</span></div><span class="hy">Litiges avec les assurés</span></li>
+    <li class="blk">Ce qui existe déjà</li>
+    <li><span class="c">P7</span><div><p class="qq">« Qu'avez-vous déjà essayé pour mieux connaître les biens avant de les assurer ? »</p><span class="x"><b>Relance</b>« Qu'est-ce que ça a donné ? »</span><span class="x"><b>Noter</b>Outils, prestataires et données déjà utilisés.</span></div><span class="hy">Alternatives existantes</span></li>
+    <li><span class="c">P8</span><div><p class="qq">« La dernière fois que vous avez acheté un outil ou une donnée pour ça, qui a décidé ? »</p><span class="x"><b>Relance</b>« Sur quel budget ? En combien de temps ? »</span><span class="x"><b>Noter</b>Qui paie (le client) et qui s'en sert (l'utilisateur).</span></div><span class="hy">Client et utilisateur</span></li>
+    <li class="blk">Mesurer</li>
+    <li class="star"><span class="c">P9<i aria-label="version 5 minutes">★</i></span><div><p class="qq">« Dans ces dossiers, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? »</p><span class="x"><b>Noter</b>Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important.</span></div></li>
+    <li><span class="c">P10</span><div><p class="qq">« Qui d'autre devrais-je appeler, chez vous ou ailleurs ? »</p><span class="x"><b>Noter</b>Nom et fonction, dans les notes non publiées.</span></div></li>
+  </ol>
+  <p class="then">Puis la clôture, plus bas.</p>
+</details>
+<section class="card">
+  <h2>Clôture, pour tout le monde</h2>
+  <ol class="qs">
+    <li><span class="c">F1</span><div><p class="qq">« Qu'est-ce que je ne vous ai pas demandé, et que j'aurais dû ? »</p><span class="x"><b>Noter</b>Ce qui sort ici est souvent le plus utile.</span></div></li>
+    <li><span class="c">F2</span><div><p class="qq">« Qui d'autre devrais-je interroger ? »</p><span class="x"><b>Noter</b>Un prénom et un moyen de contact.</span></div></li>
+    <li><span class="c">F3</span><div><p class="qq">« Souhaitez-vous être tenu au courant de la suite ? À quelle adresse ? »</p><span class="x"><b>Noter</b>Prénom, profil, mail, téléphone : dans les notes non publiées, jamais dans le dépôt.</span></div></li>
+  </ol>
+</section>
+<details class="script" id="script-X">
+  <summary><span class="k">X</span><span class="st">Présenter l'idée<small>Optionnel, scripts A et B · seulement si l'équipe l'a décidé · après la clôture</small></span></summary>
+  <p class="intro">Samedi matin, poser la question du prix dès les interviews ne faisait pas l'accord dans l'équipe. À trancher avant de dérouler ce bloc.</p>
+  <ol class="qs">
+    <li><span class="c">X1</span><div><p class="qq">[La phrase du projet, à écrire une fois le segment choisi.]</p><span class="x"><b>Noter</b>Sa première réaction, mot pour mot.</span></div></li>
+    <li><span class="c">X2</span><div><p class="qq">« Qu'est-ce qui ferait que vous ne l'utiliseriez pas ? »</p><span class="x"><b>Relance</b>« Et quoi d'autre ? »</span><span class="x"><b>Noter</b>Les freins.</span></div></li>
+    <li><span class="c">X3</span><div><p class="qq">« Ce serait à 49 € par bien. Je vous préviens au lancement ? À quelle adresse ? »</p><span class="x"><b>Relance</b>Changer le prix d'une interview à l'autre : 49, 99, 149 €.</span><span class="x"><b>Noter</b>Le prix annoncé. E-mail laissé : oui ou non. Seul un e-mail compte.</span></div><span class="hy">H6</span></li>
+  </ol>
+</details>
+<div class="grid2">
   <section class="card">
-    <h2>Posture</h2>
-    <ul class="plain">
-      <li><b>Parler 20 % du temps</b>, écouter le reste</li>
-      <li>Relancer par « pourquoi » et « comment », jusqu'à cinq fois</li>
-      <li>Questions ouvertes d'abord, puis on resserre</li>
-      <li>Regarder la personne, acquiescer, ne pas défendre l'idée</li>
-      <li>Entretien court : aller droit aux étapes 2 et 5</li>
-      <li>Enregistrer chaque entretien, puis tout centraliser</li>
+    <h2>Quelle question teste quelle hypothèse</h2>
+    <p class="sub">Numérotation de <code>docs/02-hypotheses/hypotheses.md</code>, qui fait foi. Toutes sont à tester.</p>
+    <ul class="hyp">
+      <li class="key"><b>H1</b><span>Problème fréquent<small>découverte après l'achat · A13</small></span></li>
+      <li class="key"><b>H2</b><span>Problème coûteux<small>plus de 5 000 €, ou projet bouleversé · A14</small></span></li>
+      <li class="key"><b>H3</b><span>Inquiétude avant l'offre<small>le bâtiment est-il cité sans qu'on le suggère ? · A4 à A6, B3 à B5</small></span></li>
+      <li class="key"><b>H4</b><span>Les pros ne suffisent pas<small>diagnostics reçus tard, incompris, ou source jugée pas neutre · A9, A10, A15, B8</small></span></li>
+      <li class="key"><b>H5</b><span>Sources gratuites non utilisées<small>Géorisques, état des risques, PLU, prix de vente · A8, B7</small></span></li>
+      <li class="key"><b>H6</b><span>Prêts à payer avant l'offre<small>50 à 200 €, fourchette à tester · A17, B12, bloc X</small></span></li>
+      <li><b>H7</b><span>Expert trop cher ou trop lent<small>400 à 1 500 €, 3 à 10 jours · A7, B6</small></span></li>
+      <li><b>H8</b><span>Réponse en 48 h<small>délai entre la visite et l'offre · A11, B9</small></span></li>
+      <li><b>H9</b><span>Levier de négociation<small>un défaut repéré fait-il baisser le prix ? · A12</small></span></li>
+      <li><b>H10</b><span>Acheteur à distance<small>ne pas voir le bien est sa première inquiétude · A19</small></span></li>
+      <li><b>H11</b><span>Investisseur locatif<small>plusieurs biens étudiés, rien pour comparer leurs risques · A18, B10</small></span></li>
+      <li><b>H12</b><span>Acheteur pro<small>mises aux normes découvertes après coup · A20</small></span></li>
     </ul>
+    <p style="font-size:13px;color:var(--muted)">En orange, les six hypothèses critiques : si l'une est fausse, il n'y a probablement pas de marché. Vendeur et assureur n'ont pas encore d'hypothèses numérotées : les scripts V et P vérifient les énoncés de Projet, page Décision.</p>
   </section>
   <section class="card">
-    <h2>Ce qu'on cherche à vérifier</h2>
-    <ul class="hyp">
-      <li class="key"><b>H1</b><span>L'acheteur fait confiance aux documents et aux pros, il n'a pas la connaissance</span></li>
-      <li class="key"><b>H2</b><span>L'acheteur s'en fiche-t-il vraiment ? Si oui, ce n'est pas lui le client</span></li>
-      <li><b>H3</b><span>Ceux qui savent ne savent ni comment faire ni à qui s'adresser. Ils veulent rapide et pas cher</span></li>
-      <li><b>H4</b><span>Les données publiques existent mais personne n'en comprend les conséquences</span></li>
-      <li><b>H5</b><span>Les dégâts sont réels, et ils n'en avaient pas conscience au moment d'acheter</span></li>
-      <li><b>H6</b><span>Les vendeurs ne veulent pas savoir</span></li>
-      <li><b>H7</b><span>Ceux qui ont un proche compétent paieraient-ils quand même ?<small>Touchée par la question écartée plus bas</small></span></li>
-    </ul>
-    <p style="font-size:13px;color:var(--muted)">H1 à H7 : posées vendredi soir en atelier.</p>
-    <h3>Ajoutées samedi matin, au point d'équipe de 10h40</h3>
-    <ul class="hyp">
-      <li><b>H8</b><span>Les acheteurs découvrent les problèmes après l'achat<small>Recoupe H5</small></span></li>
-      <li><b>H9</b><span>Ces problèmes coûtent plus de 5 000 €</span></li>
-      <li><b>H10</b><span>Avant l'achat, ils s'inquiètent de ce qu'ils ne voient pas, mais ne savent pas quoi chercher</span></li>
-      <li><b>H11</b><span>Les pros répondent à leurs questions, mais ils ne savent pas quelles questions poser<small>Recoupe H1</small></span></li>
-      <li><b>H12</b><span>Ils n'utilisent pas les sources gratuites, Géorisques par exemple<small>Recoupe H4</small></span></li>
-      <li><b>H13</b><span>Les experts sont trop chers<small>Contestée en séance : à traiter comme une hypothèse, pas comme un fait</small></span></li>
-      <li><b>H14</b><span>Les problèmes repérés servent à négocier le prix<small>Reste à prouver qu'on fait vraiment baisser un prix avec ça</small></span></li>
-      <li><b>H15</b><span>Quand il compare plusieurs biens, l'acheteur ne compare pas les risques<small>Idée associée : une grille de comparaison entre biens</small></span></li>
-      <li><b>H16</b><span>L'acheteur ne connaît pas les normes</span></li>
-      <li class="out"><b>Non</b><span>Seraient-ils prêts à payer pour un service ?<small>Écartée des interviews à ce stade, jugée prématurée. À arbitrer : H7 et le test de prix prévu dans Solution, page Business model, posent la même question.</small></span></li>
-    </ul>
+    <h2>Où en est le choix</h2>
     <div class="ba">
-      <div class="aft"><b>CE QUI EST FIXÉ</b>Trois ou quatre hypothèses au maximum pour les interviews : on ne peut pas tout vérifier. Le guide d'entretien sera généré à partir de celles retenues, puis les appels partent.</div>
-      <div class="bef"><b>CE QUI RESTE À FAIRE</b>Choisir lesquelles. À 10h40, aucune n'était encore priorisée ni testée. Neuf hypothèses ont été citées à voix haute, sur une douzaine annoncée : les autres sont à récupérer.</div>
+      <div class="aft"><b>CE QUI EST FIXÉ</b>Trois ou quatre hypothèses au maximum pour les interviews. Une trame par cible, avec les questions prêtes à poser.</div>
+      <div class="bef"><b>CE QUI RESTE À FAIRE</b>Dire lesquelles on teste en priorité, et fixer les seuils de validation avant de partir en interview.</div>
     </div>
+    <h3>Les formulations de vendredi soir</h3>
+    <p class="sub" style="margin-top:-8px">Correspondance proposée avec la numérotation actuelle.</p>
+    <ul class="plain">
+      <li>L'acheteur fait confiance aux documents et aux pros <small>H4</small></li>
+      <li>L'acheteur s'en fiche-t-il vraiment ? <small>H3</small></li>
+      <li>Ceux qui savent ne savent ni comment faire ni à qui s'adresser <small>H7, H8</small></li>
+      <li>Les données publiques existent, personne n'en comprend les conséquences <small>H5</small></li>
+      <li>Les dégâts sont réels, sans conscience au moment d'acheter <small>H1, H2</small></li>
+      <li>Ceux qui ont un proche compétent paieraient-ils quand même ? <small>H6, relance de A6</small></li>
+      <li>Les vendeurs ne veulent pas savoir <small>script V, question V5</small></li>
+    </ul>
     <p style="font-size:13px;color:var(--muted)">Côté assureur, une piste entendue et non vérifiée : aux États-Unis, ce type de service marcherait surtout auprès des assureurs, qui ont le budget et y gagnent en sinistres évités.</p>
   </section>
-  <section class="card">
-    <h2>Variantes par cible</h2>
-    <h3>Propriétaire vendeur</h3>
-    <ul class="plain">
-      <li>Qu'avez-vous préparé pour vendre ?</li>
-      <li>Que vous demandent les acheteurs pendant les visites ?</li>
-      <li>Quels travaux avez-vous faits, et par qui ?</li>
-    </ul>
-    <h3>Assureur, protection juridique</h3>
-    <ul class="plain">
-      <li>Que savez-vous d'un bien au moment de l'assurer ?</li>
-      <li>Quels dossiers habitation vous coûtent le plus ?</li>
-      <li>Qu'est-ce qui vous embête le plus dans ces dossiers, sur 10 ?</li>
-    </ul>
-    <p style="font-size:13px;color:var(--muted)">Ces deux variantes sont proposées, elles n'ont pas été travaillées en atelier.</p>
-  </section>
 </div>
-
-
 </section>
 
 <section class="tab" data-tab="acteurs">
@@ -1618,7 +1734,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
   <ul class="chk cols2">
       <li class="key">Slides déposées en Google Slides dimanche avant 16h30. Qui les monte, et à partir de quand ?</li>
       <li>Depuis un lien d'annonce, sait-on retrouver l'adresse exacte du bien ? À tester sur dix annonces réelles.</li>
-      <li class="key">Choisir les trois ou quatre hypothèses à tester, puis générer le guide d'entretien. Avant les premiers appels. Liste dans Terrain, page Trame d'interview.</li>
+      <li class="key">Choisir les trois ou quatre hypothèses à tester en priorité et fixer leurs seuils, avant les premiers appels. La trame par cible est prête : Terrain, page Trame d'interview.</li>
       <li class="key">Lequel des trois segments paie en premier ? Point de samedi matin : l'acheteur est le plus facile à joindre ce week-end, le vendeur vient peut-être en deuxième, l'assureur est plus difficile à atteindre pour commencer. À confirmer avec les interviews.</li>
       <li class="key">L'acheteur a-t-il conscience du problème avant d'acheter ? Tout en dépend.</li>
       <li class="key">Ignorant, ou trop confiant envers les pros ? Le message change.</li>
@@ -1790,6 +1906,16 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
     show(n);window.scrollTo(0,0);
   }
   tops.concat(subs).forEach(function(a){a.addEventListener('click',go)});
+  [].slice.call(document.querySelectorAll('[data-open]')).forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var d=document.getElementById(a.getAttribute('data-open'));
+      if(!d) return;
+      d.open=true;
+      d.scrollIntoView({block:'start'});
+    });
+  });
+
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1));
 })();

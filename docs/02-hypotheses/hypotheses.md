@@ -83,7 +83,7 @@ réponses.
 ### Comment les interroger
 
 - 15 à 20 minutes par téléphone ou en visio ; 5 minutes sur le terrain, avec
-  seulement les questions marquées ★ dans le [modèle d'interview](../03-interviews/_modele.md).
+  seulement les questions marquées ★ dans la [trame d'interview](../03-interviews/trame.md).
 - À deux : l'un pose les questions, l'autre note les phrases exactes.
 - Faire raconter ce qui s'est passé, relancer par « et ensuite ? », « pourquoi ? »,
   « combien ? ». Ne présenter l'idée qu'à la toute fin (test de H6).
