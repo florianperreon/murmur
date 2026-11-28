@@ -49,18 +49,21 @@ court() { g rev-parse --short "$1"; }
 
 preparer() {
   local o ici urls
-  for o in git just python3 node curl tar flock; do
+  for o in git just python3 node curl flock sha256sum; do
     command -v "$o" >/dev/null || arret 1 "Il manque l’outil « $o »." "installez-le, puis relancez."
   done
   # Aucun ménage git en arrière-plan : il garderait le verrou. Noms de fichiers bruts.
   export GIT_CONFIG_COUNT=3 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 \
     GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false \
     GIT_CONFIG_KEY_2=core.quotePath GIT_CONFIG_VALUE_2=false
-  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+  # L'historique réel, sans les remplacements locaux de git.
+  export GIT_NO_REPLACE_OBJECTS=1
+  unset GIT_GRAFT_FILE GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_NAMESPACE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
   ici=$(realpath -- "${BASH_SOURCE[0]}")
   COMMUN=$(git -C "$(dirname -- "$ici")" rev-parse --path-format=absolute --git-common-dir)
   PRINCIPAL=$(realpath -- "${COMMUN%/.git}")
   TMP=$(mktemp -d)
+  [ ! -e "$COMMUN/info/grafts" ] || arret 1 "$COMMUN/info/grafts maquille l’historique." "prévenez le coordinateur."
   [ "$ici" = "$PRINCIPAL/site/scripts/livrer.sh" ] \
     || arret 2 "Ce script est celui d’un worktree : seul celui de murmur/ (main) livre." \
       "just --justfile murmur/justfile --working-directory murmur ship …"
@@ -96,10 +99,23 @@ prendre_verrou() {
 
 # --- Outils git --------------------------------------------------------------
 
+# Noms de fichiers bruts, un par ligne. Avec -z, git ne met pas de guillemets, qui
+# cacheraient un nom aux contrôles ; un saut de ligne dans un nom est refusé ailleurs.
+lignes() { tr '\0' '\n' | sed '/^$/d' | LC_ALL=C sort -u; }
+changes() { g diff -z --name-only --no-renames "$@" | lignes; }
+# Fusion automatique de $1 et $2 : arbre en première ligne, puis fichiers en conflit.
+fusion_auto() {
+  local code=0
+  g merge-tree --write-tree -z --name-only --no-messages "$1" "$2" > "$TMP/fusion" || code=$?
+  [ "$code" -le 1 ] || return "$code"
+  tr '\0' '\n' < "$TMP/fusion" | sed '/^$/d'
+  return "$code"
+}
+
 # Fusionne $1 et $2 sans toucher à aucun dossier. FUSION = commit, vide si conflit.
 fusionner() {
   local sortie code=0
-  sortie=$(g merge-tree --write-tree --name-only --no-messages "$1" "$2") || code=$?
+  sortie=$(fusion_auto "$1" "$2") || code=$?
   FUSION= CONFLITS=
   case $code in
     0) FUSION=$(g commit-tree "$sortie" -p "$1" -p "$2" -m "$3") ;;
@@ -111,8 +127,10 @@ fusionner() {
 # Les fichiers modifiés dans murmur/ sont-ils touchés entre $1 et $2 ?
 verifier_locaux() {
   local touches
-  touches=$(LC_ALL=C comm -12 <(g diff --name-only --no-renames "$1" "$2" | LC_ALL=C sort -u) \
-    <({ g diff --name-only --no-renames HEAD; g ls-files -o --exclude-standard; } | LC_ALL=C sort -u))
+  changes "$1" "$2" > "$TMP/arrivent"
+  { g diff -z --name-only --no-renames HEAD && g ls-files -z -o --exclude-standard; } > "$TMP/locaux"
+  lignes < "$TMP/locaux" > "$TMP/locaux-tries"
+  touches=$(LC_ALL=C comm -12 "$TMP/arrivent" "$TMP/locaux-tries")
   [ -z "$touches" ] || arret 28 "Ces fichiers arrivent dans murmur/ mais y ont des modifications locales, que je ne touche pas :
 $touches" "leur propriétaire les commite ou les met de côté, puis relancez la même commande."
 }
@@ -128,7 +146,7 @@ fichiers_regles() { grep -iE '(^|/)(AGENTS|CLAUDE)\.md$|^site/(DROITS|RELECTURE)
 fichiers_coordinateur() { grep -E '^site/(version\.json|schema-applique\.txt)$' || true; }
 refuser_proteges() { # plage de diff
   local noms trouve
-  noms=$(g diff --name-only --no-renames "$@")
+  noms=$(changes "$@")
   trouve=$(fichiers_regles <<< "$noms")
   [ -z "$trouve" ] || arret 1 "La branche modifie des règles, réservées au coordinateur :
 $trouve" "remettez la version de main (git checkout main -- <fichier>), puis nouvelle relecture."
@@ -141,17 +159,28 @@ $trouve" "remettez la version de main, puis nouvelle relecture."
 chercher_livraison() {
   local c
   LIVRAISON=
+  g log --no-merges --format=%H --grep="^Livraison: $BRANCHE $RELU\$" "$1" > "$TMP/livraisons"
   while IFS= read -r c; do
-    if [ "$(g diff --name-only "$c^" "$c")" = site/version.json ] && contenu "$RELU" "$c"; then LIVRAISON=$c; fi
-  done < <(g log --no-merges --format=%H --grep="^Livraison: $BRANCHE $RELU\$" "$1")
+    if [ "$(changes "$c^" "$c")" = site/version.json ] && contenu "$RELU" "$c"; then LIVRAISON=$c; fi
+  done < "$TMP/livraisons"
+  [ -z "$LIVRAISON" ] || refuser_annulee
+}
+# « Livrée » serait faux si just rollback l'a retirée depuis, même sans l'avoir poussé.
+annulation_de() { g log -1 --format=%h --grep="^Annule: ${1//./\\.}\$" main "$ORIGINE"; }
+refuser_annulee() {
+  local v a
+  v=v$(version_de "$LIVRAISON")
+  a=$(annulation_de "$v")
+  [ -z "$a" ] || arret 1 "Cette livraison ($v) a été annulée par $a : elle n’est plus en ligne." "pour la remettre, un nouveau commit relu, donc un nouveau SHA."
 }
 version_de() { # commit ; vide si pas de version.json
   g show "$1:site/version.json" 2>/dev/null | sed -nE 's/^\{"version":"([0-9]+\.[0-9]+\.[0-9]+)"\}$/\1/p' || true
 }
-etiquettes_de() { g tag --merged "$1" --list 'v[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; }
+etiquettes_de() { g tag --merged "$1" --list 'v[0-9]*' --sort=-v:refname | sed -nE '/^v[0-9]+\.[0-9]+\.[0-9]+$/p'; }
 
 # Remonte les premiers parents de $1 jusqu'à RELU : seules des fusions de main sont admises.
-# Remplit RESOLUS : fichiers où une fusion diffère de la fusion automatique.
+# Une fusion ne peut différer de la fusion automatique que dans les fichiers en conflit ;
+# ceux-là sont listés dans RESOLUS. Le justfile et ce script se font relire dans tous les cas.
 verifier_pointe() {
   local c=$1 parents auto code liste conflits f
   RESOLUS=
@@ -166,15 +195,19 @@ $(g log -1 --format='%h %s' "$c")
 Seules des fusions de main sont admises après la relecture." "faites relire la pointe actuelle, puis lancez avec son SHA."
     fi
     code=0
-    auto=$(g merge-tree --write-tree --name-only --no-messages "${parents[1]}" "${parents[2]}") || code=$?
+    auto=$(fusion_auto "${parents[1]}" "${parents[2]}") || code=$?
     [ "$code" -le 1 ] || arret 1 "git merge-tree a échoué sur $c."
     conflits=$(tail -n +2 <<< "$auto")
-    liste=$({ g diff --name-only --no-renames "$(head -n 1 <<< "$auto")" "$c"; printf '%s\n' "$conflits"; } | LC_ALL=C sort -u | sed '/^$/d')
+    changes "$(sed -n 1p <<< "$auto")" "$c" > "$TMP/ecarts"
+    liste=$(LC_ALL=C sort -u <<< "$conflits" | LC_ALL=C comm -13 - "$TMP/ecarts")
+    [ -z "$liste" ] || arret 1 "La fusion $(court "$c") change des fichiers sans conflit, donc non relus :
+$liste" "faites relire la pointe actuelle, puis lancez avec son SHA."
+    liste=$(grep -E '^(justfile$|site/scripts/)' <<< "$conflits" || true)
+    [ -z "$liste" ] || arret 1 "La fusion $(court "$c") résout un conflit dans l’outillage de livraison :
+$liste" "faites relire la pointe actuelle, puis lancez avec son SHA."
     while IFS= read -r f; do
-      [ -n "$f" ] || continue
-      RESOLUS+="RESOLU $f"$'\n'
-      grep -qxF -- "$f" <<< "$conflits" || dire "Attention : $f est changé par la fusion $(court "$c") sans être en conflit."
-    done <<< "$liste"
+      [ -z "$f" ] || RESOLUS+="RESOLU $f"$'\n'
+    done <<< "$conflits"
     c=${parents[1]}
   done
   RESOLUS=$(LC_ALL=C sort -u <<< "$RESOLUS" | sed '/^$/d')
@@ -185,17 +218,28 @@ $RESOLUS"
 }
 
 # Passe à « just check » chaque contenu et chaque message encore jamais publié, y compris
-# ceux effacés depuis : l'historique entier part sur GitHub.
-chercher_secrets() { # SHAs
-  local d="$TMP/secrets" type sha chemin sortie trouve n
+# ceux effacés depuis : l'historique entier part sur GitHub. Refuse aussi les dossiers privés.
+controler_historique() { # SHAs
+  local d="$TMP/secrets" type sha chemin sortie trouve n c
   rm -rf -- "$d"; mkdir -p "$d/site"
+  g rev-list "$@" --not "$ORIGINE" > "$TMP/commits"
+  : > "$TMP/noms"
+  while IFS= read -r c; do
+    g ls-tree -r -z --name-only "$c" >> "$TMP/noms" || arret 1 "Commit illisible : $c"
+  done < "$TMP/commits"
+  ! LC_ALL=C grep -zq $'[\x01-\x1f\x7f]' "$TMP/noms" || arret 1 "Un commit jamais publié contient un nom de fichier avec un saut de ligne ou un caractère invisible." "renommer ne suffit pas, l’historique part aussi : prévenez le coordinateur."
+  lignes < "$TMP/noms" > "$TMP/noms-tries"
+  trouve=$(grep -iE '^(docs/03-interviews/notes|data/raw)(/|$)' "$TMP/noms-tries" | grep -vxF docs/03-interviews/notes/.gitkeep || true)
+  [ -z "$trouve" ] || arret 1 "Un commit jamais publié contient un fichier privé, même s’il a été effacé ensuite :
+$trouve" "prévenez le coordinateur : il faut refaire l’historique local, à la main."
   # Témoin : s'il n'est pas signalé, le contrôle n'a pas tourné.
   printf '%s temoin\n' '<<<<''<<<' > "$d/site/temoin.txt"
   g log --format='%H%n%an %ae%n%B' "$@" --not "$ORIGINE" > "$d/site/messages.txt"
   g rev-list --objects "$@" --not "$ORIGINE" | g cat-file --batch-check='%(objecttype) %(objectname) %(rest)' > "$TMP/objets"
   while read -r type sha chemin; do
-    [ "$type" = blob ] && g cat-file blob "$sha" > "$d/site/$sha.txt"
-  done < "$TMP/objets" || true
+    [ "$type" = blob ] || continue
+    g cat-file blob "$sha" > "$d/site/$sha.txt" || arret 1 "Contenu illisible : $sha ($chemin)"
+  done < "$TMP/objets"
   n=$(grep -c '^blob ' "$TMP/objets" || true)
   [ "$(find "$d/site" -type f | wc -l)" = "$((n + 2))" ] || arret 1 "Recherche de secrets incomplète."
   sortie=$(just --justfile "$TMP/justfile" --working-directory "$d" check "$d" 2>&1) || true
@@ -214,7 +258,7 @@ $sortie"
 
 controles() {
   etape "0/8 contrôles"
-  local unis
+  local unis etat
   WT=$(g worktree list --porcelain | awk -v b="branch refs/heads/$BRANCHE" '/^worktree /{ d = substr($0, 10) } $0 == b { print d; exit }')
   [ -n "$WT" ] && [ -d "$WT" ] || arret 1 "Aucun worktree n’est sur la branche $BRANCHE." "remettez le worktree sur sa branche."
   if git -C "$WT" rev-parse -q --verify MERGE_HEAD >/dev/null; then
@@ -222,14 +266,15 @@ controles() {
     arret 20 "Une fusion est en cours dans $WT. Fichiers en conflit : ${unis:-aucun, il reste à committer}" \
       "résolvez dans ce worktree, committez la fusion, puis relancez la même commande."
   fi
-  [ -z "$(git -C "$WT" status --porcelain)" ] || arret 1 "Le worktree $WT n’est pas propre :
-$(git -C "$WT" status --short)" "committez vos fichiers (nouvelle relecture) ou rangez-les, puis relancez."
+  etat=$(git -C "$WT" status --porcelain) || arret 1 "git status échoue dans $WT." "$RELANCER"
+  [ -z "$etat" ] || arret 1 "Le worktree $WT n’est pas propre :
+$etat" "committez vos fichiers (nouvelle relecture) ou rangez-les, puis relancez."
   MAIN=$(g rev-parse refs/heads/main)
   POINTE=$(g rev-parse "refs/heads/$BRANCHE")
   verifier_pointe "$POINTE"
   dire_resolus
   refuser_proteges "$MAIN...$POINTE"
-  chercher_secrets "$MAIN" "$POINTE"
+  controler_historique "$MAIN" "$POINTE"
 }
 
 actualiser_main() {
@@ -284,18 +329,37 @@ $CONFLITS" "résolvez-les dans ce worktree, committez la fusion (seulement elle)
   fi
   refuser_proteges "$MAIN" "$POINTE"
   verifier_locaux "$MAIN" "$POINTE"
-  chercher_secrets "$MAIN" "$POINTE"
+  controler_historique "$MAIN" "$POINTE"
   # Référence : la dernière version publiée. Sans elle, tout est considéré comme changé.
   DERNIERE=$(etiquettes_de "$ORIGINE" | sed -n 1p)
 }
 
 a_change() { [ -z "$DERNIERE" ] || ! g diff --quiet "$DERNIERE" "$POINTE" -- "$@"; }
 
+# Écrit $1 dans $2, octet pour octet : ni git archive ni checkout, qui suivent le
+# .gitattributes de la branche (export-ignore, filtres). Un lien symbolique devient un
+# fichier ordinaire, pour qu'aucun contrôle n'en sorte.
+extraire() {
+  local ligne mode type sha chemin n=0
+  rm -rf -- "$2"; mkdir -p "$2"
+  g ls-tree -r -z "$1" > "$TMP/arbre"
+  while IFS= read -r -d '' ligne; do
+    chemin=${ligne#*$'\t'}
+    read -r mode type sha <<< "${ligne%%$'\t'*}"
+    [ "$type" = blob ] || arret 1 "Sous-module refusé : $chemin"
+    [[ ! /$chemin/ =~ /(\.|\.\.|\.git)/ ]] || arret 1 "Chemin refusé : $chemin"
+    mkdir -p -- "$2/$(dirname -- "$chemin")"
+    g cat-file blob "$sha" > "$2/$chemin" || arret 1 "Extraction impossible : $chemin"
+    [ "$(g hash-object --no-filters -- "$2/$chemin")" = "$sha" ] || arret 1 "Extraction différente de git : $chemin"
+    n=$((n + 1))
+  done < "$TMP/arbre"
+  [ "$n" != 0 ] && [ "$(find "$2" -type f -printf x | wc -c)" = "$n" ] || arret 1 "Extraction incomplète de $1."
+}
+
 controler() {
   etape "2/8 contrôles du résultat ($(court "$POINTE"))"
   local d="$TMP/resultat"
-  rm -rf -- "$d"; mkdir -p "$d"
-  g archive "$POINTE" | tar -x -C "$d"
+  extraire "$POINTE" "$d"
   just --justfile "$TMP/justfile" --working-directory "$d" check "$d" \
     || arret 22 "just check est rouge sur le résultat de la fusion." "l’agent corrige, nouvelle relecture, nouveau SHA."
   if ! a_change site/schema.sql site/tests; then dire "schema.sql et site/tests inchangés depuis ${DERNIERE} : pas de just sql."
@@ -370,10 +434,11 @@ Base: $MAIN")
 
 # Étiquettes contenues dans $1 et absentes de GitHub.
 etiquettes_a_pousser() {
-  local distantes t ici la
+  local distantes t ici la toutes
   distantes=$(g ls-remote --tags origin 'refs/tags/v*') || arret 24 "GitHub ne répond pas." "relancez la même commande."
   ETIQUETTES=()
-  for t in $(etiquettes_de "$1"); do
+  toutes=$(etiquettes_de "$1")
+  for t in $toutes; do
     ici=$(g rev-parse "refs/tags/$t")
     la=$(awk -v r="refs/tags/$t" '$2 == r { print $1 }' <<< "$distantes")
     [ -z "$la" ] || [ "$la" = "$ici" ] || arret 24 "L’étiquette $t existe déjà sur GitHub, sur un autre commit." "prévenez le coordinateur : rien n’est forcé."
@@ -410,10 +475,11 @@ publier() {
 }
 
 lire_prod() { # chemin, fichier : affiche le code HTTP
-  local reste=$((DUREE_MAX + 30 - SECONDS)) # une réponse lente ne doit pas dépasser la durée totale
+  local chemin reste=$((DUREE_MAX + 30 - SECONDS)) # une réponse lente ne doit pas dépasser la durée totale
+  chemin=$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$1")
   reste=$((reste < 1 ? 1 : reste > 20 ? 20 : reste))
   curl -sS --max-time "$reste" -H 'Cache-Control: no-cache' -o "$2" -w '%{http_code}' \
-    "$URL_PROD/${1// /%20}?sans-cache=$RANDOM$RANDOM" 2>/dev/null || true
+    "$URL_PROD/$chemin?sans-cache=$RANDOM$RANDOM" 2>/dev/null || true
 }
 
 attendre() {
@@ -436,12 +502,15 @@ attendre() {
 verifier_prod() {
   etape "7/8 vérification en production"
   local essai soucis f code
+  g ls-tree -r -z --name-only "$ORIGINE" site > "$TMP/pages"
+  grep -zq '\.html$' "$TMP/pages" || arret 26 "Aucune page HTML dans site/ : vérification impossible."
   for essai in 1 2 3; do
     soucis=
-    while IFS= read -r f; do
+    while IFS= read -r -d '' f; do
+      [[ $f == *.html ]] || continue
       code=$(lire_prod "${f#site/}" /dev/null)
       [ "$code" = 200 ] || soucis+="$f : HTTP ${code:-aucun}"$'\n'
-    done < <(g ls-tree -r --name-only "$ORIGINE" site | grep '\.html$')
+    done < "$TMP/pages"
     rm -f -- "$TMP/config"
     code=$(lire_prod config.js "$TMP/config")
     g show "$ORIGINE:site/config.js" > "$TMP/config-main"
@@ -542,12 +611,12 @@ annuler() {
   actualiser_main
   DERNIERE=$(etiquettes_de "$MAIN" | sed -n 1p)
   [ -n "$DERNIERE" ] || arret 1 "Aucune version livrée à annuler."
-  t=$(g log -1 --format=%h --grep="^Annule: $DERNIERE\$" "$MAIN")
+  t=$(annulation_de "$DERNIERE")
   [ -z "$t" ] || arret 1 "$DERNIERE est déjà annulée par $t." "pour l’envoyer : just push."
   LIVRAISON=$(g rev-parse "$DERNIERE^{commit}")
   base=$(g log -1 --format='%(trailers:key=Base,valueonly)' "$LIVRAISON" | sed -n 1p)
   g cat-file -e "$base^{commit}" 2>/dev/null || arret 1 "$DERNIERE n’a pas été faite par just ship : annulez à la main."
-  [ "$(g diff --name-only "$base" "$LIVRAISON")" != site/version.json ] || arret 1 "$DERNIERE ne contient rien d’autre que son numéro : rien à annuler."
+  [ "$(changes "$base" "$LIVRAISON")" != site/version.json ] || arret 1 "$DERNIERE ne contient rien d’autre que son numéro : rien à annuler."
   # version.json suit son propre chemin : on l'aligne pour qu'il ne crée pas de conflit.
   VERSION=$(version_de "$LIVRAISON"); arbre_version "$base"; base=$(g commit-tree "$ARBRE" -p "$base" -m "base d’annulation")
   sortie=$(g merge-tree --write-tree --name-only --no-messages --merge-base="$LIVRAISON" "$MAIN" "$base") || code=$?
