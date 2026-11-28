@@ -11,7 +11,7 @@ const LOGO = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"
 const STYLE = `
 .google { display: flex; justify-content: center; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid #747775; border-radius: 8px; background: #fff; color: #1f1f1f; font: 600 1.0625rem/1.2 var(--police); cursor: pointer; }
 .google:hover { background: #f2f2f2; } .google svg { flex: none; } .google[aria-busy=true] { cursor: progress; }
-.google + .google-erreur.erreur { margin: 10px 0 0; } .google + .google-erreur.erreur:empty { display: none; }
+.google-erreur.erreur { margin: 0; padding-top: 10px; } .google-erreur.erreur:empty { display: none; }
 .google-ou { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--doux); font-size: .95rem; }
 .google-ou::before, .google-ou::after { content: ''; flex: 1; border-top: 1px solid var(--trait); }
 `;
