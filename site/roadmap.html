@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="roadmap.css">
 </head>
 <body class="roadmap">
-  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><span id="outils" hidden><span id="version" class="note"></span> <button type="button" id="rafraichir" class="discret" title="Recharge la page avec la dernière version du site">Rafraîchir</button></span><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
   <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: cartes fictives, rien n’est enregistré ni envoyé.</p>
   <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
 
@@ -63,7 +63,7 @@
       <p class="note" data-dates></p>
       <p class="conflit" role="status" data-conflit></p>
       <p class="erreur" role="alert" data-erreur></p>
-      <div class="gestes"><button type="button" class="discret" data-supprimer>Supprimer</button><button type="button" class="discret" data-annuler>Annuler</button><button type="submit" class="bouton petit">Enregistrer</button></div>
+      <div class="gestes"><button type="button" class="discret" data-supprimer>Supprimer</button><button type="button" class="discret" data-annuler>Annuler</button><kbd class="note" aria-hidden="true"></kbd><button type="submit" class="bouton petit" aria-keyshortcuts="Control+Enter Meta+Enter">Enregistrer</button></div>
     </form>
   </dialog>
 
