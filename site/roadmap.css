@@ -32,6 +32,9 @@
 .carte .qui { margin: 0; color: var(--doux); font-size: .85rem; line-height: 1.35; overflow-wrap: anywhere; }
 .carte .qui strong { color: var(--encre); font-weight: 600; }
 .carte .discret { flex: none; min-height: 36px; padding: 6px 2px; font-size: .85rem; }
+.carte.bloquee { border: 2px solid var(--urgent); background: #fdecea; } .carte.bloquee:hover { border-color: #8f241b; }
+.carte.bloquee .extrait, .carte.bloquee .qui { color: #454f61; }
+.carte .question { display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 4px; background: var(--urgent); color: #fff; font-size: .85rem; line-height: 1.35; }
 .repere { height: 4px; border-radius: 2px; background: var(--accent); pointer-events: none; }
 .vide { margin: 0; padding: 4px; color: var(--doux); font-size: .9rem; }
 
@@ -47,6 +50,18 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
 #confirmer { width: min(460px, calc(100vw - 24px)); } #confirmer p { overflow-wrap: anywhere; }
 #fiche .champ { margin: 12px 0 0; } #fiche .champ input, #fiche .champ select, #fiche textarea { margin-top: 4px; padding: 10px 12px; } #fiche textarea { resize: vertical; }
 .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+/* Le défilement de la fiche est tenu par roadmap.js quand un commentaire arrive. */
+#fiche { overflow-anchor: none; }
+.discussion { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--trait); }
+.discussion > .note { margin: 6px 0 0; } .discussion > .note:empty { display: none; }
+.discussion .question { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--urgent); background: #fdecea; color: #8f241b; font-weight: 600; } .discussion .question:empty { display: none; }
+.fil { max-height: 300px; margin: 8px 0 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior-y: auto; }
+.fil:empty { display: none; } .fil:focus-visible { outline-offset: -3px; }
+.fil li { padding: 8px 12px; border-radius: 6px; background: var(--fond); } .fil li + li { margin-top: 6px; }
+.fil p { margin: 0; font-size: .95rem; line-height: 1.45; overflow-wrap: anywhere; } .fil .texte { white-space: pre-wrap; } .fil .note { font-size: .85rem; } .fil strong { color: var(--encre); font-weight: 600; }
+.envoi { display: flex; justify-content: flex-end; align-items: center; gap: 4px 16px; margin-top: 10px; }
+.envoi .note { margin: 0 auto 0 0; min-width: 0; overflow-wrap: anywhere; } .envoi kbd.note { flex: none; margin: 0; font-family: inherit; }
+.envoi .bouton { flex: none; border: 1px solid var(--encre); background: var(--carte); color: var(--encre); } .envoi .bouton:hover:enabled { background: var(--fond); }
 [data-rendu] { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--trait); } [data-rendu-texte] { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 [data-agent] { margin: 12px 0 0; font-weight: 600; } [data-agent]:empty { display: none; } [data-dates] { margin: 14px 0 0; } #fiche .erreur { margin: 12px 0 0; min-height: 0; }
 .conflit { margin: 12px 0 0; padding: 10px 12px; background: #fff0c2; white-space: pre-line; overflow-wrap: anywhere; }
@@ -66,8 +81,8 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
   .colonne { flex: 0 0 min(300px, calc(100vw - 72px)); max-height: max(340px, calc(100dvh - 196px)); scroll-snap-align: start; }
 }
 /* Pas de clavier : le raccourci n'est pas annoncé. */
-@media (hover: none) { .gestes kbd { display: none; } }
+@media (hover: none) { .gestes kbd, .envoi kbd { display: none; } }
 @media (max-width: 480px) {
   .roadmap .haut { flex-wrap: wrap; row-gap: 0; } .haut #outils { order: 1; flex: 1 0 100%; text-align: right; }
-  .colonne { max-height: max(340px, calc(100dvh - 240px)); } .gestes kbd { display: none; }
+  .colonne { max-height: max(340px, calc(100dvh - 240px)); } .gestes kbd, .envoi kbd { display: none; }
   .deux { grid-template-columns: minmax(0, 1fr); } dialog { padding: 16px; } }
