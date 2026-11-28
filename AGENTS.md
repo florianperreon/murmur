@@ -58,3 +58,9 @@ README), mettre à jour le site **dans le même commit** :
 
 Le `index.html` de la racine n'est qu'une page d'accueil : on n'y touche que
 pour tenir à jour les liens vers les dossiers (règle ci-dessus).
+
+**Rafraîchissement automatique.** Toute page HTML publiée inclut
+`auto-refresh.js` (à la racine) juste avant `</body>`, y compris les pages
+générées : `<script src="../auto-refresh.js" defer></script>`, chemin à adapter.
+La page se recharge alors seule après chaque déploiement, sans perdre l'onglet
+ni la position de lecture.

@@ -39,6 +39,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | Chemin | Contenu |
 |---|---|
 | `index.html` | Page GitHub Pages |
+| `auto-refresh.js` | Recharge les pages du site après chaque déploiement ; inclus dans toutes les pages HTML |
 | `docs/01-probleme/` | Brainstorming (photo et transcription), énoncés du problème par segment |
 | `docs/02-hypotheses/` | Hypothèses, comment les tester, recrutement des interviews |
 | `docs/03-interviews/` | Trame d'interview par cible (`trame.md`), modèle de fiche de notes ; les notes vont dans `notes/`, **non publié** |
