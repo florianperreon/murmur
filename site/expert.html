@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Espace expert · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="expert.css">
+</head>
+<body class="expert">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: demandes fictives, rien n’est enregistré ni envoyé. Remplir config.js pour brancher Supabase.</p>
+  <noscript><p class="bandeau">Cet espace a besoin de JavaScript.</p></noscript>
+
+  <main>
+    <section id="connexion" hidden>
+      <h1 tabindex="-1">Espace expert</h1>
+      <p>Réservé à l’équipe. Les comptes sont créés par l’équipe, il n’y a pas d’inscription ici.</p>
+      <form id="form-connexion">
+        <label class="champ">E-mail <input type="email" name="email" required autocomplete="username"></label>
+        <label class="champ">Mot de passe <input type="password" name="mdp" required autocomplete="current-password"></label>
+        <p class="erreur" role="alert"></p>
+        <button class="bouton">Se connecter</button>
+      </form>
+    </section>
+
+    <section id="liste" hidden>
+      <div class="titre"><h1 tabindex="-1">Demandes</h1><button type="button" id="actualiser" class="discret">Actualiser</button></div>
+      <p class="erreur" role="alert"></p>
+      <ul id="demandes"></ul>
+      <p id="vide" hidden>Aucune demande pour l’instant.</p>
+      <h2 id="t-compteurs">Passage sur le site</h2>
+      <dl id="compteurs" aria-labelledby="t-compteurs"></dl>
+      <p id="compteurs-note" class="note">Comptage anonyme depuis l’ouverture du site. Une même personne peut compter plusieurs fois.</p>
+    </section>
+
+    <section id="detail" hidden></section>
+  </main>
+
+  <template id="t-detail">
+    <p><a href="#" class="retour">Toutes les demandes</a></p>
+    <h1 tabindex="-1" data-titre></h1>
+    <p class="note"><span data-etat class="etat"></span> <span data-recue></span></p>
+    <p class="erreur" role="alert" data-erreur></p>
+    <div class="colonnes">
+      <div>
+        <dl class="infos" data-infos></dl>
+        <h2>Photos</h2>
+        <div data-photos class="photos"></div>
+        <p data-photos-etat class="note" role="status"></p>
+        <button type="button" class="discret" data-recharger hidden>Recharger les photos</button>
+      </div>
+      <form class="fiche" novalidate>
+        <h2>Premier avis</h2>
+        <p class="note">Sur les seules photos reçues. Pas de prix de travaux. Ce qui manque se dit dans «&nbsp;Ce qu’on ne sait pas&nbsp;».</p>
+        <fieldset><legend>Niveau</legend><div class="choix niveaux-choix">
+          <label class="ok"><input type="radio" name="avis" value="rien d'urgent"> rien d’urgent</label>
+          <label class="attention"><input type="radio" name="avis" value="expert recommandé"> expert recommandé</label>
+          <label class="urgent"><input type="radio" name="avis" value="expert urgent"> expert urgent</label>
+        </div></fieldset>
+        <label class="champ">Ce qui se voit <textarea name="vu" rows="4" maxlength="2000"></textarea></label>
+        <label class="champ">Ce qu’on ne sait pas <textarea name="inconnu" rows="4" maxlength="2000"></textarea></label>
+        <label class="champ">Qui appeler <small>le métier, pas une entreprise. Facultatif si «&nbsp;rien d’urgent&nbsp;»</small><textarea name="qui_appeler" rows="2" maxlength="2000"></textarea></label>
+        <label class="champ">À demander au vendeur <small>facultatif</small><textarea name="questions" rows="3" maxlength="2000"></textarea></label>
+        <p class="erreur" role="alert" data-erreur-avis></p>
+        <p class="note" role="status" data-message></p>
+        <div class="actions">
+          <button type="button" class="discret" data-brouillon>Enregistrer le brouillon</button>
+          <button type="submit" class="bouton" data-publier>Publier</button>
+        </div>
+        <div class="publie" data-publie hidden>
+          <h3>Prévenir l’acheteur</h3>
+          <p class="note" data-publie-le></p>
+          <label class="champ">Lien de l’avis <input readonly data-lien></label>
+          <div class="actions">
+            <button type="button" class="second" data-copier>Copier le lien</button>
+            <a class="second" data-mail>Écrire l’e-mail</a>
+            <button type="button" class="second" data-envoyee>Marquer comme envoyée</button>
+          </div>
+          <p class="note">L’e-mail s’ouvre dans votre messagerie. Le site n’envoie rien lui-même.</p>
+        </div>
+      </form>
+    </div>
+    <div class="effacer">
+      <button type="button" class="discret" data-supprimer>Supprimer la demande et ses photos</button>
+    </div>
+  </template>
+
+  <dialog id="zoom" aria-label="Photo en grand">
+    <form method="dialog"><span data-legende></span><button class="second">Fermer</button></form>
+    <div tabindex="0"><img alt=""></div>
+  </dialog>
+
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'avis en cours de rédaction. -->
+  <script type="module" src="expert.js"></script>
+</body>
+</html>

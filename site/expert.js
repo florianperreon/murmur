@@ -1,0 +1,310 @@
+import { pret, base, cheminsSurs } from './expert-db.js';
+
+const DOUTES = { fissures: 'Fissures', humidite: 'Humidité', electricite: 'Électricité', toiture: 'Toiture', autre: 'Autre chose' };
+// Mêmes noms et mêmes titres que VUES dans diagnostic.js : à tenir à jour ensemble.
+const LEGENDES = {
+  ensemble: 'Vue d’ensemble',
+  'fissure-entiere': 'La fissure en entier', 'fissure-pres': 'La fissure de près, avec une pièce de 1 €', 'fissure-dos': 'L’autre côté du mur',
+  'humidite-entiere': 'La tache en entier', 'humidite-bas': 'Le bas du mur', 'humidite-air': 'L’aération la plus proche',
+  'elec-tableau': 'Le tableau électrique', 'elec-detail': 'Électricité : ce qui inquiète',
+  'toit-dehors': 'Le toit vu du sol', 'toit-dessous': 'Le plafond sous le toit',
+  'autre-detail': 'Le détail qui inquiète, avec une pièce de 1 €',
+};
+const ETAPES = ['Vues de l’accueil', 'Clics pour commencer', 'Formulaires commencés', 'Demandes envoyées'];
+const CHAMPS = ['avis', 'vu', 'inconnu', 'qui_appeler', 'questions'];
+const ORDRE = ['nouvelle', 'en cours', 'envoyée'];
+
+const $ = (s) => document.querySelector(s);
+const vues = { connexion: $('#connexion'), liste: $('#liste'), detail: $('#detail') };
+const saisies = new Map(); // avis en cours de rédaction, par demande : changer de page n'efface rien
+let demandes = [];
+let connecte = false;
+
+const el = (nom, texte, classe) => {
+  const e = document.createElement(nom);
+  if (texte) e.textContent = texte;
+  if (classe) e.className = classe;
+  return e;
+};
+const date = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const titre = (d) => `${majuscule(d.type_bien)} · ${d.doutes.map((x) => DOUTES[x] ?? x).join(', ')}`;
+const etat = (d) => (d.publie_le && d.statut !== 'envoyée' ? 'Publiée, acheteur à prévenir' : majuscule(d.statut));
+const classeEtat = (d) => `etat ${{ nouvelle: 'nouvelle', 'en cours': 'cours' }[d.statut] ?? ''}`;
+
+function montrer(nom) {
+  for (const [n, v] of Object.entries(vues)) v.hidden = n !== nom;
+  $('#sortir').hidden = nom === 'connexion';
+  window.scrollTo(0, 0);
+  vues[nom].querySelector('h1').focus();
+}
+
+// ---------- Liste ----------
+
+// À traiter : la plus ancienne d'abord. Terminées : la plus récente d'abord.
+const trier = (a, b) => ORDRE.indexOf(a.statut) - ORDRE.indexOf(b.statut)
+  || a.cree_le.localeCompare(b.cree_le) * (a.statut === 'envoyée' ? -1 : 1);
+
+function dessinerListe() {
+  $('#demandes').replaceChildren(...[...demandes].sort(trier).map((d) => {
+    const li = el('li');
+    const lien = el('a');
+    lien.href = `#${d.id}`;
+    const photos = d.photos.length;
+    const details = [pret ? null : 'Exemple fictif', d.moment, `${photos} photo${photos > 1 ? 's' : ''}`, date(d.cree_le)];
+    lien.append(el('strong', titre(d)), el('span', etat(d), classeEtat(d)), el('small', details.filter(Boolean).join(' · ')));
+    li.append(lien);
+    return li;
+  }));
+  $('#vide').hidden = demandes.length > 0;
+}
+
+async function dessinerCompteurs() {
+  if (!pret) $('#compteurs-note').textContent = 'Exemple fictif.';
+  try {
+    const nombres = await base.compteurs();
+    $('#compteurs').replaceChildren(...ETAPES.map((nom, i) => {
+      const bloc = el('div');
+      bloc.append(el('dt', nom), el('dd', nombres[i].toLocaleString('fr-FR')));
+      return bloc;
+    }));
+  } catch (e) {
+    console.error(e);
+    $('#compteurs').replaceChildren(el('p', 'Compteurs indisponibles.', 'note'));
+  }
+}
+
+async function charger() {
+  const erreur = vues.liste.querySelector('.erreur');
+  erreur.textContent = '';
+  dessinerCompteurs();
+  try {
+    demandes = await base.demandes();
+    dessinerListe();
+  } catch (e) {
+    console.error(e);
+    erreur.textContent = 'Les demandes n’ont pas pu être chargées. Vérifiez votre connexion, puis « Actualiser ».';
+  }
+}
+
+// ---------- Détail ----------
+
+function dessinerDetail(demande) {
+  let d = demande;
+  const vue = $('#t-detail').content.cloneNode(true);
+  const q = (s) => vue.querySelector(s);
+  const parties = Object.fromEntries(['titre', 'etat', 'recue', 'erreur', 'infos', 'photos', 'photos-etat', 'recharger', 'erreur-avis', 'message',
+    'brouillon', 'publier', 'publie', 'publie-le', 'lien', 'copier', 'mail', 'envoyee', 'supprimer'].map((n) => [n, q(`[data-${n}]`)]));
+  const form = q('form');
+  const champs = form.elements;
+
+  parties.titre.textContent = titre(d);
+  parties.recue.textContent = `${pret ? '' : 'Exemple fictif. '}Reçue le ${date(d.cree_le)}. Référence ${d.id.slice(0, 8)}.`;
+  for (const [nom, valeur] of [['Construction', d.epoque], ['Lieu', d.lieu], ['Étape', d.moment], ['Description', d.description], ['E-mail', d.email]]) {
+    parties.infos.append(el('dt', nom), el('dd', valeur || 'Non précisé'));
+  }
+
+  // Photos, par adresses signées de courte durée.
+  async function photos() {
+    parties.recharger.hidden = true;
+    parties['photos-etat'].textContent = 'Chargement des photos…';
+    try {
+      const recues = await base.photos(d);
+      const absente = () => { parties.recharger.hidden = false; return el('p', 'Photo indisponible.', 'absente'); };
+      parties.photos.replaceChildren(...recues.map(({ chemin, url }) => {
+        const nom = chemin.slice(chemin.indexOf('/') + 1, -4);
+        const legende = LEGENDES[nom] ?? nom;
+        const figure = el('figure');
+        if (url) {
+          const bouton = el('button');
+          bouton.type = 'button';
+          bouton.setAttribute('aria-label', `Agrandir : ${legende}`);
+          const img = el('img');
+          img.alt = legende;
+          img.addEventListener('error', () => bouton.replaceWith(absente()));
+          img.src = url;
+          bouton.append(img);
+          bouton.addEventListener('click', () => agrandir(url, legende));
+          figure.append(bouton);
+        } else figure.append(absente());
+        figure.append(el('figcaption', legende));
+        return figure;
+      }));
+      const ecartees = d.photos.length - cheminsSurs(d).length;
+      parties['photos-etat'].textContent = ecartees ? `${ecartees} photo(s) ignorée(s) : adresse incorrecte.` : '';
+    } catch (e) {
+      console.error(e);
+      parties['photos-etat'].textContent = 'Les photos n’ont pas pu être chargées.';
+      parties.recharger.hidden = false;
+    }
+  }
+  parties.recharger.addEventListener('click', photos);
+
+  // Avis.
+  const lire = () => Object.fromEntries(CHAMPS.map((c) => [c, champs[c].value.trim() || null]));
+  const modifie = () => { const v = lire(); return CHAMPS.some((c) => v[c] !== (d[c] ?? null)); };
+  for (const [c, v] of Object.entries(saisies.get(d.id) ?? d)) if (CHAMPS.includes(c)) champs[c].value = v ?? '';
+
+  function rafraichir() {
+    parties.etat.textContent = etat(d);
+    parties.etat.className = classeEtat(d);
+    parties.brouillon.hidden = Boolean(d.publie_le); // après publication, tout enregistrement est visible de l'acheteur
+    parties.publier.textContent = d.publie_le ? 'Publier la correction' : 'Publier';
+    parties.publie.hidden = !d.publie_le;
+    parties.envoyee.disabled = d.statut === 'envoyée';
+    parties.envoyee.textContent = d.statut === 'envoyée' ? 'Envoyée' : 'Marquer comme envoyée';
+    if (!d.publie_le) return;
+    const url = `${new URL('avis.html', location.href).href}#${d.id}`;
+    parties['publie-le'].textContent = `Avis publié le ${date(d.publie_le)}.`;
+    parties.lien.value = url;
+    const corps = `Bonjour,\n\nNotre expert a regardé vos photos. Votre premier avis est ici :\n${url}\n\n`
+      + 'Il porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.\n\nL’équipe Baraque O Pourquoi ?';
+    parties.mail.href = `mailto:${encodeURIComponent(d.email).replace('%40', '@')}?subject=${encodeURIComponent('Votre premier avis est prêt')}&body=${encodeURIComponent(corps.replaceAll('\n', '\r\n'))}`;
+  }
+
+  async function enregistrer(valeurs, message) {
+    const boutons = [parties.brouillon, parties.publier, parties.envoyee, parties.supprimer];
+    boutons.forEach((b) => { b.disabled = true; });
+    parties['erreur-avis'].textContent = '';
+    parties.message.textContent = 'Enregistrement…';
+    try {
+      d = await base.enregistrer(d.id, valeurs);
+      demandes = demandes.map((x) => (x.id === d.id ? d : x));
+      if (!modifie()) saisies.delete(d.id);
+      parties.message.textContent = message;
+    } catch (e) {
+      console.error(e);
+      parties.message.textContent = '';
+      parties['erreur-avis'].textContent = 'L’enregistrement a échoué. Votre texte est toujours là, réessayez.';
+    } finally {
+      boutons.forEach((b) => { b.disabled = false; });
+      rafraichir();
+    }
+  }
+
+  const prendreEnMain = () => (d.statut === 'nouvelle' ? { statut: 'en cours' } : {});
+
+  function manque(v) {
+    if (!v.avis) return ['avis', 'Choisissez un niveau.'];
+    if (!v.vu) return ['vu', 'Remplissez « Ce qui se voit ».'];
+    if (!v.inconnu) return ['inconnu', 'Remplissez « Ce qu’on ne sait pas ».'];
+    if (!v.qui_appeler && v.avis !== "rien d'urgent") return ['qui_appeler', 'Remplissez « Qui appeler ».'];
+    return null;
+  }
+
+  form.addEventListener('input', () => {
+    parties.message.textContent = d.publie_le && modifie() ? 'Modifications pas encore publiées.' : '';
+    if (modifie()) saisies.set(d.id, lire()); else saisies.delete(d.id);
+  });
+  parties.brouillon.addEventListener('click', () => enregistrer({ ...lire(), ...prendreEnMain() }, 'Brouillon enregistré. L’acheteur ne le voit pas.'));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (parties.publier.disabled) return;
+    const valeurs = lire();
+    const souci = manque(valeurs);
+    parties['erreur-avis'].textContent = souci ? souci[1] : '';
+    if (souci) { (champs[souci[0]][0] ?? champs[souci[0]]).focus(); return; }
+    if (!confirm('Publier cet avis ? L’acheteur pourra le lire avec son lien.')) return;
+    // 'now' est lu par la base : c'est son heure qui compte, pas celle de ce poste.
+    enregistrer({ ...valeurs, ...prendreEnMain(), publie_le: 'now' }, 'Avis publié.');
+  });
+  parties.envoyee.addEventListener('click', () => enregistrer({ statut: 'envoyée' }, 'Demande marquée comme envoyée.'));
+  parties.copier.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(parties.lien.value);
+      parties.copier.textContent = 'Lien copié';
+      setTimeout(() => { parties.copier.textContent = 'Copier le lien'; }, 2000);
+    } catch { parties.lien.focus(); parties.lien.select(); }
+  });
+
+  parties.supprimer.addEventListener('click', async () => {
+    if (!confirm('Supprimer définitivement cette demande, ses photos et son avis ?')) return;
+    parties.supprimer.disabled = true;
+    try {
+      await base.supprimer(d);
+      demandes = demandes.filter((x) => x.id !== d.id);
+      saisies.delete(d.id);
+      location.hash = '';
+    } catch (e) {
+      console.error(e);
+      parties.supprimer.disabled = false;
+      parties.erreur.textContent = 'La suppression n’est pas complète. Réessayez.';
+      parties.erreur.scrollIntoView({ block: 'center' });
+    }
+  });
+
+  rafraichir();
+  if (saisies.has(d.id)) parties.message.textContent = 'Modifications pas encore enregistrées.';
+  vues.detail.replaceChildren(vue);
+  photos();
+}
+
+function agrandir(url, legende) {
+  const zoom = $('#zoom');
+  zoom.querySelector('img').src = url;
+  zoom.querySelector('img').alt = legende;
+  zoom.querySelector('[data-legende]').textContent = legende;
+  zoom.showModal();
+}
+$('#zoom').addEventListener('close', () => $('#zoom img').removeAttribute('src'));
+
+// ---------- Navigation ----------
+
+function naviguer() {
+  if (!connecte) return;
+  if ($('#zoom').open) $('#zoom').close();
+  const d = demandes.find((x) => x.id === location.hash.slice(1));
+  if (d) { dessinerDetail(d); montrer('detail'); } else { vues.detail.replaceChildren(); dessinerListe(); montrer('liste'); }
+}
+
+async function ouvrir() {
+  connecte = true;
+  await charger();
+  naviguer();
+}
+
+// Une session expirée garde les saisies en mémoire : elles reviennent après reconnexion.
+function fermer(oublier = false) {
+  connecte = false;
+  demandes = [];
+  if (oublier) saisies.clear();
+  vues.detail.replaceChildren();
+  $('#demandes').replaceChildren();
+  if ($('#zoom').open) $('#zoom').close();
+  montrer('connexion');
+}
+
+$('#form-connexion').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const [erreur, bouton] = [form.querySelector('.erreur'), form.querySelector('button')];
+  erreur.textContent = '';
+  bouton.disabled = true;
+  try {
+    await base.connecter(form.elements.email.value.trim(), form.elements.mdp.value);
+    form.reset();
+    await ouvrir();
+  } catch (err) {
+    console.error(err);
+    erreur.textContent = /^(E-mail|La connexion|Ce compte)/.test(err.message) ? err.message : 'La connexion a échoué. Réessayez.';
+  } finally {
+    bouton.disabled = false;
+  }
+});
+$('#sortir').addEventListener('click', async () => {
+  if (saisies.size && !confirm('Un avis n’est pas enregistré. Se déconnecter quand même ?')) return;
+  await base.deconnecter().catch(console.error);
+  fermer(true);
+});
+$('#actualiser').addEventListener('click', charger);
+window.addEventListener('hashchange', naviguer);
+window.addEventListener('beforeunload', (e) => { if (saisies.size) e.preventDefault(); });
+
+$('#demo').hidden = pret;
+try {
+  if (await base.session()) await ouvrir(); else fermer();
+} catch (e) {
+  console.error(e);
+  fermer();
+}
+base.surFin(() => { if (connecte) fermer(); }).catch(console.error);
