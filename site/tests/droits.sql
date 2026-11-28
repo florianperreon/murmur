@@ -125,19 +125,26 @@ select essai('compte supprimé, profil parti','post',format('select 1 from publi
 -- Inscription : par le service de comptes, qui n'a aucun droit sur public. Les métadonnées ne comptent pas.
 set role supabase_auth_admin;
 insert into auth.users values (:'D','d@example.org'),(:'E','e@example.org'),(:'F','f@example.org');
-insert into auth.users values ('11111111-0000-4000-8000-000000000001','meta@example.org','{"is_admin":true,"role":"admin"}','{"is_admin":true}');
+insert into auth.users values ('11111111-0000-4000-8000-000000000001','meta@example.org','{"is_admin":true,"role":"admin","email":"pirate@example.org"}','{"is_admin":true}');
 reset role;
 select essai('un profil par compte','post','select 1 from auth.users u left join public.profiles p on p.user_id=u.id where p.user_id is null','0');
 select essai('compte d''avant la roadmap rattrapé','post','V:select p.is_admin from public.profiles p join auth.users u on u.id=p.user_id where u.email=''ancien@example.org''','false');
 select essai('personne n''est admin à l''inscription','post','select 1 from public.profiles where is_admin','0');
 -- L'inscription marche quand l'ajout du profil échoue, puis quand la table manque ou quand la ligne existe déjà.
--- Les deux avertissements attendus sont tus ; le décompte plus bas les contrôle.
+-- Les avertissements attendus sont tus ; le décompte plus bas les contrôle.
 set client_min_messages = error;
 alter table public.profiles add constraint panne check (false) not valid;
 select essai('inscription malgré un profil refusé','post','insert into auth.users values(''22222222-0000-4000-8000-000000000001'',''p1@example.org'')','1');
 alter table public.profiles drop constraint panne;
+alter table public.profiles add constraint panne check (email is null) not valid;
+select essai('inscription malgré un e-mail non copié','post','insert into auth.users values(''22222222-0000-4000-8000-000000000004'',''q4@example.org'')','1');
+select essai('changement d''e-mail malgré une copie refusée','post','update auth.users set email=''q4b@example.org'' where email=''q4@example.org''','1');
+select essai('profil créé, sans e-mail','post','V:select count(*)||'' ''||count(email) from public.profiles where user_id=''22222222-0000-4000-8000-000000000004''','1 0');
+alter table public.profiles drop constraint panne;
 alter table public.profiles rename to profiles_absente;
 select essai('inscription sans table profiles','post','insert into auth.users values(''22222222-0000-4000-8000-000000000002'',''p2@example.org'')','1');
+select essai('changement d''e-mail sans table profiles','post','update auth.users set email=''p2b@example.org'' where email=''p2@example.org''','1');
+update auth.users set email='p2@example.org' where email='p2b@example.org';
 alter table public.profiles_absente rename to profiles;
 set client_min_messages = warning;
 alter table public.profiles drop constraint profiles_user_id_fkey;
@@ -195,7 +202,7 @@ select essai('métadonnées sans effet',w,'V:select set_config(''request.jwt.cla
 update auth.users set raw_user_meta_data='{"is_admin":true}', raw_app_meta_data='{"is_admin":true}' where id=:'B';
 select essai('métadonnées du compte sans effet','B','V:select public.is_admin()','false');
 select essai('rien n''a bougé','post','V:select string_agg(title||coalesce(agent,''''),'','' order by position) from public.tasks','cartew2,de F');
-select essai('les admins sont les mêmes','post','V:select string_agg(u.email,'','' order by email) from public.profiles p join auth.users u on u.id=p.user_id where is_admin','d@example.org,e@example.org');
+select essai('les admins sont les mêmes','post','V:select string_agg(u.email,'','' order by u.email) from public.profiles p join auth.users u on u.id=p.user_id where is_admin','d@example.org,e@example.org');
 -- ADMIN : ses droits, et pas plus.
 select essai('admin '||q,'D',q,a) from (values
  ('V:select public.is_admin()','true'),('V:select string_agg(email,'','') from public.list_admins()','d@example.org,e@example.org'),
@@ -288,6 +295,67 @@ select essai('version, lue par les admins',w,format('V:select version from publi
 select essai('version, nulle par défaut','D','V:select count(version)||'' ''||(count(*)>1) from public.tasks','1 true');
 select essai('version, droits de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.tasks'',''version'',p)',w),r) from (values ('anon',null),('authenticated','select')) t(w,r);
 select essai('version effacée','D','update public.tasks set version=null','42501');
+drop table public.depart;
+-- MODÈLE ET EFFORT : choisis par les admins dans toute colonne, vus par eux seuls.
+insert into public.tasks(title,status,position) select 'r '||c,c,30 from unnest(array['backlog','ready','in_progress','done']) c;
+select essai('modèle et effort, défauts','D','V:select string_agg(distinct model||'' ''||effort,'','')||'' ''||(count(*)>5) from public.tasks','opus medium true');
+select essai('visiteur '||q,'anon',q,'42501') from (values ('select model from public.tasks'),('select effort from public.tasks'),('update public.tasks set model=''haiku'''),('update public.tasks set effort=''low'''),
+ ('insert into public.tasks(title,position,model) values(''x'',1,''haiku'')'),('insert into public.tasks(title,position,effort) values(''x'',1,''low'')')) t(q);
+select essai(w||' '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values ('select model,effort from public.tasks','0'),('update public.tasks set model=''haiku''','0'),('update public.tasks set effort=''low''','0'),
+ ('update public.tasks set model=''pirate''','0'),('insert into public.tasks(title,position,model,effort) values(''x'',1,''haiku'',''low'')','42501'),('insert into public.tasks(title,position,model) values(''x'',1,''pirate'')','42501')) t(q,a);
+select essai('personne n''a rien changé','post','V:select string_agg(distinct model||'' ''||effort,'','') from public.tasks','opus medium');
+select essai('droits sur '||c||' de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.tasks'',%L,p)',w,c),r) from (values ('anon',null),('authenticated','select,insert,update')) t(w,r), (values ('model'),('effort')) k(c);
+create table public.depart as select id,status,position,version,agent,report,completed_at from public.tasks;
+select essai(w||', modèle '||coalesce(v,'vide'),w,format('update public.tasks set model=%L',v),case when r='1' then n else r end) from (select count(*)::text n from public.tasks) c, (values ('D'),('E'),('post')) u(w), (values ('sonnet','1'),('haiku','1'),('fable','1'),('opus','1'),
+ ('Opus','23514'),('opus ','23514'),(E'opus\n','23514'),('','23514'),('gpt','23514'),('opus,sonnet','23514'),(null,'23502')) t(v,r);
+select essai(w||', effort '||coalesce(v,'vide'),w,format('update public.tasks set effort=%L',v),case when r='1' then n else r end) from (select count(*)::text n from public.tasks) c, (values ('D'),('E'),('post')) u(w), (values ('low','1'),('high','1'),('xhigh','1'),('max','1'),('medium','1'),
+ ('Medium','23514'),('medium ','23514'),(E'low\n','23514'),('','23514'),('ultra','23514'),(null,'23502')) t(v,r);
+select essai('admin, colonne '||s,'D',format('update public.tasks set model=''sonnet'',effort=''high'' where title=%L','r '||s),'1'),
+ essai('lu par l''autre admin, colonne '||s,'E',format('V:select string_agg(model||'' ''||effort,'','') from public.tasks where status=%L and (model,effort)<>(''opus'',''medium'')',s),'sonnet high')
+from (values ('backlog'),('ready'),('in_progress'),('done')) t(s);
+select essai('rien d''autre n''a bougé','post','V:select count(*) from (table public.depart except all select id,status,position,version,agent,report,completed_at from public.tasks) d','0');
+select essai('le modèle n''ouvre aucun déplacement, '||q,'D','update public.tasks set model=''haiku'','||q||' where status=''in_progress''','42501 deplacement_interdit') from (values ('status=''ready'''),('status=''done'''),('position=99')) t(q);
+select essai('ancienne page, modifie une carte réglée','D','update public.tasks set title=title where status=''done'' and model=''sonnet''','1');
+select essai('le réglage reste','D','V:select model||'' ''||effort from public.tasks where status=''done'' and model=''sonnet''','sonnet high');
+select essai('ancienne page, crée sans réglage','D','insert into public.tasks(title,position) values(''réglage'',1)','1'),
+ essai('défauts donnés par la base','D','V:select model||'' ''||effort from public.tasks where title=''réglage''','opus medium'),
+ essai('admin crée, réglage choisi','D','insert into public.tasks(title,position,model,effort) values(''réglage'',1,''fable'',''max'')','1'),
+ essai('réglage gardé','D','V:select string_agg(model||'' ''||effort,'','' order by model) from public.tasks where title=''réglage''','fable max,opus medium'),
+ essai('coordinateur crée, réglage choisi','post','insert into public.tasks(title,status,position,model,effort) values(''réglage'',''ready'',1,''haiku'',''xhigh'')','1');
+select essai('admin crée, '||v,'D','insert into public.tasks(title,position,model,effort) values(''réglage'',1,'||v||')',r) from (values ('''gpt'',''low''','23514'),('''opus'',''ultra''','23514'),('null,''low''','23502'),('''opus'',null','23502')) t(v,r);
+select essai('le réglage n''ouvre pas une autre colonne','D','insert into public.tasks(title,status,position,model,effort) values(''réglage'',''ready'',1,''haiku'',''low'')','42501 deplacement_interdit');
+delete from public.tasks where title='réglage' or title like 'r %';
+update public.tasks set model='opus', effort='medium';
+drop table public.depart;
+-- E-MAIL DANS PROFILES : copié par la base seule, chacun ne lit que le sien.
+insert into public.profiles (user_id) select id from auth.users on conflict do nothing;
+select essai('e-mail du compte d''avant la colonne','post','V:select p.email from public.profiles p join auth.users u on u.id=p.user_id where u.id=''99999999-0000-4000-8000-000000000009''','ancien@example.org');
+select essai('e-mail copié à l''inscription','post','V:select string_agg(p.email,'','' order by p.email) from public.profiles p where user_id in (select id from auth.users where email in (''d@example.org'',''e@example.org'',''meta@example.org''))','d@example.org,e@example.org,meta@example.org');
+select essai('e-mail copié dans un profil déjà là','post','V:select email from public.profiles where user_id=''22222222-0000-4000-8000-000000000003''','p3@example.org');
+select essai('e-mail vide pour un compte sans adresse','X','V:select count(*)||'' ''||count(email) from public.profiles','1 0');
+select essai('lit son seul e-mail',w,'V:select string_agg(coalesce(email,''-''),'','') from public.profiles',a) from (values ('A','a@example.org'),('B','b@example.org'),('M','m@example.org'),('F','f@example.org'),('D','d@example.org'),('E','e@example.org'),('X','-'),('vide',null)) u(w,a);
+select essai('e-mail des autres, jamais',w,'select email from public.profiles where user_id<>auth.uid()','0') from (values ('A'),('B'),('M'),('F'),('X'),('vide'),('D'),('E')) u(w);
+select essai('visiteur '||q,'anon',q,'42501') from (values ('select email from public.profiles'),('update public.profiles set email=''x'''),('insert into public.profiles(user_id,email) values(gen_random_uuid(),''x'')'),('select public.copy_profile_email()')) t(q);
+select essai(w||' '||q,w,q,'42501') from (values ('A'),('B'),('M'),('F'),('X'),('vide'),('D'),('E')) u(w), (values ('update public.profiles set email=''x'''),('update public.profiles set email=null where user_id=auth.uid()'),
+ ('insert into public.profiles(user_id,email) values(gen_random_uuid(),''x'')'),('insert into public.profiles(user_id,email) values(auth.uid(),''x'') on conflict (user_id) do update set email=''x'''),('select public.copy_profile_email()')) t(q);
+select essai('droits sur email de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.profiles'',''email'',p)',w),r) from (values ('anon',null),('authenticated','select')) t(w,r);
+-- Changement d'adresse, par le service de comptes, qui n'a aucun droit sur public.
+create table public.depart as select * from public.profiles;
+set role supabase_auth_admin;
+update auth.users set email='m2@example.org', raw_user_meta_data='{"email":"pirate@example.org"}' where id=:'M';
+update auth.users set email='x@example.org' where id='dddddddd-0000-4000-8000-000000000004';
+update auth.users set raw_user_meta_data='{"email":"pirate@example.org"}' where id=:'B';
+reset role;
+select essai('e-mail suivi','M','V:select email from public.profiles','m2@example.org'),
+ essai('première adresse suivie','X','V:select email from public.profiles','x@example.org'),
+ essai('adresse des métadonnées ignorée','B','V:select email from public.profiles','b@example.org'),
+ essai('seules ces deux lignes ont changé, et seulement l''e-mail','post','V:select count(*) filter (where p.email is distinct from d.email)||'' ''||count(*) filter (where (p.user_id,p.is_admin) is distinct from (d.user_id,d.is_admin)) from public.profiles p full join public.depart d using (user_id)','2 0');
+set role supabase_auth_admin;
+update auth.users set email=null where id='dddddddd-0000-4000-8000-000000000004';
+update auth.users set email='m@example.org' where id=:'M';
+reset role;
+select essai('adresse retirée, suivie','X','V:select count(email) from public.profiles','0'),
+ essai('adresse rendue, suivie','M','V:select email from public.profiles','m@example.org');
 drop table public.depart;
 -- BLOCAGE : écrit par le coordinateur seul, daté par la base, levé hors de la colonne En cours.
 select essai('une carte n''est pas bloquée d''office','D','V:select bool_or(blocked)||'' ''||count(blocked_at) from public.tasks','false 0');

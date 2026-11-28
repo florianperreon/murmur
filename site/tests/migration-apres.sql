@@ -19,12 +19,14 @@ begin
     union all select 'photos', to_jsonb(x) from storage.objects x
     union all select 'profiles', to_jsonb(x) from public.profiles x where not sans_roadmap
     union all select 'tasks', to_jsonb(x) from public.tasks x;
-  create temp table avant as select t, temoin.traduire(t, l) || case when t = 'tasks' then '{"version":null,"blocked":false,"blocked_at":null}' else '{}' end::jsonb as l from temoin.lignes;
+  create temp table avant as select t, temoin.traduire(t, l) || case when t = 'tasks' then '{"version":null,"blocked":false,"blocked_at":null,"model":"opus","effort":"medium"}' else '{}' end::jsonb
+    || case when t = 'profiles' then (select jsonb_build_object('email', u.email) from auth.users u where u.id::text = l ->> 'user_id') else '{}' end as l from temoin.lignes;
   select count(*) into n from ((table avant except all table apres) union all (table apres except all table avant)) d;
   if n > 0 then raise exception '% ligne(s) perdues ou changées par la migration', n; end if;
   select count(*) into n from apres;
   if n <> (case when sans_roadmap then 11 else 18 end) then raise exception 'essai de migration incomplet : % lignes', n; end if;
   if (select count(*) from public.profiles) <> (select count(*) from auth.users) then raise exception 'un profil par compte attendu'; end if;
+  if exists (select 1 from public.profiles p join auth.users u on u.id = p.user_id where p.email is distinct from u.email) then raise exception 'e-mail non recopié dans profiles'; end if;
   if sans_roadmap and exists (select 1 from public.profiles where is_admin) then raise exception 'la migration a créé un admin'; end if;
   if to_regclass('public.events_id_seq') is null then raise exception 'compteur de events non renommé'; end if;
 end $$;

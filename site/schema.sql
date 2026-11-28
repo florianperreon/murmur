@@ -335,7 +335,14 @@ create or replace function public.create_profile() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  insert into public.profiles (user_id) values (new.id) on conflict do nothing;
+  begin
+    insert into public.profiles (user_id, email) values (new.id, new.email)
+      on conflict (user_id) do update set email = excluded.email;
+  exception when others then
+    -- E-mail non copié : le profil est créé sans lui.
+    raise warning 'email_non_copie : %', sqlerrm;
+    insert into public.profiles (user_id) values (new.id) on conflict do nothing;
+  end;
   return null;
 exception when others then
   raise warning 'profil_non_cree : %', sqlerrm;
@@ -571,6 +578,34 @@ end $$;
 revoke all on function public.check_task_comment() from public, anon, authenticated;
 create or replace trigger check_task_comment after insert on public.task_comments
   for each row execute function public.check_task_comment();
+
+-- Modèle et effort de l'agent que le coordinateur lance pour la carte : choisis par les admins, dans toute
+-- colonne. Aucun effet sur les déplacements.
+alter table public.tasks
+  add column if not exists model   text not null default 'opus' check (model in ('opus', 'sonnet', 'haiku', 'fable')),
+  add column if not exists effort  text not null default 'medium' check (effort in ('low', 'medium', 'high', 'xhigh', 'max'));
+grant insert (model, effort), update (model, effort) on public.tasks to authenticated;
+
+-- E-mail du compte, pour le reconnaître dans le tableau de bord Supabase. Copié par la base seule : à
+-- l'inscription par create_profile, puis à chaque changement. Une erreur n'empêche jamais ce changement.
+alter table public.profiles add column if not exists email text;
+
+create or replace function public.copy_profile_email() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  update public.profiles set email = new.email where user_id = new.id;
+  return null;
+exception when others then
+  raise warning 'email_non_copie : %', sqlerrm;
+  return null;
+end $$;
+revoke all on function public.copy_profile_email() from public, anon, authenticated;
+create or replace trigger copy_profile_email after update on auth.users
+  for each row when (old.email is distinct from new.email) execute function public.copy_profile_email();
+
+update public.profiles p set email = u.email from auth.users u
+where u.id = p.user_id and p.email is distinct from u.email;
 
 -- ANALYSES enregistrées dans un compte : l'adresse et le nombre de points, jamais le rapport ni un document.
 -- Le propriétaire seul les lit, en ajoute et en supprime : ni l'expert ni l'admin ne voient celles des autres.
