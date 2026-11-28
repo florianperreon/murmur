@@ -69,7 +69,7 @@ body.avec-rapport .scene-anim{display:none}
 
 @media(max-width:760px){
   .nuit .accroche{padding-top:16px}
-  .nuit .logo-titre{margin-bottom:min(70vw,320px)}
+  .nuit .punch{font-size:38px;margin-bottom:calc(min(74vw,340px) + 8px)}
   .scene-anim iframe{left:0;right:0;width:100%;top:150px;height:min(74vw,340px)}
   .scene-anim::after{background:linear-gradient(180deg,rgba(11,20,35,0) 0,rgba(11,20,35,0) 60%,var(--nuit) 100%)}
   .sous-accroche{grid-template-columns:1fr}
@@ -77,10 +77,7 @@ body.avec-rapport .scene-anim{display:none}
 
 
 /* ---------- haut de page repris de la page d'accueil : le logo en titre, une phrase, la recherche, la légende ---------- */
-.logo-titre{display:flex;align-items:center;gap:.22em;font:600 clamp(52px,7vw,96px)/1 var(--titres);letter-spacing:-.045em;color:var(--nuit-encre)}
-.logo-titre svg{height:.74em;width:auto;flex:none;overflow:visible}
-.logo-titre span{white-space:nowrap}
-body:not(.avec-rapport) .nuit .haut .marque{visibility:hidden}
+.punch{font:600 clamp(40px,5.2vw,72px)/1.02 var(--titres);letter-spacing:-.04em;color:var(--nuit-encre);max-width:12em;text-wrap:balance}
 .nuit .chapeau{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:34em}
 .nuit .chapeau strong{color:var(--nuit-encre);font-weight:500}
 .nuit form.cherche>label{font-family:var(--titres)}
@@ -108,3 +105,44 @@ body.avec-rapport .nuit .accroche{min-height:0}
   .lecteur .scene .src{display:none}
   .lecteur .scene .nom{font-size:14px}
 }
+
+/* ---------- pied de page en thème Nuit, sur la vue aérienne du hameau en courbes de niveau ---------- */
+.pied-site.pied-nuit{position:relative;isolation:isolate;overflow:hidden;display:block;max-width:none;margin:72px 0 0;padding:0;border-top:0;
+  background:var(--nuit);color:var(--nuit-doux);font-size:.95rem;--balise-texte:#fd9156}
+.pied-carte{position:absolute;inset:0;z-index:0;pointer-events:none}
+.pied-carte img,.pied-carte svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.pied-carte img{filter:brightness(1.75) saturate(1.2)}
+.pied-carte::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--nuit) 0,rgba(11,20,35,.82) 30%,rgba(11,20,35,.25) 58%,rgba(11,20,35,.45) 100%),
+    linear-gradient(180deg,rgba(11,20,35,.6) 0,rgba(11,20,35,0) 28%,rgba(11,20,35,0) 70%,rgba(11,20,35,.7) 100%)}
+.pied-repere{stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.pied-repere circle{opacity:.75}
+.pied-repere .bien{fill:rgba(253,120,55,.22);stroke:#fd7837;stroke-width:2.6}
+.pied-repere .trait{stroke:#fd7837;stroke-width:1.2;opacity:.8}
+.pied-repere text{fill:#fd9156;stroke:none;font:500 15px var(--mono);letter-spacing:.08em}
+.pied-repere .onde{stroke:#1ec8b4;stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:pied-onde 3.6s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes pied-onde{0%{transform:scale(1);opacity:.85}100%{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pied-repere .onde{animation:none;opacity:0}}
+.pied-nuit .pied-contenu{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:14px 48px;
+  min-height:clamp(280px,26vw,360px);padding-top:clamp(44px,6vw,80px);padding-bottom:clamp(28px,4vw,40px)}
+.pied-nuit .pied-marque{grid-column:1;display:inline-flex;align-items:center;gap:.24em;justify-self:start;font:600 clamp(34px,3.6vw,46px)/1 var(--titres);
+  letter-spacing:-.04em;color:var(--nuit-encre);text-decoration:none}
+.pied-nuit .pied-marque svg{height:.78em;width:auto;flex:none;overflow:visible}
+.pied-phrase{grid-column:1;margin:0;max-width:30em;font-size:clamp(16px,1.3vw,18px);line-height:1.45;color:var(--nuit-doux)}
+.pied-liens{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.pied-nuit .pied-liens a{display:inline-flex;align-items:center;min-height:36px;color:var(--nuit-encre);text-decoration:none}
+.pied-nuit .pied-liens a:hover{color:var(--balise-texte);text-decoration:underline;text-underline-offset:3px}
+.pied-note{grid-column:1 / -1;align-self:end;margin:0;padding-top:14px;border-top:1px solid rgba(235,239,245,.14);
+  font:13px/1.5 var(--mono);color:var(--nuit-gris)}
+@media(max-width:1000px){.pied-repere text,.pied-repere .trait{display:none}}
+@media(max-width:760px){
+  .pied-carte svg{display:none}
+  .pied-carte::after{background:linear-gradient(180deg,rgba(11,20,35,.85) 0,rgba(11,20,35,.6) 100%)}
+  .pied-nuit .pied-contenu{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
+  .pied-liens{grid-column:1;grid-row:auto;align-items:flex-start}
+}
+/* ---------- barre du haut : logo + Previo toujours visibles ---------- */
+:root{--h-barre:64px}
+html{scroll-padding-top:calc(var(--h-barre) + 56px)}
+.nuit.barre{position:sticky;top:0;z-index:60;overflow:visible;background:rgba(11,20,35,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #293345}
+.nuit.barre .haut{height:var(--h-barre);padding-top:0;padding-bottom:0}

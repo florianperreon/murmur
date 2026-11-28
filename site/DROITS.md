@@ -87,8 +87,8 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Savoir si son propre compte est admin | Non | Oui | Oui | Oui | Fait |
 | Voir la roadmap et ses cartes | Non | Non | Non | Toutes | Fait |
 | Créer une carte, dans Backlog seulement | Non | Non | Non | Toutes | Fait |
-| Choisir le modèle et l'effort de l'agent d'une carte | Non | Non | Non | Toutes | En cours |
-| Voir un e-mail dans `profiles` | Non | Le sien | Le sien | Le sien | En cours (tous : tableau de bord Supabase) |
+| Choisir le modèle et l'effort de l'agent d'une carte | Non | Non | Non | Toutes | Fait |
+| Voir un e-mail dans `profiles` | Non | Le sien | Le sien | Le sien | Fait (tous : tableau de bord Supabase) |
 | Modifier le titre, la description, le responsable ; supprimer une carte | Non | Non | Non | Toutes | Fait |
 | Déplacer une carte (colonne ou ordre), dans et entre Backlog et Prêt | Non | Non | Non | Toutes | Fait |
 | Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
@@ -98,7 +98,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Lire les commentaires d'une carte (auteur et heure) | Non | Non | Non | Toutes | Fait |
 | Écrire un commentaire, en son nom seulement | Non | Non | Non | Toutes | Fait |
 | Modifier ou supprimer un commentaire | Non | Non | Non | Non | Fait |
-| Écrire au nom d'un agent, marquer ou lever un blocage | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
+| Écrire au nom d'un agent ou du coordinateur, marquer ou lever un blocage | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
 ### Design system
