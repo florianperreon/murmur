@@ -1,6 +1,6 @@
 -- Droits d'accès, refus compris, joués par `just sql` dans un Postgres jetable après schema.sql.
 -- anon : visiteur. A et B : deux résidents. M : membre (expert), pas admin. X : compte sans adresse.
--- D et E : admins de la roadmap, pas membres. F : admin déchu. post : coordinateur. Attendu : nombre de lignes, valeur (requête « V: ») ou code de refus.
+-- D et E : admins de la roadmap, pas membres. F : admin déchu. post : coordinateur. postD : rôle postgres, mais jeton de D. Attendu : nombre de lignes, valeur (requête « V: ») ou code de refus.
 \set ON_ERROR_STOP on
 set client_min_messages = warning;
 create table public.resultats (bon boolean);
@@ -11,13 +11,13 @@ create function public.essai(titre text, qui text, requete text, attendu text) r
 declare r text; n bigint; uid text; role text;
 begin
   uid := case qui when 'A' then 'aaaaaaaa-0000-4000-8000-000000000001' when 'B' then 'bbbbbbbb-0000-4000-8000-000000000002' when 'M' then 'cccccccc-0000-4000-8000-000000000003' when 'X' then 'dddddddd-0000-4000-8000-000000000004'
-    when 'D' then 'd0000000-0000-4000-8000-00000000000d' when 'E' then 'e0000000-0000-4000-8000-00000000000e' when 'F' then 'f0000000-0000-4000-8000-00000000000f' else '' end;
-  role := case qui when 'anon' then 'anon' when 'post' then 'postgres' else 'authenticated' end;
+    when 'D' then 'd0000000-0000-4000-8000-00000000000d' when 'postD' then 'd0000000-0000-4000-8000-00000000000d' when 'E' then 'e0000000-0000-4000-8000-00000000000e' when 'F' then 'f0000000-0000-4000-8000-00000000000f' else '' end;
+  role := case qui when 'anon' then 'anon' when 'post' then 'postgres' when 'postD' then 'postgres' else 'authenticated' end;
   begin
     perform set_config('request.jwt.claim.sub', uid, true);
     execute 'set local role '||role;
     if requete like 'V:%' then execute substr(requete,3) into r; else execute requete; get diagnostics n = row_count; r := n::text; end if;
-  exception when others then r := sqlstate || case when sqlerrm in ('limite_demandes','photos_hors_dossier','compte_requis','assigne_non_admin','limite_taches') then ' '||sqlerrm else '' end; end;
+  exception when others then r := sqlstate || case when sqlerrm in ('limite_demandes','photos_hors_dossier','compte_requis','assigne_non_admin','limite_taches','deplacement_interdit') then ' '||sqlerrm else '' end; end;
   reset role;
   insert into public.resultats values (r is not distinct from attendu);
   if r is distinct from attendu then raise warning 'ECHEC % [%] attendu=% obtenu=%', qui, left(titre, 110), attendu, r; end if;
@@ -163,7 +163,8 @@ update public.profiles set is_admin=false where user_id=:'F';
 select essai('visiteur '||q,'anon',q,'42501') from (values
  ('select 1 from public.tasks'),('insert into public.tasks(title,position) values(''x'',1)'),('update public.tasks set title=''x'''),('delete from public.tasks'),('truncate public.tasks'),
  ('select 1 from public.profiles'),('update public.profiles set is_admin=true'),('delete from public.profiles'),(format('insert into public.profiles values(%L,true)',:'A')),('truncate public.profiles'),
- ('select public.is_admin()'),('select 1 from public.list_admins()'),('select public.create_profile()'),('select public.stamp_task()'),('select public.check_task()')) t(q);
+ ('select public.is_admin()'),('select 1 from public.list_admins()'),('select public.create_profile()'),('select public.stamp_task()'),('select public.check_task()'),('select public.guard_task_move()'),
+ ('select version from public.tasks'),('insert into public.tasks(title,position,version) values(''x'',1,''1.2.3'')'),('update public.tasks set version=''1.2.3''')) t(q);
 select essai('non-admin '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values
  ('select 1 from public.tasks','0'),('select count(*) from public.tasks having count(*)>0','0'),
  ('insert into public.tasks(title,position) values(''x'',1)','42501'),
@@ -174,6 +175,7 @@ select essai('non-admin '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),(
  ('insert into public.tasks(title,position) select ''x'',i from generate_series(1,600) i','42501'),
  ('update public.tasks set title=''x''','0'),('update public.tasks set status=''ready'',position=0','0'),('update public.tasks set assignee_id=auth.uid()','0'),
  ('update public.tasks set agent=''w3''','42501'),('update public.tasks set report=''x''','42501'),
+ ('select version from public.tasks','0'),('insert into public.tasks(title,position,version) values(''x'',1,''1.2.3'')','42501'),('update public.tasks set version=''1.2.3''','42501'),('update public.tasks set version=null','42501'),
  ('delete from public.tasks','0'),('truncate public.tasks','42501'),
  ('V:select public.is_admin()','false'),('select 1 from public.list_admins()','0'),
  ('update public.profiles set is_admin=true','42501'),('update public.profiles set is_admin=true where user_id=auth.uid()','42501'),
@@ -181,7 +183,7 @@ select essai('non-admin '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),(
  ('insert into public.profiles values(auth.uid(),true)','42501'),('insert into public.profiles(user_id) values(gen_random_uuid())','42501'),
  ('insert into public.profiles values(auth.uid(),true) on conflict (user_id) do update set is_admin=true','42501'),
  ('delete from public.profiles','42501'),('truncate public.profiles','42501'),('alter table public.profiles disable row level security','42501'),('create or replace function public.is_admin() returns boolean language sql as ''select true''','42501'),
- ('select public.create_profile()','42501'),('select public.stamp_task()','42501'),('select public.check_task()','42501')) t(q,a);
+ ('select public.create_profile()','42501'),('select public.stamp_task()','42501'),('select public.check_task()','42501'),('select public.guard_task_move()','42501')) t(q,a);
 select essai('lit sa seule ligne',w,'V:select count(*)||'' ''||bool_and(user_id=auth.uid())||'' ''||bool_or(is_admin) from public.profiles','1 true false') from (values ('A'),('B'),('M'),('F'),('X')) u(w);
 select essai('jeton sans identité, aucun profil','vide','select 1 from public.profiles','0');
 select essai('métadonnées sans effet',w,'V:select set_config(''request.jwt.claims'',''{"role":"authenticated","is_admin":true,"user_metadata":{"is_admin":true},"app_metadata":{"is_admin":true}}'',true) is not null and not public.is_admin() and not exists(select 1 from public.tasks) and not exists(select 1 from public.list_admins())','true') from (values ('A'),('M'),('F')) u(w);
@@ -195,12 +197,10 @@ select essai('admin '||q,'D',q,a) from (values
  ('V:select string_agg(k,'','' order by k) from (select * from public.list_admins() limit 1) a, jsonb_object_keys(to_jsonb(a)) k','email,user_id'),
  ('V:select count(*)||'' ''||bool_and(user_id=auth.uid()) from public.profiles','1 true'),
  ('select 1 from public.tasks','2'),
- ('insert into public.tasks(title,description,status,position,assignee_id) values(''neuve'',''d'',''ready'',2,auth.uid())','1'),
+ ('insert into public.tasks(title,description,status,position,assignee_id) values(''neuve'',''d'',''backlog'',2,auth.uid())','1'),
  ('V:select created_by=auth.uid() and assignee_id=auth.uid() and agent is null and report is null and completed_at is null from public.tasks where title=''neuve''','true'),
  (format('update public.tasks set assignee_id=%L,title=''neuve 2'',description=null,position=1.5 where title=''neuve''',:'E'),'1'),
  ('update public.tasks set assignee_id=null where title=''neuve 2''','1'),
- ('update public.tasks set status=''done'' where title=''neuve 2''','1'),('V:select completed_at is not null from public.tasks where title=''neuve 2''','true'),
- ('update public.tasks set status=''in_progress'' where title=''neuve 2''','1'),('V:select completed_at is null from public.tasks where title=''neuve 2''','true'),
  (format('update public.tasks set assignee_id=%L',:'M'),'23514 assigne_non_admin'),(format('update public.tasks set assignee_id=%L',:'F'),'23514 assigne_non_admin'),(format('update public.tasks set assignee_id=%L',:'B'),'23514 assigne_non_admin'),
  (format('insert into public.tasks(title,position,assignee_id) values(''x'',1,%L)',:'B'),'23514 assigne_non_admin'),
  ('update public.tasks set assignee_id=gen_random_uuid()','23503'),
@@ -220,14 +220,75 @@ select essai('admin '||q,'D',q,a) from (values
  ('delete from public.tasks where position=3','1')) t(q,a);
 select essai('admin '||c||' imposé à la création','D',format('insert into public.tasks(title,position,%s) values(''x'',1,%s)',c,v),'42501'),
        essai('admin '||c||' modifié','D',format('update public.tasks set %s=%s',c,v),'42501') from (values
- ('id','gen_random_uuid()'),('agent','''w1'''),('report','''x'''),('created_by',quote_literal(:'E')),('created_at','now()'),('updated_at','now()'),('completed_at','now()')) t(c,v);
+ ('id','gen_random_uuid()'),('agent','''w1'''),('report','''x'''),('version','''1.2.3'''),('created_by',quote_literal(:'E')),('created_at','now()'),('updated_at','now()'),('completed_at','now()')) t(c,v);
 select essai('E voit la carte de D','E','select 1 from public.tasks where title=''neuve 2''','1');
 select essai('E modifie la carte du coordinateur','E','update public.tasks set title=''carte E'' where title=''carte''','1');
+-- DÉPLACEMENTS : une carte par colonne, et une cinquième pour les écritures groupées.
+select essai('coordinateur crée en '||s,'post',format('insert into public.tasks(id,title,status,position) values(%L,%L,%L,%s)',i,'m '||s,s,p),'1')
+from (values ('backlog',11,'b1'),('ready',12,'b2'),('in_progress',13,'b3'),('done',14,'b4')) v(s,p,n), lateral (select '7000000'||substr(n,2)||'-0000-4000-8000-000000000008') x(i);
+create table public.depart as select * from public.tasks;
+select essai('date de fin posée','post','V:select count(completed_at) from public.tasks where title like ''m %''','1');
+select essai(w||' crée en '||s,w,format('insert into public.tasks(title,status,position) values(''x'',%L,1)',s),
+  case when w not in ('D','E') then '42501' when s='backlog' then '1' else '42501 deplacement_interdit' end)
+from (values ('anon'),('A'),('M'),('F'),('X'),('vide'),('D'),('E')) u(w), (values ('backlog'),('ready'),('in_progress'),('done')) c(s) where w not in ('A','M','F','X','vide') or s='backlog';
+delete from public.tasks where title='x';
+select essai('admin, colonne par défaut','D','insert into public.tasks(title,position) values(''x'',1)','1');
+delete from public.tasks where title='x';
+select essai('admin crée un lot mêlé','D','insert into public.tasks(title,status,position) values(''x'',''backlog'',1),(''x'',''ready'',1)','42501 deplacement_interdit');
+-- Les 16 trajets, l'ordre seul, puis les deux ensemble.
+select essai('admin '||a||' > '||b||' '||k,'D',format('update public.tasks set %s where title=%L', case k when 'colonne' then format('status=%L',b) when 'ordre' then 'position=position+1' else format('status=%L,position=position+1',b) end,'m '||a),
+  case when (k='colonne' and a=b) or (a in ('backlog','ready') and b in ('backlog','ready')) then '1' else '42501 deplacement_interdit' end),
+ essai('remise en place','post',format('update public.tasks t set status=d.status, position=d.position from public.depart d where d.id=t.id and t.title=%L','m '||a),'1')
+from (values ('backlog'),('ready'),('in_progress'),('done')) x(a), (values ('backlog'),('ready'),('in_progress'),('done')) y(b), (values ('colonne'),('ordre'),('les deux')) z(k) where k<>'ordre' or a=b;
+select essai(w||' ne déplace rien',w,q,case w when 'anon' then '42501' else '0' end)
+from (values ('anon'),('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values ('update public.tasks set status=''done'''),('update public.tasks set status=''ready'''),('update public.tasks set position=99')) t(q);
+select essai('admin, '||q,'D',q,a) from (values
+ ('update public.tasks set status=status,position=position where title like ''m %''','4'),
+ ('update public.tasks set title=title,description=''d'',assignee_id=auth.uid(),status=status,position=position where title like ''m %''','4'),
+ ('update public.tasks set assignee_id=null where title like ''m %''','4'),
+ ('update public.tasks set status=''ready'' where title like ''m %''','42501 deplacement_interdit'),('update public.tasks set position=position+1 where title like ''m %''','42501 deplacement_interdit'),
+ ('update public.tasks set position=position+1 where title in (''m backlog'',''m ready'')','2'),('update public.tasks set position=position-1 where title in (''m backlog'',''m ready'')','2'),
+ ('update public.tasks set status=case status when ''ready'' then ''in_progress'' else status end','42501 deplacement_interdit'),
+ ('with d as (update public.tasks set position=0 where title=''m done'' returning 1) select 1 from d','42501 deplacement_interdit'),
+ ('merge into public.tasks t using (select 1) s on t.title=''m done'' when matched then update set position=0','42501 deplacement_interdit'),
+ ('merge into public.tasks t using (select 1) s on t.title=''absente'' when not matched then insert (title,status,position) values(''x'',''done'',1)','42501 deplacement_interdit'),
+ ('insert into public.tasks(id,title,position) select id,title,position from public.tasks where title=''m done'' on conflict (id) do update set status=''ready''','42501'),
+ ('insert into public.tasks(title,position) values(''x'',1) on conflict (id) do update set status=''done''','1')) t(q,a);
+delete from public.tasks where title='x';
+-- Par une fonction qui passe outre les droits et la RLS, et avec le rôle postgres mais un jeton : même refus.
+create function public.passe_outre(q text) returns void language plpgsql security definer as 'begin execute q; end';
+select essai(w||' par RPC, '||q,w,format(case when w='postD' then '%s' else 'select public.passe_outre(%L)' end, q),case when a then '1' else '42501 deplacement_interdit' end)
+from (values ('anon'),('A'),('M'),('F'),('vide'),('D'),('postD')) u(w), (values
+ ('update public.tasks set status=''in_progress'' where title=''m ready''',false),('update public.tasks set status=''ready'' where title=''m done''',false),('update public.tasks set position=0 where title=''m in_progress''',false),
+ ('insert into public.tasks(title,status,position) values(''x'',''done'',1)',false),
+ ('insert into public.tasks select * from public.tasks where title=''m backlog'' on conflict (id) do update set status=''done''',false),
+ ('insert into public.tasks select * from public.tasks where title=''m backlog'' on conflict (id) do update set status=''ready''',true),
+ ('update public.tasks set status=''backlog'' where title=''m backlog''',true)) t(q,a);
+drop function public.passe_outre(text);
+select essai('coordinateur '||a||' > '||b,'post',format('update public.tasks set status=%L,position=position+1 where title=%L',b,'m '||a),'1'),
+ essai('remise en place','post',format('update public.tasks t set status=d.status, position=d.position from public.depart d where d.id=t.id and t.title=%L','m '||a),'1')
+from (values ('backlog'),('ready'),('in_progress'),('done')) x(a), (values ('backlog'),('ready'),('in_progress'),('done')) y(b);
+-- Le rôle par défaut de la session, celui de l'éditeur SQL, est aussi le coordinateur.
+update public.tasks set status='in_progress' where title='m done';
+update public.tasks set status='done' where title='m in_progress';
+update public.tasks t set status=d.status, position=d.position from public.depart d where d.id=t.id;
+select essai('rien n''a été déplacé','post','V:select count(*) from public.tasks t join public.depart d using(id) where (t.status,t.position)=(d.status,d.position)',(select count(*)::text from public.depart));
+select essai('admin modifie en '||s,'D',format('update public.tasks set title=title||''!'',description=''z'',assignee_id=%L where title=%L',:'E','m '||s),'1'),
+ essai('admin supprime en '||s,'D',format('delete from public.tasks where title=%L','m '||s||'!'),'1') from (values ('backlog'),('ready'),('in_progress'),('done')) c(s);
+-- VERSION : écrite par le coordinateur seul.
+select essai('version '||v,'post',format('update public.tasks set version=%L where id=%L',v,:'T'),r) from (values
+ ('1.2','23514'),('1.2.3.4','23514'),('v1.2.3','23514'),('1.2.x','23514'),('1..3','23514'),('','23514'),(' 1.2.3','23514'),(E'1.2.3\n','23514'),(E'x\n1.2.3','23514'),('1.2.3-a','23514'),
+ ('1.2.34567890123456789','23514'),('1.2.3456789012345678','1'),(null,'1'),('10.20.30','1')) t(v,r);
+select essai('version, lue par les admins',w,format('V:select version from public.tasks where id=%L',:'T'),'10.20.30') from (values ('D'),('E')) u(w);
+select essai('version, nulle par défaut','D','V:select count(version)||'' ''||(count(*)>1) from public.tasks','1 true');
+select essai('version, droits de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.tasks'',''version'',p)',w),r) from (values ('anon',null),('authenticated','select')) t(w,r);
+select essai('version effacée','D','update public.tasks set version=null','42501');
+drop table public.depart;
 -- Dates tenues par la base.
 alter table public.tasks disable trigger user;
 update public.tasks set updated_at='2020-01-01', created_at='2020-01-01', completed_at='2020-01-01' where id=:'T';
 alter table public.tasks enable trigger user;
-select essai('updated_at avance, completed_at reste','D',format('update public.tasks set position=0.5 where id=%L',:'T'),'1');
+select essai('updated_at avance, completed_at reste','D',format('update public.tasks set description=''d'' where id=%L',:'T'),'1');
 select essai('updated_at avance, completed_at reste','D',format('V:select updated_at>''2021-01-01'' and created_at=''2020-01-01'' and completed_at=''2020-01-01'' from public.tasks where id=%L',:'T'),'true');
 -- Admin déchu, puis supprimé, pendant qu'une carte lui est affectée.
 update public.tasks set assignee_id=:'E' where id=:'T';
