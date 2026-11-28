@@ -73,13 +73,13 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
-| Savoir si son propre compte est admin | Non | Oui | Oui | Oui | En cours |
-| Voir la roadmap et ses cartes | Non | Non | Non | Toutes | En cours |
-| Créer, modifier, déplacer, supprimer une carte | Non | Non | Non | Toutes | En cours |
-| Affecter une carte à un admin | Non | Non | Non | Toutes | En cours |
-| Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | En cours |
-| Écrire l'agent et le compte rendu d'une carte | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
-| Changer `is_admin` | Non | Non | Non | Non | En cours (tableau de bord Supabase seulement) |
+| Savoir si son propre compte est admin | Non | Oui | Oui | Oui | Fait |
+| Voir la roadmap et ses cartes | Non | Non | Non | Toutes | Fait |
+| Créer, modifier, déplacer, supprimer une carte | Non | Non | Non | Toutes | Fait |
+| Affecter une carte à un admin | Non | Non | Non | Toutes | Fait |
+| Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
+| Écrire l'agent et le compte rendu d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
+| Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
 `is_admin` n'ouvre pour l'instant que la roadmap : les droits sur les demandes
 restent ceux de `members`.

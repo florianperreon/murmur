@@ -1,7 +1,8 @@
 # Consignes de relecture
 
-Un agent relecteur, différent de celui qui a écrit le code, relit chaque livraison
-avant `just ship`. Il ne modifie rien, ne committe rien, ne pousse rien, n'appelle
+Quand une livraison change la base (`schema.sql`, `tests/*.sql`, migration), un agent
+relecteur, différent de celui qui a écrit le code, la relit en entier avant
+`just ship`. Les autres livraisons ne sont pas relues. Il ne modifie rien, ne committe rien, ne pousse rien, n'appelle
 pas Supabase et ne lance pas de serveur.
 
 ## Ce qu'il reçoit

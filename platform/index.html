@@ -245,7 +245,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div>
 
-  <section class="section" id="s-impacts"><div class="carte"><h2>La maison, du sol au toit</h2><p class="sous">Onze chapitres, chacun avec le constat, ce que ça peut faire à la maison, quoi regarder pendant la visite et quoi demander au vendeur.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et complètent les chapitres.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
+  <section class="section" id="s-impacts"><div class="carte"><h2>La maison, du sol au toit</h2><p class="sous">Onze chapitres, du plus important au moins important, chacun avec le constat, ce que ça peut faire à la maison, quoi regarder pendant la visite et quoi demander au vendeur.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et complètent les chapitres.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
   <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
   <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
   <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
@@ -857,7 +857,7 @@ function chapitres(){
     return{n:i+1,id:'ch-'+(i+1),titre:t,niv,fiches:fs,constat:uniq(constat),effet:top?top.effet:'',regarder:uniq(fs.filter(f=>f.niv!=='sans').flatMap(f=>f.regarder)),docs:uniq(fs.flatMap(f=>f.docs)),demander:uniq(fs.filter(f=>f.niv!=='sans').flatMap(f=>f.demander)),liens:fs.map(f=>f.lien).filter(Boolean)}});
 }
 function renderChapitres(){
-  const C=chapitres();R.chap=C;
+  const C=chapitres().map((c,i)=>({...c,ordre:i})).sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.ordre-b.ordre).map((c,i)=>({...c,n:i+1}));R.chap=C;
   const cpt=k=>C.filter(c=>c.niv===k).length;
   $('#b-alerte').textContent=cpt('alerte')+cpt('vigilance');
   $('#b-texte').textContent=`sur 11 chapitres : ${cpt('alerte')} en alerte, ${cpt('vigilance')} point${cpt('vigilance')>1?'s':''} de vigilance${cpt('document')?', '+cpt('document')+' document'+(cpt('document')>1?'s':'')+' à demander':''}`;
