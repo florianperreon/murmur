@@ -43,6 +43,7 @@
       <div id="charte"></div>
     </section>
   </main>
+  <footer><nav class="pied-liens" aria-label="Pied de page"><a href="legal.html#mentions">Mentions légales</a> <a href="legal.html#confidentialite">Données personnelles</a> <a href="legal.html#cgu">Conditions d’utilisation</a></nav></footer>
 
   <!-- Limite connue : cette page est statique et le dépôt est public, son code se lit donc sans compte.
        Seul l'affichage est réservé aux admins (is_admin, voir DROITS.md) : n'y mettre rien de sensible,
@@ -477,13 +478,14 @@
 
         <section id="pied" data-composant>
           <h2>Pied de page</h2>
-          <p>Il rappelle les limites de l’avis. Présent sur l’accueil seulement.</p>
+          <p>Il mène aux pages légales. L’accueil y rappelle aussi les limites de l’avis. Nouvel onglet là où quitter la page perdrait une saisie.</p>
           <div class="ds-variantes">
             <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><footer>
   <nav class="pied-liens" aria-label="Pied de page"><a href="diagnostic.html">Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="#donnees">Données personnelles</a></nav>
   <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p>
   <p>Projet du Startup Weekend 2026.</p>
 </footer></template>
+            <template data-nom="Autres pages" data-css="avis" data-corps="parcours" data-large data-bord><footer><nav class="pied-liens" aria-label="Pied de page"><a href="legal.html#mentions">Mentions légales</a> <a href="legal.html#confidentialite">Données personnelles</a> <a href="legal.html#cgu">Conditions d’utilisation</a></nav></footer></template>
           </div>
         </section>
 
@@ -533,7 +535,7 @@
             <li><strong>Jaune d’avertissement</strong>&nbsp;: bandeau, badge et conflit partagent <code>#fff0c2</code> sans variable, un fait à vérifier a son propre ton (<code>#fff1dc</code>). L’alerte du parcours, de même rôle, est blanche à filet ocre.</li>
             <li><strong>Mots différents pour un même geste.</strong> «&nbsp;Se connecter&nbsp;» (expert) et «&nbsp;Me connecter&nbsp;»&nbsp;; «&nbsp;Envoyer mes photos&nbsp;» et «&nbsp;Envoyer des photos&nbsp;»&nbsp;; «&nbsp;Réessayer&nbsp;», «&nbsp;Vérifier à nouveau&nbsp;» et «&nbsp;Actualiser&nbsp;».</li>
             <li><strong>Bandeau de démo</strong>&nbsp;: deux pages disent de «&nbsp;remplir config.js&nbsp;», une consigne d’équipe affichée au public.</li>
-            <li><strong>En-tête et pied.</strong> Lien «&nbsp;Mon compte&nbsp;» sur l’accueil et l’avis seulement, plus petit à toucher sur l’avis&nbsp;; pied de page sur l’accueil seulement.</li>
+            <li><strong>En-tête et pied.</strong> Lien «&nbsp;Mon compte&nbsp;» sur l’accueil et l’avis seulement, plus petit à toucher sur l’avis.</li>
             <li><strong>Points de bascule</strong>&nbsp;: 480, 600, 760, 860 et 1000&nbsp;px, sans règle commune.</li>
             <li><strong>Deux sessions.</strong> L’espace expert garde sa connexion à part&nbsp;: on s’y reconnecte, même déjà connecté à Mon compte.</li>
           </ul>
