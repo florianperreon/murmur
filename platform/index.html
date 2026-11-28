@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Previo · Rapport de bien</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a1f' d='M16 2 1.5 14.5H5V30h22V14.5h3.5z'/%3E%3Cpath fill='%230c1222' d='m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 /* VOICE : un rapport d'expert clair, sans jargon, qui dit d'abord l'essentiel.
@@ -27,16 +27,16 @@ p{margin:0}a{color:var(--cordeau)}
 .marque{font-family:var(--titre);font-weight:800;font-size:1.45rem;letter-spacing:-.03em;color:var(--ardoise);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
 .marque svg{width:26px;height:26px}
 .entete span{color:var(--pierre);font-size:.92rem}
-.cordeau{height:2px;background:var(--cordeau);position:relative}
-.cordeau::before,.cordeau::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--cordeau)}
-.cordeau::before{left:0}.cordeau::after{right:0}
-.entree{padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px)}
-.entree p.chapo{font-size:1.15rem;color:#2B3B44;margin-top:14px;max-width:40em}
-form.cherche{margin-top:24px;position:relative;max-width:820px}
-.barre{display:flex;gap:10px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:14px;padding:8px;box-shadow:6px 6px 0 var(--ardoise)}
-.barre input{flex:1;font:inherit;font-size:17px;border:0;padding:10px 10px;background:transparent;color:inherit;min-height:44px}
-.barre input:focus{outline:none}
-.barre:focus-within{box-shadow:6px 6px 0 var(--cordeau);border-color:var(--cordeau)}
+
+
+
+
+
+
+
+
+
+
 button{font:inherit;cursor:pointer}
 .btn{background:var(--cordeau);color:#fff;border:0;border-radius:10px;padding:0 20px;min-height:44px;font-weight:600;white-space:nowrap}
 .btn:hover{background:#173FB0}
@@ -49,15 +49,6 @@ button{font:inherit;cursor:pointer}
 .precise{margin-top:18px;max-width:820px;background:var(--blanc);border:1.5px solid var(--joint);border-radius:14px;padding:18px;display:none}
 .precise .ligne{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .precise input{flex:1 1 260px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;min-height:44px}
-/* Aperçu gratuit : le premier chapitre (le plus important) est offert, le reste est flouté jusqu'au déblocage */
-.apercu #copier,.apercu .depot-docs,.apercu #docs-etat,.apercu #docs-liste{display:none}
-.apercu .chap~.chap .corps{filter:blur(6px);user-select:none;pointer-events:none;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
-.apercu .chap~.chap header h3::after{content:" 🔒";font-size:.85em}
-.apercu .chap~.chap .niv,.apercu .tab-chap tr~tr .niv,.apercu #voyants .som:not(.offert) .niv{filter:blur(5px);user-select:none;background:var(--joint)!important;color:var(--pierre)!important;border-color:transparent!important}
-.apercu .chap:first-of-type header h3::before{content:"Offert";font-family:var(--texte);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
-.apercu .section[id]:not(#s-impacts):not(.libre) .carte{position:relative;max-height:250px;overflow:hidden}
-.apercu .section[id]:not(#s-impacts):not(.libre) .carte>:not(h2):not(.sous){filter:blur(6px);user-select:none;pointer-events:none}
-.apercu .section[id]:not(#s-impacts):not(.libre) .carte::after{content:"🔒 Inclus dans le rapport complet";position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;text-align:center;font-weight:600;color:var(--ardoise);background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
 .deblocage{display:none}
 .apercu .deblocage{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:4px 0 16px;background:#EEF2FE;border:1.5px solid var(--cordeau);border-radius:12px;padding:16px 18px}
 .deblocage b{font-family:var(--titre);font-size:1.15rem}.deblocage p{color:#2B3B44;margin-top:2px;font-size:.95rem;max-width:58ch}
@@ -156,40 +147,37 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .impact .cout{background:#FFF6E8;border-radius:10px;padding:10px 14px;margin-top:12px;max-width:none}
 .rassure{margin-top:16px}.rassure h3{margin-bottom:10px}
 .coches{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.coches label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.coches input{width:18px;height:18px;margin-top:3px;accent-color:var(--cordeau);flex:none}
-.tab-chap{width:100%;border-collapse:collapse;font-size:.95rem}.tab-chap td{padding:7px 4px;border-bottom:1px solid var(--joint)}.tab-chap td:last-child{text-align:right}.tab-chap a{color:var(--ardoise);text-decoration:none;font-weight:600}.tab-chap a:hover{color:var(--cordeau)}
+
 .niv{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .n-alerte{background:#FCEDEB;color:var(--fissure)}.n-vigilance{background:#FFF3E0;color:var(--ambre)}.n-sans{background:#EAF4EE;color:var(--ok)}.n-indispo{background:#EEF0F1;color:var(--pierre)}.n-document{background:#EEF2FE;color:var(--cordeau)}
-.chap{scroll-margin-top:20px}
-.chap header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
-.chap header h3{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:700;line-height:1.1;letter-spacing:-.015em}
-.chap h4{margin:0 0 6px;font-family:var(--titre);font-size:1.02rem;font-weight:650}.chap ul{margin:0;padding-left:20px}.chap li{margin:3px 0}.chap p{max-width:75ch}
-.f-deux{display:grid;gap:18px 32px;padding-top:18px;border-top:2px solid var(--ardoise)}
-.f-agir{display:grid;gap:16px 32px;background:var(--enduit);border-radius:12px;padding:18px 20px;margin-top:20px}
+
+
+
+
+
+
 @media(min-width:760px){.f-deux.g2,.f-agir.g2{grid-template-columns:1fr 1fr}}
-.f-agir .coches{margin-top:4px}
-.f-docs{margin-top:16px;font-size:.92rem;color:var(--pierre)}
-.f-suite{display:flex;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--joint)}
-.f-suite .lien{font-weight:600;min-height:44px}
+
+
+
+
 /* Sommaire à gauche (trié par gravité), un seul panneau affiché à droite */
-.mise{display:grid;gap:18px;align-items:start}
-#sommaire{padding:16px}
-#sommaire .bilan{margin:2px 8px 10px;gap:10px}#sommaire .bilan #b-texte{font-weight:600;line-height:1.25}
-.som-t{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pierre);margin:14px 0 2px;padding:6px 10px}
-summary.som-t{cursor:pointer;border-radius:9px}summary.som-t:hover{background:var(--enduit)}
-.som{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 10px;border:0;border-radius:9px;background:none;color:var(--ardoise);text-align:left}
-.som:hover{background:var(--enduit)}
-.som.fort{font-weight:600}
-.som.actif,.som.actif:hover{background:var(--ardoise);color:#fff;font-weight:600}
-.som .niv{font-size:.74rem;padding:2px 9px}
-.som .ok{color:var(--ok);font-weight:700;margin-right:6px}.som.actif .ok{color:#9FE0BD}
-.som .nb{font-size:.85rem;color:var(--pierre)}.som.actif .nb{color:#D3DADC}
-#vue>.section{display:none;margin-top:0}
-#vue>.section.actif{display:block}
-#c-impacts{display:flex;flex-direction:column}
-#c-impacts .chap{display:none}#c-impacts .chap.actif{display:block}
-#c-impacts .deblocage{order:2;margin:22px 0 0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #s-impacts .renvoi-docs{margin:22px 0 0;color:var(--pierre)}.apercu #s-impacts .renvoi-docs{display:none}
-@media(min-width:900px){.mise{grid-template-columns:300px minmax(0,1fr)}#sommaire{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}#vue>.section>.carte{padding:28px 30px}}
+
 .lien-src{margin-top:6px;font-size:.9rem}
 .depot-docs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#EEF2FE;border-radius:12px;padding:14px 16px;margin-bottom:8px}.depot-docs p{font-size:.92rem;color:var(--pierre);margin-top:2px;max-width:60ch}.depot-docs label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .docs-liste{margin:6px 0 14px;padding-left:20px;font-size:.92rem}
@@ -201,10 +189,10 @@ summary.som-t{cursor:pointer;border-radius:9px}summary.som-t:hover{background:va
 .n-protection{background:#EAF1FB;color:#1F4E8C}.dchap.c-protection{border-left-color:#1F4E8C}
 .renvoi-docs{margin:-4px 0 14px;font-size:.95rem}
 .tab-docs{margin-bottom:8px}.docs-bilan{font-size:.92rem;color:var(--pierre);margin:6px 0 16px}
-.dchap{border:1.5px solid var(--joint);border-left:6px solid var(--joint);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:20px}
-.dchap.c-alerte{border-left-color:var(--fissure)}.dchap.c-vigilance{border-left-color:var(--ambre)}.dchap.c-sans{border-left-color:var(--ok)}.dchap.c-indispo{border-left-color:#8FA0A8}
-.dchap header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
-.dchap h4{margin:12px 0 4px;font-size:.92rem;color:var(--pierre)}.dchap ol,.dchap ul{margin:0;padding-left:22px}.dchap li{margin:3px 0}.dchap p{max-width:75ch}
+
+
+
+
 .extrait{background:#FBF8F1;border:1px solid #E6DFCF;border-radius:6px;padding:10px 12px;font:13.5px/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:#2B2A26;overflow-x:auto;margin-top:4px}
 .extrait p{margin:2px 0;max-width:none;white-space:pre-wrap}.extrait .pg{display:inline-block;min-width:3.6em;color:#6B6455;margin-right:6px}.extrait .abs{font-family:var(--texte);font-style:italic;color:var(--pierre)}
 .note-doc{margin-top:10px;font-size:.86rem;color:var(--pierre)}.src-loi{margin-top:10px;font-size:.82rem;color:var(--pierre)}.src-loi a{color:var(--pierre)}
@@ -285,29 +273,165 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pied{margin-top:26px;font-size:.88rem;color:var(--pierre);max-width:70em}
 @media(max-width:600px){.barre{flex-direction:column}.btn{width:100%}.voyants{grid-template-columns:1fr}#map{min-height:280px}}
 @media(prefers-reduced-motion:no-preference){.carte{animation:monte .35s ease both}@keyframes monte{from{opacity:0;transform:translateY(6px)}}}
+/* ===== Design system Previo, repris de site/ (encre, fond, accent orange, Bricolage Grotesque) ===== */
+:root{--encre:#0c1222;--doux:#556074;--fond:#f3f4f8;--carte:#fff;--trait:#d5dae5;--accent:#ff5a1f;--ok:#0b7a44;--attention:#9a5b00;--urgent:#c2382c;--police:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --enduit:var(--fond);--blanc:var(--carte);--ardoise:var(--encre);--pierre:var(--doux);--cordeau:var(--encre);--joint:var(--trait);--fissure:var(--urgent);--ambre:var(--attention);--titre:var(--police);--texte:var(--police)}
+[hidden]{display:none!important}
+body{background:var(--fond);color:var(--encre);font:400 1.0625rem/1.55 var(--police)}
+h1,h2,h3{font-family:var(--police);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.025em}
+h3{font-size:1.25rem;font-weight:600}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.note{color:var(--doux);font-size:.95rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.page{max-width:1120px;margin:0 auto;padding:0 20px}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;margin:0 auto;padding:18px 20px}
+.marque{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;color:var(--encre)}.marque svg{width:28px;height:28px}
+#compte{display:flex;align-items:center;gap:18px}
+#compte .lien{color:var(--encre);text-decoration:none;font-weight:600}#compte .lien:hover{text-decoration:underline}
+.lien-compte{background:none;border:2px solid var(--encre);border-radius:8px;padding:8px 14px;min-height:0;font:600 .95rem/1.2 var(--police);color:var(--encre)}.lien-compte:hover{background:var(--encre);color:#fff}
+.avatar{background:var(--encre);border-radius:8px}
+.credits{background:#fff0c2;color:var(--encre);border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:15px 24px;min-height:0;background:var(--accent);color:#1a0d05;font:600 1.0625rem/1.2 var(--police);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#ff7a45}
+.btn.sec,.secondaire{border:2px solid var(--encre);border-radius:8px;padding:13px 22px;background:transparent;color:var(--encre);font:600 1.0625rem/1.2 var(--police);cursor:pointer}
+.btn.sec:hover,.secondaire:hover{background:var(--encre);color:#fff}
+.petit{padding:9px 14px;font-size:.95rem}
+.discret,.lien{border:0;background:none;padding:0;font:inherit;color:var(--doux);text-decoration:underline;cursor:pointer}
+/* Accueil */
+.accroche{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(24px,4vw,40px) 0 clamp(40px,5vw,72px)}
+.chapeau{font-size:1.25rem;max-width:36ch;margin:22px 0 28px}
+form.cherche{position:relative;max-width:640px}
+form.cherche>label{display:block;font-weight:600;margin-bottom:8px}
+.saisie{display:flex;gap:12px}.combo{position:relative;flex:1;min-width:0}
+.combo input{width:100%;height:100%;padding:15px 16px;border:1px solid #8b94a7;border-radius:8px;background:var(--carte);color:inherit;font:400 1.0625rem/1.4 var(--police)}
+.combo input::placeholder{color:var(--doux);opacity:1}
+.sugg{position:absolute;z-index:1000;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--carte);border:1px solid var(--trait);border-radius:8px;display:none}
+.sugg li{padding:12px 10px;border-radius:6px;cursor:pointer}.sugg li:hover{background:var(--fond)}.sugg li[aria-selected=true]{background:var(--encre);color:#fff}
+.indice{margin-top:14px;color:var(--doux);font-size:.95rem}.indice a{color:var(--encre)}
+.precise{border:1px solid var(--trait);border-radius:8px;background:var(--carte)}
+.etat{color:var(--urgent);font-weight:600;min-height:1.6em;margin-top:12px}
+.fiche{background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:clamp(20px,3vw,32px)}
+.apercu-fiche{margin:0}.verdict{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:4px 0 20px}
+.niveaux{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:600}
+.niveaux li{display:flex;justify-content:space-between;gap:12px;padding-left:16px;border-left:6px solid;color:var(--encre)}
+.niveaux li span{font-weight:800}.niveaux .urgent{border-color:var(--urgent)}.niveaux .urgent span{color:var(--urgent)}.niveaux .attention{border-color:var(--attention)}.niveaux .attention span{color:var(--attention)}.niveaux .ok{border-color:var(--ok)}.niveaux .ok span{color:var(--ok)}
+.apercu-fiche blockquote{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--trait)}
+.ext{font:400 .9rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff0c2;display:inline;padding:2px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.apercu-fiche blockquote p+p{margin-top:10px;font-weight:600}
+.etapes{padding:24px 0 56px}.etapes ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:28px 0 0;padding:0}
+.etapes li{counter-increment:n;border-top:3px solid var(--encre);padding-top:16px}.etapes li::before{content:counter(n);display:block;font-weight:800;font-size:1.6rem;margin-bottom:8px}.etapes p{margin:8px 0 0}
+body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}body.avec-rapport .accroche{grid-template-columns:1fr;max-width:840px;margin:0 auto;padding:8px 0 28px}body.avec-rapport .accroche h1,body.avec-rapport .chapeau{display:none}
+/* Rapport : une colonne de lecture */
+.rapport{max-width:880px;display:none}
+.titre-rapport{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:32px;border-top:3px solid var(--encre)}
+.titre-rapport h1{font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:-.03em;overflow-wrap:anywhere}.titre-rapport .note{margin-top:8px}
+#r-enr{display:inline-block;margin-top:6px;font-size:.9rem;color:var(--ok);font-weight:600}
+.r-nav{position:sticky;top:0;z-index:20;display:flex;gap:4px 22px;flex-wrap:wrap;background:var(--fond);padding:12px 0;margin:18px 0 8px;border-bottom:1px solid var(--trait)}
+.r-nav a{font-weight:600;text-decoration:none;color:var(--doux);padding:4px 0}.r-nav a:hover{color:var(--encre);text-decoration:underline}
+.partie{padding:40px 0 8px;scroll-margin-top:56px}.partie>h2{margin-bottom:14px}
+.sous-t{margin:32px 0 12px;font-size:1.35rem;font-weight:800;letter-spacing:-.015em}
+.bilan{font-size:1.2rem;margin-bottom:14px}#b-alerte{font-weight:800;font-size:1.6rem;color:var(--urgent)}
+.sum{background:var(--carte);border:1px solid var(--trait);border-radius:8px}
+.sum .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 16px;border-bottom:1px solid var(--trait);text-decoration:none;color:inherit}
+.sum .ligne:last-child{border-bottom:0}.sum a.ligne:hover{background:var(--fond)}
+.sum .ligne>span:first-child{flex:1}.sum .ligne b{font-weight:600}.sum .ligne small{display:block;color:var(--doux);font-size:.88rem;margin-top:2px}
+.niv{font-weight:800;white-space:nowrap;font-size:1rem;background:none;padding:0;border-radius:0}
+.n-alerte{color:var(--urgent)}.n-vigilance{color:var(--attention)}.n-sans,.n-protection{color:var(--ok)}.n-indispo,.n-document{color:var(--doux)}
+.chap,.dchap{background:var(--carte);border:1px solid var(--trait);border-left:10px solid var(--doux);border-radius:8px;padding:18px 22px;margin:0 0 18px;scroll-margin-top:64px}
+.c-alerte{border-left-color:var(--urgent)}.c-vigilance{border-left-color:var(--attention)}.c-sans,.c-protection{border-left-color:var(--ok)}.c-document,.c-indispo{border-left-color:#8b94a7}
+.chap header,.dchap header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.chap h3,.dchap h3{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.constat{background:var(--fond);border-radius:6px;padding:12px 16px}
+.chap b.t,.dchap b.t,.constat b.t{display:block;font-weight:600;margin-bottom:2px}
+.bloc{margin-top:12px}.chap ol,.chap ul,.dchap ol,.dchap ul{margin:4px 0 0;padding-left:22px}.chap li,.dchap li{margin-bottom:4px}
+.src,.src-loi{margin-top:12px;font-size:.88rem;color:var(--doux)}.src-loi a{color:var(--doux)}
+.extrait{background:#fffbea;border:1px solid #efe3b0;border-radius:6px;padding:10px 12px;font:400 .88rem/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin-top:4px}
+.extrait p{margin:2px 0;white-space:pre-wrap}.extrait .pg{color:var(--doux);margin-right:8px}.extrait .abs{font-family:var(--police);font-style:italic;color:var(--doux)}
+.note-doc{margin-top:10px;font-size:.88rem;color:var(--doux)}
+.dchap h4{font-size:1rem;font-weight:600;margin:14px 0 2px}.dchap h4:first-of-type{margin-top:0}
+.jur-type{margin-bottom:14px;font-size:1.05rem;padding:0;background:none}
+#c-jur>.note,#c-docs>.note{margin:10px 0 18px}
+.depot{background:var(--carte);border:2px dashed #8b94a7;border-radius:8px;padding:18px 20px}.depot.survol{border-color:var(--accent);background:#fff6f1}
+.depot-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px}.depot-tete label.btn{cursor:pointer}
+.depot-etat{font-weight:600;margin-top:10px;min-height:0}.depot-etat:empty{display:none}
+.jur-q-d{margin-top:14px;border-top:1px solid var(--trait);padding-top:12px}.jur-q-d summary{cursor:pointer;font-weight:600}
+.jur-q{border:0;padding:0;margin:10px 0 0;display:grid;gap:16px}.jur-q .q>p{font-weight:600;margin-bottom:8px}
+.choix{display:flex;flex-wrap:wrap;gap:10px}.choix label{display:flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid #8b94a7;border-radius:8px;background:var(--carte);cursor:pointer}
+.choix label:has(:checked){border-color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--encre);flex:none;margin:0}
+.champs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.champ{display:block;font-weight:600;font-size:.92rem}
+.champ input{display:block;margin-top:6px;padding:11px 12px;border:1px solid #8b94a7;border-radius:8px;font:400 1.0625rem/1.4 var(--police);width:14em}
+.coches{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.coches label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.coches input{margin-top:3px}
+.grille{display:grid;gap:24px}@media(min-width:760px){.grille.g2{grid-template-columns:1fr 1fr}}
+#c-visite h3{font-size:1.1rem}
+#map{height:360px;border-radius:8px;border:1px solid var(--trait);margin-top:12px;z-index:0}
+.donnee{background:var(--carte);border:1px solid var(--trait);border-radius:8px;margin-top:12px}
+.donnee>summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:1.1rem}.donnee[open]>summary{border-bottom:1px solid var(--trait)}
+.donnee>div{padding:16px 18px}
+.sources{padding-left:20px}
+.gate{display:grid;gap:16px;background:var(--carte);border:1px solid var(--trait);border-top:4px solid var(--accent);border-radius:8px;padding:20px 22px;box-shadow:none;margin-top:20px}
+@media(min-width:820px){.gate{grid-template-columns:1fr auto;align-items:center}}
+.gate h2{font-size:1.5rem;margin-bottom:6px}.gate .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deblocage{display:none}
+.apercu .deblocage{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff6f1;border:1px solid #ffc7b0;border-radius:8px;padding:16px 18px;margin-top:14px}
+.deblocage b{font-size:1.15rem}.deblocage p{color:var(--doux);margin-top:2px;max-width:58ch}.deblocage .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Aperçu gratuit : le chapitre le plus important est offert, le reste est flouté ; le dépôt de fichiers reste ouvert */
+.apercu #copier{display:none}
+.apercu .chap:not(.offert) .corps,.apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{filter:blur(6px);user-select:none;pointer-events:none}
+.apercu .chap:not(.offert) .corps{max-height:90px;overflow:hidden}
+.apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.apercu .chap:not(.offert) .niv,.apercu #voyants .ligne:not(.offert) .niv{filter:blur(5px);color:var(--doux)!important}
+.apercu .chap:not(.offert){border-left-color:#8b94a7}
+.apercu .chap.offert header h3::before{content:"Offert";font-size:.75rem;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:.2em}
+.pied-site{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1120px;margin:56px auto 0;padding:28px 20px 48px;border-top:1px solid var(--trait);font-size:.92rem}.pied-site a{color:var(--doux)}
+dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
+.pack{border-radius:8px}.pack[aria-checked="true"]{border:2px solid var(--encre);transform:none}.pack .badge,.t-pro em{background:var(--accent);color:#1a0d05}
+#tarifs .carte,#mes .carte,.carte{background:var(--carte);border:1px solid var(--trait);border-radius:8px}
+@media(max-width:760px){.accroche,.etapes ol{grid-template-columns:1fr}.saisie{flex-direction:column}.titre-rapport{flex-direction:column}.r-nav{gap:2px 16px}}
 </style>
 </head>
 <body>
+<header class="haut">
+  <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff5a1f" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path fill="#0c1222" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg>Previo</a>
+  <nav id="compte" aria-label="Compte"></nav>
+</header>
 <div class="page">
-  <header class="entete">
-    <a class="marque" href="./"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="#1E4FD8"/><path d="M7 15.5h4v-4h4v-4h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Previo</a>
-    <div id="compte"></div>
-  </header>
-  <div class="cordeau"></div>
-
-  <section class="entree">
-    <h1>Ce qu'il faut savoir sur un bien, avant de faire une offre.</h1>
-    <p class="chapo">Sol, inondations, catastrophes passées, énergie, prix du quartier, pollution : tout ce que disent les données publiques, réuni en un rapport.</p>
-    <form class="cherche" id="f" autocomplete="off">
-      <div class="barre">
-        <input id="q" type="text" placeholder="Une adresse, le lien ou le texte d'une annonce" aria-label="Adresse, lien ou texte d'annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
-        <button class="btn" type="submit">Analyser</button>
-      </div>
-      <ul class="sugg" id="sugg" role="listbox"></ul>
-    </form>
-    <p class="indice"><span>Exemples :</span> <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frezé-44%2F123456.htm">un lien SeLoger à Rezé</a></p>
-    <div class="precise" id="precise"></div>
-    <p class="etat" id="etat" role="status"></p>
+  <section class="accroche">
+    <div>
+      <h1>Ce que la maison ne dit pas, avant de faire une offre.</h1>
+      <p class="chapeau">Entrez l’adresse ou l’annonce. Ajoutez les diagnostics et le compromis. Previo vous dit en mots simples ce qui peut coûter cher.</p>
+      <form class="cherche" id="f" autocomplete="off">
+        <label for="q">Adresse, lien ou texte de l’annonce</label>
+        <div class="saisie">
+          <div class="combo"><input id="q" type="text" placeholder="Ex. 20 rue Crébillon, Nantes" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
+          <button class="btn" type="submit">Analyser</button>
+        </div>
+      </form>
+      <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
+      <div class="precise" id="precise"></div>
+      <p class="etat" id="etat" role="status"></p>
+    </div>
+    <figure class="fiche apercu-fiche" aria-label="Exemple de rapport">
+      <p class="note">Exemple · 1 place du Martroy, Jargeau</p>
+      <p class="verdict">3 points à regarder de près</p>
+      <ul class="niveaux">
+        <li class="urgent">Le sol <span>Alerte</span></li>
+        <li class="attention">Fenêtres <span>Point de vigilance</span></li>
+        <li class="attention">Audit énergétique <span>Manquant</span></li>
+        <li class="ok">Toiture <span>Sans vigilance</span></li>
+      </ul>
+      <blockquote><p class="ext">« Sinistres ayant donné lieu à indemnisation : Oui — inondation, 2016 »</p><p>La maison a déjà été inondée, et l’assurance a payé.</p></blockquote>
+    </figure>
+  </section>
+  <section class="etapes accueil-seul" aria-labelledby="t-etapes">
+    <h2 id="t-etapes">Comment ça marche</h2>
+    <ol>
+      <li><h3>Entrez l’adresse</h3><p>Ou collez l’annonce. Previo lit le sol, l’eau, le bâtiment, l’énergie et les règles de la commune.</p></li>
+      <li><h3>Déposez vos documents</h3><p>Diagnostics du vendeur, compromis ou promesse : ils sont lus dans votre navigateur.</p></li>
+      <li><h3>Lisez l’essentiel</h3><p>Seulement ce qui peut coûter cher, en mots simples, avec quoi regarder et quoi demander.</p></li>
+    </ol>
   </section>
 </div>
 
@@ -361,66 +485,83 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
 </div>
-<main id="rapport" class="page" aria-live="polite">
-  <div class="cordeau"></div>
+<main id="rapport" class="page rapport" aria-live="polite">
   <div class="titre-rapport">
-    <div><h2 id="r-titre"></h2><p class="meta" id="r-meta"></p><p id="r-enr" hidden></p></div>
-    <button class="btn sec" id="copier" type="button">Copier le lien du rapport</button>
+    <div><h1 id="r-titre"></h1><p class="note" id="r-meta"></p><p id="r-enr" hidden></p></div>
+    <button class="secondaire petit" id="copier" type="button">Copier le lien</button>
   </div>
+  <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-impacts" data-p="s-impacts">En bref</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
 
   <section id="gate" hidden>
     <div class="gate">
-      <div>
-        <h2>Aperçu gratuit</h2>
-        <p id="gate-etat">Analyse en cours…</p>
-        <p class="prix-gate" id="gate-prix">32,99&nbsp;€ le rapport, dès 19,99&nbsp;€ en pack. <button class="lien" type="button" id="gate-tarifs">Voir les tarifs</button></p>
-      </div>
-      <div class="actions"><button class="btn btn-debloquer" id="gate-creer" type="button">Débloquer le rapport</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
+      <div><h2>Aperçu gratuit</h2><p id="gate-etat">Analyse en cours…</p><p class="note" id="gate-prix">32,99&nbsp;€ le rapport, dès 19,99&nbsp;€ en pack. <button class="discret" type="button" id="gate-tarifs">Voir les tarifs</button></p></div>
+      <div class="actions"><button class="btn btn-debloquer" id="gate-creer" type="button">Débloquer le rapport</button><button class="secondaire" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
     </div>
   </section>
-  <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
-  <div class="carte depot-global" id="depot"><div><b>Déposez vos documents</b><p>Diagnostics du vendeur, compromis ou promesse de vente : en PDF, glissez-les ici. Chaque fichier est reconnu et analysé dans votre navigateur ; rien n’est envoyé.</p><p id="depot-etat" class="depot-etat" aria-live="polite"></p><p id="depot-liste" class="depot-liste"></p></div><label class="btn" for="depot-in">Ajouter des PDF</label><input id="depot-in" type="file" accept="application/pdf" multiple hidden>
-  <fieldset class="jur-q" id="jur-q"><legend>Pour lire le compromis selon votre situation</legend>
-          <div class="q"><span>Empruntez-vous pour cet achat ?</span><label><input type="radio" name="jq-pret" value="oui"> Oui</label><label><input type="radio" name="jq-pret" value="non"> Non</label>
-            <label class="champ">Montant emprunté (€)<input id="jq-montant" inputmode="decimal" autocomplete="off"></label><label class="champ">Taux annoncé par votre banque (%)<input id="jq-taux" inputmode="decimal" autocomplete="off"></label></div>
-          <div class="q"><span>Devez-vous vendre un logement pour payer cet achat ?</span><label><input type="radio" name="jq-vendre" value="oui"> Oui</label><label><input type="radio" name="jq-vendre" value="non"> Non</label></div>
-          <div class="q"><span>Voulez-vous habiter la maison vous-même ?</span><label><input type="radio" name="jq-habiter" value="oui"> Oui</label><label><input type="radio" name="jq-habiter" value="non"> Non</label></div>
-        </fieldset>
-  </div>
-  <div class="mise">
-    <nav id="sommaire" class="carte" aria-label="Sommaire du rapport">
-      <div class="bilan"><span class="gros" id="b-alerte">…</span><span id="b-texte">Lecture des sources en cours</span></div>
-      <div id="voyants"></div>
-      <p class="som-t">Votre dossier</p>
-      <button type="button" class="som" data-p="s-visite"><span>Ma liste pour la visite</span><span class="nb" id="nb-visite"></span></button>
-      <button type="button" class="som" data-p="s-docs"><span>Les diagnostics du vendeur</span></button>
-      <button type="button" class="som" data-p="s-jur"><span>Le compromis de vente</span></button>
-      <details id="som-autour" open><summary class="som-t">Autour du bien</summary>
-      <button type="button" class="som" data-p="s-carte"><span>Carte du quartier</span></button>
-      <button type="button" class="som" data-p="s-bati"><span>Le bâtiment</span></button>
-      <button type="button" class="som" data-p="s-sol"><span>Sol et risques à l’adresse</span></button>
-      <button type="button" class="som" data-p="s-catnat"><span>Catastrophes naturelles</span></button>
-      <button type="button" class="som" data-p="s-energie"><span>Énergie</span></button>
-      <button type="button" class="som" data-p="s-prix"><span>Prix de vente autour</span></button>
-      <button type="button" class="som" data-p="s-env"><span>Environnement proche</span></button>
-      <button type="button" class="som" data-p="s-sources"><span>Sources et limites</span></button>
-      </details>
-    </nav>
-    <div id="vue">
-      <section class="section actif" id="s-impacts"><div class="carte"><div id="c-impacts" class="attente">Analyse en cours…</div><p class="renvoi-docs"><button type="button" class="lien" data-p="s-docs">Ajoutez les diagnostics du vendeur</button> : ils complètent ces chapitres.</p></div></section>
-      <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
-      <section class="section" id="s-docs"><div class="carte"><h2>Les diagnostics du vendeur</h2><p class="sous">Pour chaque document, seulement les mauvaises surprises : la ligne exacte du document et sa page, puis ce qu’elle veut dire en mots simples. Les documents obligatoires absents ou périmés sont signalés.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et sont comparés aux données publiques.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-docs" class="attente">Analyse en cours…</div></div></section>
-      <section class="section" id="s-jur"><div class="carte"><h2>Le compromis ou la promesse de vente</h2><p class="sous">Seulement les phrases aux conséquences lourdes : celles qui peuvent vous coûter de l’argent, vous obliger à acheter, vous empêcher d’entrer dans la maison ou bloquer la vente. Chacune avec son article, sa page, et sa traduction en mots simples.</p>
-        <div class="depot-docs"><div><b>Ajoutez le compromis ou la promesse</b><p>En PDF, lu dans votre navigateur.</p></div><label class="btn sec" for="jur-in">Ajouter le contrat</label><input id="jur-in" type="file" accept="application/pdf" hidden></div>
-        <div id="c-jur" class="attente">Déposez le compromis ou la promesse de vente (PDF).</div></div></section>
-      <section class="section libre" id="s-carte"><div class="carte"><h2>Carte du quartier</h2><p class="sous">Le bien, les ventes récentes et les anciens sites industriels autour.</p><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:var(--ardoise)"></i>Le bien</span><span><i class="pt" style="background:var(--cordeau)"></i>Maison vendue</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement vendu</span><span><i class="pt" style="background:var(--fissure)"></i>Ancien site industriel</span></div></div></section>
-      <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
-      <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
-      <section class="section" id="s-catnat"><div class="carte"><h2>Catastrophes naturelles reconnues dans la commune</h2><p class="sous">Chaque point est un arrêté de catastrophe naturelle paru au Journal officiel. Une commune souvent reconnue pour la sécheresse signale un sol qui bouge.</p><div id="c-catnat" class="attente">Chargement…</div></div></section>
-      <section class="section" id="s-energie"><div class="carte"><h2>Énergie</h2><p class="sous">Le diagnostic de performance énergétique (DPE) de l'adresse, comparé aux logements alentour.</p><div id="c-energie" class="attente">Chargement…</div></div></section>
-      <section class="section" id="s-prix"><div class="carte"><h2>Prix de vente autour</h2><p class="sous">Les ventes réelles enregistrées par les notaires (DVF), sur les trois dernières années connues.</p><div id="c-prix" class="attente">Chargement…</div></div></section>
-      <section class="section" id="s-env"><div class="carte"><h2>Environnement proche</h2><p class="sous">Anciens sites industriels, installations classées, cavités et mouvements de terrain recensés autour.</p><div id="c-env" class="attente">Chargement…</div></div></section>
-      <section class="section libre" id="s-sources"><div class="carte"><h2>Sources et limites</h2>
+  <div class="fiche" id="r-annonce" style="display:none"></div>
+
+  <section class="partie" id="s-impacts" aria-labelledby="t-bref">
+    <h2 id="t-bref">En bref</h2>
+    <p class="bilan"><span id="b-alerte">…</span> <span id="b-texte">Lecture des sources en cours</span></p>
+    <div id="voyants" class="sum"></div>
+    <div id="r-debloc"></div>
+  </section>
+
+  <section class="partie" id="s-docs" aria-labelledby="t-docs">
+    <h2 id="t-docs">Vos documents</h2>
+    <div class="depot" id="depot">
+      <div class="depot-tete"><div><h3>Déposez les diagnostics et le compromis</h3><p class="note">En PDF. Chaque fichier est reconnu et lu dans votre navigateur ; rien n’est envoyé.</p></div><label class="btn" for="depot-in">Ajouter des PDF</label><input id="depot-in" type="file" accept="application/pdf" multiple hidden></div>
+      <p id="depot-etat" class="depot-etat" aria-live="polite"></p><p id="depot-liste" class="note"></p>
+      <details class="jur-q-d"><summary>Vous avez un compromis ? Trois questions pour le lire selon votre situation</summary>
+      <fieldset class="jur-q" id="jur-q">
+        <legend class="sr">Votre situation</legend>
+        <div class="q"><p>Empruntez-vous pour cet achat ?</p><div class="choix"><label><input type="radio" name="jq-pret" value="oui"> Oui</label><label><input type="radio" name="jq-pret" value="non"> Non</label></div>
+          <div class="champs"><label class="champ">Montant emprunté (€)<input id="jq-montant" inputmode="decimal" autocomplete="off"></label><label class="champ">Taux annoncé par votre banque (%)<input id="jq-taux" inputmode="decimal" autocomplete="off"></label></div></div>
+        <div class="q"><p>Devez-vous vendre un logement pour payer cet achat ?</p><div class="choix"><label><input type="radio" name="jq-vendre" value="oui"> Oui</label><label><input type="radio" name="jq-vendre" value="non"> Non</label></div></div>
+        <div class="q"><p>Voulez-vous habiter la maison vous-même ?</p><div class="choix"><label><input type="radio" name="jq-habiter" value="oui"> Oui</label><label><input type="radio" name="jq-habiter" value="non"> Non</label></div></div>
+      </fieldset></details>
+      <input id="docs-in" type="file" accept="application/pdf" multiple hidden><input id="jur-in" type="file" accept="application/pdf" hidden>
+      <p id="docs-etat" hidden></p><ul id="docs-liste" hidden></ul>
+    </div>
+    <h3 class="sous-t">Les diagnostics du vendeur</h3>
+    <div id="c-docs" class="attente">Analyse en cours…</div>
+    <h3 class="sous-t">Le compromis ou la promesse de vente</h3>
+    <div id="c-jur" class="attente">Déposez le compromis ou la promesse de vente.</div>
+  </section>
+
+  <section class="partie" id="s-chap" aria-labelledby="t-chap">
+    <h2 id="t-chap">La maison, chapitre par chapitre</h2>
+    <div id="c-impacts" class="attente">Analyse en cours…</div>
+  </section>
+
+  <section class="partie" id="s-lecture" aria-labelledby="t-lecture" hidden>
+    <h2 id="t-lecture">Ce que disent vos documents</h2>
+    <p class="note">Seulement les mauvaises surprises : la phrase exacte, sa page, et ce qu’elle veut dire.</p>
+    <div id="c-docs-cartes"></div><div id="c-jur-cartes"></div>
+  </section>
+
+  <section class="partie" id="s-visite" aria-labelledby="t-visite">
+    <h2 id="t-visite">Votre liste pour la visite</h2>
+    <p class="note">Tout ce qu’il faut regarder sur place et demander au vendeur, à cocher pendant la visite.</p>
+    <div id="c-visite" class="attente">Analyse en cours…</div>
+  </section>
+
+  <section class="partie" id="s-autour" aria-labelledby="t-autour">
+    <h2 id="t-autour">Autour du bien</h2>
+    <p class="note">Les données publiques détaillées, pour ceux qui veulent aller plus loin.</p>
+    <div id="s-carte"><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:var(--encre)"></i>Le bien</span><span><i class="pt" style="background:var(--accent)"></i>Maison vendue</span><span><i class="pt" style="background:#8b94a7"></i>Appartement vendu</span><span><i class="pt" style="background:var(--urgent)"></i>Ancien site industriel</span></div></div>
+    <div id="som-autour">
+      <details class="donnee" id="s-bati"><summary>Le bâtiment</summary><div id="c-bati" class="attente">Chargement…</div></details>
+      <details class="donnee" id="s-sol"><summary>Sol et risques à l’adresse</summary><div id="c-sol" class="attente">Chargement…</div></details>
+      <details class="donnee" id="s-catnat"><summary>Catastrophes naturelles reconnues dans la commune</summary><div id="c-catnat" class="attente">Chargement…</div></details>
+      <details class="donnee" id="s-energie"><summary>Énergie autour</summary><div id="c-energie" class="attente">Chargement…</div></details>
+      <details class="donnee" id="s-prix"><summary>Prix de vente autour</summary><div id="c-prix" class="attente">Chargement…</div></details>
+      <details class="donnee" id="s-env"><summary>Environnement proche</summary><div id="c-env" class="attente">Chargement…</div></details>
+    </div>
+  </section>
+
+  <section class="partie" id="s-sources" aria-labelledby="t-sources">
+    <h2 id="t-sources">Sources et limites</h2>
     <ul class="sources">
       <li>Adresse : Base adresse nationale, via le géocodeur de l'IGN (data.geopf.fr).</li>
       <li>Risques, argiles, catastrophes naturelles, radon, sismicité, sites pollués, installations classées, cavités, mouvements de terrain : API Géorisques (ministère de la Transition écologique, BRGM).</li>
@@ -431,9 +572,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Diagnostics du vendeur : lus dans votre navigateur (pdf.js, et Tesseract pour les scans), rien n’est envoyé. Le DPE est lu par son numéro dans l’observatoire de l’ADEME ; la parcelle vient du cadastre (API Carto de l’IGN). Règles d’obligation et de validité : service-public.gouv.fr (pages F10798, F1142, F742, F12239, F3150, F31685, F16096), lues le 28/11/2026. Lecture des sigles amiante, gaz, plomb et électricité : à confirmer dans les arrêtés officiels.</li>
     </ul>
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
-  </div></section>
-    </div>
-  </div>
+  </section>
 </main>
 <footer class="page pied-site"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Données personnelles</a><a href="legal.html#cgu">Conditions d’utilisation</a></footer>
 
@@ -621,7 +760,7 @@ function ecartPrix(med,lib){
 /* ---------- Rapport ---------- */
 let carte,calque,R,VUE={p:'s-impacts',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
 function lancer(ctx){
-  R={ctx,voy:{},chap:null};VUE={p:'s-impacts',t:null};COCHES.clear();montrer('s-impacts');$('#som-autour').open=grand();blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
+  R={ctx,voy:{},chap:null};VUE={p:'s-impacts',t:null};COCHES.clear();document.body.classList.add('avec-rapport');blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -631,7 +770,7 @@ function lancer(ctx){
   $('#b-alerte').textContent='…';$('#b-texte').textContent='Lecture des sources en cours';renderVoyants();
   initCarte(ctx);
   setTimeout(()=>$('#rapport').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),60);
-  R.docs=[];R.docDpe=null;R.jur=null;renderDocs();renderJur();renderDepot();$('#depot-etat').textContent='';const taches=[bati(ctx),sol(ctx),catnat(ctx),energie(ctx),prix(ctx),env(ctx),sousSol(ctx)].map(p=>p.catch(e=>console.warn(e)));
+  R.docs=[];R.docDpe=null;R.jur=null;$('#c-docs-cartes').innerHTML='';renderDocs();renderJur();renderDepot();$('#depot-etat').textContent='';const taches=[bati(ctx),sol(ctx),catnat(ctx),energie(ctx),prix(ctx),env(ctx),sousSol(ctx)].map(p=>p.catch(e=>console.warn(e)));
   Promise.allSettled(taches).then(bilan);
 }
 $('#copier').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copier').textContent='Lien copié'}catch(e){$('#copier').textContent='Copie impossible'}setTimeout(()=>$('#copier').textContent='Copier le lien du rapport',1800)};
@@ -1030,48 +1169,40 @@ function chapitres(){
 }
 const NIVC={alerte:'Alerte',vigilance:'Vigilance',document:'Document',indispo:'Indisponible',sans:'Sans vigilance'};
 const question=t=>t.replace(/^Demandez : /,'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase());
-/* Un seul panneau à droite : un chapitre, la liste de visite ou un bloc de données */
-function montrer(p,t){
-  VUE.p=p;if(t){VUE.t=t;VUE.choisi=true}
-  document.querySelectorAll('#vue>.section').forEach(x=>x.classList.toggle('actif',x.id===p));
-  document.querySelectorAll('#c-impacts .chap').forEach(x=>x.classList.toggle('actif',x.dataset.t===VUE.t));
-  document.querySelectorAll('#sommaire .som').forEach(x=>{const on=x.dataset.p?x.dataset.p===p:p==='s-impacts'&&x.dataset.ch===VUE.t;x.classList.toggle('actif',on);on?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
-  if(p==='s-carte'&&carte)setTimeout(()=>carte.invalidateSize(),60);
-}
-document.addEventListener('click',e=>{const b=e.target.closest('#rapport [data-p],#rapport [data-ch]');if(!b)return;
-  montrer(b.dataset.p||'s-impacts',b.dataset.ch);const v=$('#vue');
-  if(!grand()||v.getBoundingClientRect().top<0)v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+/* Une seule colonne : les liens du rapport font défiler jusqu'à la partie ou au chapitre */
+function montrer(p,t){VUE.p=p;if(t){VUE.t=t;VUE.choisi=true}}
+document.addEventListener('click',e=>{const b=e.target.closest('#rapport [data-p],#rapport [data-ch]');if(!b)return;e.preventDefault();
+  montrer(b.dataset.p||'s-chap',b.dataset.ch);const cible=b.dataset.ch?document.querySelector(`#c-impacts .chap[data-t="${CSS.escape(b.dataset.ch)}"]`):document.getElementById(b.dataset.p);
+  if(cible)cible.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('input[data-k]'))return;const k=i.dataset.k;
   i.checked?COCHES.add(k):COCHES.delete(k);document.querySelectorAll('input[data-k]').forEach(o=>{if(o.dataset.k===k)o.checked=i.checked})});
-/* Sommaire : chapitres groupés par gravité. Dans l'aperçu gratuit, liste à plat et niveaux floutés, pour ne pas trahir les chapitres verrouillés. */
+/* « En bref » : les 11 chapitres dans l'ordre de la maison, du sol au toit, avec leur niveau. */
+const CH_SRC={'Le sol':'BRGM (forages, cavités, nappes) ; Géorisques (zones inondables, argile, radon, sites industriels, catastrophes naturelles).','Murs et structure':'BDNB (matériaux, année) ; DPE de l’ADEME.','Toiture':'BDNB ; DPE de l’ADEME.','Fenêtres':'BDNB ; DPE de l’ADEME.','Électricité':'Diagnostic du vendeur.','Chauffage et eau chaude':'DPE de l’ADEME ; BDNB.','Aération':'DPE de l’ADEME ; BDNB.','Plomb et amiante':'BDNB (année de construction) ; diagnostics du vendeur.','Eaux usées':'Contrôle de l’assainissement du vendeur.','Énergie':'DPE de l’ADEME.','Règles de la commune':'Géoportail de l’urbanisme (zone, servitudes, monuments historiques).'};
 function renderSommaire(){
   const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();
-  $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres`;
-  const ras=c=>c.niv==='sans'&&!ap;
-  const bouton=c=>`<button type="button" class="som${ras(c)?'':' fort'}${c.n===1?' offert':''}" data-ch="${esc(c.titre)}"><span>${ras(c)?'<span class="ok" aria-hidden="true">✓</span>':''}${esc(c.titre)}</span>${ras(c)?'':`<span class="niv n-${c.niv}">${NIVC[c.niv]}</span>`}</button>`;
-  if(ap){$('#voyants').innerHTML=C.map(bouton).join('');return}
-  const ouverts=new Set([...document.querySelectorAll('#voyants details[open]')].map(d=>d.dataset.g));
-  const groupe=(g,t,l)=>!l.length?'':`<details data-g="${g}"${grand()||ouverts.has(g)||l.some(c=>c.titre===VUE.t)?' open':''}><summary class="som-t">${t} (${l.length})</summary>${l.map(bouton).join('')}</details>`;
-  $('#voyants').innerHTML=C.filter(c=>c.niv==='alerte'||c.niv==='vigilance').map(bouton).join('')+groupe('comp','À compléter',C.filter(c=>c.niv==='document'||c.niv==='indispo'))+groupe('ras','Rien à signaler',C.filter(c=>c.niv==='sans'));
+  $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres.`;
+  $('#voyants').innerHTML=C.map(c=>`<a class="ligne${c.offert?' offert':''}" href="#${c.id}" data-ch="${esc(c.titre)}"><b>${c.n}. ${esc(c.titre)}</b><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></a>`).join('');$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
+const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
 function renderChapitres(){
-  const C=chapitres().map((c,i)=>({...c,ordre:i})).sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.ordre-b.ordre).map((c,i)=>({...c,n:i+1}));R.chap=C;
-  if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=C[0].titre;
+  const C=chapitres().map((c,i)=>({...c,n:i+1}));
+  const top=[...C].sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.n-b.n)[0];if(top)top.offert=true;R.chap=C;
+  if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=top?top.titre:null;
   renderSommaire();
   const coche=t=>`<li><label><input type="checkbox" data-k="${esc(t)}"${COCHES.has(t)?' checked':''}> ${esc(t)}</label></li>`;
   $('#c-impacts').className='';
-  $('#c-impacts').innerHTML=C.map((c,i)=>{const dem=c.demander.map(question),suiv=C[i+1];
-    return `<article class="chap c-${c.niv}" id="${c.id}" data-t="${esc(c.titre)}"><header><span class="niv n-${c.niv}">${NIV[c.niv]}</span><h3>${esc(c.titre)}</h3></header><div class="corps">
-    <div class="f-deux${c.niv!=='sans'&&c.effet?' g2':''}"><div><h4>Ce qu’on sait</h4><ul>${c.constat.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.liens.map(l=>`<p class="lien-src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
-    ${c.niv!=='sans'&&c.effet?`<div><h4>Ce que ça peut faire à la maison</h4><p>${esc(c.effet)}</p></div>`:''}</div>
-    ${c.regarder.length||dem.length?`<div class="f-agir${c.regarder.length&&dem.length?' g2':''}">${c.regarder.length?`<div><h4>À regarder sur place</h4><ul class="coches">${c.regarder.map(coche).join('')}</ul></div>`:''}${dem.length?`<div><h4>À demander au vendeur</h4><ul class="coches">${dem.map(coche).join('')}</ul></div>`:''}</div>`:''}
-    ${c.niv!=='sans'&&c.docs.length?`<p class="f-docs"><b>Dans les documents, cherchez :</b> ${c.docs.map(esc).join(' ; ')}</p>`:''}</div>
-    ${suiv?`<p class="f-suite"><button type="button" class="lien" data-ch="${esc(suiv.titre)}">Chapitre suivant : ${esc(suiv.titre)}</button></p>`:''}</article>${c.n===1&&C.length>1?carteDeblocage(C):''}`}).join('');
-  montrer(VUE.p);
+  $('#c-impacts').innerHTML=C.map(c=>{const dem=c.demander.map(question).slice(0,3),reg=c.regarder.slice(0,5),ras=c.niv==='sans';
+    return `<article class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}"><header><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></header><div class="corps">
+    <div class="constat"><b class="t">Le constat</b><ol>${c.constat.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
+    ${!ras&&c.effet?`<div class="bloc"><b class="t">Ce que ça peut faire à la maison</b>${esc(c.effet)}</div>`:''}
+    ${reg.length?`<div class="bloc"><b class="t">À regarder pendant la visite</b><ol>${reg.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}
+    ${dem.length?`<div class="bloc"><b class="t">À demander au vendeur</b><ul>${dem.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul></div>`:''}
+    ${CH_SRC[c.titre]?`<p class="src">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div></article>`}).join('');
   renderDocsAnalyse();const D=(R.docCartes||[]).filter(c=>c.S);
-  const vis=[...new Set([...C.flatMap(c=>c.regarder),...D.flatMap(c=>c.regarder)])],qs=[...new Set([...C.flatMap(c=>c.demander),...D.flatMap(c=>c.demander)].map(question))],v=$('#c-visite');$('#nb-visite').textContent=vis.length+qs.length||'';
+  const G=[...C].filter(c=>c.niv!=='sans').sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.n-b.n);
+  const vis=[...new Set([...G.flatMap(c=>c.regarder.slice(0,3)),...D.flatMap(c=>c.regarder.slice(0,2))])],qs=[...new Set([...G.flatMap(c=>c.demander.slice(0,2)),...D.flatMap(c=>c.demander.slice(0,2))].map(question))],v=$('#c-visite');
   if(!vis.length&&!qs.length){v.className='absent';v.textContent='Rien de particulier à vérifier en plus des diagnostics obligatoires.';return}
-  v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(coche).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(coche).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
+  v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(coche).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(coche).join('')}</ul></div></div><p style="margin-top:18px"><button class="secondaire petit" id="copier-visite" type="button">Copier la liste</button></p>`;
   $('#copier-visite').onclick=async()=>{const txt=`Visite : ${R.ctx.label}\n\nPendant la visite\n${vis.map(t=>'- '+t).join('\n')}\n\nÀ demander au vendeur\n${qs.map(t=>'- '+t).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('#copier-visite').textContent='Liste copiée'}catch(e){$('#copier-visite').textContent='Copie impossible'}};
 }
 const nbPoints=()=>R&&R.chap?R.chap.filter(c=>c.niv==='alerte'||c.niv==='vigilance').length:0;
@@ -1282,9 +1413,10 @@ function analyseJur(){
   else add('dates','Les dates','absent',{absent:true,sens:['Le contrat ne dit rien sur la date de la vente chez le notaire.'],arrive:'Vous ne savez pas quand vous deviendrez propriétaire.',verif:[],notaire:['La date limite de signature chez le notaire.']});
   return T.map((t,i)=>({...t,o:i})).sort((a,b)=>(JRANG[a.niv]-JRANG[b.niv])||(a.o-b.o));
 }
+function lectureVisible(){const v=!!($('#c-docs-cartes').innerHTML||$('#c-jur-cartes').innerHTML);$('#s-lecture').hidden=!v;$('.r-nav [data-p="s-lecture"]').hidden=!v}
 function renderJur(){
   const el=$('#c-jur');if(!el||!R)return;const J=R.jur;
-  if(!J){el.className='attente';el.textContent='Déposez le compromis ou la promesse de vente (PDF) : il est lu dans votre navigateur.';return}
+  if(!J){$('#c-jur-cartes').innerHTML='';lectureVisible();el.className='attente';el.textContent='Déposez le compromis ou la promesse de vente (PDF) : il est lu dans votre navigateur.';return}
   if(!J.ok){el.className='absent';el.textContent=`Le texte de « ${J.nom} » n’a pas pu être lu. Lisez-le avec le notaire.`;return}
   const T=analyseJur(),q=jQ();
   const type=J.type==='compromis'?'Compromis de vente : vous et le vendeur êtes tous les deux engagés.':J.type==='promesse'?'Promesse unilatérale de vente : le vendeur est engagé ; vous avez une option pour acheter.':'Type de contrat non reconnu : à lire avec le notaire.';
@@ -1299,9 +1431,10 @@ function renderJur(){
     ${t.notaire&&t.notaire.length?`<h4>À demander au notaire</h4><ul>${t.notaire.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
     ${t.note?`<p class="note-doc">${esc(t.note)}</p>`:''}${regle(t)}</article>`};
   el.className='';el.innerHTML=`<p class="jur-type"><b>${esc(type)}</b><br>${esc(total)}</p>
-    <table class="tab-chap tab-docs"><tbody>${T.map(t=>`<tr><td><a href="#jur-${t.k}">${esc(t.titre)}</a></td><td>${badge(t)}</td></tr>`).join('')}</tbody></table>
-    ${(!q.pret||!q.vendre||!q.habiter)?'<p class="note-doc">Répondez aux trois questions de la zone « Déposez vos documents » : le prêt, la vente de votre logement et l’occupation de la maison restent en point de vigilance sans réponse.</p>':''}
-    ${T.map(carte).join('')}<p class="pied">Cette lecture traduit le contrat en mots simples ; elle ne remplace pas les explications du notaire.</p>`;
+    <div class="sum">${T.map(t=>{const g=t.niv==='alerte'||t.niv==='vigilance';return`<${g?`a href="#jur-${t.k}"`:'div'} class="ligne"><span><b>${esc(t.titre)}</b>${g?'':`<small>${esc(t.sens[0])}</small>`}</span>${badge(t)}</${g?'a':'div'}>`}).join('')}</div>
+    ${(!q.pret||!q.vendre||!q.habiter)?'<p class="note-doc">Répondez aux trois questions sous la zone de dépôt : le prêt, la vente de votre logement et l’occupation de la maison restent en point de vigilance sans réponse.</p>':''}
+    <p class="note">Cette lecture traduit le contrat en mots simples ; elle ne remplace pas les explications du notaire.</p>`;
+  const tj=T.filter(t=>t.niv==='alerte'||t.niv==='vigilance');$('#c-jur-cartes').innerHTML=tj.length?'<h3 class="sous-t">Le compromis</h3>'+tj.map(carte).join(''):'';lectureVisible();
 }
 
 function renderDocs(){const l=R.docs||[];$('#docs-liste').innerHTML=l.map(d=>`<li><b>${esc(d.nom)}</b> : ${d.erreur?'illisible':!d.ok?'texte illisible, même après lecture du scan':d.types.length?esc(d.types.map(k=>TYPES_DOC.find(x=>x[0]===k)[1]).join(', '))+(d.scan?' (scan lu par reconnaissance de caractères)':''):'type non reconnu'}</li>`).join('')}
@@ -1496,8 +1629,8 @@ function renderDocsAnalyse(){
   const el=$('#c-docs');if(!el||!R)return;if(!R.fini){el.className='attente';el.textContent=(R.docs||[]).length?'Documents lus : analyse en attente des données publiques…':'Analyse en cours…';return}
   const C=[...DOCS_ATTENDUS,...DOCS_AUTRES].map(analyseDocument).filter(Boolean).map((c,i)=>({...c,o:i})).sort((a,b)=>DRANG[a.niv]-DRANG[b.niv]||a.o-b.o);R.docCartes=C;
   const n=k=>C.filter(c=>c.niv===k).length,nd=(R.docs||[]).length;
-  const tete=`<table class="tab-chap tab-docs"><tbody>${C.map(c=>`<tr><td><a href="#doc-${c.k}">${esc(c.titre)}</a></td><td><span class="niv n-${DCLS[c.niv]}">${DNIV[c.niv]}</span></td></tr>`).join('')}</tbody></table>
-    <p class="docs-bilan">${nd?`${nd} document${nd>1?'s':''} lu${nd>1?'s':''} : `:'Aucun document ajouté : '}${n('alerte')} alerte${n('alerte')>1?'s':''}, ${n('vigilance')} point${n('vigilance')>1?'s':''} de vigilance, ${n('manquant')} manquant${n('manquant')>1?'s':''}${n('perime')?', '+n('perime')+' périmé'+(n('perime')>1?'s':''):''}${n('adresse')?', '+n('adresse')+' à une autre adresse':''}.</p>`;
+  const tete=`<div class="sum">${C.map(c=>`<${c.S?`a href="#doc-${c.k}"`:'div'} class="ligne"><span><b>${esc(c.titre)}</b>${c.S?'':`<small>${esc(c.niv==='rien'&&c.k!=='dpe'?c.raison:c.raison)}</small>`}</span><span class="niv n-${DCLS[c.niv]}">${DNIV[c.niv]}</span></${c.S?'a':'div'}>`).join('')}</div>
+    <p class="note" style="margin-top:10px">${nd?`${nd} document${nd>1?'s':''} lu${nd>1?'s':''} : `:'Aucun document ajouté : '}${n('alerte')} alerte${n('alerte')>1?'s':''}, ${n('vigilance')} point${n('vigilance')>1?'s':''} de vigilance, ${n('manquant')} manquant${n('manquant')>1?'s':''}${n('perime')?', '+n('perime')+' périmé'+(n('perime')>1?'s':''):''}${n('adresse')?', '+n('adresse')+' à une autre adresse':''}.</p>`;
   const src=c=>c.src?`<p class="src-loi">Règle citée : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/${c.src}" target="_blank" rel="noopener">service-public.gouv.fr, page ${c.src}</a>${c.k==='dpe'?' ; données du DPE : observatoire de l’ADEME':''}</p>`:'';
   const ext=ls=>ls.map(l=>`<p><span class="pg">p. ${l.p}</span>${esc(l.t)}</p>`).join('');
   const carte=c=>{const cls=DCLS[c.niv];
@@ -1511,7 +1644,7 @@ function renderDocsAnalyse(){
       ${c.regarder.length?`<h4>À regarder pendant la visite</h4><ul>${c.regarder.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
       ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
       ${c.note?`<p class="note-doc">${esc(c.note)}</p>`:''}${src(c)}</article>`};
-  el.className='';el.innerHTML=tete+C.map(carte).join('');
+  el.className='';el.innerHTML=tete;const cs=C.filter(c=>c.S);$('#c-docs-cartes').innerHTML=cs.length?'<h3 class="sous-t">Les diagnostics</h3>'+cs.map(carte).join(''):'';lectureVisible();
 }
 
 
@@ -1571,7 +1704,7 @@ function verrouiller(on){
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#c-impacts .chap~.chap .corps,#c-impacts .chap~.chap .niv,.tab-chap tr~tr .niv,#voyants .som:not(.offert) .niv,.section[id]:not(#s-impacts):not(.libre) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
@@ -1581,7 +1714,7 @@ function majGate(){
   $('#gate-connecter').hidden=!!user;$('#gate-prix').hidden=aCredit;
   if(!R.fini){g.textContent='Analyse en cours : sol, eau, bâtiment, énergie, environnement, prix…';return}
   const pts=nbPoints();
-  g.innerHTML=`<b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance. Le plus important est offert ci-dessous ; un crédit débloque tout le rapport.`;
+  g.innerHTML=`<b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance. Le plus important est offert ; vos documents peuvent déjà être déposés. Un crédit débloque tout le rapport.`;
 }
 $('#docs-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)deposer(f)});
 $('#depot-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)deposer(f)});
