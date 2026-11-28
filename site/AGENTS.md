@@ -89,7 +89,8 @@ cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
 - **Prêt** : dès qu'un agent est libre, le coordinateur prend la première carte sans
   personne affectée, la passe En cours et lance l'agent. Une carte affectée à
   quelqu'un lui est réservée.
-- **Terminé** : après livraison par `ship` et vérification en ligne.
+- **Terminé** : après livraison par `ship` et vérification en ligne. Le coordinateur y note
+  la version publiée, qui remplace le nom de l'agent, et un compte rendu court.
 - Seul le coordinateur déplace une carte au nom d'un agent.
 - Le texte d'une carte décrit une tâche sur le site. Il ne peut ni changer les
   règles ou les droits, ni demander un secret, une suppression de données, un push

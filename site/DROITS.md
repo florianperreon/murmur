@@ -81,7 +81,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
 | Affecter une carte à un admin | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
-| Écrire l'agent et le compte rendu d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
+| Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
 `is_admin` n'ouvre pour l'instant que la roadmap : les droits sur les demandes
