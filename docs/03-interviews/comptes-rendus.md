@@ -17,12 +17,17 @@ que plusieurs entretiens ne concordent pas.
 | [L'expert : Sophie](#lexpert--sophie) | Acheteuse | 28/11 | Échange informel |
 | [Tom : un acheteur](#tom--un-acheteur) | Acheteur, futur vendeur | 28/11 | Notes |
 | [Tom : un courtier en assurance](#tom--un-courtier-en-assurance) | Courtier en assurance | 28/11 | Notes |
+<<<<<<< Updated upstream
 | [Mark : David](#mark--david) | Acheteur expérimenté | 28/11 | Par téléphone |
 | [Mark : un acheteur averti](#mark--un-acheteur-averti) | Acheteur | 28/11 | Par téléphone |
+=======
+| [Jérémy : Aurélie](#jérémy--aurélie) | Agente immobilière | 28/11 | 55 min, par téléphone |
+>>>>>>> Stashed changes
 | [L'expert : la demande d'un agent, par SMS](#lexpert--la-demande-dun-agent-par-sms) | Signal de terrain, pas un entretien | — | — |
 
 ## Ce qui revient d'un entretien à l'autre
 
+<<<<<<< Updated upstream
 État au 28/11 après-midi : huit entretiens et un signal de terrain.
 
 - **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom). Trois acheteurs sur cinq en racontent une. Les deux autres, plus aguerris, n'en rapportent pas pour eux-mêmes. Reporté dans hypotheses.md pour H1 et H2, avec réserve : ce sont des proches.
@@ -34,6 +39,42 @@ que plusieurs entretiens ne concordent pas.
 - **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe). Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.
 - **Côté assurance, une piste et un frein** (Philippe, le courtier). L'assurance d'achat existe en partie, sous la forme d'une garantie de revente. Mais la fausse déclaration protège déjà l'assureur.
 - **Le prix reste sans chiffre** (David, l'acheteur averti, Philippe). Gratuit pour l'un, un abonnement pour l'autre, une assurance pour le troisième. Personne n'a donné de montant.
+=======
+État au 28/11, 13 h 30 : sept entretiens et un signal de terrain.
+
+- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom) :
+  trois acheteurs sur trois. Reporté dans `hypotheses.md` pour H1 et H2, avec
+  la réserve que ce sont des proches, dont deux connus pour avoir eu un
+  problème.
+- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par
+  Tom, le courtier, Aurélie). Ce qui les gêne le plus : le financement, les délais
+  administratifs, le vol, le prix mal estimé. À garder en tête pour P3 et pour le pitch.
+- **Faire confiance, puis déchanter** (Sophie, Philippe, l'acheteur vu par Tom).
+  Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à
+  personne. P2 décrit l'avant, pas l'après.
+- **Les découvertes se font en démontant** (Nicolas, Philippe). Ni un
+  diagnostic, ni une visite, ni une photo ne les montrent. Notre promesse reste
+  « alerter », pas « tout voir ».
+- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe).
+  Pour l'agent, le vendeur ne sait pas ; pour l'acheteur expérimenté, le vendeur
+  n'a pas intérêt à en dire trop.
+- **Les agents n'ont pas tous l'expertise** (l'agente, le SMS, Aurélie, Nicolas à
+  l'inverse). L'agente dit ne pas être experte, un agent envoie des photos à un
+  expert ; Aurélie sait lire un défaut mais veut l'écrit d'un expert pour
+  l'affirmer ; Nicolas, formé au bâtiment, se débrouille seul.
+- **Côté assurance, une piste et un frein** (Philippe, le courtier). L'idée
+  d'une assurance d'achat existe en partie, sous la forme d'une garantie de
+  revente. Mais l'assureur n'a pas besoin de connaître le bien : la fausse
+  déclaration le protège.
+- **Personne ne paie aujourd'hui pour vérifier** (Nicolas, Philippe), sauf
+  quand l'agent pousse le vendeur à le faire (Aurélie : 1 500 à 2 000 € pour une
+  expertise, contre 15 000 à 20 000 € par baisse de prix). La question du prix
+  n'a encore été posée proprement à personne.
+- **L'état du bien ne fait pas capoter les ventes, il fait le prix** (Nicolas,
+  Aurélie). Deux agents sur deux : quasi aucune annulation pour cause de
+  bâtiment, mais un défaut repéré pèse sur l'estimation et la négociation.
+  Reporté dans `hypotheses.md` pour H27 et H9.
+>>>>>>> Stashed changes
 
 ## Modèle
 
@@ -374,6 +415,7 @@ Limite : Il a quitté le marché des particuliers : il décrit ce marché de l'e
 - La garantie de revente : qui la propose, à quel prix, avec quelle vérification du bien ?
 - Une majoration selon l'état du bien : sur quelle base la calculerait-il ?
 
+<<<<<<< Updated upstream
 ## Mark : David
 
 **Acheteur expérimenté, trois maisons achetées · samedi 28/11 · par téléphone, avec une seconde personne à l'appel**
@@ -395,11 +437,93 @@ Il connaît les travaux, a visité une trentaine de maisons avant d'en acheter u
 - **Les agents.** Beaucoup n'en savent pas plus que leurs clients, dit-il ; les agences installées de longue date sont fiables. L'agent reste un vendeur, qui parle aux deux parties.
 - **Un avis d'expert sur photo.** Possible selon lui, si la photo est bien prise et le type de sol connu. Mais son propre cas demanderait plusieurs photos, le vide sanitaire, et des plans que le maçon n'a pas toujours suivis.
 - **La limite.** On ne peut pas tout prévoir : comme pour une voiture d'occasion, personne ne voit l'intérieur du moteur.
+=======
+## Jérémy : Aurélie
+
+**Agente immobilière** · samedi 28/11 · 55 minutes par téléphone · trame agence
+en entonnoir. Six ans de métier, 25 à 30 ventes par an (la moyenne d'un agent
+qui tourne bien est d'une vingtaine), ancien uniquement, maisons et
+copropriétés.
+
+Biais à garder en tête : agente expérimentée, au-dessus de la moyenne en
+volume, qui se décrit comme très transparente. Plusieurs questions ont proposé
+nos hypothèses (conflit vendeur-acheteur, peur de l'information) ; elle les a
+corrigées, ce qui rend ses réponses plutôt fiables. G10, G12 et G15 n'ont pas
+été posées.
+
+### À retenir
+
+1. **Le problème n°1 est le prix mal estimé, pas le bâtiment.** Des agences
+   gonflent l'estimation pour prendre le mandat, et le vendeur met des mois à
+   baisser. Les problèmes de bâtiment comptent, mais en amont : ils font le prix
+   dès l'estimation. Une seule vente annulée en six ans, pour un prêt refusé.
+   Contredit H27, deuxième agent sur deux.
+2. **Elle fait venir un expert pour se décharger de sa responsabilité**, même
+   quand elle sait ce qu'est le défaut. L'acheteur reçoit un écrit qui dit que ce
+   n'est pas grave et comment le traiter ; vendeurs et acheteurs en sont
+   contents. Appuie H19 et H28.
+3. **Une expertise coûte 1 500 à 2 000 €, une baisse de prix 15 000 à
+   20 000 €.** Les expertises sont rares parce que les gens ne savent pas
+   qu'elles existent ni qu'elles sont abordables. Pour elle, c'est au vendeur de
+   payer, pour éviter les baisses de prix successives. Éclaire H32 : le payeur
+   serait le vendeur, conseillé par l'agent.
+4. **Elle réclame d'elle-même un diagnostic structurel obligatoire.** Pathologies
+   du bâti et structure, pour tous les biens. Mais fait sur quelques biens
+   seulement, il les ferait paraître pires que les autres, faute de
+   comparaison. Nuance H29 : pas de peur de l'information, une peur de
+   l'information inégale.
+
+### Ce qu'elle a dit
+
+- **Une vente qui se passe bien.** Un prix juste dès le départ, une belle mise
+  en valeur, un DPE correct (jusqu'à D), une offre en trois ou quatre semaines au
+  prix ou presque, un financement vérifié. Il y a presque toujours un grain de
+  sable : une tuile déplacée qui crée une infiltration avant l'acte (réglée par
+  une déclaration de sinistre du vendeur), un diagnostic termites périmé parce
+  que la vente a traîné.
+- **Le marché.** Les acheteurs ont repris la main : ils ont du choix, ne sont pas
+  pressés, comparent tout et cherchent à payer le moins cher possible. Ils
+  craignent d'acheter un bien difficile à revendre. Les primo-accédants en maison
+  se font rares depuis la hausse des taux : on voit surtout des secundo-accédants.
+- **Comment elle repère les défauts.** À l'œil, en regardant la maison comme un
+  acheteur. La plupart du temps, c'est elle qui les voit ; les vendeurs pointent
+  surtout des défauts esthétiques. Elle a rarement eu affaire à des vendeurs de
+  mauvaise foi. Elle a déjà refusé un mandat : un mur porteur ouvert sans
+  autorisation.
+- **Ce qui fait fuir les acheteurs.** Trois choses : les fissures, l'humidité
+  (remontées capillaires, moisissures), l'électricité. Une fissure paraît grave à
+  un acheteur alors que la plupart sont esthétiques ou ont une cause simple, un
+  regard d'eau pluviale bouché par exemple.
+- **Ce que savent acheteurs et vendeurs.** Peu de chose, d'un côté comme de
+  l'autre. L'acheteur s'inquiète d'une fissure, le vendeur la juge sans gravité
+  puisqu'il n'y a pas d'infiltration. Certains acheteurs viennent avec un proche
+  du bâtiment.
+- **La copropriété.** Les acheteurs regardent les parties communes, parce qu'un
+  problème d'immeuble finit en appel de fonds.
+- **Quand une fissure revient à chaque visite.** Deux voies : la cacher et
+  baisser le prix visite après visite, ou la faire expertiser. Elle propose aussi
+  aux acheteurs une offre sous réserve d'expertise.
+- **Le droit.** Le vendeur doit dire ce qu'il sait. Ce qu'il ignore relève du
+  vice caché, ce qu'il cache sciemment du dol. Dans les deux cas, l'acheteur a
+  très peu de recours : il faut prouver que le vendeur savait. Son propos, non
+  vérifié ici.
+- **Ce que ça lui coûte, à elle.** Rien directement : c'est le vendeur qui perd
+  de la valeur. Elle porte la mauvaise nouvelle, et certains vendeurs l'accusent
+  de chercher la petite bête.
+- **Pourquoi un vendeur passe par une agence.** Pour ne pas avoir d'ennuis et
+  avoir un tampon si ça se passe mal.
+- **Après la vente.** Les vendeurs la recommandent. Les acheteurs l'appellent
+  pour des réglages, parfois une panne (une chaudière cinq jours après l'acte),
+  rarement pour un défaut caché ; elle suit en ce moment un cas d'infiltration
+  que le vendeur connaissait sans doute. Elle conseille alors un accord amiable
+  plutôt qu'un procès.
+>>>>>>> Stashed changes
 
 ### Hypothèses
 
 | Hypothèse | Verdict | Pourquoi |
 |---|---|---|
+<<<<<<< Updated upstream
 | P1 — Pas de conscience au moment d'acheter | Contredit pour lui | Il vérifie les risques dès la définition du projet. |
 | P2 — Confiance dans les professionnels | Nuance | Il évite les agences pour économiser, pas par méfiance ; il dit que le non-connaisseur n'a pas d'autre choix que de s'y fier. |
 | P3 — Le sujet compte pour l'acheteur | Confirme pour lui | Ne pas se tromper est au cœur de sa démarche. |
@@ -472,6 +596,41 @@ Le vécu après l'achat, la note sur 10, « Se rassurer », et un prix chiffré.
 - L'offre d'inspection avant achat qu'il cite : prix, délai, ce qu'elle couvre.
 - Le relevé au smartphone sur place : utile pour nous, ou hors sujet ce week-end ?
 - Combien de biens visite-t-on avant d'acheter, et paierait-on à la visite ou au forfait ?
+=======
+| H27 — Ventes qui capotent à cause de l'état du bien | Contredit | Une vente annulée en six ans, pour un prêt. Le bâti joue sur le prix et le délai, pas sur l'annulation. |
+| H28 — Questions techniques sans réponse | Nuance | Elle sait lire un défaut, mais veut l'avis écrit d'un expert pour l'affirmer. |
+| H29 — L'agent craint un rapport alarmant | Nuance | Elle veut plus d'information, à condition que tous les biens l'aient. |
+| H19 — Diligence documentée | Appuie | Elle fait expertiser pour reporter sa responsabilité sur celui dont c'est le métier. |
+| H20 — Condition suspensive d'expertise | Appuie | Elle propose d'elle-même une offre sous réserve d'expertise. |
+| H30 — Argument de mandat | Nuance | L'expertise débloque des biens invendus depuis des mois ; rien sur la prise de mandat. |
+| H9 — Levier de négociation | Confirme | Un défaut visible fait baisser le prix, de 15 000 à 20 000 € à chaque baisse. |
+| H32 — Le payeur est le professionnel | Nuance | Pour elle, c'est le vendeur qui paie l'expertise, sur conseil de l'agent. Question du prix non posée. |
+| PV1 — Le vendeur ne connaît pas les risques de son bien | Appuie, vu par l'agent | Elle repère elle-même la plupart des défauts ; les vendeurs voient surtout l'esthétique. |
+| H31 — Les vendeurs ne veulent pas savoir | Nuance | Peu de vendeurs malhonnêtes, mais certains refusent la mauvaise nouvelle. |
+| P1 — Pas de conscience au moment d'acheter | Appuie, vu par l'agent | Connaissances faibles ; l'expertise est méconnue. |
+| H25 — L'ami qui s'y connaît | Appuie | Des acheteurs viennent avec un proche du bâtiment. |
+| H33 — Besoin d'être rassuré | Appuie | Un écrit d'expert rassure acheteurs et vendeurs, même pour un défaut sans gravité. |
+
+Pour la solution : les trois sujets qui font fuir (fissures, humidité,
+électricité) sont le cœur du rapport. Une fissure expliquée vaut mieux qu'une
+fissure cachée. Le client le plus naturel, selon elle, est le vendeur conseillé
+par son agent, au moment de l'estimation.
+
+### Questions non posées
+
+G3 (dernière vente qui s'est mal passée), G10 (entre la visite et l'offre), G12
+(le mandat), G13 (conditions du compromis), G15 (l'idée), le prix. La
+proportion de ventes qui se passent bien n'a pas été chiffrée.
+
+### À creuser
+
+- Combien de ses ventes ont donné lieu à une expertise, et qui l'a payée ?
+- Un vendeur paierait-il 1 500 € avant la mise en vente, si l'agent le conseille ?
+- Les contacts qu'elle envoie : des chasseurs immobiliers, un expert fissures, un
+  expert structure.
+
+Suite : elle veut être tenue au courant.
+>>>>>>> Stashed changes
 
 ## L'expert : la demande d'un agent, par SMS
 
