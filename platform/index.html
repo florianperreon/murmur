@@ -12,7 +12,7 @@
    IDEA : le constat d'un expert du bâtiment, posé sur l'enduit, tiré au cordeau bleu.
    PICTURE : la carte du quartier et six voyants, puis un graphique par sujet.
    COLOUR/TYPE : charte Previo (enduit, ardoise, cordeau, fissure) ; Bricolage + Instrument Sans.
-   LAYOUT : une seule entrée en haut ; le rapport s'ouvre dessous, l'essentiel d'abord. */
+   LAYOUT : une seule entrée en haut ; le rapport s'ouvre dessous, sommaire à gauche (trié par gravité), un seul panneau à droite. */
 :root{color-scheme:light;--enduit:#F2F4F3;--blanc:#fff;--ardoise:#17252D;--pierre:#55656D;--cordeau:#1E4FD8;--joint:#D3DADC;--fissure:#C8372D;--ambre:#B86E00;--ok:#1B7448;--titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--enduit);color:var(--ardoise);font:16px/1.55 var(--texte);overflow-x:clip}
@@ -53,13 +53,11 @@ button{font:inherit;cursor:pointer}
 .apercu #copier,.apercu .depot-docs,.apercu #docs-etat,.apercu #docs-liste{display:none}
 .apercu .chap~.chap .corps{filter:blur(6px);user-select:none;pointer-events:none;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 .apercu .chap~.chap header h3::after{content:" 🔒";font-size:.85em}
-.apercu .chap~.chap{border-left-color:var(--joint)}
-.apercu .chap~.chap .niv,.apercu .tab-chap tr~tr .niv{filter:blur(5px);user-select:none;background:var(--joint)!important;color:var(--pierre)!important;border-color:transparent!important}
-.apercu .chap:first-of-type{border-color:var(--ardoise);border-left-color:var(--fissure)}
+.apercu .chap~.chap .niv,.apercu .tab-chap tr~tr .niv,.apercu #voyants .som:not(.offert) .niv{filter:blur(5px);user-select:none;background:var(--joint)!important;color:var(--pierre)!important;border-color:transparent!important}
 .apercu .chap:first-of-type header h3::before{content:"Offert";font-family:var(--texte);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
-.apercu .section[id]:not(#s-impacts) .carte{position:relative;max-height:250px;overflow:hidden}
-.apercu .section[id]:not(#s-impacts) .carte>:not(h2):not(.sous){filter:blur(6px);user-select:none;pointer-events:none}
-.apercu .section[id]:not(#s-impacts) .carte::after{content:"🔒 Inclus dans le rapport complet";position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;text-align:center;font-weight:600;color:var(--ardoise);background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
+.apercu .section[id]:not(#s-impacts):not(.libre) .carte{position:relative;max-height:250px;overflow:hidden}
+.apercu .section[id]:not(#s-impacts):not(.libre) .carte>:not(h2):not(.sous){filter:blur(6px);user-select:none;pointer-events:none}
+.apercu .section[id]:not(#s-impacts):not(.libre) .carte::after{content:"🔒 Inclus dans le rapport complet";position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;text-align:center;font-weight:600;color:var(--ardoise);background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
 .deblocage{display:none}
 .apercu .deblocage{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:4px 0 16px;background:#EEF2FE;border:1.5px solid var(--cordeau);border-radius:12px;padding:16px 18px}
 .deblocage b{font-family:var(--titre);font-size:1.15rem}.deblocage p{color:#2B3B44;margin-top:2px;font-size:.95rem;max-width:58ch}
@@ -161,10 +159,37 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .tab-chap{width:100%;border-collapse:collapse;font-size:.95rem}.tab-chap td{padding:7px 4px;border-bottom:1px solid var(--joint)}.tab-chap td:last-child{text-align:right}.tab-chap a{color:var(--ardoise);text-decoration:none;font-weight:600}.tab-chap a:hover{color:var(--cordeau)}
 .niv{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .n-alerte{background:#FCEDEB;color:var(--fissure)}.n-vigilance{background:#FFF3E0;color:var(--ambre)}.n-sans{background:#EAF4EE;color:var(--ok)}.n-indispo{background:#EEF0F1;color:var(--pierre)}.n-document{background:#EEF2FE;color:var(--cordeau)}
-.chap{border:1.5px solid var(--joint);border-left:6px solid var(--joint);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:20px}
-.chap.c-alerte{border-left-color:var(--fissure)}.chap.c-vigilance{border-left-color:var(--ambre)}.chap.c-sans{border-left-color:var(--ok)}.chap.c-document{border-left-color:var(--cordeau)}
-.chap header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
-.chap h4{margin:12px 0 4px;font-size:.92rem;color:var(--pierre)}.chap ol,.chap ul{margin:0;padding-left:22px}.chap li{margin:3px 0}.chap p{max-width:75ch}
+.chap{scroll-margin-top:20px}
+.chap header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+.chap header h3{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:700;line-height:1.1;letter-spacing:-.015em}
+.chap h4{margin:0 0 6px;font-family:var(--titre);font-size:1.02rem;font-weight:650}.chap ul{margin:0;padding-left:20px}.chap li{margin:3px 0}.chap p{max-width:75ch}
+.f-deux{display:grid;gap:18px 32px;padding-top:18px;border-top:2px solid var(--ardoise)}
+.f-agir{display:grid;gap:16px 32px;background:var(--enduit);border-radius:12px;padding:18px 20px;margin-top:20px}
+@media(min-width:760px){.f-deux.g2,.f-agir.g2{grid-template-columns:1fr 1fr}}
+.f-agir .coches{margin-top:4px}
+.f-docs{margin-top:16px;font-size:.92rem;color:var(--pierre)}
+.f-suite{display:flex;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--joint)}
+.f-suite .lien{font-weight:600;min-height:44px}
+/* Sommaire à gauche (trié par gravité), un seul panneau affiché à droite */
+.mise{display:grid;gap:18px;align-items:start}
+#sommaire{padding:16px}
+#sommaire .bilan{margin:2px 8px 10px;gap:10px}#sommaire .bilan #b-texte{font-weight:600;line-height:1.25}
+.som-t{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--pierre);margin:14px 0 2px;padding:6px 10px}
+summary.som-t{cursor:pointer;border-radius:9px}summary.som-t:hover{background:var(--enduit)}
+.som{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:7px 10px;border:0;border-radius:9px;background:none;color:var(--ardoise);text-align:left}
+.som:hover{background:var(--enduit)}
+.som.fort{font-weight:600}
+.som.actif,.som.actif:hover{background:var(--ardoise);color:#fff;font-weight:600}
+.som .niv{font-size:.74rem;padding:2px 9px}
+.som .ok{color:var(--ok);font-weight:700;margin-right:6px}.som.actif .ok{color:#9FE0BD}
+.som .nb{font-size:.85rem;color:var(--pierre)}.som.actif .nb{color:#D3DADC}
+#vue>.section{display:none;margin-top:0}
+#vue>.section.actif{display:block}
+#c-impacts{display:flex;flex-direction:column}
+#c-impacts .chap{display:none}#c-impacts .chap.actif{display:block}
+#c-impacts .deblocage{order:2;margin:22px 0 0}
+#s-impacts .renvoi-docs{margin:22px 0 0;color:var(--pierre)}.apercu #s-impacts .renvoi-docs{display:none}
+@media(min-width:900px){.mise{grid-template-columns:300px minmax(0,1fr)}#sommaire{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}#vue>.section>.carte{padding:28px 30px}}
 .lien-src{margin-top:6px;font-size:.9rem}
 .depot-docs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#EEF2FE;border-radius:12px;padding:14px 16px;margin-bottom:8px}.depot-docs p{font-size:.92rem;color:var(--pierre);margin-top:2px;max-width:60ch}.depot-docs label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .docs-liste{margin:6px 0 14px;padding-left:20px;font-size:.92rem}
@@ -190,10 +215,8 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 #rapport{display:none;padding-bottom:60px}
 .titre-rapport{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;padding:26px 0 18px}
 .titre-rapport .meta{color:var(--pierre);font-size:.93rem}
-.tete{display:grid;gap:18px}
-@media(min-width:900px){.tete{grid-template-columns:1.05fr .95fr}}
 .carte{background:var(--blanc);border:1.5px solid var(--joint);border-radius:16px;padding:20px}
-#map{height:100%;min-height:360px;border-radius:16px;border:1.5px solid var(--joint);z-index:0}
+#map{height:440px;border-radius:16px;border:1.5px solid var(--joint);z-index:0}
 .bilan{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
 .bilan .gros{font-family:var(--titre);font-size:2.4rem;font-weight:700;line-height:1}
 .voyants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -352,28 +375,36 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
   <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
-  <div class="tete">
-    <div class="carte">
+  <div class="mise">
+    <nav id="sommaire" class="carte" aria-label="Sommaire du rapport">
       <div class="bilan"><span class="gros" id="b-alerte">…</span><span id="b-texte">Lecture des sources en cours</span></div>
-      <div class="voyants" id="voyants"></div>
-    </div>
-    <div>
-      <div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div>
-      <div class="legende"><span><i class="pt" style="background:var(--ardoise)"></i>Le bien</span><span><i class="pt" style="background:var(--cordeau)"></i>Maison vendue</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement vendu</span><span><i class="pt" style="background:var(--fissure)"></i>Ancien site industriel</span></div>
-    </div>
-  </div>
-
-  <section class="section" id="s-impacts"><div class="carte"><h2>La maison, du sol au toit</h2><p class="sous">Onze chapitres, du plus important au moins important, chacun avec le constat, ce que ça peut faire à la maison, quoi regarder pendant la visite et quoi demander au vendeur.</p><p class="renvoi-docs"><a href="#s-docs">Ajoutez les diagnostics du vendeur</a> : ils complètent ces chapitres.</p><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
-  <section class="section" id="s-docs"><div class="carte"><h2>Les diagnostics du vendeur</h2><p class="sous">Pour chaque document, seulement les mauvaises surprises : la ligne exacte du document et sa page, puis ce qu’elle veut dire en mots simples. Les documents obligatoires absents ou périmés sont signalés.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et sont comparés aux données publiques.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-docs" class="attente">Analyse en cours…</div></div></section>
-  <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
-  <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
-  <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
-  <section class="section" id="s-catnat"><div class="carte"><h2>Catastrophes naturelles reconnues dans la commune</h2><p class="sous">Chaque point est un arrêté de catastrophe naturelle paru au Journal officiel. Une commune souvent reconnue pour la sécheresse signale un sol qui bouge.</p><div id="c-catnat" class="attente">Chargement…</div></div></section>
-  <section class="section" id="s-energie"><div class="carte"><h2>Énergie</h2><p class="sous">Le diagnostic de performance énergétique (DPE) de l'adresse, comparé aux logements alentour.</p><div id="c-energie" class="attente">Chargement…</div></div></section>
-  <section class="section" id="s-prix"><div class="carte"><h2>Prix de vente autour</h2><p class="sous">Les ventes réelles enregistrées par les notaires (DVF), sur les trois dernières années connues.</p><div id="c-prix" class="attente">Chargement…</div></div></section>
-  <section class="section" id="s-env"><div class="carte"><h2>Environnement proche</h2><p class="sous">Anciens sites industriels, installations classées, cavités et mouvements de terrain recensés autour.</p><div id="c-env" class="attente">Chargement…</div></div></section>
-
-  <section class="section"><div class="carte"><h2>Sources et limites</h2>
+      <div id="voyants"></div>
+      <p class="som-t">Votre dossier</p>
+      <button type="button" class="som" data-p="s-visite"><span>Ma liste pour la visite</span><span class="nb" id="nb-visite"></span></button>
+      <button type="button" class="som" data-p="s-docs"><span>Les diagnostics du vendeur</span></button>
+      <details id="som-autour" open><summary class="som-t">Autour du bien</summary>
+      <button type="button" class="som" data-p="s-carte"><span>Carte du quartier</span></button>
+      <button type="button" class="som" data-p="s-bati"><span>Le bâtiment</span></button>
+      <button type="button" class="som" data-p="s-sol"><span>Sol et risques à l’adresse</span></button>
+      <button type="button" class="som" data-p="s-catnat"><span>Catastrophes naturelles</span></button>
+      <button type="button" class="som" data-p="s-energie"><span>Énergie</span></button>
+      <button type="button" class="som" data-p="s-prix"><span>Prix de vente autour</span></button>
+      <button type="button" class="som" data-p="s-env"><span>Environnement proche</span></button>
+      <button type="button" class="som" data-p="s-sources"><span>Sources et limites</span></button>
+      </details>
+    </nav>
+    <div id="vue">
+      <section class="section actif" id="s-impacts"><div class="carte"><div id="c-impacts" class="attente">Analyse en cours…</div><p class="renvoi-docs"><button type="button" class="lien" data-p="s-docs">Ajoutez les diagnostics du vendeur</button> : ils complètent ces chapitres.</p></div></section>
+      <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
+      <section class="section" id="s-docs"><div class="carte"><h2>Les diagnostics du vendeur</h2><p class="sous">Pour chaque document, seulement les mauvaises surprises : la ligne exacte du document et sa page, puis ce qu’elle veut dire en mots simples. Les documents obligatoires absents ou périmés sont signalés.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et sont comparés aux données publiques.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-docs" class="attente">Analyse en cours…</div></div></section>
+      <section class="section libre" id="s-carte"><div class="carte"><h2>Carte du quartier</h2><p class="sous">Le bien, les ventes récentes et les anciens sites industriels autour.</p><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:var(--ardoise)"></i>Le bien</span><span><i class="pt" style="background:var(--cordeau)"></i>Maison vendue</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement vendu</span><span><i class="pt" style="background:var(--fissure)"></i>Ancien site industriel</span></div></div></section>
+      <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
+      <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
+      <section class="section" id="s-catnat"><div class="carte"><h2>Catastrophes naturelles reconnues dans la commune</h2><p class="sous">Chaque point est un arrêté de catastrophe naturelle paru au Journal officiel. Une commune souvent reconnue pour la sécheresse signale un sol qui bouge.</p><div id="c-catnat" class="attente">Chargement…</div></div></section>
+      <section class="section" id="s-energie"><div class="carte"><h2>Énergie</h2><p class="sous">Le diagnostic de performance énergétique (DPE) de l'adresse, comparé aux logements alentour.</p><div id="c-energie" class="attente">Chargement…</div></div></section>
+      <section class="section" id="s-prix"><div class="carte"><h2>Prix de vente autour</h2><p class="sous">Les ventes réelles enregistrées par les notaires (DVF), sur les trois dernières années connues.</p><div id="c-prix" class="attente">Chargement…</div></div></section>
+      <section class="section" id="s-env"><div class="carte"><h2>Environnement proche</h2><p class="sous">Anciens sites industriels, installations classées, cavités et mouvements de terrain recensés autour.</p><div id="c-env" class="attente">Chargement…</div></div></section>
+      <section class="section libre" id="s-sources"><div class="carte"><h2>Sources et limites</h2>
     <ul class="sources">
       <li>Adresse : Base adresse nationale, via le géocodeur de l'IGN (data.geopf.fr).</li>
       <li>Risques, argiles, catastrophes naturelles, radon, sismicité, sites pollués, installations classées, cavités, mouvements de terrain : API Géorisques (ministère de la Transition écologique, BRGM).</li>
@@ -384,6 +415,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </ul>
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
   </div></section>
+    </div>
+  </div>
 </main>
 <footer class="page pied-site"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Données personnelles</a><a href="legal.html#cgu">Conditions d’utilisation</a></footer>
 
@@ -569,9 +602,9 @@ function ecartPrix(med,lib){
 }
 
 /* ---------- Rapport ---------- */
-let carte,calque,R;
+let carte,calque,R,VUE={p:'s-impacts',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
 function lancer(ctx){
-  R={ctx,voy:{},chap:null};blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
+  R={ctx,voy:{},chap:null};VUE={p:'s-impacts',t:null};COCHES.clear();montrer('s-impacts');$('#som-autour').open=grand();blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -607,7 +640,7 @@ function bilan(){
   const b=R.voy.bati;if(b&&b.niv==='inconnu'&&R.anneeDpe&&R.ctx.id)R.voy.bati={niv:R.anneeDpe<1949?'verif':'info',txt:`Construit vers ${R.anneeDpe}, d’après le DPE.`};
   VOY.forEach(([k])=>{if(!R.voy[k])R.voy[k]={niv:'inconnu',txt:'Source indisponible pour le moment.'}});renderVoyants();
   const vs=Object.values(R.voy),a=vs.filter(v=>v.niv==='alerte').length,w=vs.filter(v=>v.niv==='verif').length,o=vs.filter(v=>v.niv==='ok').length;
-  $('#b-alerte').textContent=a+w;$('#b-texte').textContent=`point${a+w>1?'s':''} d’attention (${a} à surveiller, ${w} à vérifier) · ${o} rassurant${o>1?'s':''}`;R.an=R.an||R.anneeDpe||null;R.fini=true;renderChapitres();majGate();enregistrer()}
+  R.an=R.an||R.anneeDpe||null;R.fini=true;renderChapitres();majGate();enregistrer()}
 const vide=(k,t)=>{const el=$('#c-'+k);el.className='absent';el.textContent=t};
 const fill=(k,h)=>{const el=$('#c-'+k);el.className='';el.innerHTML=h};
 const chiffre=(l,v,n)=>`<div class="chiffre"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${n?`<div class="n">${esc(n)}</div>`:''}</div>`;
@@ -975,27 +1008,54 @@ function chapitres(){
   const F=fiches();R.fiches=F;
   return CHAP.map(([t,ids],i)=>{const fs=ids.map(k=>F[k]).filter(Boolean);const niv=pire(fs.map(f=>f.niv));
     const top=fs.filter(f=>f.niv===niv)[0]||fs[0];const uniq=a=>[...new Set(a)];
-    const constat=niv==='sans'?fs.flatMap(f=>f.constat):fs.filter(f=>f.niv!=='sans').flatMap(f=>f.constat).concat(fs.filter(f=>f.niv==='sans').flatMap(f=>f.constat));
+    const constat=[...fs].sort((a,b)=>RANG[a.niv]-RANG[b.niv]).flatMap(f=>f.constat); // le plus grave d'abord
     return{n:i+1,id:'ch-'+(i+1),titre:t,niv,fiches:fs,constat:uniq(constat),effet:top?top.effet:'',regarder:uniq(fs.filter(f=>f.niv!=='sans').flatMap(f=>f.regarder)),docs:uniq(fs.flatMap(f=>f.docs)),demander:uniq(fs.filter(f=>f.niv!=='sans').flatMap(f=>f.demander)),liens:fs.map(f=>f.lien).filter(Boolean)}});
+}
+const NIVC={alerte:'Alerte',vigilance:'Vigilance',document:'Document',indispo:'Indisponible',sans:'Sans vigilance'};
+const question=t=>t.replace(/^Demandez : /,'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase());
+/* Un seul panneau à droite : un chapitre, la liste de visite ou un bloc de données */
+function montrer(p,t){
+  VUE.p=p;if(t){VUE.t=t;VUE.choisi=true}
+  document.querySelectorAll('#vue>.section').forEach(x=>x.classList.toggle('actif',x.id===p));
+  document.querySelectorAll('#c-impacts .chap').forEach(x=>x.classList.toggle('actif',x.dataset.t===VUE.t));
+  document.querySelectorAll('#sommaire .som').forEach(x=>{const on=x.dataset.p?x.dataset.p===p:p==='s-impacts'&&x.dataset.ch===VUE.t;x.classList.toggle('actif',on);on?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
+  if(p==='s-carte'&&carte)setTimeout(()=>carte.invalidateSize(),60);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#rapport [data-p],#rapport [data-ch]');if(!b)return;
+  montrer(b.dataset.p||'s-impacts',b.dataset.ch);const v=$('#vue');
+  if(!grand()||v.getBoundingClientRect().top<0)v.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('input[data-k]'))return;const k=i.dataset.k;
+  i.checked?COCHES.add(k):COCHES.delete(k);document.querySelectorAll('input[data-k]').forEach(o=>{if(o.dataset.k===k)o.checked=i.checked})});
+/* Sommaire : chapitres groupés par gravité. Dans l'aperçu gratuit, liste à plat et niveaux floutés, pour ne pas trahir les chapitres verrouillés. */
+function renderSommaire(){
+  const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();
+  $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres`;
+  const ras=c=>c.niv==='sans'&&!ap;
+  const bouton=c=>`<button type="button" class="som${ras(c)?'':' fort'}${c.n===1?' offert':''}" data-ch="${esc(c.titre)}"><span>${ras(c)?'<span class="ok" aria-hidden="true">✓</span>':''}${esc(c.titre)}</span>${ras(c)?'':`<span class="niv n-${c.niv}">${NIVC[c.niv]}</span>`}</button>`;
+  if(ap){$('#voyants').innerHTML=C.map(bouton).join('');return}
+  const ouverts=new Set([...document.querySelectorAll('#voyants details[open]')].map(d=>d.dataset.g));
+  const groupe=(g,t,l)=>!l.length?'':`<details data-g="${g}"${grand()||ouverts.has(g)||l.some(c=>c.titre===VUE.t)?' open':''}><summary class="som-t">${t} (${l.length})</summary>${l.map(bouton).join('')}</details>`;
+  $('#voyants').innerHTML=C.filter(c=>c.niv==='alerte'||c.niv==='vigilance').map(bouton).join('')+groupe('comp','À compléter',C.filter(c=>c.niv==='document'||c.niv==='indispo'))+groupe('ras','Rien à signaler',C.filter(c=>c.niv==='sans'));
 }
 function renderChapitres(){
   const C=chapitres().map((c,i)=>({...c,ordre:i})).sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.ordre-b.ordre).map((c,i)=>({...c,n:i+1}));R.chap=C;
-  const cpt=k=>C.filter(c=>c.niv===k).length;
-  $('#b-alerte').textContent=cpt('alerte')+cpt('vigilance');
-  $('#b-texte').textContent=`sur 11 chapitres : ${cpt('alerte')} en alerte, ${cpt('vigilance')} point${cpt('vigilance')>1?'s':''} de vigilance${cpt('document')?', '+cpt('document')+' document'+(cpt('document')>1?'s':'')+' à demander':''}`;
-  $('#voyants').innerHTML=`<table class="tab-chap"><tbody>${C.map(c=>`<tr><td><a href="#${c.id}">${c.n}. ${esc(c.titre)}</a></td><td><span class="niv n-${c.niv}">${NIV[c.niv]}</span></td></tr>`).join('')}</tbody></table>`;
+  if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=C[0].titre;
+  renderSommaire();
+  const coche=t=>`<li><label><input type="checkbox" data-k="${esc(t)}"${COCHES.has(t)?' checked':''}> ${esc(t)}</label></li>`;
   $('#c-impacts').className='';
-  $('#c-impacts').innerHTML=C.map(c=>`<article class="chap c-${c.niv}" id="${c.id}"><header><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIV[c.niv]}</span></header><div class="corps">
-    <h4>Le constat</h4><ol>${c.constat.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="lien-src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}
-    ${c.niv!=='sans'&&c.effet?`<h4>Ce que ça peut faire à la maison</h4><p>${esc(c.effet)}</p>`:''}
-    ${c.regarder.length?`<h4>À regarder pendant la visite</h4><ol>${c.regarder.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
-    ${c.niv!=='sans'&&c.docs.length?`<h4>Dans les documents, cherchez</h4><ul>${c.docs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
-    ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></article>${c.n===1&&C.length>1?carteDeblocage(C):''}`).join('');
+  $('#c-impacts').innerHTML=C.map((c,i)=>{const dem=c.demander.map(question),suiv=C[i+1];
+    return `<article class="chap c-${c.niv}" id="${c.id}" data-t="${esc(c.titre)}"><header><span class="niv n-${c.niv}">${NIV[c.niv]}</span><h3>${esc(c.titre)}</h3></header><div class="corps">
+    <div class="f-deux${c.niv!=='sans'&&c.effet?' g2':''}"><div><h4>Ce qu’on sait</h4><ul>${c.constat.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${c.liens.map(l=>`<p class="lien-src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
+    ${c.niv!=='sans'&&c.effet?`<div><h4>Ce que ça peut faire à la maison</h4><p>${esc(c.effet)}</p></div>`:''}</div>
+    ${c.regarder.length||dem.length?`<div class="f-agir${c.regarder.length&&dem.length?' g2':''}">${c.regarder.length?`<div><h4>À regarder sur place</h4><ul class="coches">${c.regarder.map(coche).join('')}</ul></div>`:''}${dem.length?`<div><h4>À demander au vendeur</h4><ul class="coches">${dem.map(coche).join('')}</ul></div>`:''}</div>`:''}
+    ${c.niv!=='sans'&&c.docs.length?`<p class="f-docs"><b>Dans les documents, cherchez :</b> ${c.docs.map(esc).join(' ; ')}</p>`:''}</div>
+    ${suiv?`<p class="f-suite"><button type="button" class="lien" data-ch="${esc(suiv.titre)}">Chapitre suivant : ${esc(suiv.titre)}</button></p>`:''}</article>${c.n===1&&C.length>1?carteDeblocage(C):''}`}).join('');
+  montrer(VUE.p);
   renderDocsAnalyse();const D=(R.docCartes||[]).filter(c=>c.S);
-  const vis=[...new Set([...C.flatMap(c=>c.regarder),...D.flatMap(c=>c.regarder)])],qs=[...new Set([...C.flatMap(c=>c.demander),...D.flatMap(c=>c.demander).map(t=>'Demandez : '+t.charAt(0).toLowerCase()+t.slice(1))])],v=$('#c-visite');
+  const vis=[...new Set([...C.flatMap(c=>c.regarder),...D.flatMap(c=>c.regarder)])],qs=[...new Set([...C.flatMap(c=>c.demander),...D.flatMap(c=>c.demander)].map(question))],v=$('#c-visite');$('#nb-visite').textContent=vis.length+qs.length||'';
   if(!vis.length&&!qs.length){v.className='absent';v.textContent='Rien de particulier à vérifier en plus des diagnostics obligatoires.';return}
-  v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(t=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(t=>`<li><label><input type="checkbox"> ${esc(t.replace(/^Demandez : /,''))}</label></li>`).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
-  $('#copier-visite').onclick=async()=>{const txt=`Visite : ${R.ctx.label}\n\nPendant la visite\n${vis.map(t=>'- '+t).join('\n')}\n\nÀ demander au vendeur\n${qs.map(t=>'- '+t.replace(/^Demandez : /,'')).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('#copier-visite').textContent='Liste copiée'}catch(e){$('#copier-visite').textContent='Copie impossible'}};
+  v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(coche).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(coche).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
+  $('#copier-visite').onclick=async()=>{const txt=`Visite : ${R.ctx.label}\n\nPendant la visite\n${vis.map(t=>'- '+t).join('\n')}\n\nÀ demander au vendeur\n${qs.map(t=>'- '+t).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('#copier-visite').textContent='Liste copiée'}catch(e){$('#copier-visite').textContent='Copie impossible'}};
 }
 const nbPoints=()=>R&&R.chap?R.chap.filter(c=>c.niv==='alerte'||c.niv==='vigilance').length:0;
 
@@ -1315,12 +1375,12 @@ function afficherMesAnalyses(){
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function verrouiller(on){
-  $('#rapport').classList.toggle('apercu',on);$('#gate').hidden=!on;masquerFloutes();
+  $('#rapport').classList.toggle('apercu',on);$('#gate').hidden=!on;if(R&&R.chap){renderSommaire();montrer(VUE.p)}masquerFloutes();
   if(!on&&carte)setTimeout(()=>carte.invalidateSize(),60);
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#c-impacts .chap~.chap .corps,#c-impacts .chap~.chap .niv,.tab-chap tr~tr .niv,.section[id]:not(#s-impacts) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#c-impacts .chap~.chap .corps,#c-impacts .chap~.chap .niv,.tab-chap tr~tr .niv,#voyants .som:not(.offert) .niv,.section[id]:not(#s-impacts):not(.libre) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
