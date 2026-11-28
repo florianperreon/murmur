@@ -168,6 +168,8 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .lien-src{margin-top:6px;font-size:.9rem}
 .depot-docs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#EEF2FE;border-radius:12px;padding:14px 16px;margin-bottom:8px}.depot-docs p{font-size:.92rem;color:var(--pierre);margin-top:2px;max-width:60ch}.depot-docs label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .docs-liste{margin:6px 0 14px;padding-left:20px;font-size:.92rem}
+.pied-site{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:28px;padding-bottom:36px;font-size:.9rem}.pied-site a{color:var(--pierre)}
+.accord{font-size:.82rem;color:var(--pierre);margin-top:10px}
 .renvoi-docs{margin:-4px 0 14px;font-size:.95rem}
 .tab-docs{margin-bottom:8px}.docs-bilan{font-size:.92rem;color:var(--pierre);margin:6px 0 16px}
 .dchap{border:1.5px solid var(--joint);border-left:6px solid var(--joint);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:20px}
@@ -383,6 +385,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
   </div></section>
 </main>
+<footer class="page pied-site"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Données personnelles</a><a href="legal.html#cgu">Conditions d’utilisation</a></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-titre">
   <button id="dlg-fermer" type="button" aria-label="Fermer">×</button>
@@ -396,6 +399,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <label>Mot de passe<input id="f-mdp" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum"></label>
     <p id="f-err" role="alert"></p>
     <button class="btn" id="f-ok" type="submit">Créer mon compte</button>
+    <p class="accord">En continuant, vous acceptez les <a href="legal.html#cgu" target="_blank">conditions d’utilisation</a> et la <a href="legal.html#confidentialite" target="_blank">politique de données personnelles</a>.</p>
   </form>
   <p id="bascule"></p>
   <p class="demo">Maquette : la connexion est simulée, aucune donnée ne quitte votre navigateur.</p>
