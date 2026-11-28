@@ -50,6 +50,10 @@ p{margin:0}
 header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:0 6px}
 header.top .t{font-weight:700;font-size:14px}
 header.top .d{color:var(--muted);font-size:13px}
+header.top .hr{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header.top .drive{font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:6px 14px;border-radius:99px;text-decoration:none;white-space:nowrap}
+header.top .drive:hover{filter:brightness(1.08)}
+header.top .drive:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .slab{position:relative;overflow:hidden;background:var(--slab);color:var(--slab-ink);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:26px;box-shadow:var(--shadow)}
 .slab::before{content:"";position:absolute;right:-140px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.38;pointer-events:none}
@@ -170,6 +174,9 @@ ul.plain small{color:var(--muted);font-size:13px}
 .hyp li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
 .hyp b{font-size:12px;background:var(--surface2);color:var(--muted);border-radius:8px;padding:3px 0;text-align:center}
 .hyp li.key b{background:var(--accent);color:var(--accent-ink)}
+.hyp small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:1px}
+.hyp li.out b{background:var(--bad-soft);color:var(--bad)}
+.hyp li.out span{color:var(--muted)}
 
 .heatwrap{overflow-x:auto}
 table.heat{border-collapse:separate;border-spacing:5px;width:100%;min-width:820px;font-size:12.5px}
@@ -423,7 +430,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 
 <header class="top">
   <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
-  <span class="d">Vendredi 27 novembre au soir · à jour au samedi 28</span>
+  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, point de 10h40</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
 </header>
 
 <div class="navwrap">
@@ -1535,8 +1542,27 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
       <li><b>H4</b><span>Les données publiques existent mais personne n'en comprend les conséquences</span></li>
       <li><b>H5</b><span>Les dégâts sont réels, et ils n'en avaient pas conscience au moment d'acheter</span></li>
       <li><b>H6</b><span>Les vendeurs ne veulent pas savoir</span></li>
-      <li><b>H7</b><span>Ceux qui ont un proche compétent paieraient-ils quand même ?</span></li>
+      <li><b>H7</b><span>Ceux qui ont un proche compétent paieraient-ils quand même ?<small>Touchée par la question écartée plus bas</small></span></li>
     </ul>
+    <p style="font-size:13px;color:var(--muted)">H1 à H7 : posées vendredi soir en atelier.</p>
+    <h3>Ajoutées samedi matin, au point d'équipe de 10h40</h3>
+    <ul class="hyp">
+      <li><b>H8</b><span>Les acheteurs découvrent les problèmes après l'achat<small>Recoupe H5</small></span></li>
+      <li><b>H9</b><span>Ces problèmes coûtent plus de 5 000 €</span></li>
+      <li><b>H10</b><span>Avant l'achat, ils s'inquiètent de ce qu'ils ne voient pas, mais ne savent pas quoi chercher</span></li>
+      <li><b>H11</b><span>Les pros répondent à leurs questions, mais ils ne savent pas quelles questions poser<small>Recoupe H1</small></span></li>
+      <li><b>H12</b><span>Ils n'utilisent pas les sources gratuites, Géorisques par exemple<small>Recoupe H4</small></span></li>
+      <li><b>H13</b><span>Les experts sont trop chers<small>Contestée en séance : à traiter comme une hypothèse, pas comme un fait</small></span></li>
+      <li><b>H14</b><span>Les problèmes repérés servent à négocier le prix<small>Reste à prouver qu'on fait vraiment baisser un prix avec ça</small></span></li>
+      <li><b>H15</b><span>Quand il compare plusieurs biens, l'acheteur ne compare pas les risques<small>Idée associée : une grille de comparaison entre biens</small></span></li>
+      <li><b>H16</b><span>L'acheteur ne connaît pas les normes</span></li>
+      <li class="out"><b>Non</b><span>Seraient-ils prêts à payer pour un service ?<small>Écartée des interviews à ce stade, jugée prématurée. À arbitrer : H7 et le test de prix prévu dans Solution, page Business model, posent la même question.</small></span></li>
+    </ul>
+    <div class="ba">
+      <div class="aft"><b>CE QUI EST FIXÉ</b>Trois ou quatre hypothèses au maximum pour les interviews : on ne peut pas tout vérifier. Le guide d'entretien sera généré à partir de celles retenues, puis les appels partent.</div>
+      <div class="bef"><b>CE QUI RESTE À FAIRE</b>Choisir lesquelles. À 10h40, aucune n'était encore priorisée ni testée. Neuf hypothèses ont été citées à voix haute, sur une douzaine annoncée : les autres sont à récupérer.</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Côté assureur, une piste entendue et non vérifiée : aux États-Unis, ce type de service marcherait surtout auprès des assureurs, qui ont le budget et y gagnent en sinistres évités.</p>
   </section>
   <section class="card">
     <h2>Variantes par cible</h2>
@@ -1592,10 +1618,11 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
   <ul class="chk cols2">
       <li class="key">Slides déposées en Google Slides dimanche avant 16h30. Qui les monte, et à partir de quand ?</li>
       <li>Depuis un lien d'annonce, sait-on retrouver l'adresse exacte du bien ? À tester sur dix annonces réelles.</li>
-      <li class="key">Lequel des trois segments paie en premier ? À trancher avec les interviews de samedi.</li>
+      <li class="key">Choisir les trois ou quatre hypothèses à tester, puis générer le guide d'entretien. Avant les premiers appels. Liste dans Terrain, page Trame d'interview.</li>
+      <li class="key">Lequel des trois segments paie en premier ? Point de samedi matin : l'acheteur est le plus facile à joindre ce week-end, le vendeur vient peut-être en deuxième, l'assureur est plus difficile à atteindre pour commencer. À confirmer avec les interviews.</li>
       <li class="key">L'acheteur a-t-il conscience du problème avant d'acheter ? Tout en dépend.</li>
       <li class="key">Ignorant, ou trop confiant envers les pros ? Le message change.</li>
-      <li>Prix accepté par un acheteur et par un investisseur</li>
+      <li>Prix accepté par un acheteur et par un investisseur. Pose-t-on la question dès les interviews ? Pas d'accord dans l'équipe samedi matin.</li>
       <li>Chiffres de l'expert à sourcer par écrit</li>
       <li>Qui pitche, qui porte les user tests, avant samedi 13h30</li>
       <li>L'idée que l'expert garde « pour la fin »</li>
