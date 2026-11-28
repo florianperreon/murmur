@@ -5,6 +5,7 @@ informations au fil du week-end. Voir [README.md](README.md) pour l'organisation
 et l'avancement.
 
 - Tout est en français.
+- Git : pas de branche ni de PR, on commit et on pousse directement sur `main`.
 - **Le dépôt est public.** Ne jamais y versionner de données personnelles (notes
   d'interviews : `docs/03-interviews/notes/`) ni de fichiers de sources tierces
   (`data/raw/`). Le `.gitignore` les exclut : ne pas le contourner.
