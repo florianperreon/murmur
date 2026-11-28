@@ -37,6 +37,7 @@
     </div>
     <div id="annonce" class="annonce" hidden></div>
     <p id="imprecis" class="imprecis" hidden></p>
+    <div id="enregistrer"></div>
 
     <details id="autre" class="autre" open>
       <summary>Adresse ou lien d’annonce</summary>
@@ -118,6 +119,7 @@
     <p>Projet du Startup Weekend 2026.</p>
   </footer>
 
+  <script type="module">import { monter } from './rapport-enregistrer.js'; monter(document.getElementById('enregistrer'));</script>
   <script type="module" src="rapport.js"></script>
   <!-- Pas d'auto-refresh.js ici : un rechargement effacerait la saisie et les documents lus. -->
 </body>
