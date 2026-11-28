@@ -5,17 +5,22 @@ import { monter } from './compte-formulaire.js';
 import { deconnecter, pret, supabase, surChangement, utilisateur } from './session.js';
 
 const COLONNES = { backlog: 'Backlog', ready: 'Prêt', in_progress: 'En cours', done: 'Terminé' };
-const NOTES = { ready: 'Un agent libre prend la première carte sans personne affectée.' };
-const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Affectée à' };
-const LUS = 'id,title,description,status,position,assignee_id,agent,report,created_by,created_at,updated_at,completed_at';
+const MOBILES = ['backlog', 'ready']; // seules colonnes où le site déplace une carte, la base applique la même règle
+const NOTES = { in_progress: 'Cartes déplacées par le coordinateur.', done: 'Cartes déplacées par le coordinateur.' };
+const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable' };
+const LUS = '*'; // une colonne nommée qui manque à la base (version) ferait échouer toute la lecture
 const PERIODE = 10000;
 const DELAI = 15000;
 const MAX = 500;
+const LIMITES = { title: 120, description: 4000 }; // celles de schema.sql, en caractères
+const PROCHE = { title: 100, description: 3800 };  // à partir d'ici, on affiche le compte
 const PAS = 1024;    // entre deux cartes ajoutées à un bout
 const ECART = 1e-6;  // en dessous, on renumérote
 
 const $ = (s) => document.querySelector(s);
 const el = (nom, texte, classe = '') => Object.assign(document.createElement(nom), { textContent: texte ?? '', className: classe });
+const taille = (s) => [...s].length; // comme char_length : un emoji compte pour un
+const abreger = (s, n) => { const c = [...s]; return c.length > n ? `${c.slice(0, n).join('')}…` : s; };
 const date = (iso, o = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString('fr-FR', o);
 const erreur = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 
@@ -23,9 +28,13 @@ const erreur = (code, message, cause) => Object.assign(new Error(message, { caus
 
 const REFUS = {
   assigne_non_admin: 'Cette personne n’est plus admin : choisissez-en une autre.',
+  deplacement_interdit: 'Seul le coordinateur déplace une carte En cours ou Terminé.',
   limite_taches: `La roadmap est pleine (${MAX} cartes). Supprimez-en avant d’en créer.`,
 };
 const ABSENTE = 'Cette carte n’existe plus : elle a été supprimée ailleurs.';
+const FIGEE = 'Déplacée par le coordinateur.';
+const PLUS_ADMIN = 'Votre compte n’est plus dans la liste des admins : il ne peut pas être responsable. Choisissez une autre personne, ou « Personne ».';
+const DEPASSE = 'Elle vient d’être changée ailleurs.';
 const PARTIE = 'Elle a été déplacée ou supprimée ailleurs.';
 
 async function demander(requete) {
@@ -50,12 +59,9 @@ const reel = {
   admins: () => demander((sb) => sb.rpc('list_admins')),
   taches: () => demander((sb) => sb.from('tasks').select(LUS).order('position')),
   creer: async (v) => (await demander((sb) => sb.from('tasks').insert(v).select(LUS)))[0],
-  // Rien en retour : la carte n'existe plus, ou l'accès a été retiré.
-  // `status` : n'écrit que si la carte est encore dans cette colonne.
-  modifier: async (id, v, status) => (await demander((sb) => {
-    const r = sb.from('tasks').update(v).eq('id', id);
-    return (status ? r.eq('status', status) : r).select(LUS);
-  }))[0],
+  // `si` : n'écrit que si la carte a encore ces valeurs. Rien en retour : elle a changé, n'existe plus,
+  // ou l'accès a été retiré.
+  modifier: async (id, v, si) => (await demander((sb) => sb.from('tasks').update(v).match({ id, ...si }).select(LUS)))[0],
   supprimer: async (id) => (await demander((sb) => sb.from('tasks').delete().eq('id', id).select('id'))).length > 0,
 };
 
@@ -67,14 +73,14 @@ const demo = {
   taches: async () => structuredClone([...fictives.values()]),
   async creer(v) {
     const maintenant = new Date().toISOString();
-    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
+    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
     if (t.status === 'done') t.completed_at = maintenant;
     fictives.set(t.id, t);
     return structuredClone(t);
   },
-  async modifier(id, v, status) {
+  async modifier(id, v, si) {
     const t = fictives.get(id);
-    if (!t || (status && t.status !== status)) return undefined;
+    if (!t || Object.keys(si).some((c) => t[c] !== si[c])) return undefined;
     const avant = t.status;
     Object.assign(t, v, { updated_at: new Date().toISOString() });
     if (t.status !== avant) t.completed_at = t.status === 'done' ? t.updated_at : null;
@@ -94,12 +100,12 @@ let serveur = new Map(); // dernières cartes connues de la base
 let taches = new Map();  // cartes affichées : déplacements en cours compris
 let charge = false;
 let personnes = null;    // admins, ou null si inconnus
-let fiche = null;        // carte ouverte : { id, origine, recu, annonce, suivis }
+let fiche = null;        // carte ouverte : { id (null : nouvelle), cle, carte, origine, recu, annonce, suivis }
 let enregistre = false;
 let fermeture = false;   // la carte ouverte se ferme parce qu'on l'a voulu
 let menuDe = null;       // carte du menu « Déplacer »
 let glisse = null;       // carte tenue à la souris
-let garde = null;        // saisie mise de côté quand la session expire
+let garde = null;        // saisie mise de côté quand la session expire : { compte, brouillons }
 
 const trier = (a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
 const cartes = (colonne) => [...taches.values()].filter((t) => t.status === colonne).sort(trier);
@@ -127,7 +133,7 @@ if (!pret) {
   [['backlog', 'Exemple fictif : imprimer un avis en une page'], ['backlog', 'Exemple fictif : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.' }],
     ['ready', 'Exemple fictif : prévenir quand une photo est floue', { description: 'Avant l’envoi, sur le téléphone, sans bloquer la personne.' }], ['ready', 'Exemple fictif : relire la mention RGPD', { assignee_id: 'fictif' }],
     ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2' }],
-    ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
+    ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', version: '0.1.0', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
   ].forEach(([status, title, plus], i) => demo.creer({ status, title, position: (i + 1) * PAS, created_by: null, ...plus }));
 }
 // Plusieurs gestes peuvent échouer d'un coup : aucun n'est tu.
@@ -138,11 +144,10 @@ const completer = (message) => alerter([$('#erreur').textContent, message].filte
 // Rien du compte précédent ne reste dans la page. `garder` : la session a expiré, la saisie attend
 // en mémoire que le même compte se reconnecte.
 function vider(garder = false) {
-  const rapides = Object.fromEntries([...zones].map(([c, z]) => [c, z.champ.value]));
   if (garder && moi && vue === 'tableau') {
     // Une saisie mise de côté et pas encore rendue reste en attente.
-    const brouillon = fiche && modifies().length ? { ...fiche, valeurs: lireFiche() } : garde?.brouillon ?? null;
-    garde = brouillon || Object.values(rapides).some(Boolean) ? { compte: moi.id, brouillon, rapides } : null;
+    const brouillons = [...(fiche && modifies().length ? [{ ...fiche, valeurs: lireFiche() }] : []), ...(garde?.brouillons ?? [])];
+    garde = brouillons.length ? { compte: moi.id, brouillons } : null;
   } else if (!garder) garde = null;
   tour++;
   moi = fiche = menuDe = glisse = personnes = null;
@@ -157,7 +162,6 @@ function vider(garder = false) {
   if ($('#confirmer').open) $('#confirmer').close('');
   if ($('#fiche').open) $('#fiche').close();
   viderFiche();
-  for (const z of zones.values()) { z.champ.value = ''; z.champ.readOnly = z.bouton.disabled = false; }
   dessiner();
 }
 
@@ -208,18 +212,18 @@ async function entrer() {
   $('#email').textContent = moi.email;
   montrer('tableau');
   dessiner();
-  for (const [c, z] of zones) z.champ.value = garde?.rapides[c] ?? '';
   chargerPersonnes();
   charger();
 }
 
-// Rouvre la carte dont la saisie attendait une reconnexion.
+// Rouvre la carte dont la saisie attendait une reconnexion, même supprimée entre-temps. Une autre carte
+// est déjà ouverte : ce sera à sa fermeture.
 function reprendre() {
-  const brouillon = garde?.brouillon;
-  garde = null;
-  if (!brouillon) return;
-  if (serveur.has(brouillon.id)) ouvrirFiche(brouillon.id, brouillon);
-  else alerter('La carte que vous modifiiez a été supprimée ailleurs.');
+  const brouillon = garde?.brouillons[0];
+  if (!brouillon || !charge || fiche) return;
+  ouvrirFiche(brouillon.id, brouillon);
+  garde.brouillons.shift();
+  if (!garde.brouillons.length) garde = null;
 }
 
 async function demarrer() {
@@ -281,7 +285,9 @@ async function chargerPersonnes() {
     if (n !== tour) return;
     personnes = recues;
     dessiner();
-    if (fiche) remplirPersonnes(champs().assignee_id.value);
+    if (!fiche) return;
+    remplirPersonnes(champs().assignee_id.value);
+    verifierMoi();
   } catch (e) {
     if (e.code === 'session' && n === tour) demanderConnexion(e.message, true);
   }
@@ -311,9 +317,10 @@ function ecrire(action) {
   return resultat;
 }
 
-async function modifier(id, valeurs, status) {
-  const t = await base.modifier(id, valeurs, status);
-  if (t) serveur.set(id, t); else if (!status) serveur.delete(id);
+async function modifier(id, valeurs, si) {
+  const n = tour;
+  const t = await base.modifier(id, valeurs, si);
+  if (t && n === tour) serveur.set(id, t);
   return t;
 }
 
@@ -343,6 +350,8 @@ function placer(liste, indice) {
 function deplacer(id, colonne, indice) {
   const t = taches.get(id);
   if (!t) return;
+  if (!MOBILES.includes(t.status)) return alerter(`« ${t.title} » : ${FIGEE.toLowerCase()}`);
+  if (!MOBILES.includes(colonne)) return dire(`Seul le coordinateur place une carte dans ${COLONNES[colonne]}.`);
   const liste = cartes(colonne).filter((x) => x.id !== id);
   const rang = Math.max(0, Math.min(indice, liste.length));
   if (t.status === colonne && cartes(colonne).indexOf(t) === rang) return;
@@ -356,8 +365,8 @@ function deplacer(id, colonne, indice) {
   dire(`« ${t.title} » : ${COLONNES[colonne]}, ${rang + 1} sur ${liste.length + 1}.`);
   const n = tour;
   ecrire(async () => {
-    for (const d of decalees) await modifier(d.id, { position: d.position }, colonne);
-    if (!await modifier(id, valeurs, t.status)) throw erreur('absente', PARTIE);
+    for (const d of decalees) await modifier(d.id, { position: d.position }, { status: colonne });
+    if (!await modifier(id, valeurs, { status: t.status })) throw erreur('absente', PARTIE);
   }).catch((e) => {
     if (n !== tour) return;
     completer(`Le déplacement de « ${t.title} » n’a pas été enregistré. ${e.code === 'annule' ? 'Refaites-le.' : e.message}`);
@@ -374,7 +383,7 @@ function bouger(id, geste) {
 
 // ---------- Tableau ----------
 
-const zones = new Map(); // colonne -> { section, liste, nombre, champ, bouton, vide }
+const zones = new Map(); // colonne -> { section, liste, nombre, vide }
 const noeuds = new Map(); // carte -> { li, signature } : une carte inchangée garde son élément
 
 for (const [cle, nom] of Object.entries(COLONNES)) {
@@ -384,78 +393,49 @@ for (const [cle, nom] of Object.entries(COLONNES)) {
   section.setAttribute('aria-labelledby', h2.id);
   const nombre = el('span', '', 'nombre');
   h2.append(nombre);
-  const champ = Object.assign(el('input'), { maxLength: 120, placeholder: 'Nouvelle carte', autocomplete: 'off' });
-  champ.setAttribute('aria-label', `Titre de la nouvelle carte, ${nom}`);
-  const bouton = el('button', 'Ajouter');
-  const form = el('form', '', 'rapide');
-  form.append(champ, bouton);
   const liste = el('ol', '', 'cartes');
   liste.setAttribute('aria-labelledby', h2.id);
   const vide = el('p', 'Aucune carte.', 'vide');
-  section.append(h2, ...(NOTES[cle] ? [el('p', NOTES[cle], 'note')] : []), form, liste, vide);
+  section.append(h2, ...(NOTES[cle] ? [el('p', NOTES[cle], 'note')] : []), ...(cle === 'backlog' ? [$('#ajouter')] : []), liste, vide);
   $('#colonnes').append(section);
-  const zone = { section, liste, nombre, champ, bouton, vide };
-  zones.set(cle, zone);
-  form.addEventListener('submit', (e) => { e.preventDefault(); if (!bouton.disabled) ajouter(cle, zone); });
-  section.addEventListener('dragover', (e) => { if (glisse) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; viser(cle, e.clientY); } });
-  section.addEventListener('drop', (e) => { if (glisse) { e.preventDefault(); lacher(cle); } });
-}
-
-async function ajouter(colonne, { champ, bouton }) {
-  const titre = champ.value.trim();
-  if (!titre) return champ.focus();
-  if (taches.size >= MAX) return alerter(REFUS.limite_taches);
-  const n = tour;
-  const connues = new Set(serveur.keys());
-  alerter();
-  bouton.disabled = champ.readOnly = true;
-  let echec;
-  try {
-    await ecrire(async () => {
-      const t = await base.creer({ title: titre, status: colonne, position: placer(cartes(colonne), 0).position });
-      serveur.set(t.id, t);
-      taches.set(t.id, t); // la création suivante en tient compte, même si d'autres écritures attendent
-    });
-  } catch (e) {
-    echec = e;
-  }
-  if (n !== tour) return;
-  // La réponse a pu se perdre après la création : on regarde avant de proposer de recommencer.
-  if (echec?.code === 'reseau' && await charger()
-    && [...serveur.values()].some((t) => !connues.has(t.id) && t.title === titre && t.created_by === moi.id)) echec = null;
-  if (n !== tour) return;
-  bouton.disabled = champ.readOnly = false;
-  if (echec) return completer(`La carte n’a pas été créée. ${echec.message || 'Réessayez.'}`);
-  champ.value = '';
-  dire(`Carte créée dans ${COLONNES[colonne]}.`);
-  if (document.activeElement === document.body || document.activeElement === bouton) champ.focus();
+  zones.set(cle, { section, liste, nombre, vide });
+  if (MOBILES.includes(cle)) {
+    section.addEventListener('dragover', (e) => { if (glisse) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; viser(cle, e.clientY); } });
+    section.addEventListener('drop', (e) => { if (glisse) { e.preventDefault(); lacher(cle); } });
+  } else section.addEventListener('dragover', () => { if (glisse) viserRien(); });
 }
 
 function nomDe(id) {
-  if (!personnes) return 'Affectée';
+  if (!personnes) return 'nom non chargé';
   const p = personnes.find((x) => x.user_id === id);
   return p ? p.email.split('@')[0] : 'Ancien admin';
 }
 
+// L'agent qui y travaille ; une fois terminée, la version du site qui la contient.
+const marque = (t) => (t.status === 'done' ? t.version && `v${t.version}` : t.agent && `Agent ${t.agent}`);
+
 function dessinerCarte(t) {
   const li = el('li', '', 'carte');
   li.dataset.id = t.id;
-  li.draggable = true;
+  li.draggable = MOBILES.includes(t.status);
   const lien = Object.assign(el('a', t.title), { href: '#', draggable: false, id: `t-${t.id}` });
   lien.setAttribute('role', 'button');
   const h3 = el('h3');
   h3.append(lien);
-  const qui = el('p', '', 'qui');
-  const infos = [t.assignee_id && el('strong', nomDe(t.assignee_id)), t.agent && `Agent ${t.agent}`, t.completed_at && `Terminée le ${date(t.completed_at)}`].filter(Boolean);
-  infos.forEach((x, i) => qui.append(...(i ? [' · ', x] : [x])));
+  const qui = el('p', t.assignee_id ? 'Responsable : ' : '', 'qui');
+  if (t.assignee_id) qui.append(el('strong', nomDe(t.assignee_id)));
+  const infos = [marque(t), t.completed_at && `Terminée le ${date(t.completed_at)}`].filter(Boolean).join(' · ');
+  const tete = el('div', '', 'tete');
+  tete.append(h3, ...(li.draggable ? [boutonDeplacer(lien)] : []));
+  li.append(tete, ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...(t.assignee_id ? [qui] : []), ...(infos ? [el('p', infos, 'qui')] : []));
+  return li;
+}
+function boutonDeplacer(lien) {
   const bouton = Object.assign(el('button', 'Déplacer', 'discret deplacer'), { type: 'button' });
   bouton.setAttribute('aria-describedby', `${lien.id} aide`);
   bouton.setAttribute('aria-haspopup', 'true');
   bouton.setAttribute('aria-keyshortcuts', 'Shift+ArrowUp Shift+ArrowDown Shift+ArrowLeft Shift+ArrowRight');
-  const tete = el('div', '', 'tete');
-  tete.append(h3, bouton);
-  li.append(tete, ...(t.description ? [el('p', t.description.slice(0, 200), 'extrait')] : []), ...(infos.length ? [qui] : []));
-  return li;
+  return bouton;
 }
 
 // Le menu ouvert et la carte tenue à la souris restent en place : on redessine ensuite.
@@ -466,7 +446,7 @@ function dessiner() {
   for (const [colonne, z] of zones) {
     const liste = cartes(colonne);
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, t.assignee_id && nomDe(t.assignee_id), t.agent, t.completed_at]);
+      const signature = JSON.stringify([t.title, t.description, t.assignee_id && nomDe(t.assignee_id), marque(t), t.completed_at, MOBILES.includes(t.status)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
         const li = dessinerCarte(t);
@@ -483,11 +463,11 @@ function dessiner() {
 function remplacer(ancien, neuf, focus) {
   const geste = ancien.contains(focus) ? focus.tagName : null;
   ancien.replaceWith(neuf);
-  if (geste) neuf.querySelector(geste)?.focus({ preventScroll: true });
+  if (geste) (neuf.querySelector(geste) ?? neuf.querySelector('a')).focus({ preventScroll: true });
 }
 
 // Après un déplacement au menu, le clavier reste sur la carte.
-const viserBouton = (id) => noeuds.get(id)?.li.querySelector('.deplacer').focus({ preventScroll: true });
+const viserBouton = (id) => noeuds.get(id)?.li.querySelector('.deplacer')?.focus({ preventScroll: true });
 
 $('#colonnes').addEventListener('click', (e) => {
   const li = e.target.closest('.carte');
@@ -508,7 +488,8 @@ $('#colonnes').addEventListener('keydown', (e) => {
   const geste = { ArrowUp: 'monter', ArrowDown: 'descendre' }[e.key] ?? noms[cible];
   if (!geste && !e.key.startsWith('Arrow')) return;
   e.preventDefault();
-  if (geste) bouger(t.id, geste);
+  if (!MOBILES.includes(t.status)) dire(`« ${t.title} » : ${FIGEE.toLowerCase()}`);
+  else if (geste) bouger(t.id, geste);
 });
 
 // Menu « Déplacer ».
@@ -531,7 +512,7 @@ function ouvrirMenu(id) {
     return b;
   };
   $('#menu').replaceChildren(choix('monter', 'Monter', rang > 0), choix('descendre', 'Descendre', rang < liste.length - 1), el('hr'),
-    ...Object.entries(COLONNES).filter(([c]) => c !== t.status).map(([c, nom]) => choix(c, `Vers ${nom}`)));
+    ...MOBILES.filter((c) => c !== t.status).map((c) => choix(c, `Vers ${COLONNES[c]}`)));
   menuDe = id;
   $('#menu').showPopover();
   posterMenu();
@@ -579,11 +560,14 @@ function viser(colonne, y) {
   }) ?? null;
   if (repere.parentNode !== liste || repere.nextSibling !== suivante) liste.insertBefore(repere, suivante);
 }
+function viserRien() {
+  repere.remove();
+  for (const z of zones.values()) z.section.classList.remove('vise');
+}
 function finirGlisse() {
   if (glisse) noeuds.get(glisse)?.li.classList.remove('prise');
   glisse = null;
-  repere.remove();
-  for (const z of zones.values()) z.section.classList.remove('vise');
+  viserRien();
   dessiner();
 }
 function lacher(colonne) {
@@ -607,45 +591,92 @@ const champs = () => formFiche.elements;
 const versChamp = (t, c) => t[c] ?? '';
 const lireFiche = () => Object.fromEntries(Object.keys(CHAMPS).map((c) => [c, champs()[c].value]));
 const modifies = () => Object.keys(CHAMPS).filter((c) => champs()[c].value !== fiche.origine[c]);
-champs().status.append(...Object.entries(COLONNES).map(([c, nom]) => new Option(nom, c)));
 
 function remplirPersonnes(valeur) {
   const options = (personnes ?? []).map((p) => new Option(p.email, p.user_id));
-  if (valeur && !options.some((o) => o.value === valeur)) options.push(new Option(personnes ? 'Ancien admin' : 'Personne affectée', valeur));
+  if (valeur && !options.some((o) => o.value === valeur)) options.push(new Option(personnes ? 'Ancien admin' : valeur === moi.id ? moi.email : 'Responsable actuel', valeur));
   champs().assignee_id.replaceChildren(new Option('Personne', ''), ...options);
   champs().assignee_id.value = valeur;
 }
-function remplir(c, valeur) {
-  if (c === 'assignee_id') remplirPersonnes(valeur); else champs()[c].value = valeur;
+// Une nouvelle carte est proposée au compte qui la crée, s'il est toujours admin.
+function verifierMoi() {
+  const choisi = champs().assignee_id.value;
+  if (!fiche || fiche.id || enregistre || !personnes || choisi !== moi.id || personnes.some((p) => p.user_id === choisi)) return;
+  remplirPersonnes('');
+  fiche.origine.assignee_id = '';
+  $('[data-conflit]').textContent = PLUS_ADMIN;
 }
+function remplirColonne(valeur) {
+  const libre = MOBILES.includes(valeur);
+  champs().status.replaceChildren(...(libre ? MOBILES : [valeur]).map((c) => new Option(COLONNES[c], c)));
+  champs().status.value = valeur;
+  champs().status.disabled = enregistre || !libre;
+  $('#fige').textContent = libre ? '' : FIGEE;
+}
+function remplir(c, valeur) {
+  if (c === 'assignee_id') remplirPersonnes(valeur); else if (c === 'status') remplirColonne(valeur); else champs()[c].value = valeur;
+  if (c in LIMITES) jauger(c);
+}
+// Ce qui serait écrit dans la base.
+const aEcrire = (c) => (c === 'title' ? champs().title.value.trim() : champs()[c].value || null);
+// Pas de longueur maximale sur les champs : rien n'est coupé à la frappe ni au collage.
+const long = (c) => taille(aEcrire(c) ?? '');
+const compte = (c) => `${long(c)} caractères sur ${LIMITES[c]}${long(c) > LIMITES[c] ? ` : enlevez-en ${long(c) - LIMITES[c]}.` : '.'}`;
+function jauger(c) {
+  const trop = long(c) > LIMITES[c];
+  const note = $(`#j-${c}`);
+  note.textContent = long(c) < PROCHE[c] ? '' : compte(c);
+  note.classList.toggle('trop', trop);
+  champs()[c].setAttribute('aria-invalid', trop);
+}
+for (const c of Object.keys(LIMITES)) champs()[c].addEventListener('input', () => jauger(c));
+// Plusieurs lignes collées dans le titre : la première y reste, la suite passe en tête de la description.
+champs().title.addEventListener('paste', (e) => {
+  const [ligne, ...suite] = (e.clipboardData?.getData('text/plain') ?? '').trim().split(/\r\n|\r|\n/);
+  const reste = suite.join('\n').replace(/^\s*\n/, '');
+  if (!reste || champs().title.readOnly) return;
+  e.preventDefault();
+  const { title, description } = champs();
+  title.setRangeText(ligne.trimEnd(), title.selectionStart, title.selectionEnd, 'end');
+  description.value = description.value ? `${reste}\n${description.value}` : reste;
+  for (const c of Object.keys(LIMITES)) jauger(c);
+});
+
 function dessinerFixe(t) {
   $('[data-rendu]').hidden = !t.report;
   $('[data-rendu-texte]').textContent = t.report ?? '';
   const jour = { day: 'numeric', month: 'long', year: 'numeric' };
-  $('[data-dates]').textContent = [t.agent && `Agent ${t.agent}`, `créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
+  $('[data-agent]').textContent = marque(t) || '';
+  $('[data-dates]').textContent = !t.id ? '' : [`créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
     t.completed_at && `terminée le ${date(t.completed_at, jour)}`].filter(Boolean).join(' · ');
 }
 function viderFiche() {
   formFiche.reset();
+  for (const c of Object.keys(LIMITES)) jauger(c);
+  champs().status.replaceChildren();
   champs().assignee_id.replaceChildren();
-  for (const s of ['[data-rendu-texte]', '[data-dates]', '[data-conflit]', '[data-erreur]']) $(s).textContent = '';
+  for (const s of ['[data-agent]', '#fige', '[data-rendu-texte]', '[data-dates]', '[data-conflit]', '[data-erreur]']) $(s).textContent = '';
 }
 
+// `id` nul : nouvelle carte, dans Backlog.
 function ouvrirFiche(id, reprise) {
-  const t = taches.get(id);
-  if (!t || $('#fiche').open) return;
+  const t = id ? taches.get(id) ?? reprise?.carte : { title: '', status: 'backlog', assignee_id: moi.id };
+  if (!t || fiche || $('#fiche').open) return;
   if (menuDe) $('#menu').hidePopover();
   viderFiche();
-  // `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante ;
+  // `carte` : dernière version connue ; `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante ;
   // `annonce` : la valeur d'un autre, affichée comme bientôt remplacée ; `suivis` : champs mis à jour sous le curseur.
-  fiche = { id, origine: {}, recu: {}, annonce: {}, suivis: new Set() };
+  fiche = { id, cle: reprise?.cle ?? {}, carte: t, origine: {}, recu: {}, annonce: {}, suivis: new Set() };
+  $('#t-fiche').textContent = id ? 'Carte' : 'Nouvelle carte';
+  for (const s of ['[data-colonne]', '[data-supprimer]', '[data-fermer]']) $(s).hidden = !id;
+  $('[data-annuler]').hidden = Boolean(id);
   for (const c of Object.keys(CHAMPS)) {
     remplir(c, versChamp(t, c));
     fiche.recu[c] = versChamp(t, c);
     fiche.origine[c] = champs()[c].value; // le champ retire les retours à la ligne d'un titre
   }
   if (reprise) {
-    for (const c of Object.keys(CHAMPS)) if (reprise.valeurs[c] !== reprise.origine[c]) {
+    for (const c of Object.keys(CHAMPS)) if (reprise.valeurs[c] !== reprise.origine[c] && (c !== 'status' || MOBILES.includes(t.status))) {
       remplir(c, reprise.valeurs[c]);
       Object.assign(fiche.recu, { [c]: reprise.recu[c] });
       Object.assign(fiche.origine, { [c]: reprise.origine[c] });
@@ -656,23 +687,25 @@ function ouvrirFiche(id, reprise) {
   $('#fiche').showModal();
   champs().title.focus();
   champs().title.setSelectionRange(0, 0);
+  verifierMoi();
   if (reprise) synchroniser();
   chargerPersonnes();
 }
 
-function occuper(oui, texte = 'Enregistrer') {
+function occuper(oui, texte = fiche?.id ? 'Enregistrer' : 'Créer') {
   enregistre = oui;
-  const boutons = [formFiche.querySelector('[type=submit]'), $('[data-supprimer]')];
+  const boutons = [formFiche.querySelector('[type=submit]'), $('[data-supprimer]'), $('[data-annuler]')];
   for (const b of boutons) b.disabled = oui;
   for (const c of ['title', 'description']) champs()[c].readOnly = oui;
-  for (const c of ['status', 'assignee_id']) champs()[c].disabled = oui;
+  champs().status.disabled = oui || !MOBILES.includes(champs().status.value);
+  champs().assignee_id.disabled = oui;
   boutons[0].textContent = texte;
 }
 
 // La base a changé pendant l'édition : les champs intacts suivent, les champs modifiés sont gardés
 // et l'écart est dit. Rend les conflits, { champ: valeur de la base }.
 function synchroniser() {
-  if (!fiche || enregistre) return {};
+  if (!fiche?.id || enregistre) return {};
   const t = serveur.get(fiche.id);
   if (!t) {
     occuper(false);
@@ -680,12 +713,15 @@ function synchroniser() {
     $('[data-conflit]').textContent = `${ABSENTE} Votre texte reste ici : copiez-le avant de fermer.`;
     return {};
   }
+  fiche.carte = t;
   fiche.annonce = {};
   for (const c of Object.keys(CHAMPS)) {
     const actuelle = versChamp(t, c);
     if (actuelle === fiche.recu[c]) continue;
     const champ = champs()[c];
-    if (champ.value !== fiche.origine[c]) {
+    // Prise par le coordinateur : elle ne se déplace plus d'ici.
+    const figee = c === 'status' && !MOBILES.includes(actuelle);
+    if (champ.value !== fiche.origine[c] && !figee) {
       fiche.suivis.delete(c);
       if (actuelle !== champ.value) fiche.annonce[c] = actuelle;
       continue;
@@ -695,10 +731,10 @@ function synchroniser() {
     remplir(c, actuelle);
     fiche.recu[c] = actuelle;
     fiche.origine[c] = champ.value;
-    if (curseur) fiche.suivis.add(c);
+    if (curseur || figee) fiche.suivis.add(c);
     if (curseur && champ.setSelectionRange) champ.setSelectionRange(...curseur);
   }
-  const lisible = (c) => ({ status: COLONNES[t.status], assignee_id: t.assignee_id ? nomDe(t.assignee_id) : 'Personne' }[c] ?? (String(t[c] ?? '').slice(0, 300) || 'vide'));
+  const lisible = (c) => ({ status: COLONNES[t.status], assignee_id: t.assignee_id ? nomDe(t.assignee_id) : 'Personne' }[c] ?? (abreger(t[c] ?? '', 300) || 'vide'));
   const texte = [...Object.keys(fiche.annonce).map((c) => `${CHAMPS[c]} : changé ailleurs pendant votre saisie. Enregistrer remplacera « ${lisible(c)} ».`),
     ...[...fiche.suivis].map((c) => `${CHAMPS[c]} : changé ailleurs, le champ montre la nouvelle valeur.`)].join('\n');
   if ($('[data-conflit]').textContent !== texte) $('[data-conflit]').textContent = texte;
@@ -712,48 +748,101 @@ formFiche.addEventListener('submit', async (e) => {
   const n = tour;
   const { id } = fiche;
   $('[data-erreur]').textContent = '';
-  if (!modifies().length) return fermerFiche(true);
+  if (id && !modifies().length) return fermerFiche(true);
   if (!champs().title.value.trim()) {
     $('[data-erreur]').textContent = 'Donnez un titre à la carte.';
     return champs().title.focus();
   }
-  // L'état de la base d'abord : on n'écrase que les valeurs annoncées à l'écran avant ce clic.
+  for (const c of Object.keys(LIMITES)) if (long(c) > LIMITES[c]) {
+    $('[data-erreur]').textContent = `${CHAMPS[c]} : ${compte(c)}`;
+    return champs()[c].focus();
+  }
+  if (!id) return creer();
+  // L'état de la base d'abord : on n'écrase que les valeurs annoncées à l'écran avant ce clic. La carte
+  // change ailleurs entre la lecture et l'écriture : rien n'est écrit, on relit.
   const vus = { ...fiche.annonce };
-  occuper(true, 'Enregistrement…');
-  await file;
-  const lu = await charger();
-  if (n !== tour || fiche?.id !== id) return;
-  if (!lu) { occuper(false); $('[data-erreur]').textContent = 'L’enregistrement a échoué. Votre texte est toujours là, réessayez.'; return; }
-  enregistre = false;
-  const conflits = Object.entries(synchroniser());
-  if (!serveur.has(id)) return;
-  if (conflits.some(([c, valeur]) => vus[c] !== valeur)) return occuper(false);
-  const valeurs = Object.fromEntries(modifies().map((c) => [c, c === 'title' ? champs().title.value.trim() : champs()[c].value || null]));
-  if (!Object.keys(valeurs).length) { occuper(false); return fermerFiche(true); }
-  occuper(true, 'Enregistrement…');
-  try {
-    await ecrire(async () => {
-      if (valeurs.status) {
-        const liste = cartes(valeurs.status).filter((t) => t.id !== id);
-        valeurs.position = placer(liste, liste.length).position;
-      }
-      if (!await modifier(id, valeurs)) throw erreur('absente', ABSENTE);
-    });
-    if (n !== tour) return;
-    occuper(false);
-    fermerFiche(true);
-    dire('Carte enregistrée.');
-  } catch (err) {
-    if (n !== tour) return;
-    occuper(false);
-    $('[data-erreur]').textContent = `La carte n’a pas été enregistrée. ${err.message} Votre texte est toujours là.`;
-    formFiche.querySelector('[type=submit]').focus();
+  for (let reste = 2; ; reste--) {
+    occuper(true, 'Enregistrement…');
+    await file;
+    const lu = await charger();
+    if (n !== tour || fiche?.id !== id) return;
+    if (!lu) { occuper(false); $('[data-erreur]').textContent = 'L’enregistrement a échoué. Votre texte est toujours là, réessayez.'; return; }
+    enregistre = false;
+    const conflits = Object.entries(synchroniser());
+    if (!serveur.has(id)) return;
+    if (conflits.some(([c, valeur]) => vus[c] !== valeur)) return occuper(false);
+    const valeurs = Object.fromEntries(modifies().map((c) => [c, aEcrire(c)]));
+    if (!Object.keys(valeurs).length) { occuper(false); return fermerFiche(true); }
+    const { updated_at } = serveur.get(id);
+    occuper(true, 'Enregistrement…');
+    try {
+      await ecrire(async () => {
+        if (valeurs.status) {
+          const liste = cartes(valeurs.status).filter((t) => t.id !== id);
+          valeurs.position = placer(liste, liste.length).position;
+        }
+        if (!await modifier(id, valeurs, { updated_at })) throw erreur('depasse', DEPASSE);
+      });
+      if (n !== tour) return;
+      occuper(false);
+      fermerFiche(true);
+      return dire('Carte enregistrée.');
+    } catch (err) {
+      if (n !== tour) return;
+      if (err.code === 'depasse' && reste) continue;
+      occuper(false);
+      $('[data-erreur]').textContent = `La carte n’a pas été enregistrée. ${err.message} Votre texte est toujours là.`;
+      return formFiche.querySelector('[type=submit]').focus();
+    }
   }
 });
 
+async function creer() {
+  if (taches.size >= MAX) { $('[data-erreur]').textContent = REFUS.limite_taches; return; }
+  const { cle } = fiche;
+  const [title, description, assignee_id] = ['title', 'description', 'assignee_id'].map(aEcrire);
+  const [n, auteur, compare] = [tour, moi.id, charge];
+  const saisie = JSON.stringify(lireFiche());
+  const connues = new Set(serveur.keys());
+  occuper(true, 'Création…');
+  let echec;
+  try {
+    await ecrire(async () => {
+      const t = await base.creer({ title, description, assignee_id, status: 'backlog', position: placer(cartes('backlog'), 0).position });
+      if (n !== tour) return oublier(auteur, cle, saisie);
+      serveur.set(t.id, t);
+      taches.set(t.id, t); // la création suivante en tient compte, même si d'autres écritures attendent
+    });
+  } catch (e) {
+    echec = e;
+  }
+  if (n !== tour) return;
+  // La réponse a pu se perdre après la création : on regarde avant de proposer de recommencer.
+  if (echec?.code === 'reseau' && compare && await charger()
+    && [...serveur.values()].some((t) => !connues.has(t.id) && t.title === title && t.description === description && t.created_by === auteur)) echec = null;
+  if (n !== tour) return;
+  occuper(false);
+  if (echec) {
+    const raison = echec.message === REFUS.assigne_non_admin && assignee_id === auteur ? PLUS_ADMIN : echec.message || 'Réessayez.';
+    $('[data-erreur]').textContent = `La carte n’a pas été créée. ${raison} Votre texte est toujours là.`;
+    return formFiche.querySelector('[type=submit]').focus();
+  }
+  fermerFiche(true);
+  dire('Carte créée dans Backlog.');
+}
+// Session perdue pendant l'envoi, mais carte créée : son texte n'est pas à rendre.
+function oublier(auteur, cle, saisie) {
+  if (garde?.compte === auteur) {
+    garde.brouillons = garde.brouillons.filter((b) => b.cle !== cle);
+    if (!garde.brouillons.length) garde = null;
+  }
+  if (fiche?.cle === cle && JSON.stringify(lireFiche()) === saisie) fermerFiche(true);
+}
+
 async function fermerFiche(sansDemander = false) {
   if (!fiche || enregistre) return;
-  if (!sansDemander && modifies().length && !await confirmer('Fermer sans enregistrer ?', 'Vos modifications de cette carte seront perdues.', 'Continuer', 'Fermer')) return;
+  if (!sansDemander && modifies().length && !await confirmer(...(fiche.id ? ['Fermer sans enregistrer ?', 'Vos modifications de cette carte seront perdues.', 'Continuer', 'Fermer'] : ['Abandonner cette carte ?', 'Votre texte sera perdu.', 'Continuer', 'Abandonner']))) return;
+  if (!fiche) return; // session perdue pendant la question
   fermeture = true;
   $('#fiche').close();
 }
@@ -767,8 +856,10 @@ $('#fiche').addEventListener('close', () => {
   viderFiche();
   // Le navigateur rend le focus ; sauf si la carte a été redessinée. Jamais repris à un autre champ.
   if (id && document.activeElement === document.body) noeuds.get(id)?.li.querySelector('a').focus({ preventScroll: true });
+  reprendre();
 });
-$('[data-fermer]').addEventListener('click', () => fermerFiche());
+for (const s of ['[data-fermer]', '[data-annuler]']) $(s).addEventListener('click', () => fermerFiche());
+$('#ajouter').addEventListener('click', () => ouvrirFiche(null));
 $('#fiche').addEventListener('cancel', (e) => { e.preventDefault(); fermerFiche(); });
 $('#fiche').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); fermerFiche(); } });
 
@@ -818,7 +909,7 @@ for (const b of document.querySelectorAll('[data-reessayer]')) b.addEventListene
 $('#actualiser').addEventListener('click', async () => { if (await charger()) dire('Cartes à jour.'); });
 $('#souci button').addEventListener('click', () => alerter());
 
-const saisieEnCours = () => Boolean(garde) || (fiche && modifies().length > 0) || [...zones.values()].some((z) => z.champ.value.trim());
+const saisieEnCours = () => Boolean(garde) || (fiche !== null && modifies().length > 0);
 addEventListener('beforeunload', (e) => { if (saisieEnCours() || attente) e.preventDefault(); });
 
 function actualiser() {
