@@ -15,7 +15,7 @@ connaissent (acheteur, assureur, agent immo…).
 - [x] Formuler les hypothèses (acheteurs) → [docs/02-hypotheses/hypotheses.md](docs/02-hypotheses/hypotheses.md)
 - [x] Étude de marché, phase 1 → [synthese-phase-1.md](docs/04-etude-marche/synthese-phase-1.md)
 - [x] Étude de marché, phase 2 : client / utilisateur, analogues, obligations légales, expertises, problèmes courants → [synthese-phase-2.md](docs/04-etude-marche/synthese-phase-2.md)
-- [ ] Interviews terrain → [docs/03-interviews/](docs/03-interviews/) · 6 comptes rendus et 1 signal de terrain : [comptes-rendus.md](docs/03-interviews/comptes-rendus.md)
+- [ ] Interviews terrain → [docs/03-interviews/](docs/03-interviews/) · 8 comptes rendus et 1 signal de terrain : [comptes-rendus.md](docs/03-interviews/comptes-rendus.md)
 - [ ] Solution / MVP → [docs/05-solution/](docs/05-solution/)
 - [ ] Business model / Lean Canvas → [docs/06-business-model/](docs/06-business-model/)
 - [ ] Pitch → [docs/07-pitch/](docs/07-pitch/)

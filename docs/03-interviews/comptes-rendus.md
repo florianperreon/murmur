@@ -17,37 +17,23 @@ que plusieurs entretiens ne concordent pas.
 | [L'expert : Sophie](#lexpert--sophie) | Acheteuse | 28/11 | Échange informel |
 | [Tom : un acheteur](#tom--un-acheteur) | Acheteur, futur vendeur | 28/11 | Notes |
 | [Tom : un courtier en assurance](#tom--un-courtier-en-assurance) | Courtier en assurance | 28/11 | Notes |
+| [Mark : David](#mark--david) | Acheteur expérimenté | 28/11 | Par téléphone |
+| [Mark : un acheteur averti](#mark--un-acheteur-averti) | Acheteur | 28/11 | Par téléphone |
 | [L'expert : la demande d'un agent, par SMS](#lexpert--la-demande-dun-agent-par-sms) | Signal de terrain, pas un entretien | — | — |
 
 ## Ce qui revient d'un entretien à l'autre
 
-État au 28/11, 13 h : six entretiens et un signal de terrain.
+État au 28/11 après-midi : huit entretiens et un signal de terrain.
 
-- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom) :
-  trois acheteurs sur trois. Reporté dans `hypotheses.md` pour H1 et H2, avec
-  la réserve que ce sont des proches, dont deux connus pour avoir eu un
-  problème.
-- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par
-  Tom, le courtier). Ce qui les gêne le plus : le financement, les délais
-  administratifs, le vol. À garder en tête pour P3 et pour le pitch.
-- **Faire confiance, puis déchanter** (Sophie, Philippe, l'acheteur vu par Tom).
-  Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à
-  personne. P2 décrit l'avant, pas l'après.
-- **Les découvertes se font en démontant** (Nicolas, Philippe). Ni un
-  diagnostic, ni une visite, ni une photo ne les montrent. Notre promesse reste
-  « alerter », pas « tout voir ».
-- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe).
-  Pour l'agent, le vendeur ne sait pas ; pour l'acheteur expérimenté, le vendeur
-  n'a pas intérêt à en dire trop.
-- **Les agents n'ont pas tous l'expertise** (l'agente, le SMS, Nicolas à
-  l'inverse). L'agente dit ne pas être experte, un agent envoie des photos à un
-  expert ; Nicolas, formé au bâtiment, se débrouille seul.
-- **Côté assurance, une piste et un frein** (Philippe, le courtier). L'idée
-  d'une assurance d'achat existe en partie, sous la forme d'une garantie de
-  revente. Mais l'assureur n'a pas besoin de connaître le bien : la fausse
-  déclaration le protège.
-- **Personne ne paie aujourd'hui pour vérifier** (Nicolas, Philippe). La
-  question du prix n'a encore été posée proprement à personne.
+- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom). Trois acheteurs sur cinq en racontent une. Les deux autres, plus aguerris, n'en rapportent pas pour eux-mêmes. Reporté dans hypotheses.md pour H1 et H2, avec réserve : ce sont des proches.
+- **Celui qui s'y connaît ne paiera pas** (Philippe, David). Ils vérifient eux-mêmes, avec des sources gratuites et des artisans amis. David se dit hors cible. Notre client est l'acheteur qui ne sait pas.
+- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par Tom, le courtier). Ce qui les gêne le plus : le financement, les délais administratifs, le vol. À garder en tête pour P3 et pour le pitch.
+- **Faire confiance, puis déchanter** (Sophie, Philippe, l'acheteur vu par Tom). Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à personne. P2 décrit l'avant, pas l'après.
+- **On ne peut pas tout voir** (Nicolas, Philippe, David, l'acheteur averti). Les découvertes se font en démontant ; David compare à une voiture d'occasion. Rester informatif : notre promesse est « alerter », pas « tout voir ».
+- **Avec les agents, pas contre eux** (David, l'agente, le SMS · Nicolas à l'inverse). David prévient qu'ils combattront un outil qui les remplace. L'agente et le SMS montrent un besoin d'expertise ; Nicolas, formé au bâtiment, s'en passe.
+- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe). Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.
+- **Côté assurance, une piste et un frein** (Philippe, le courtier). L'assurance d'achat existe en partie, sous la forme d'une garantie de revente. Mais la fausse déclaration protège déjà l'assureur.
+- **Le prix reste sans chiffre** (David, l'acheteur averti, Philippe). Gratuit pour l'un, un abonnement pour l'autre, une assurance pour le troisième. Personne n'a donné de montant.
 
 ## Modèle
 
@@ -387,6 +373,105 @@ Limite : Il a quitté le marché des particuliers : il décrit ce marché de l'e
 - Pourquoi a-t-il arrêté les particuliers : quelles complications exactement ?
 - La garantie de revente : qui la propose, à quel prix, avec quelle vérification du bien ?
 - Une majoration selon l'état du bien : sur quelle base la calculerait-il ?
+
+## Mark : David
+
+**Acheteur expérimenté, trois maisons achetées · samedi 28/11 · par téléphone, avec une seconde personne à l'appel**
+
+Il connaît les travaux, a visité une trentaine de maisons avant d'en acheter une et n'est jamais passé par une agence pour acheter. Une seconde personne, moins à l'aise avec le bâtiment, est intervenue pendant l'appel. **Biais à garder en tête :** le projet et nos hypothèses lui ont été présentés à mi-parcours, puis défendus ; plusieurs questions suggéraient la réponse.
+
+### À retenir
+
+1. **Pour lui, le bon prix est la gratuité.** Toutes ces informations sont en ligne pour qui prend le temps. Il ne paierait pas et se dit lui-même hors cible. Contredit H5 pour lui, pèse sur H32.
+2. **Avec les agents, ou contre eux.** Un outil qui remplace l'agent aura toute la profession contre lui ; il doit d'abord leur servir. Et une agence qui paie répercutera le coût sur l'acheteur.
+3. **Le marché ne laisse pas le choix.** Les biens manquent : dès qu'une maison convient, il faut se décider vite. Comparer les risques de plusieurs biens lui paraît théorique.
+4. **Celui qui ne s'y connaît pas lit mal les signes.** La seconde personne aurait renoncé devant un enduit abîmé, sans gravité en réalité. Deux proches compétents l'ont rassurée. Appuie H25 et H33.
+
+### Ce qui a été dit
+
+- **Ce qu'il fait avant d'acheter.** Il définit son projet, vérifie qu'il est au bon prix grâce aux ventes récentes du quartier, puis négocie en direct avec le propriétaire. Il écarte d'emblée les zones inondables, en pensant à la revente.
+- **Où il trouve les risques.** Le plan local d'urbanisme et les sites d'urbanisme de sa commune : zones inondables et sismiques. Il juge ces informations faciles d'accès.
+- **Le bâtiment lui-même.** Il regarde tout pendant la visite : humidité, toiture, murs. Parce qu'il s'y connaît. Celui qui ne s'y connaît pas s'en remet, selon lui, à l'agent, dont c'est le métier.
+- **Les agents.** Beaucoup n'en savent pas plus que leurs clients, dit-il ; les agences installées de longue date sont fiables. L'agent reste un vendeur, qui parle aux deux parties.
+- **Un avis d'expert sur photo.** Possible selon lui, si la photo est bien prise et le type de sol connu. Mais son propre cas demanderait plusieurs photos, le vide sanitaire, et des plans que le maçon n'a pas toujours suivis.
+- **La limite.** On ne peut pas tout prévoir : comme pour une voiture d'occasion, personne ne voit l'intérieur du moteur.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Contredit pour lui | Il vérifie les risques dès la définition du projet. |
+| P2 — Confiance dans les professionnels | Nuance | Il évite les agences pour économiser, pas par méfiance ; il dit que le non-connaisseur n'a pas d'autre choix que de s'y fier. |
+| P3 — Le sujet compte pour l'acheteur | Confirme pour lui | Ne pas se tromper est au cœur de sa démarche. |
+| H5 — Sources gratuites non utilisées | Contredit pour lui | Il utilise les sites d'urbanisme et les prix de vente. |
+| H9 — Levier de négociation | Confirme | Une zone inondable rend le prix négociable, à l'achat comme à la revente. |
+| H25 — L'ami qui s'y connaît suffit | Confirme | Des artisans dans son entourage, deux regards compétents pour la seconde personne. |
+| H33 — Besoin d'être rassuré | Appuie | La seconde personne aurait été effrayée à tort. |
+| H29 — L'agent craint un rapport alarmant | Appuie, vu par un acheteur | Il s'attend à une hostilité des agents si l'outil les contourne. |
+| H32 — Le payeur est le professionnel | Nuance | Lui ne paie pas ; une agence paierait, mais en le refacturant. |
+
+Ce que ça apporte : Il dit clairement qui n'est pas notre client : l'acheteur qui s'y connaît et prend son temps. Et il montre qu'un avis d'expert sert aussi à rassurer, pas seulement à alerter.
+
+Limite : Entretien influencé : après la présentation du projet, il réagit à notre idée plus qu'il ne raconte ses achats.
+
+### Questions non posées
+
+La note sur 10, ce qu'il a découvert après ses achats, et le prix avant d'avoir présenté le projet.
+
+### À creuser
+
+- La seconde personne, seule : qu'aurait-elle payé pour être rassurée ?
+- Les agents accueilleraient-ils l'outil comme un service, ou comme une menace ?
+- Quand il faut se décider en quelques jours, que reste-t-il le temps de vérifier ?
+
+## Mark : un acheteur averti
+
+**A acheté un appartement, connaît les démarches · samedi 28/11 · par téléphone**
+
+Entretien mené par Mark ; le prénom n'a pas été relevé. **Biais à garder en tête :** le projet lui a été présenté tôt, et l'échange a tourné au conseil sur le produit plus qu'au récit d'un achat. Il lisait par moments des pages trouvées en ligne.
+
+### À retenir
+
+1. **Il vérifie l'environnement, pas le bâtiment.** Zone inondable, plan d'urbanisme et son évolution, projets de la mairie, comptes de la copropriété. L'état du bâti ne vient pas de lui-même. Appuie P1, contredit H5 pour lui.
+2. **Rester informatif.** Sa première mise en garde : que le rapport informe sans engager, pour que personne ne se retourne contre nous.
+3. **Pas de montant, mais une formule.** Il imagine un abonnement pour une série de visites, avec un tableau comparatif à la fin : un outil d'aide à la décision.
+4. **Des pistes pour le produit.** Relier le rapport à la négociation du prix, croiser avec l'évolution du climat, et proposer en option un relevé au smartphone sur place.
+
+### Ce qui a été dit
+
+- **Pour un appartement.** Il regarde les comptes rendus de la copropriété, les dépenses provisionnées et celles à venir.
+- **Pour une maison.** La zone inondable, le plan d'urbanisme en ligne, les projets autour à demander en mairie, le risque sismique, et l'hypothèque à vérifier chez le notaire. Un bien inondé plusieurs fois finit, selon lui, par ne plus trouver d'assureur.
+- **Les professionnels.** Ils ont une obligation d'information, mais l'acheteur doit se renseigner lui aussi.
+- **Les diagnostics obligatoires.** Il ne les juge pas assez complets.
+- **Une offre qu'il a trouvée en ligne.** Une inspection avant achat proposée par un organisme de la qualité du logement : une centaine de points de contrôle, un rapport en trois jours. Nom entendu : Qualitel (?). À vérifier, et à comparer à notre idée.
+- **Son conseil pour le pitch.** Jouer sur la peur de se faire avoir, et montrer plusieurs niveaux d'offre : particulier, professionnel, vendeur qui fait attester l'état de son bien.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Appuie | Il cite l'environnement et l'urbanisme, pas l'état du bâtiment. |
+| P2 — Confiance dans les professionnels | Nuance | Il s'y fie, tout en disant qu'il faut vérifier soi-même. |
+| H4 — Les pros ne suffisent pas | Appuie | Diagnostics obligatoires jugés incomplets. |
+| H5 — Sources gratuites non utilisées | Contredit pour lui | Il consulte le plan d'urbanisme et la mairie. |
+| H9 — Levier de négociation | Appuie | Il veut que le rapport serve à atteindre le juste prix. |
+| H24 — Il ne compare pas les risques entre biens | Appuie | Il réclame un tableau comparatif entre les biens visités. |
+| H32 — Le payeur est le professionnel | Rien | Aucun montant, aucun payeur désigné. |
+| PV2 — Le vendeur veut savoir, pour se protéger | Éclaire | Il imagine un vendeur qui fait attester l'état de son bien pour le valoriser. |
+
+Ce que ça apporte : Deux idées reprises telles quelles par un acheteur : le rapport comme argument de négociation, et la comparaison entre plusieurs biens.
+
+Limite : C'est un avis sur notre projet, pas un récit d'achat : rien sur ce qu'il a découvert après, ni sur ce qu'il a payé pour se renseigner.
+
+### Questions non posées
+
+Le vécu après l'achat, la note sur 10, « Se rassurer », et un prix chiffré.
+
+### À creuser
+
+- L'offre d'inspection avant achat qu'il cite : prix, délai, ce qu'elle couvre.
+- Le relevé au smartphone sur place : utile pour nous, ou hors sujet ce week-end ?
+- Combien de biens visite-t-on avant d'acheter, et paierait-on à la visite ou au forfait ?
 
 ## L'expert : la demande d'un agent, par SMS
 
