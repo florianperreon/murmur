@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <!-- Avant tout chargement : le code et les erreurs quittent l'adresse et l'historique. -->
+  <script>
+    window.retourGoogle = location.search + '&' + location.hash.slice(1);
+    history.replaceState(null, '', location.pathname);
+  </script>
+  <title>Connexion Google · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="parcours">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a></header>
+  <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+  <main>
+    <section>
+      <h1 tabindex="-1">Connexion Google</h1>
+      <p id="suite" role="status">Connexion…</p>
+      <p id="erreur" class="erreur" role="alert"></p>
+      <p id="sortie" class="action" style="margin-top: 24px" hidden><a class="bouton" href="compte.html">Mon compte</a> <button type="button" id="fermer" class="discret">Fermer cette fenêtre</button></p>
+    </section>
+  </main>
+  <!-- Ni auto-refresh.js (le code ne sert qu'une fois), ni police distante, ni script de Google. -->
+  <script type="module" src="retour-google.js"></script>
+</body>
+</html>
