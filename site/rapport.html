@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Seuls ces services sont joignables. Nouvelle source, nouvelle version ou autre projet Supabase (config.js) : la mettre à jour. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; worker-src blob:; connect-src https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; worker-src blob:; connect-src https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Rapport d’un logement · Baraque O Pourquoi ?</title>
@@ -156,7 +156,6 @@
     <p>Projet du Startup Weekend 2026.</p>
   </footer>
 
-  <script type="module">import { monter } from './rapport-enregistrer.js'; monter(document.getElementById('enregistrer'));</script>
   <script type="module" src="rapport.js"></script>
   <script type="module" src="documents-rapport.js"></script>
   <!-- Pas d'auto-refresh.js ici : un rechargement effacerait la saisie et les documents lus. -->
