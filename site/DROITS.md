@@ -10,7 +10,7 @@ pas écrit ici est interdit.
 | **Visiteur** | Toute personne sans compte | Rien à faire |
 | **Résident** | Le particulier qui envoie des photos : acheteur ou propriétaire (« acheteur » dans le code) | Il crée son compte |
 | **Expert** | Le professionnel du bâtiment qui rédige les avis | Ajouté par un admin, jamais par lui-même |
-| **Admin** | L'équipe du projet, qui gère les comptes et les données | Ajouté à la main dans Supabase |
+| **Admin** | L'équipe du projet | L'utilisateur met `is_admin` à vrai dans Supabase, table `profils` |
 
 Expert et admin ont aussi les droits d'un résident sur leurs propres demandes.
 Une même personne peut être expert et admin : elle cumule les deux.
@@ -68,6 +68,21 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Changer le statut d'une demande | Non | Non | Toutes | Toutes | Fait |
 | Voir le commentaire interne | Non | Non | Toutes | Toutes | Fait |
 | Voir les compteurs d'usage | Non | Non | Non | Oui | Écart |
+
+### Roadmap
+
+| Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
+|---|---|---|---|---|---|
+| Savoir si son propre compte est admin | Non | Oui | Oui | Oui | En cours |
+| Voir la roadmap et ses cartes | Non | Non | Non | Toutes | En cours |
+| Créer, modifier, déplacer, supprimer une carte | Non | Non | Non | Toutes | En cours |
+| Affecter une carte à un admin | Non | Non | Non | Toutes | En cours |
+| Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | En cours |
+| Écrire l'agent et le compte rendu d'une carte | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
+| Changer `is_admin` | Non | Non | Non | Non | En cours (tableau de bord Supabase seulement) |
+
+`is_admin` n'ouvre pour l'instant que la roadmap : les droits sur les demandes
+restent ceux de `membres`.
 
 ## Écarts connus
 
