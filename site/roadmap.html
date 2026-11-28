@@ -54,6 +54,16 @@
       <p id="j-title" class="jauge"></p>
       <label class="champ">Description <textarea name="description" rows="7" aria-describedby="j-description"></textarea></label>
       <p id="j-description" class="jauge"></p>
+      <section class="discussion" aria-labelledby="t-discussion" data-discussion hidden>
+        <p class="question" data-question></p>
+        <h3 id="t-discussion">Discussion</h3>
+        <p class="note" data-etat-fil></p>
+        <ol class="fil" aria-labelledby="t-discussion" data-fil></ol>
+        <label class="champ">Écrire un commentaire <textarea name="commentaire" rows="2" aria-describedby="j-commentaire"></textarea></label>
+        <p id="j-commentaire" class="jauge"></p>
+        <p class="erreur" role="alert" data-erreur-commentaire></p>
+        <div class="envoi"><p class="note" role="status" data-suivi></p><kbd class="note" aria-hidden="true"></kbd><button type="button" class="bouton petit" aria-keyshortcuts="Control+Enter Meta+Enter" data-envoyer>Envoyer</button></div>
+      </section>
       <div class="deux">
         <div data-colonne><label class="champ">Colonne <select name="status" aria-describedby="fige"></select></label><p id="fige" class="jauge"></p></div>
         <label class="champ">Responsable <select name="assignee_id"></select></label>
