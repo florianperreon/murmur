@@ -11,6 +11,8 @@
 .titre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; }
 .titre .note { margin: 0; overflow-wrap: anywhere; } .titre .discret { padding: 6px 2px; font-size: .9rem; }
 #fraicheur { font-variant-numeric: tabular-nums; } #fraicheur.vieux { color: var(--urgent); font-weight: 600; }
+#rappel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-right: auto; min-width: 0; color: var(--urgent); } #rappel:empty { display: none; }
+#rappel button { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--urgent); color: #fff; font: 600 .95rem/1.3 var(--police); text-align: left; overflow-wrap: anywhere; cursor: pointer; } #rappel button:hover { background: #a3241f; }
 
 #colonnes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
 .colonne { display: flex; flex-direction: column; min-width: 0; max-height: max(340px, calc(100dvh - 156px)); padding: 12px; border-radius: 8px; background: #e7eaf1; }
@@ -30,10 +32,12 @@
 .carte h3 { min-width: 0; padding: 7px 0; font-size: 1rem; line-height: 1.3; text-wrap: wrap; } .carte h3 a { text-decoration: none; overflow-wrap: anywhere; } .carte h3 a:hover { text-decoration: underline; }
 .carte .extrait { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin: 0 0 4px; overflow: hidden; color: var(--doux); font-size: .9rem; overflow-wrap: anywhere; }
 .carte .qui { margin: 0; color: var(--doux); font-size: .85rem; line-height: 1.35; overflow-wrap: anywhere; }
+.carte .posee { color: var(--encre); }
+.carte { position: relative; } .lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .carte .qui strong { color: var(--encre); font-weight: 600; }
 .carte .discret { flex: none; min-height: 36px; padding: 6px 2px; font-size: .85rem; }
 .carte.bloquee { border: 2px solid var(--urgent); background: #fdecea; } .carte.bloquee:hover { border-color: #8f241b; }
-.carte.bloquee .extrait, .carte.bloquee .qui { color: #454f61; }
+.carte.bloquee .extrait:not(.posee), .carte.bloquee .qui { color: #454f61; }
 .carte .question { display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 4px; background: var(--urgent); color: #fff; font-size: .85rem; line-height: 1.35; }
 .repere { height: 4px; border-radius: 2px; background: var(--accent); pointer-events: none; }
 .vide { margin: 0; padding: 4px; color: var(--doux); font-size: .9rem; }
