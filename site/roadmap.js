@@ -157,10 +157,12 @@ let envois = new Set();  // cartes dont un commentaire part
 let incertains = new Map(); // carte -> commentaire dont la réponse s'est perdue : peut-être écrit
 
 const trier = (a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
-const bloquee = (t) => t.blocked === true && t.status === 'in_progress';
+const bloquee = (t) => t.blocked === true && t.status !== 'done';
 // À l'écran seulement, les positions ne changent pas : carte bloquée en tête, dernière livraison en haut de Terminé.
 const livraison = (t) => Date.parse(t.completed_at ?? '') || 0;
 const pourEcran = (a, b) => bloquee(b) - bloquee(a) || (a.status === 'done' ? livraison(b) - livraison(a) : 0);
+// Une carte passe devant celles qui l'entourent à l'écran : les bloquées entre elles, les autres entre elles.
+const voisines = (t) => cartes(t.status).filter((x) => bloquee(x) === bloquee(t));
 const cartes = (colonne) => [...taches.values()].filter((t) => t.status === colonne).sort(trier);
 
 function montrer(nom) {
@@ -445,7 +447,7 @@ function deplacer(id, colonne, indice) {
   alerter();
   dessiner();
   noeuds.get(id)?.li.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  dire(`« ${t.title} » : ${COLONNES[colonne]}, ${rang + 1} sur ${liste.length + 1}.`);
+  dire(`« ${t.title} » : ${COLONNES[colonne]}, ${cartes(colonne).sort(pourEcran).findIndex((x) => x.id === id) + 1} sur ${liste.length + 1}.`);
   const n = tour;
   ecrire(async () => {
     for (const d of decalees) await modifier(d.id, { position: d.position }, { status: colonne });
@@ -460,8 +462,11 @@ function bouger(id, geste) {
   const t = taches.get(id);
   if (!t) return alerter(ABSENTE);
   const pas = { monter: -1, descendre: 1 }[geste];
-  if (pas) deplacer(id, t.status, cartes(t.status).indexOf(t) + pas);
-  else deplacer(id, geste, Infinity); // dans une autre colonne : en dernier, sans voler la priorité
+  if (pas) {
+    const groupe = voisines(t);
+    const voisine = groupe[groupe.indexOf(t) + pas];
+    if (voisine) deplacer(id, t.status, cartes(t.status).filter((x) => x !== t).indexOf(voisine) + (pas > 0 ? 1 : 0));
+  } else deplacer(id, geste, Infinity); // dans une autre colonne : en dernier, sans voler la priorité
 }
 
 // ---------- Tableau ----------
@@ -538,14 +543,15 @@ function dessinerCarte(t) {
   return li;
 }
 const depuis = (t) => (t.blocked_at ? `depuis ${memeJour(new Date(t.blocked_at), new Date()) ? moment(t.blocked_at).heure : quand(t.blocked_at)}` : '');
-// La question posée : dernier commentaire d'un agent depuis le blocage.
+// La question posée : dernier commentaire d'un agent ou du coordinateur depuis le blocage.
 const questionDe = (t) => fils(t.id).findLast((c) => c.author_agent && Date.parse(c.created_at) >= Date.parse(t.blocked_at) - MARGE);
 // Qui demande, et qui doit répondre.
 function demande(t) {
   const agent = questionDe(t)?.author_agent ?? t.agent;
   const id = t.assignee_id;
   const cible = estMoi(id) ? 'à vous' : id && !personnes ? 'au responsable' : emailDe(id) ? `à ${responsable(id)}` : 'à un admin';
-  return `Question de l’agent${agent ? ` ${agent}` : ''} ${cible}`;
+  const source = agent === 'coordinateur' ? ' du coordinateur' : agent ? ` de l’agent ${agent}` : t.status === 'in_progress' ? ' de l’agent' : '';
+  return `Question${source} ${cible}`;
 }
 const suite = (t) => (depuis(t) ? `, ${depuis(t)}` : '');
 function question(t) {
@@ -658,7 +664,7 @@ function ouvrirMenu(id) {
   if (fermeSansChoix.id === id && performance.now() - fermeSansChoix.a < 300) return; // second clic : il se ferme
   const t = taches.get(id);
   if (!t) return;
-  const liste = cartes(t.status);
+  const liste = voisines(t);
   const rang = liste.indexOf(t);
   const choix = (geste, texte, actif = true) => {
     const b = Object.assign(el('button', texte), { type: 'button', disabled: !actif });
@@ -739,7 +745,8 @@ function lacher(colonne) {
   finirGlisse();
   if (!taches.has(id)) return alerter(ABSENTE);
   const liste = cartes(colonne).filter((t) => t.id !== id);
-  const suivante = bonneColonne ? apres.find((x) => liste.some((t) => t.id === x)) : undefined;
+  // Les bloquées sont en tête à l'écran seulement : une autre carte se place devant une carte qui n'est pas bloquée.
+  const suivante = bonneColonne ? apres.find((x) => liste.some((t) => t.id === x && (bloquee(taches.get(id)) || !bloquee(t)))) : undefined;
   deplacer(id, colonne, suivante ? liste.findIndex((t) => t.id === suivante) : liste.length);
 }
 document.addEventListener('dragend', finirGlisse);
@@ -1100,7 +1107,7 @@ let dernier = null;    // date du dernier commentaire lu
 let lectureFil = null; // lecture en cours
 const fils = (id) => commentaires.get(id) ?? [];
 const parDate = (a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.id < b.id ? -1 : 1);
-const auteurDe = (c) => (c.author_agent ? `Agent ${c.author_agent}` : c.author_id && c.author_id === moi.id ? 'Vous' : c.author_email || 'Compte sans e-mail');
+const auteurDe = (c) => (c.author_agent === 'coordinateur' ? 'Coordinateur' : c.author_agent ? `Agent ${c.author_agent}` : c.author_id && c.author_id === moi.id ? 'Vous' : c.author_email || 'Compte sans e-mail');
 
 // Dernier commentaire vu par carte, pour ce compte dans ce navigateur. Sans stockage : rien n'est dit nouveau.
 let lus = null;
