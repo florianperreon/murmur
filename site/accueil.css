@@ -44,6 +44,31 @@ main > section[id] { scroll-margin-top: 8px; }
 .chapo { max-width: 40em; margin: 14px 0 0; color: #2b3b44; font-size: 1.15rem; text-wrap: pretty; }
 .entree .bandeau { margin-top: 18px; text-align: left; border-radius: 10px; }
 
+/* Texte d'annonce collé */
+.cherche p:has(> #ouvrir-annonce) { margin: 0; }
+.an-bloc { max-width: 820px; margin-top: 20px; padding: clamp(16px, 3vw, 24px); background: var(--carte); border: 1.5px solid var(--trait); border-radius: 16px; overflow-wrap: anywhere; }
+.an-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.an-bloc h2 { font-size: 1.45rem; } .an-bloc h2:focus, .an-bloc h3:focus { outline: none; }
+.an-bloc p { margin: 6px 0 0; max-width: 72ch; }
+.an-bloc fieldset { margin: 18px 0 0; } .an-bloc legend { font: 700 1.08rem/1.25 var(--titre); }
+.an-texte { display: block; margin-top: 12px; font-weight: 600; }
+.an-texte textarea { min-height: 120px; margin-top: 6px; resize: vertical; }
+.an-champs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.an-champs label { font-weight: 600; font-size: .93rem; }
+.an-champs .large { grid-column: span 2; }
+.an-champs input, .an-champs select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 10px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); color: inherit; font: 400 1rem/1.4 var(--police); }
+.an-champs [aria-invalid=true] { border-color: var(--urgent); box-shadow: 0 0 0 1px var(--urgent); }
+.an-champs small { display: block; margin-top: 4px; font-weight: 400; color: var(--attention); }
+.an-bloc .an-part { margin: 16px 0 12px; padding: 12px 14px; border-radius: 10px; background: var(--fond); font-size: .93rem; }
+.an-actions, .an-suite { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 12px; }
+.an-resultat { margin-top: 20px; padding: 14px 16px; border-left: 5px solid var(--accent); border-radius: 10px; background: var(--teinte); }
+.an-resultat ol { list-style: none; display: grid; gap: 10px; margin: 14px 0 0; padding: 0; }
+.an-resultat li { padding: 12px 14px; background: var(--carte); border: 1.5px solid var(--trait); border-radius: 10px; }
+.an-resultat h4 { margin: 0; font: 600 1.08rem/1.35 var(--police); }
+.an-resultat li p { font-size: .95rem; }
+.an-resultat li .bouton { margin-top: 10px; white-space: normal; text-align: center; }
+.an-bloc .an-differe { color: var(--attention); }
+
 .etapes ol { gap: 16px 28px; margin: 24px 0 28px; }
 .etapes li { border-color: var(--accent); border-top-width: 2px; padding-top: 14px; }
 .etapes li::before { font-family: var(--titre); font-size: 1.45rem; margin-bottom: 4px; color: var(--accent); }
@@ -74,6 +99,8 @@ footer { padding-top: 24px; padding-bottom: 36px; border: 0; }
   main > section.limites, main > section.questions { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .an-champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .an-actions .bouton, .an-resultat .bouton { width: 100%; }
   .marque { font-size: 1.15rem; gap: 7px; }
   .liens .vers-photos { display: none; } /* le bouton est juste sous la recherche */
   .entree .chapo { font-size: 1.08rem; }
