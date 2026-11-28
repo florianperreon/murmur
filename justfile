@@ -79,7 +79,8 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     while IFS= read -r -d '' f; do
       erreur=$(node --input-type=module --check - < "$f" 2>&1) || { souci=1; echo "Syntaxe : $f"; echo "$erreur" | head -5; }
     done < <(find site -name '*.js' -print0)
-    python3 - <<'PY' || souci=1
+    # -I : sans lui, un html.py posé dans le dossier contrôlé remplacerait le module de Python.
+    python3 -I - <<'PY' || souci=1
     import os, re, sys
     from html.parser import HTMLParser
     soucis = []
@@ -97,8 +98,8 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     for racine, _, noms in os.walk('site'):
         for nom in sorted(noms):
             chemin = os.path.join(racine, nom)
-            try: texte = open(chemin, encoding='utf-8').read()
-            except UnicodeDecodeError: continue
+            # Aucun fichier sauté : une clé reste lisible dans un fichier qui n'est pas en UTF-8.
+            texte = open(chemin, encoding='utf-8', errors='replace').read().replace('\0', '')
             for motif, quoi in MOTIFS:
                 for m in motif.finditer(texte):
                     # La clé elle-même n'est pas affichée.
@@ -202,7 +203,7 @@ supabase: (_besoin "node")
     JS
 
 # Copie schema.sql dans le presse-papiers, à coller dans Supabase > SQL Editor
-schema:
+copier-schema:
     #!/usr/bin/env bash
     set -euo pipefail
     for outil in "wl-copy" "xclip -selection clipboard" "xsel --clipboard --input" "pbcopy"; do
@@ -213,6 +214,9 @@ schema:
     done
     echo "Pas d'accès au presse-papiers (wl-copy, xclip, xsel ou pbcopy). Ouvrez site/schema.sql et copiez-le." >&2
     exit 1
+
+schema:
+    @echo "Rien de copié : utilisez just copier-schema."
 
 #== Git
 
