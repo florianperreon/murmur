@@ -3,7 +3,20 @@
 Une hypothèse = une affirmation qui peut se révéler fausse. On la teste, on note
 le résultat, on ne l'efface pas si elle tombe.
 
-Statut : à tester · validée · invalidée · nuancée
+- **Statut** : à tester · validée · invalidée · nuancée
+- **Priorités** : côté acheteur, l'équipe a choisi 3 hypothèses (P1 à P3,
+  ci-dessous). Les autres sont classées **haute** (rattachées à P1-P3),
+  **moyenne** (si le temps le permet) ou **basse** (plus tard, ou déjà éclairées
+  par l'étude de marché : question d'échauffement seulement).
+- **Numéros** : ils ne changent jamais, la trame d'interview y renvoie. Une
+  nouvelle hypothèse prend le numéro libre suivant.
+- **Équipe** : E1 à E16 = la liste de l'équipe (atelier de vendredi et point de
+  samedi 10h40). Correspondance complète en fin de partie.
+
+Règles d'interview : faire raconter **ce qui s'est passé** lors du dernier achat,
+jamais demander « est-ce que vous utiliseriez / paieriez… ? » (les gens disent
+oui par politesse). Pas de question de prix pour l'instant (H6 retirée). Les
+seuils sont des propositions, à fixer en équipe **avant** les interviews.
 
 ## Les 3 hypothèses prioritaires — acheteur
 
@@ -29,48 +42,109 @@ plus bas. Leur formulation ne bouge plus avant la fin des interviews.
   séance ; P3 d'après la formulation donnée par Florian, l'enregistrement
   s'arrêtant juste avant.
 
-## Acheteurs : y a-t-il un marché non adressé ?
+## 1. Acheteur particulier — cœur de cible
 
-Segments : acheteur particulier, acheteur à distance, investisseur locatif,
-acheteur pro non connaisseur — les 4 plus exposés de la
-[matrice](../01-probleme/probleme.md#exposition-des-segments-aux-impacts).
+Achète sa résidence principale, souvent primo-accédant. Viser au moins 10
+interviews.
 
-Règles d'interview : faire raconter **ce qui s'est passé** lors du dernier achat,
-jamais demander « est-ce que vous utiliseriez / paieriez… ? » (les gens disent
-oui par politesse). Les seuils sont des propositions, à fixer en équipe
-**avant** les interviews. Viser au moins 10 acheteurs.
+### Haute — rattachées aux 3 prioritaires
 
-### Critiques — si l'une est fausse, il n'y a probablement pas de marché
+H3 et H21 détaillent P1 ; H4 et H22 détaillent P2.
 
-| # | Hypothèse | Segments | Comment la tester | Validée si | Statut | Résultat |
+| # | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| H1 | **Problème fréquent.** Beaucoup d'acheteurs découvrent après l'achat un problème sur le bâtiment ou son environnement qu'ils auraient voulu connaître avant. | Les 4 | « Racontez votre dernier achat. Qu'avez-vous découvert après coup ? » | Au moins 1 acheteur sur 3 | à tester | |
-| H2 | **Problème coûteux.** Ces surprises coûtent plus de 5 000 € ou bouleversent le projet (déménagement, revente, conflit). | Les 4 | « Combien ça vous a coûté ? Qu'est-ce que ça a changé ? » | La moitié des cas de H1 | à tester | |
-| H3 | **Inquiétude avant l'offre.** Avant de faire une offre, les acheteurs s'inquiètent de ce qu'ils ne voient pas dans le bâtiment. Sinon, ils ne cherchent pas de solution au moment où elle sert : ils « ne font rien ». | Les 4 | « Avant l'offre, qu'est-ce qui vous inquiétait ? Qu'avez-vous vérifié ? » Noter si le bâtiment vient spontanément. | La moitié le cite sans qu'on le suggère | à tester | |
-| H4 | **Les pros ne suffisent pas.** Diagnostics obligatoires, agent et notaire ne répondent pas à leurs questions : documents reçus trop tard, incompréhensibles, ou source jugée pas neutre. | Les 4 | « Quand avez-vous reçu les diagnostics ? Qu'en avez-vous compris ? À qui faisiez-vous confiance ? » | La moitié les a reçus après l'offre, ne les a pas compris, ou s'en méfie | à tester | |
-| H5 | **Les sources gratuites ne sont pas utilisées.** Les acheteurs ne connaissent pas ou n'utilisent pas Géorisques, l'état des risques, le PLU, les prix de vente (DVF). Si elles sont connues et suffisent, la valeur doit venir d'ailleurs (synthèse, interprétation, conseil). | Les 4 | « Connaissez-vous Géorisques ? L'avez-vous utilisé ? Qu'en avez-vous tiré ? » | Moins d'1 sur 3 les a utilisées | à tester | |
+| H3 | **Inquiétude avant l'offre.** Avant de faire une offre, l'acheteur s'inquiète de ce qu'il ne voit pas dans le bâtiment. Sinon, il ne cherche pas de solution au moment où elle sert : il « ne fait rien », et ce n'est peut-être pas lui le client. | « Avant l'offre, qu'est-ce qui vous inquiétait ? Qu'avez-vous vérifié ? » Noter si le bâtiment vient spontanément. | La moitié le cite sans qu'on le suggère | E2, E5, E10 | à tester | |
+| H21 | **Il ne sait pas quoi chercher.** Même inquiet, il ne sait pas quels points vérifier sur un bâtiment. | « Lors de la visite, qu'avez-vous regardé dans le bâtiment lui-même ? Comment saviez-vous quoi regarder ? » | La moitié ne cite aucun point technique précis | E10 | à tester | |
+| H4 | **Les pros ne suffisent pas.** Diagnostics, agent et notaire ne répondent pas à ses questions : documents reçus trop tard, incompréhensibles, ou source jugée pas neutre. À l'inverse, il peut leur faire une confiance aveugle : le message n'est pas le même. | « Quand avez-vous reçu les diagnostics ? Qu'en avez-vous compris ? À qui faisiez-vous confiance ? » | La moitié les a reçus après l'offre, ne les a pas compris, ou s'en méfie | E1 | à tester | |
+| H22 | **Il ne sait pas quelles questions poser.** Les pros répondent quand on les interroge, mais l'acheteur ne sait pas quoi leur demander. | « Quelles questions avez-vous posées à l'agent ou au vendeur sur le bâtiment ? » | La moitié n'a posé aucune question technique | E11 | à tester | |
 
-### Retirée
+### Moyenne — si le temps le permet
+
+H14 (accès au bien avant l'offre) conditionne le produit : à ajouter si l'équipe retient une 4e hypothèse.
+
+| # | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
+|---|---|---|---|---|---|---|
+| H14 | **Accès avant l'offre.** Le vendeur et l'agent acceptent une 2e visite technique d'une à deux heures avant l'offre. Sans cet accès, le produit ne se fait pas. | « Êtes-vous revenu avant l'offre avec quelqu'un (artisan, proche, expert) ? Vous l'a-t-on accordé ? » Côté agence : voir section 3. | Au moins 1 acheteur sur 3 l'a déjà fait sans refus | Étude, phase 2 | à tester | |
+| H5 | **Les sources gratuites ne servent pas.** Géorisques, l'état des risques, le PLU, les prix de vente (DVF) existent, mais personne n'en comprend les conséquences. L'étude montre que Géorisques est très consulté (8 M de visiteurs en 2024) : tester la compréhension plus que la connaissance. | « Connaissez-vous Géorisques ? L'avez-vous utilisé ? Qu'en avez-vous tiré ? » | Moins d'1 sur 3 en a tiré une conséquence concrète | E4, E12 | à tester | |
+| H9 | **Levier de négociation.** Un risque repéré avant l'offre sert à négocier le prix. Reste à prouver qu'on fait vraiment baisser un prix avec ça. | « Avez-vous négocié ? Sur quel argument ? De combien ? » | Au moins 1 sur 3 a négocié sur un défaut du bien | E14 | à tester | |
+| H7 | **Expert trop cher ou trop lent.** Ceux qui ont pensé à un expert y ont renoncé à cause du prix (400 à 1 500 € selon l'étude, A04) ou du délai (3 à 10 jours). Contestée en séance : à traiter comme une hypothèse. | « Avez-vous pensé à faire venir un expert ? Pourquoi oui ou non ? » | La majorité des renoncements tient au prix ou au délai | E3, E13 | à tester | |
+| H23 | **Il ne sait pas à qui s'adresser.** Celui qui est conscient du risque ne sait ni comment faire vérifier le bien ni à qui demander, et il veut une réponse rapide. | « Si vous aviez voulu faire vérifier le bâtiment, à qui auriez-vous demandé ? » | La moitié ne cite aucun professionnel précis | E3 | à tester | |
+| H25 | **L'ami qui s'y connaît suffit.** Celui qui a un proche compétent (artisan, architecte) le fait venir et s'en contente. C'est un concurrent réel, gratuit. | « Quelqu'un de votre entourage vous a-t-il aidé à juger le bien ? Qu'a-t-il vérifié ? Vous a-t-il suffi ? » | Au moins 1 sur 3 a fait venir un proche et s'en dit satisfait (risque pour nous) | E7, sans la question de prix | à tester | |
+| H24 | **Il ne compare pas les risques entre biens.** Quand il hésite entre plusieurs biens, il compare prix, surface et quartier, pas l'état du bâtiment. Idée associée : une grille de comparaison. | « Entre quels biens avez-vous hésité ? Sur quoi les avez-vous départagés ? » | La majorité ne cite pas l'état du bâtiment | E15 | à tester | |
+| H18 | **Documents de copropriété avant l'offre.** Sur demande, le vendeur ou l'agent transmet les PV d'AG, le plan de travaux et le carnet d'entretien avant l'offre. | « Les avez-vous demandés avant l'offre ? Obtenus en combien de temps ? » | La moitié de ceux qui les ont demandés les a obtenus avant l'offre | Étude, phase 2 | à tester | |
+| H15 | **Fenêtre de 10 jours.** L'acheteur connaît le délai de rétractation et l'utiliserait pour faire inspecter le bien. | « Que saviez-vous de ces 10 jours ? Qu'en avez-vous fait ? » | La moitié connaît le délai, et 1 sur 3 aurait agi sur un défaut signalé | Étude, phase 2 | à tester | |
+
+### Basse — plus tard, ou déjà éclairées par l'étude
+
+| # | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
+|---|---|---|---|---|---|---|
+| H1 | **Problème fréquent.** Beaucoup d'acheteurs découvrent après l'achat un problème sur le bâtiment ou son environnement qu'ils auraient voulu connaître avant. Étude : 68 % ont eu une mauvaise surprise (T08, 2022). | « Racontez votre dernier achat. Qu'avez-vous découvert après coup ? » | Au moins 1 acheteur sur 3 | E5, E8 | à tester | |
+| H2 | **Problème coûteux.** Ces surprises coûtent plus de 5 000 € ou bouleversent le projet. Étude : vrai pour les argiles, les passoires et la copropriété, pas démontré pour les surprises de confort. | « Combien ça vous a coûté ? Qu'est-ce que ça a changé ? » | La moitié des cas de H1 | E9 | à tester | |
+| H8 | **Réponse en 48 h.** Entre la visite et l'offre, l'acheteur n'a que quelques jours. Étude : 89 % font leur offre en moins d'une semaine (T08). | « Combien de temps entre la visite et l'offre ? » | Délai médian de 7 jours ou moins | — | à tester | |
+| H17 | **Confiance selon le payeur.** L'acheteur fait moins confiance à un rapport payé par le vendeur ou son agent qu'à un rapport qu'il commande. | Montrer le même rapport sous trois payeurs (vous, le vendeur, votre assureur), faire noter la confiance | La majorité note plus bas la version payée par le vendeur | Étude, phase 2 | à tester | |
+| H26 | **Il ne connaît pas les normes.** L'acheteur ignore les normes qui s'appliquent au bien (électricité, assainissement, accessibilité…). À préciser avant de la tester. | À définir | À définir | E16 | à préciser | |
+
+## 2. Autres acheteurs — secondaires
+
+| # | Priorité | Hypothèse | Comment la tester | Validée si | Statut | Résultat |
+|---|---|---|---|---|---|---|
+| H10 | Basse | **Acheteur à distance.** Ne pas pouvoir voir le bâtiment ni le quartier est sa première inquiétude. | Interviewer des personnes qui ont acheté après une mutation ou depuis l'étranger. | La majorité cite ce point en premier | à tester | |
+| H11 | Basse | **Investisseur locatif.** Il étudie plusieurs biens avant d'en acheter un, sans moyen rapide de comparer leurs risques. | « Combien de biens avez-vous étudiés pour votre dernier achat ? Comment les compariez-vous ? » | 5 biens ou plus étudiés en moyenne, sans outil dédié | à tester | |
+| H12 | Basse | **Acheteur pro.** Il découvre les mises aux normes (accessibilité, sécurité incendie) après l'achat ou la signature du bail. Hors des cibles votées. | Interviewer des commerçants ou artisans qui ont acheté ou loué un local. | Au moins 1 sur 3 concerné | à tester | |
+
+## 3. Agence immobilière
+
+L'agent est en général payé par le vendeur, mais il doit un devoir de conseil à
+l'acquéreur. C'est à la fois un canal (il voit tous les acheteurs au bon moment)
+et un frein possible (il a intérêt à vendre vite). Viser 3 ou 4 agents ou
+mandataires.
+
+| # | Priorité | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
+|---|---|---|---|---|---|---|---|
+| H27 | Haute | **Ventes qui capotent.** Une part des compromis de l'agence est renégociée ou annulée à cause de l'état du bien, découvert après la visite (diagnostics, artisan, 2e visite). | « Sur vos 10 dernières ventes, combien ont été renégociées ou annulées après le compromis ? Pourquoi ? » | En moyenne, au moins 1 sur 10 à cause de l'état du bien | Site : « vente qui capote » | à tester | |
+| H28 | Haute | **Questions techniques sans réponse.** Les acheteurs posent à l'agent des questions sur le bâtiment auxquelles il ne sait pas répondre, ce qui ralentit ou fait perdre des ventes. | « Quelles questions sur le bâtiment vous pose-t-on ? Que faites-vous quand vous ne savez pas ? » | La majorité cite des questions récurrentes (humidité, fissures, toiture, copropriété) sans réponse | Site : « pas de compétence bâtiment » | à tester | |
+| H14 | Haute | **Accès avant l'offre**, côté agence : l'agent accepte une 2e visite technique avant l'offre. | « Un acheteur vous a-t-il déjà demandé de revenir avec un artisan ou un expert avant l'offre ? L'avez-vous accepté ? » | La majorité des agents l'accepte | Étude, phase 2 | à tester | |
+| H29 | Moyenne | **Peur du rapport alarmant.** L'agent craint qu'un rapport indépendant fasse fuir les acheteurs ou baisser le prix, et préfère ne pas savoir. Si c'est vrai, l'agence est un frein, pas un canal. | « Si un rapport indépendant listait les défauts des biens que vous vendez, qu'est-ce que ça changerait pour vous ? » | La majorité y voit surtout un risque (risque pour nous) | E6, côté agent | à tester | |
+| H30 | Moyenne | **Argument de mandat.** Un rapport d'état fait à la mise en vente aide l'agence à rentrer des mandats ou à défendre son prix face au vendeur (comme Hello Watt ou Protec+, voir la synthèse de phase 2). | « Comment convainquez-vous un vendeur de signer chez vous ? Offrez-vous déjà un service pour ça ? » | 1 agent sur 3 offre déjà un service comme argument de mandat | Étude, phase 2 | à tester | |
+| H19 | Basse | **Diligence documentée.** L'agent utiliserait un outil qui garde la trace des défauts visibles et de ses questions au vendeur, parce que la jurisprudence engage sa responsabilité (L15). | « Avez-vous déjà été mis en cause par un acquéreur ? Comment gardez-vous la trace de ce que vous avez vu ? » | 1 agent sur 3 a été mis en cause ou le craint | Étude, phase 2 | à tester | |
+| H18 | Basse | **Documents de copropriété avant l'offre**, côté agence : l'agent les transmet sur demande. | « Un acheteur vous demande les PV d'AG avant l'offre : que faites-vous ? » | La majorité les transmet | Étude, phase 2 | à tester | |
+| H20 | Basse | **Condition suspensive d'expertise.** Vendeurs et notaires acceptent une condition suspensive d'expertise rédigée sur un critère objectif. | « Avez-vous déjà vu une condition d'expertise ou de devis dans une promesse ? Le vendeur l'a-t-il acceptée ? » | Au moins un agent sur deux l'a déjà vue acceptée | Étude, phase 2 | à tester | |
+
+## 4. Autres cibles — reprises pour mémoire, non priorisées
+
+| # | Cible | Hypothèse | Équipe | Statut |
+|---|---|---|---|---|
+| H31 | Vendeur | **Les vendeurs ne veulent pas savoir.** Un défaut connu les oblige à le déclarer et fait baisser le prix. | E6 | à tester |
+| H16 | Vendeur | **Vendeur payeur.** Un vendeur paierait un rapport d'état joint à l'annonce s'il réduit la renégociation ou le risque de recours. Pas de question de prix pour l'instant. | Étude, phase 2 | plus tard |
+| H13 | Assureur, banque, courtier | **Prescripteur aligné.** Un assureur, un courtier ou une banque recommanderait, voire financerait, une vérification avant l'achat, parce qu'elle réduit son propre risque. | Étude, phase 2 | à tester |
+
+## Retirée
 
 | # | Hypothèse | Pourquoi |
 |---|---|---|
 | H6 | Prêts à payer 50 à 200 € pour une analyse avant l'offre | Retirée le 28/11 : trop tôt, le prix se testera une fois l'offre définie. Le numéro n'est pas réattribué. |
 
-### Importantes — elles décident de la forme du produit
+## Correspondance avec la liste de l'équipe
 
-| # | Hypothèse | Segments | Comment la tester | Validée si | Statut | Résultat |
-|---|---|---|---|---|---|---|
-| H7 | **Expert trop cher ou trop lent.** Ceux qui ont pensé à un expert y ont renoncé à cause du prix (400 à 1 500 € selon l'étude de marché, A04) ou du délai (3 à 10 jours). | Les 4 | « Avez-vous pensé à faire venir un expert ? Pourquoi oui ou non ? » | La majorité des renoncements tient au prix ou au délai | à tester | |
-| H8 | **Réponse en 48 h.** Entre la visite et l'offre, l'acheteur n'a que quelques jours : la réponse doit arriver en moins de 48 h. | Les 4 | « Combien de temps entre la visite et l'offre ? » | Délai médian de 7 jours ou moins | à tester | |
-| H9 | **Levier de négociation.** Un risque repéré avant l'offre sert à négocier le prix, ce qui rembourse l'analyse. | Les 4 | « Avez-vous négocié ? Sur quel argument ? De combien ? » | Au moins 1 sur 3 a négocié sur un défaut du bien | à tester | |
-
-### Propres à un segment
-
-| # | Hypothèse | Segments | Comment la tester | Validée si | Statut | Résultat |
-|---|---|---|---|---|---|---|
-| H10 | Ne pas pouvoir voir le bâtiment ni le quartier est sa première inquiétude, et il paierait plus qu'un acheteur local. | Acheteur à distance | Interviewer des personnes qui ont acheté après une mutation ou depuis l'étranger. | La majorité cite ce point en premier | à tester | |
-| H11 | Il étudie plusieurs biens avant d'en acheter un, sans moyen rapide de comparer leurs risques ; il paierait à l'analyse ou par abonnement. | Investisseur locatif | « Combien de biens avez-vous étudiés pour votre dernier achat ? Comment les compariez-vous ? » | 5 biens ou plus étudiés en moyenne, sans outil dédié | à tester | |
-| H12 | Il découvre les mises aux normes (accessibilité, sécurité incendie) après l'achat ou la signature du bail. | Acheteur pro non connaisseur | Interviewer des commerçants ou artisans qui ont acheté ou loué un local. | Au moins 1 sur 3 concerné | à tester | |
+| Équipe | Formulation | Ici |
+|---|---|---|
+| E1 | L'acheteur fait confiance aux documents et aux pros, il n'a pas la connaissance | H4 |
+| E2 | L'acheteur s'en fiche-t-il vraiment ? Si oui, ce n'est pas lui le client | H3 |
+| E3 | Ceux qui savent ne savent ni comment faire ni à qui s'adresser ; ils veulent rapide et pas cher | H23, H7 |
+| E4 | Les données publiques existent mais personne n'en comprend les conséquences | H5 |
+| E5 | Les dégâts sont réels, et ils n'en avaient pas conscience au moment d'acheter | H1, H3 |
+| E6 | Les vendeurs ne veulent pas savoir | H31 (vendeur), H29 (agent) |
+| E7 | Ceux qui ont un proche compétent paieraient-ils quand même ? | H25, sans la question de prix |
+| E8 | Les acheteurs découvrent les problèmes après l'achat | H1 |
+| E9 | Ces problèmes coûtent plus de 5 000 € | H2 |
+| E10 | Avant l'achat, ils s'inquiètent de ce qu'ils ne voient pas, mais ne savent pas quoi chercher | H3, H21 |
+| E11 | Les pros répondent à leurs questions, mais ils ne savent pas quelles questions poser | H22 |
+| E12 | Ils n'utilisent pas les sources gratuites, Géorisques par exemple | H5 |
+| E13 | Les experts sont trop chers | H7 |
+| E14 | Les problèmes repérés servent à négocier le prix | H9 |
+| E15 | Quand il compare plusieurs biens, l'acheteur ne compare pas les risques | H24 |
+| E16 | L'acheteur ne connaît pas les normes | H26 |
+| — | Seraient-ils prêts à payer pour un service ? (écartée par l'équipe) | H6, retirée |
 
 ## Recruter les personnes à interviewer (H1 à H5)
 
