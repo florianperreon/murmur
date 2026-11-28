@@ -77,7 +77,7 @@ body.avec-rapport .scene-anim{display:none}
 
 
 /* ---------- haut de page repris de la page d'accueil : le logo en titre, une phrase, la recherche, la légende ---------- */
-.punch{font:600 clamp(40px,5.2vw,72px)/1.02 var(--titres);letter-spacing:-.04em;color:var(--nuit-encre);max-width:12em;text-wrap:balance}
+.punch{font:600 clamp(40px,5.2vw,72px)/1.02 var(--titres);letter-spacing:-.04em;color:var(--nuit-encre);max-width:12em;text-wrap:balance;margin-bottom:32px}
 .nuit .chapeau{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:34em}
 .nuit .chapeau strong{color:var(--nuit-encre);font-weight:500}
 .nuit form.cherche>label{font-family:var(--titres)}
