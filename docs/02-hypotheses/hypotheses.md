@@ -4,8 +4,8 @@ Une hypothèse = une affirmation qui peut se révéler fausse. On la teste, on n
 le résultat, on ne l'efface pas si elle tombe.
 
 - **Statut** : à tester · validée · invalidée · nuancée
-- **Priorités** : l'équipe a choisi 3 hypothèses côté acheteur (P1 à P3) et 2
-  côté vendeur (PV1, PV2), ci-dessous. Les autres sont classées **haute** (rattachées à P1-P3),
+- **Priorités** : l'équipe a choisi 3 hypothèses côté acheteur (P1 à P3), 2
+  côté vendeur (PV1, PV2) et 1 côté assureur (PA1), ci-dessous. Les autres sont classées **haute** (rattachées à P1-P3),
   **moyenne** (si le temps le permet) ou **basse** (plus tard, ou déjà éclairées
   par l'étude de marché : question d'échauffement seulement).
 - **Numéros** : ils ne changent jamais, la trame d'interview y renvoie. Une
@@ -21,10 +21,11 @@ seuils sont des propositions, à fixer en équipe **avant** les interviews.
 ## Hypothèses prioritaires
 
 Choisies en équipe le 28/11 vers 11 h, pour les interviews du samedi : trois
-pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**). Leur code et
+pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**), une pour
+l'assureur (**PA1**, A pour assureur). Leur code et
 leur formulation ne bougent plus avant la fin des interviews. Le week-end reste
 centré sur les acheteurs ; les vendeurs joignables par le réseau de l'équipe
-sont interviewés quand même. À ne pas confondre avec les questions P1 à P10 du
+sont interviewés quand même. À ne pas confondre avec les questions P1 à P11 du
 script assureur de la trame.
 
 ### Acheteur
@@ -60,6 +61,26 @@ script assureur de la trame.
   ne pourrait plus être invoqué comme vice caché ni servir à renégocier.
 - Le 27/11, l'équipe n'était pas convaincue que le sujet soit utile côté vendeur.
 - Source : enregistrement du point d'équipe du 28/11, de 11 h 05 à 11 h 09.
+
+### Assureur
+
+| # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
+|---|---|---|---|---|---|---|
+| PA1 | **L'assureur a intérêt à savoir avant le contrat.** L'assureur a intérêt à connaître les éventuelles mauvaises surprises d'un bien en amont du contrat, parce qu'il aura moins de sinistres à payer ensuite. | Ce qu'il sait du bien avant de l'assurer. S'il y a déjà réfléchi, si c'est possible, si ça l'intéresse. Pourquoi l'expertise préalable se pratique pour l'industrie et les objets d'art, et pas pour une maison individuelle. | P2, P3, P7, P11 | H13 (prescripteur aligné) | à tester | |
+
+- **Une seule hypothèse assureur à ce stade.** Elle a été posée en séance pour
+  avoir un point de départ ; la raison donnée (« moins de sinistres à payer »)
+  a été jugée incomplète par un membre de l'équipe.
+- **L'usage imaginé** : au moment de l'achat, l'assureur propose déjà un contrat
+  habitation et une protection juridique ; il pourrait y ajouter une analyse du
+  bien.
+- **Le frein à vérifier** : il a été dit en séance qu'avant la signature, les
+  déclarations relèvent de la responsabilité du souscripteur, et que connaître
+  le risque en amont change la situation de l'assureur. Point de droit non
+  vérifié.
+- **Qui interroger** : aucun assureur dans les contacts actuels ; un membre de
+  l'équipe tente d'en joindre un.
+- Source : enregistrement du point d'équipe du 28/11, de 11 h 09 à 11 h 14.
 
 ## 1. Acheteur particulier — cœur de cible
 
@@ -132,7 +153,7 @@ mandataires.
 ## 4. Autres cibles — reprises pour mémoire, non priorisées
 
 Le vendeur a deux hypothèses prioritaires, PV1 et PV2, en tête de fichier : H31
-est PV2 lue en sens inverse.
+est PV2 lue en sens inverse. L'assureur en a une, PA1, que H13 prolonge.
 
 | # | Cible | Hypothèse | Équipe | Statut |
 |---|---|---|---|---|
