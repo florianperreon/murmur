@@ -7,7 +7,7 @@ pas Supabase et ne lance pas de serveur.
 
 ## Ce qu'il reçoit
 
-La branche (`w1`, `w2` ou `w3`), le SHA complet à relire, la demande d'origine (la
+La branche (`w1`, `w2`…), le SHA complet à relire, la demande d'origine (la
 carte de la roadmap ou le brief). Il n'a pas le rapport de l'auteur : il se fait son
 avis sur le code, puis seulement compare.
 
