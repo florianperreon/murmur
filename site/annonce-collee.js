@@ -1,4 +1,4 @@
-// Le panneau « texte d'annonce » de l'accueil. Tout est écrit par textContent ; rien n'est gardé.
+// Le panneau « texte d'annonce » de l'accueil et du rapport. Tout est écrit par textContent ; rien n'est gardé.
 import { fragmentAdresse } from './rapport-fragment.js';
 import { AUTOUR, chercher, classer, trouverCommune } from './annonce-recherche.js';
 import { estAnnonce, lireAnnonce } from './annonce-lecture.js';
@@ -30,7 +30,7 @@ const CHAMPS = [
   ['etage', 'Étage', 0, 60],
 ];
 
-/** `recherche` : le champ d'adresse de l'accueil (rapport-recherche.js). */
+/** `recherche` : le champ d'adresse (rapport-recherche.js). Rend `replier()`, qui ferme le panneau sans effacer ce qu'il contient. */
 export function brancherAnnonce(recherche) {
   const bloc = $('annonce-collee'), ouvreur = $('ouvrir-annonce'), champ = $('adresse');
   let lecture;      // dernière lecture du texte
@@ -288,4 +288,13 @@ export function brancherAnnonce(recherche) {
     avant = 0;
     ouvrir(champ.value);
   }, true);
+
+  return {
+    replier() {
+      if (bloc.hidden) return;
+      if (enCours) oublierResultat();
+      bloc.hidden = true;
+      ouvreur.setAttribute('aria-expanded', 'false');
+    },
+  };
 }
