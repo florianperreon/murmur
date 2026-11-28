@@ -21,6 +21,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
 | `design-system.html`, `.js`, `.css` | Charte et composants, affichés aux admins |
 | `retour-google.html`, `.js` | Retour de la connexion Google |
+| `legal.html`, `legal.css` | Mentions légales, données personnelles, conditions d’utilisation |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
