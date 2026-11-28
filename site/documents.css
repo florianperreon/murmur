@@ -1,0 +1,91 @@
+/* Dépôt et lecture des documents. S'ajoute à style.css et accueil.css, dont il reprend les couleurs. */
+.doc-page-seule { max-width: 940px !important; }
+.doc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.documents { margin-top: 24px; }
+.documents h3 { font-size: 1.25rem; }
+.documents p { margin: 0; }
+.documents small { display: block; font-weight: 400; overflow-wrap: anywhere; }
+
+.doc-depot, .doc-ademe { background: var(--carte); border: 2px dashed #8b94a7; border-radius: 10px; padding: 18px 20px; }
+.doc-depot.survol { border-color: var(--accent); background: var(--teinte, #eef2fe); }
+.doc-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
+.doc-tete > div { flex: 1 1 320px; }
+.doc-tete .note { margin-top: 4px; max-width: 62ch; }
+.documents .doc-etat { margin-top: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.documents .doc-etat:empty { margin: 0; }
+.doc-barre { display: block; width: 100%; height: 10px; margin: 10px 0; accent-color: var(--accent); }
+.doc-fichiers { list-style: none; margin: 0; padding: 0; }
+.doc-fichiers:not(:empty) { margin-top: 14px; border-top: 1px solid var(--trait); }
+.doc-fichiers li { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--trait); overflow-wrap: anywhere; }
+.doc-fichiers li > span { padding: 8px 0; min-width: 0; }
+.doc-fichiers b { font-weight: 600; }
+.doc-rate > span { color: var(--urgent); }
+.documents .lien { flex: none; }
+.doc-choix { display: block; margin-top: 6px; }
+.doc-choix select { min-height: 44px; max-width: 100%; padding: 6px 10px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); color: inherit; font: inherit; }
+
+.doc-ademe { margin-top: 16px; border: 1px solid var(--trait); }
+.doc-ademe label { font-weight: 600; }
+.doc-saisie { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.doc-saisie input { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); color: inherit; font: 400 1.0625rem/1.4 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; }
+
+.doc-resultats > h3 { margin: 36px 0 12px; font-size: 1.5rem; }
+.doc-bilan { font-size: 1.1rem; }
+.doc-table { width: 100%; margin: 14px 0 8px; border: 1px solid var(--trait); border-radius: 10px; border-collapse: separate; border-spacing: 0; background: var(--carte); }
+.doc-table th, .doc-table td { padding: 12px 16px; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.doc-table tbody tr:last-child > * { border-bottom: 0; }
+.doc-table thead th { color: var(--doux); font-size: .88rem; font-weight: 600; }
+.doc-table tbody th { width: 24%; font-weight: 600; }
+.doc-table td { font-size: .95rem; }
+.doc-table small { color: var(--doux); font-size: .85rem; }
+.doc-resultat { width: 23%; }
+.doc-voir { display: block; }
+.doc-controles { list-style: none; margin: 0; padding: 0; }
+.doc-controles b { font-weight: 600; }
+.doc-c-nv { color: var(--doux); } .doc-c-non { color: var(--urgent); }
+.documents .doc-raison { margin-top: 8px; }
+
+.doc-niv { display: block; font-weight: 800; }
+.doc-alerte { color: var(--urgent); }
+.doc-vigilance, .doc-adresse, .doc-perime, .doc-manquant { color: var(--attention, #9a5b00); }
+.doc-rien { color: var(--ok); }
+.doc-verifier, .doc-illisible, .doc-nondepose, .doc-reconnu, .doc-pasoblig { color: var(--doux); }
+
+.doc-carte { margin: 0 0 18px; padding: 18px 22px; border: 1px solid var(--trait); border-left: 10px solid #8b94a7; border-radius: 10px; background: var(--carte); scroll-margin-top: 64px; }
+.doc-bord-alerte { border-left-color: var(--urgent); }
+.doc-bord-vigilance, .doc-bord-adresse, .doc-bord-perime { border-left-color: var(--attention, #9a5b00); }
+.doc-carte > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.doc-carte h4 { margin: 0; font: 800 1.3rem/1.2 var(--titre, var(--police)); letter-spacing: -.01em; scroll-margin-top: 72px; }
+.doc-carte h4 small { font: 400 .88rem/1.4 var(--police); color: var(--doux); letter-spacing: 0; }
+.doc-carte h5 { margin: 14px 0 2px; font-size: 1rem; font-weight: 600; }
+.doc-pastilles { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.doc-carte ul { margin: 4px 0 0; padding-left: 22px; }
+.doc-surprise + .doc-surprise, details .doc-surprise { margin-top: 16px; padding-top: 2px; border-top: 1px solid var(--trait); }
+.doc-carte details { margin-top: 14px; } .doc-carte summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
+.doc-extrait { margin-top: 4px; padding: 10px 12px; border: 1px solid #efe3b0; border-radius: 6px; background: #fffbea; font: 400 .88rem/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.doc-extrait p { white-space: pre-wrap; } .doc-extrait p + p { margin-top: 4px; }
+.doc-page { margin-right: 8px; color: #6b6455; }
+.doc-extrait .doc-absent { font: italic 400 .95rem/1.5 var(--police); color: var(--doux); }
+.doc-extrait em { color: #6b6455; }
+.documents .doc-note, .documents .doc-regle { margin-top: 12px; color: var(--doux); font-size: .88rem; }
+.doc-regle a { color: inherit; }
+.doc-resultats > .note { margin-top: 18px; max-width: 68ch; }
+
+@media (max-width: 700px) {
+  .doc-tete .bouton, .doc-saisie .bouton { width: 100%; }
+  .doc-table, .doc-table tbody, .doc-table tr, .doc-table th, .doc-table td { display: block; width: auto; border: 0; padding: 0; }
+  .doc-table { border: 1px solid var(--trait); }
+  .doc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 12px 16px; border-bottom: 1px solid var(--trait); }
+  .doc-table tbody tr:last-child { border-bottom: 0; }
+  .doc-table tbody td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .doc-resultat { text-align: right; max-width: 48vw; }
+  .doc-carte { padding: 16px; border-left-width: 6px; }
+}
+@media print {
+  .doc-tete .bouton, .doc-barre, .doc-depot > .bouton, .doc-depot .lien, .doc-ademe, .doc-voir, .entete .liens { display: none !important; }
+  .doc-depot { border: 0; padding: 0; }
+  .doc-carte, .doc-table tr, .doc-surprise { break-inside: avoid; }
+  .doc-carte, .doc-extrait, .doc-table { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .doc-carte details::details-content { display: block; content-visibility: visible; block-size: auto; }
+}
