@@ -45,7 +45,7 @@ export async function dessinerCarte(boite, { lat, lon, echelle }, { signal, surF
     carte = L.map(boite, { scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomControl: false, zoomAnimation: anime, fadeAnimation: anime, markerZoomAnimation: anime, minZoom: 6, maxZoom: 19 });
     L.control.zoom({ zoomInTitle: 'Zoomer', zoomOutTitle: 'Dézoomer' }).addTo(carte);
     carte.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a>');
-    const fond = L.tileLayer(TUILES, { maxZoom: 19, attribution: 'Fond : <a href="https://www.ign.fr/" target="_blank" rel="noopener noreferrer">IGN</a>, Plan IGN (Géoplateforme)' }).addTo(carte);
+    const fond = L.tileLayer(TUILES, { maxZoom: 19, crossOrigin: 'anonymous', attribution: 'Fond : <a href="https://www.ign.fr/" target="_blank" rel="noopener noreferrer">IGN</a>, Plan IGN (Géoplateforme)' }).addTo(carte);
     fond.on('tileerror', () => surFond(false));
     fond.on('tileload', () => surFond(true));
     calque = L.layerGroup().addTo(carte);
