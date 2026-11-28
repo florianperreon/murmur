@@ -75,16 +75,25 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 |---|---|---|---|---|---|
 | Savoir si son propre compte est admin | Non | Oui | Oui | Oui | Fait |
 | Voir la roadmap et ses cartes | Non | Non | Non | Toutes | Fait |
-| Créer une carte, dans Backlog seulement | Non | Non | Non | Toutes | En cours |
+| Créer une carte, dans Backlog seulement | Non | Non | Non | Toutes | Fait |
 | Modifier le titre, la description, le responsable ; supprimer une carte | Non | Non | Non | Toutes | Fait |
-| Déplacer une carte (colonne ou ordre), dans et entre Backlog et Prêt | Non | Non | Non | Toutes | En cours |
-| Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
+| Déplacer une carte (colonne ou ordre), dans et entre Backlog et Prêt | Non | Non | Non | Toutes | Fait |
+| Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Désigner un admin responsable d'une carte | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
 | Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
-`is_admin` n'ouvre pour l'instant que la roadmap : les droits sur les demandes
+### Design system
+
+| Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
+|---|---|---|---|---|---|
+| Voir la page design system | Non | Non | Non | Oui | En cours |
+
+Page statique d'un dépôt public : l'affichage est réservé, le code reste lisible. Elle
+ne contient rien de sensible.
+
+`is_admin` n'ouvre pour l'instant que la roadmap et le design system : les droits sur les demandes
 restent ceux de `members`.
 
 ## Écarts connus
