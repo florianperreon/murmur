@@ -1,0 +1,79 @@
+/* Previo : charte graphique Baraque O Pourquoi ? (thème Papier pour le rapport, thème Nuit pour le haut de page)
+   Chargée après le style de la page : elle remplace les couleurs, les polices, les boutons et les arrondis.
+   Référence : https://claude.ai/artifact/XnABimHcwD88HxWQqFWs9w (couleurs, typo, boutons, arrondis).
+   Boutons : aplat lagon (bleu-vert), texte encre-fixe, coins de 4 px ; cartes : 6 px ; focus : balise-texte. */
+
+/* ---------- jetons de la charte, thème Papier ---------- */
+:root{
+  --encre:#162137;--doux:#535e72;--fond:#f8f6f0;--carte:#ffffff;--trait:#dad7cf;
+  --accent:#00beab;--ok:#007a6e;--attention:#9a5b00;--urgent:#c52a38;
+  --balise:#f86927;--balise-texte:#bf4306;--encre-fixe:#162137;
+  --police:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --titres:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --rayon-bouton:4px;--rayon-carte:6px;
+  --nuit:#0b1423;--nuit-haut:#0f1b2e;--nuit-encre:#ebeff5;--nuit-doux:#a9b2c1;--nuit-gris:#8a93a2;
+}
+body{font-family:var(--police)}
+h1,h2,h3,.marque,.verdict,.titre-rapport h1{font-family:var(--titres)}
+h1{font-weight:600;letter-spacing:-.035em}
+h2{font-weight:600;letter-spacing:-.02em}
+.ext{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--balise-texte);outline-offset:2px}
+
+/* ---------- boutons et champs : bleu-vert, coins de 4 px ---------- */
+.btn{background:var(--accent);color:var(--encre-fixe);border-radius:var(--rayon-bouton);font-family:var(--titres);font-weight:600}
+.btn:hover{background:#2fd3c1}
+.btn.sec,.secondaire{border:1px solid var(--encre);border-radius:var(--rayon-bouton);font-family:var(--titres)}
+.lien-compte{border-width:1px;border-radius:var(--rayon-bouton);font-family:var(--titres)}
+.combo input,.precise input,input[type=text],input[type=email],input[type=password]{border-radius:var(--rayon-bouton)}
+.sugg li,.avatar,.credits{border-radius:var(--rayon-bouton)}
+.fiche,.precise,.sugg,.carte,.pack,.depot,.gate{border-radius:var(--rayon-carte)}
+.gate{box-shadow:none;border:1px solid var(--trait)}
+
+/* ---------- haut de page en thème Nuit, avec l'animation des trois risques ---------- */
+.nuit{position:relative;isolation:isolate;overflow:hidden;background:var(--nuit);color:var(--nuit-encre);
+  --encre:var(--nuit-encre);--doux:var(--nuit-doux);--trait:#293345;--urgent:#ef6567;--balise-texte:#fd9156}
+.nuit>.haut,.nuit>.page{position:relative;z-index:2}
+.nuit .marque{color:var(--nuit-encre)}
+.nuit .marque svg{width:auto;height:30px}
+.nuit #compte .lien{color:var(--nuit-encre)}
+.nuit .lien-compte{border-color:var(--nuit-encre);color:var(--nuit-encre)}
+.nuit .lien-compte:hover{background:var(--nuit-encre);color:var(--nuit)}
+.nuit .avatar{background:var(--nuit-encre);color:var(--nuit)}
+.nuit .credits{color:var(--encre-fixe)}
+.nuit .chapeau{color:var(--nuit-doux)}
+.nuit form.cherche>label{color:var(--nuit-encre)}
+.nuit .combo input{background:var(--nuit-haut);border:1px solid rgba(235,239,245,.28);color:var(--nuit-encre)}
+.nuit .combo input::placeholder{color:var(--nuit-gris)}
+.nuit .sugg{background:var(--nuit-haut);border-color:#293345;color:var(--nuit-encre)}
+.nuit .sugg li:hover{background:rgba(235,239,245,.08)}
+.nuit .sugg li[aria-selected=true]{background:var(--nuit-encre);color:var(--nuit)}
+.nuit .indice{color:var(--nuit-gris)}
+.nuit .indice a{color:var(--nuit-encre)}
+.nuit .precise{--encre:#162137;--doux:#535e72;--trait:#dad7cf;color:#162137}
+.nuit .etat{color:#ef6567}
+.scene-anim{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene-anim iframe{position:absolute;border:0;background:transparent;color-scheme:normal;pointer-events:auto;
+  right:max(0px,calc((100% - 1120px) / 2 - 6vw));top:0;height:100%;width:min(50%,860px)}
+.scene-anim::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(11,20,35,.7) 0,rgba(11,20,35,.7) 38%,rgba(11,20,35,0) 50%),linear-gradient(0deg,var(--nuit) 0,rgba(11,20,35,0) 14%)}
+body.avec-rapport .scene-anim{display:none}
+
+/* ---------- sous le haut de page : « Comment ça marche » à côté de l'exemple de rapport ---------- */
+.sous-accroche{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,64px);align-items:start;padding:clamp(36px,5vw,64px) 0 56px}
+.sous-accroche .etapes{padding:0}
+.sous-accroche .etapes ol{grid-template-columns:1fr;gap:22px;margin-top:22px}
+.sous-accroche .etapes li{border-top-width:1px}
+.sous-accroche .apercu-fiche{margin:0}
+
+@media(max-width:760px){
+  .nuit .accroche{padding-top:min(70vw,330px)}
+  .scene-anim iframe{left:0;right:0;width:100%;top:64px;height:min(78vw,360px)}
+  .scene-anim::after{background:linear-gradient(180deg,rgba(11,20,35,0) 0,rgba(11,20,35,0) 60%,var(--nuit) 100%)}
+  .sous-accroche{grid-template-columns:1fr}
+}
+
+/* le texte reste cliquable, le reste du haut laisse passer le clic vers l'animation (clic : pause ou lecture) */
+.nuit>.page,.nuit .accroche{pointer-events:none}
+.nuit .accroche>*{pointer-events:auto}
