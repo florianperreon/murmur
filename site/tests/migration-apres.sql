@@ -19,7 +19,7 @@ begin
     union all select 'photos', to_jsonb(x) from storage.objects x
     union all select 'profiles', to_jsonb(x) from public.profiles x where not sans_roadmap
     union all select 'tasks', to_jsonb(x) from public.tasks x;
-  create temp table avant as select t, temoin.traduire(t, l) as l from temoin.lignes;
+  create temp table avant as select t, temoin.traduire(t, l) || case when t = 'tasks' then '{"version":null}' else '{}' end::jsonb as l from temoin.lignes;
   select count(*) into n from ((table avant except all table apres) union all (table apres except all table avant)) d;
   if n > 0 then raise exception '% ligne(s) perdues ou changées par la migration', n; end if;
   select count(*) into n from apres;
