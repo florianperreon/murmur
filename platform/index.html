@@ -1254,8 +1254,12 @@ function impact(c,n=170){
 }
 function renderResume(C){
   const par=Object.fromEntries(C.map(c=>[c.titre,c])),court=t=>{t=String(t||'');return t.length>110?t.slice(0,107).replace(/\s+\S*$/,'')+'…':t};
-  $('#resume').innerHTML=THEMES.map(([nom,tits])=>{const cs=tits.map(t=>par[t]).filter(Boolean);if(!cs.length)return'';
-    const pire=[...cs].sort((a,b)=>RANG[a.niv]-RANG[b.niv])[0],[ic,lib]=BADGE[pire.niv];
+  const pireDe=cs=>[...cs].sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.n-b.n)[0];
+  const graves=cs=>cs.filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
+  const tri=THEMES.map(([nom,tits],i)=>[nom,tits.map(t=>par[t]).filter(Boolean),i]).filter(x=>x[1].length)
+    .sort((a,b)=>{const pa=pireDe(a[1]),pb=pireDe(b[1]);return RANG[pa.niv]-RANG[pb.niv]||graves(b[1])-graves(a[1])||pa.n-pb.n||a[2]-b[2]});
+  $('#resume').innerHTML=tri.map(([nom,cs])=>{
+    const pire=pireDe(cs),[ic,lib]=BADGE[pire.niv];
     const txt=pire.niv==='sans'?'Rien à signaler dans les données publiques.':pire.niv==='indispo'?'Les données publiques ne disent rien ici : demandez le diagnostic.':court(pire.constat&&pire.constat[0]||pire.effet);
     const dit=['alerte','vigilance','document'].includes(pire.niv)&&pire.effet?impact(pire,150):txt;
     return `<div class="tuile${cs.some(c=>c.offert)?' offert':''}"><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(dit)}</span></div>`}).join('');
