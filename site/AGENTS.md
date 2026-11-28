@@ -20,6 +20,16 @@ et s'y conformer.**
 - **Tester chaque type d'utilisateur**, refus compris : visiteur, résident, autre
   résident, expert, admin. Un droit sans test de refus n'est pas livré.
 
+## La maquette
+
+Le dossier `platform` (« Previo ») est la maquette de référence, comme un fichier
+Figma : le site se construit à partir d'elle, contenu, présentation et code. Il
+appartient à un coéquipier : **lecture seule**. On copie ce qu'on reprend dans
+`site/` ; aucune page du site ne renvoie vers lui ni n'en charge un fichier. Le nom
+affiché reste celui du site tant que l'équipe n'a pas tranché. Ce qui est simulé dans
+la maquette (compte, paiement, promesses) est fait pour de vrai, ou signalé comme
+absent, jamais simulé en ligne.
+
 ## Qui change les règles
 
 **Seul le coordinateur modifie les règles** : tous les `AGENTS.md` et `CLAUDE.md`,
