@@ -5,7 +5,7 @@ export { pret };
 // Compte une étape, sans identifiant. Ne bloque et n'échoue jamais côté visiteur.
 export async function compter(nom) {
   if (!pret) return;
-  try { await (await supabase()).from('evenements').insert({ nom }); } catch { /* sans effet */ }
+  try { await (await supabase()).from('events').insert({ name: nom }); } catch { /* sans effet */ }
 }
 
 // Storage annonce un fichier déjà présent de plusieurs façons selon sa version : statusCode « 409 »
@@ -93,7 +93,7 @@ async function envoyer(demande, photos, compte, progres) {
   }
 
   // Pas de .select() : la table ne se relit pas directement. La base ajoute le compte et son e-mail.
-  const { error } = await sb.from('demandes').insert({ ...demande, id, photos: chemins });
+  const { error } = await sb.from('requests').insert({ ...demande, id, photos: chemins });
   if (error && error.code !== '23505') { // 23505 : demande déjà enregistrée par un essai précédent
     if (!error.code) insertionDouteuse = contenu; // sans code : la réponse du serveur s'est perdue
     throw error;
@@ -101,10 +101,10 @@ async function envoyer(demande, photos, compte, progres) {
   return id;
 }
 
-// null : référence inconnue. `publie_le` vide : l'avis n'est pas encore publié.
+// null : référence inconnue. `published_at` vide : l'avis n'est pas encore publié.
 export async function lireAvis(ref) {
-  if (!pret) return { avis: null, publie_le: null, doutes: [], type_bien: null };
-  const { data, error } = await (await supabase()).rpc('lire_avis', { ref }).abortSignal(AbortSignal.timeout(15000));
+  if (!pret) return { verdict: null, published_at: null, concerns: [], property_type: null };
+  const { data, error } = await (await supabase()).rpc('read_opinion', { ref }).abortSignal(AbortSignal.timeout(15000));
   if (error) throw error;
   return data?.[0] ?? null;
 }
