@@ -38,6 +38,8 @@ avis sur le code, puis seulement compare.
   actuelle. Code et base compatibles au moment de la bascule.
 - **Secrets et vie privée** : dépôt public. Aucune clé secrète, aucune adresse,
   aucune note d'interview, aucune donnée réelle dans les tests ou la démo.
+- **RGPD** : registre, politique et `legal.html` à jour si une donnée, une durée, un
+  accès ou un service tiers change (règle « Données personnelles » d'`AGENTS.md`).
 - **Injection** : toute donnée d'utilisateur ou d'API passe par `textContent`, jamais
   `innerHTML`, une adresse `href` ou du SQL construit à la main.
 - **Règles** : aucun `AGENTS.md`, `CLAUDE.md`, `DROITS.md` ni `RELECTURE.md` modifié.

@@ -20,6 +20,15 @@ et s'y conformer.**
 - **Tester chaque type d'utilisateur**, refus compris : visiteur, résident, autre
   résident, expert, admin. Un droit sans test de refus n'est pas livré.
 
+## Données personnelles : toujours à jour
+
+Le registre RGPD (`site/rgpd/registre.md`), la politique de protection des données et
+les conditions de vente décrivent ce que le site fait **vraiment**. Toute livraison qui
+change une donnée collectée, sa durée, son accès, un service tiers appelé, un stockage
+dans le navigateur, un prix ou une vente met ces fichiers et `legal.html` à jour **dans
+la même livraison**, et le dit dans son rapport. Le relecteur le vérifie. Rien à
+changer : l'écrire aussi.
+
 ## La maquette
 
 Le dossier `platform` (« Previo ») est la maquette de référence, comme un fichier
