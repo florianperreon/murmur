@@ -37,11 +37,13 @@ proposent dans leur rapport.
 Le développement se fait dans trois worktrees permanents, à côté de `murmur/`.
 On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 
-| Worktree | Branche locale |
-|---|---|
-| `murmur-expert` | `site-expert` |
-| `murmur-avis` | `site-avis` |
-| `murmur-accueil` | `site-accueil` |
+| Worktree | Branche locale | Ancien nom, jusqu'à la fin de la tâche en cours |
+|---|---|---|
+| `murmur-w1` | `w1` | `murmur-expert` |
+| `murmur-w2` | `w2` | `murmur-avis` |
+| `murmur-w3` | `w3` | renommé |
+
+Un worktree n'est lié à aucun sujet : il prend la tâche suivante.
 
 Ces branches restent locales : seul `main` est poussé.
 
