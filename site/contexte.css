@@ -2,6 +2,7 @@
 html { scroll-behavior: smooth; }
 main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.haut-liens { display: flex; align-items: center; gap: 24px; } .haut-liens > a:first-child { padding: 8px 0; }
 .vers-adresse { color: var(--doux); font-size: 1rem; }
 .vers-adresse:hover { color: var(--encre); }
 

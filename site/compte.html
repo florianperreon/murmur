@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Mon compte · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="compte.css">
+</head>
+<body class="parcours compte">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: compte et demandes fictifs, rien n’est enregistré ni envoyé.</p>
+  <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+
+  <main>
+    <section data-vue="attente"><h1 tabindex="-1">Mon compte</h1><p role="status">Ouverture…</p></section>
+
+    <section data-vue="panne" hidden>
+      <h1 tabindex="-1">Mon compte</h1>
+      <p id="panne" class="erreur" role="alert"></p>
+      <p class="action"><button type="button" class="bouton" data-reessayer>Réessayer</button></p>
+    </section>
+
+    <section data-vue="connexion" hidden>
+      <h1 tabindex="-1">Mon compte</h1>
+      <p>Il garde vos demandes et vos avis au même endroit.</p>
+      <p id="raison" class="erreur" role="status"></p>
+      <div id="formulaire-compte"></div>
+    </section>
+
+    <section data-vue="demandes" hidden>
+      <h1 tabindex="-1">Mes demandes</h1>
+      <p class="note">Connecté&nbsp;: <span id="email"></span></p>
+      <p id="message" role="status"></p>
+      <p id="erreur" class="erreur" role="alert"></p>
+      <ul id="liste" class="demandes"></ul>
+      <p id="vide" hidden>Vous n’avez pas encore de demande.</p>
+      <p class="action"><a class="bouton" href="diagnostic.html">Envoyer des photos</a> <button type="button" class="discret" data-reessayer>Actualiser</button></p>
+    </section>
+  </main>
+
+  <dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
+    <form method="dialog">
+      <h2 id="t-confirmer">Supprimer cette demande&nbsp;?</h2>
+      <p id="d-confirmer"><strong id="quoi"></strong><br>La demande, ses photos et son avis seront effacés. Vous ne pourrez pas les récupérer.</p>
+      <div class="boutons"><button value="" class="discret" autofocus>Garder</button><button value="oui" class="bouton danger">Supprimer</button></div>
+    </form>
+  </dialog>
+
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'e-mail et le mot de passe en cours de saisie. -->
+  <script type="module" src="compte.js"></script>
+</body>
+</html>
