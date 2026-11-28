@@ -53,9 +53,12 @@ preparer() {
     command -v "$o" >/dev/null || arret 1 "Il manque l’outil « $o »." "installez-le, puis relancez."
   done
   # Aucun ménage git en arrière-plan : il garderait le verrou. Noms de fichiers bruts.
-  export GIT_CONFIG_COUNT=3 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 \
+  export GIT_CONFIG_COUNT=4 GIT_CONFIG_KEY_0=gc.auto GIT_CONFIG_VALUE_0=0 \
     GIT_CONFIG_KEY_1=maintenance.auto GIT_CONFIG_VALUE_1=false \
-    GIT_CONFIG_KEY_2=core.quotePath GIT_CONFIG_VALUE_2=false
+    GIT_CONFIG_KEY_2=core.quotePath GIT_CONFIG_VALUE_2=false \
+    GIT_CONFIG_KEY_3=core.attributesFile GIT_CONFIG_VALUE_3=/dev/null GIT_ATTR_NOSYSTEM=1
+  # Octets bruts : selon la langue de la machine, grep sauterait un nom qui n'est pas en UTF-8.
+  export LC_ALL=C
   # L'historique réel, sans les remplacements locaux de git.
   export GIT_NO_REPLACE_OBJECTS=1
   unset GIT_GRAFT_FILE GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_NAMESPACE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
@@ -63,7 +66,9 @@ preparer() {
   COMMUN=$(git -C "$(dirname -- "$ici")" rev-parse --path-format=absolute --git-common-dir)
   PRINCIPAL=$(realpath -- "${COMMUN%/.git}")
   TMP=$(mktemp -d)
-  [ ! -e "$COMMUN/info/grafts" ] || arret 1 "$COMMUN/info/grafts maquille l’historique." "prévenez le coordinateur."
+  for o in grafts attributes; do
+    [ ! -e "$COMMUN/info/$o" ] || arret 1 "$COMMUN/info/$o maquille l’historique ou les fusions." "prévenez le coordinateur."
+  done
   [ "$ici" = "$PRINCIPAL/site/scripts/livrer.sh" ] \
     || arret 2 "Ce script est celui d’un worktree : seul celui de murmur/ (main) livre." \
       "just --justfile murmur/justfile --working-directory murmur ship …"
@@ -101,12 +106,16 @@ prendre_verrou() {
 
 # Noms de fichiers bruts, un par ligne. Avec -z, git ne met pas de guillemets, qui
 # cacheraient un nom aux contrôles ; un saut de ligne dans un nom est refusé ailleurs.
-lignes() { tr '\0' '\n' | sed '/^$/d' | LC_ALL=C sort -u; }
+lignes() { tr '\0' '\n' | sed '/^$/d' | sort -u; }
+# grep dont seul « rien trouvé » est admis : une erreur arrête le script.
+filtrer() { local code=0; grep -a "$@" || code=$?; [ "$code" -le 1 ] || return "$code"; }
 changes() { g diff -z --name-only --no-renames "$@" | lignes; }
-# Fusion automatique de $1 et $2 : arbre en première ligne, puis fichiers en conflit.
+# Fusion automatique de $1 et $2, sans aucun attribut : un « merge=union » versionné
+# résoudrait un conflit sans le dire. Donne l'arbre en première ligne, puis fichiers en conflit.
 fusion_auto() {
-  local code=0
-  g merge-tree --write-tree -z --name-only --no-messages "$1" "$2" > "$TMP/fusion" || code=$?
+  local code=0 vide
+  vide=$(g hash-object -t tree /dev/null)
+  g --attr-source="$vide" merge-tree --write-tree -z --name-only --no-messages "$1" "$2" > "$TMP/fusion" || code=$?
   [ "$code" -le 1 ] || return "$code"
   tr '\0' '\n' < "$TMP/fusion" | sed '/^$/d'
   return "$code"
@@ -142,8 +151,8 @@ avancer_murmur() {
     || arret 28 "murmur/ ne peut pas avancer sur $1 sans toucher à des fichiers locaux." "$RELANCER"
 }
 
-fichiers_regles() { grep -iE '(^|/)(AGENTS|CLAUDE)\.md$|^site/(DROITS|RELECTURE)\.md$' || true; }
-fichiers_coordinateur() { grep -E '^site/(version\.json|schema-applique\.txt)$' || true; }
+fichiers_regles() { filtrer -iE '(^|/)(AGENTS|CLAUDE)\.md$|^site/(DROITS|RELECTURE)\.md$'; }
+fichiers_coordinateur() { filtrer -E '^site/(version\.json|schema-applique\.txt)$'; }
 refuser_proteges() { # plage de diff
   local noms trouve
   noms=$(changes "$@")
@@ -192,7 +201,7 @@ verifier_pointe() {
       contenu "$RELU" "$1" || arret 1 "La pointe de $BRANCHE ($1) ne contient pas le SHA relu ($RELU)." "demandez une relecture de la pointe actuelle."
       arret 1 "Commit non relu dans $BRANCHE après $RELU :
 $(g log -1 --format='%h %s' "$c")
-Seules des fusions de main sont admises après la relecture." "faites relire la pointe actuelle, puis lancez avec son SHA."
+Seules des fusions de main sont admises après la relecture." "faites valider la pointe actuelle (GO ou RELU), puis lancez avec son SHA."
     fi
     code=0
     auto=$(fusion_auto "${parents[1]}" "${parents[2]}") || code=$?
@@ -201,10 +210,10 @@ Seules des fusions de main sont admises après la relecture." "faites relire la 
     changes "$(sed -n 1p <<< "$auto")" "$c" > "$TMP/ecarts"
     liste=$(LC_ALL=C sort -u <<< "$conflits" | LC_ALL=C comm -13 - "$TMP/ecarts")
     [ -z "$liste" ] || arret 1 "La fusion $(court "$c") change des fichiers sans conflit, donc non relus :
-$liste" "faites relire la pointe actuelle, puis lancez avec son SHA."
-    liste=$(grep -E '^(justfile$|site/scripts/)' <<< "$conflits" || true)
+$liste" "faites valider la pointe actuelle (GO ou RELU), puis lancez avec son SHA."
+    liste=$(filtrer -E '^(justfile$|site/scripts/)' <<< "$conflits")
     [ -z "$liste" ] || arret 1 "La fusion $(court "$c") résout un conflit dans l’outillage de livraison :
-$liste" "faites relire la pointe actuelle, puis lancez avec son SHA."
+$liste" "faites valider la pointe actuelle (GO ou RELU), puis lancez avec son SHA."
     while IFS= read -r f; do
       [ -z "$f" ] || RESOLUS+="RESOLU $f"$'\n'
     done <<< "$conflits"
@@ -226,22 +235,29 @@ controler_historique() { # SHAs
   : > "$TMP/noms"
   while IFS= read -r c; do
     g ls-tree -r -z --name-only "$c" >> "$TMP/noms" || arret 1 "Commit illisible : $c"
+    chemin=$(g ls-tree -r --format='%(objectname)' "$c" -- docs/03-interviews/notes/.gitkeep)
+    [ -z "$chemin" ] || [ "$(g cat-file -s "$chemin")" = 0 ] || arret 1 "docs/03-interviews/notes/.gitkeep n’est pas vide dans $(court "$c")." "prévenez le coordinateur : il faut refaire l’historique local, à la main."
   done < "$TMP/commits"
-  ! LC_ALL=C grep -zq $'[\x01-\x1f\x7f]' "$TMP/noms" || arret 1 "Un commit jamais publié contient un nom de fichier avec un saut de ligne ou un caractère invisible." "renommer ne suffit pas, l’historique part aussi : prévenez le coordinateur."
+  python3 -I -c 'import sys; open(sys.argv[1], "rb").read().decode("utf-8")' "$TMP/noms" 2>/dev/null \
+    || arret 1 "Un commit jamais publié contient un nom de fichier qui n’est pas en UTF-8." "renommer ne suffit pas, l’historique part aussi : prévenez le coordinateur."
+  n=$(filtrer -zc $'[\x01-\x1f\x7f]' "$TMP/noms")
+  [ "$n" = 0 ] || arret 1 "Un commit jamais publié contient un nom de fichier avec un saut de ligne ou un caractère invisible." "renommer ne suffit pas, l’historique part aussi : prévenez le coordinateur."
   lignes < "$TMP/noms" > "$TMP/noms-tries"
-  trouve=$(grep -iE '^(docs/03-interviews/notes|data/raw)(/|$)' "$TMP/noms-tries" | grep -vxF docs/03-interviews/notes/.gitkeep || true)
+  trouve=$(filtrer -iE '^(docs/03-interviews/notes|data/raw)(/|$)' "$TMP/noms-tries" | filtrer -vxF docs/03-interviews/notes/.gitkeep)
   [ -z "$trouve" ] || arret 1 "Un commit jamais publié contient un fichier privé, même s’il a été effacé ensuite :
 $trouve" "prévenez le coordinateur : il faut refaire l’historique local, à la main."
   # Témoin : s'il n'est pas signalé, le contrôle n'a pas tourné.
   printf '%s temoin\n' '<<<<''<<<' > "$d/site/temoin.txt"
-  g log --format='%H%n%an %ae%n%B' "$@" --not "$ORIGINE" > "$d/site/messages.txt"
+  g log --format='%an %ae%n%cn %ce%n%B' "$@" --not "$ORIGINE" > "$d/site/messages.txt"
+  g for-each-ref --format='%(refname) %(taggername) %(taggeremail)%0a%(contents)' 'refs/tags/v*' > "$d/site/etiquettes.txt"
+  cp -- "$TMP/noms-tries" "$d/site/noms.txt"
   g rev-list --objects "$@" --not "$ORIGINE" | g cat-file --batch-check='%(objecttype) %(objectname) %(rest)' > "$TMP/objets"
   while read -r type sha chemin; do
     [ "$type" = blob ] || continue
     g cat-file blob "$sha" > "$d/site/$sha.txt" || arret 1 "Contenu illisible : $sha ($chemin)"
   done < "$TMP/objets"
-  n=$(grep -c '^blob ' "$TMP/objets" || true)
-  [ "$(find "$d/site" -type f | wc -l)" = "$((n + 2))" ] || arret 1 "Recherche de secrets incomplète."
+  n=$(filtrer -c '^blob ' "$TMP/objets")
+  [ "$(find "$d/site" -type f | wc -l)" = "$((n + 4))" ] || arret 1 "Recherche de secrets incomplète."
   sortie=$(just --justfile "$TMP/justfile" --working-directory "$d" check "$d" 2>&1) || true
   grep -q '^site/temoin.txt:1 : marqueur de conflit$' <<< "$sortie" || arret 1 "La recherche de secrets n’a pas tourné :
 $sortie"
@@ -249,7 +265,7 @@ $sortie"
   [ -z "$trouve" ] && return
   while read -r sha n type; do
     chemin=$(awk -v s="$sha" '$2 == s { sub(/^[^ ]+ [^ ]+ /, ""); print; exit }' "$TMP/objets")
-    printf 'Secret : %s, ligne %s : %s\n' "${chemin:-message de commit}" "$n" "$type" >&2
+    printf 'Secret : %s, ligne %s : %s\n' "${chemin:-$sha de l’historique git}" "$n" "$type" >&2
   done <<< "$trouve"
   arret 1 "Un commit jamais publié contient un secret, même s’il a été effacé ensuite." "prévenez le coordinateur : il faut révoquer la clé et refaire l’historique local, à la main."
 }
@@ -316,9 +332,12 @@ actualiser() {
       arret 20 "La fusion de main serait en conflit (rien n’a été écrit). Fichiers :
 $CONFLITS" "lancez la livraison, ou git merge main dans $WT, et résolvez."
     elif [ -z "$FUSION" ]; then
-      git -C "$WT" merge -q --no-edit "$MAIN" >/dev/null 2>&1 || arret 20 "main et $BRANCHE sont en conflit. Le conflit est posé dans $WT. Fichiers :
+      # Jamais committée ici, même si un attribut de la branche a tout résolu : l'agent
+      # regarde, committe, et la relance contrôle cette fusion comme toute autre.
+      git -C "$WT" merge -q --no-commit --no-ff "$MAIN" >/dev/null 2>&1 || true
+      git -C "$WT" rev-parse -q --verify MERGE_HEAD >/dev/null || arret 1 "git merge main n’a pas pu commencer dans $WT." "$RELANCER"
+      arret 20 "main et $BRANCHE sont en conflit. La fusion est posée dans $WT. Fichiers :
 $CONFLITS" "résolvez-les dans ce worktree, committez la fusion (seulement elle), puis relancez la même commande."
-      FUSION=$(git -C "$WT" rev-parse HEAD)
     fi
     POINTE=$FUSION
   fi
