@@ -127,7 +127,7 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     grep -qsx '@DROITS.md' site/AGENTS.md || { souci=1; echo "site/AGENTS.md n'importe pas DROITS.md (ligne « @DROITS.md »)."; }
     [ "$souci" = 0 ] && echo "Tout est bon." || { echo "À corriger avant de publier." >&2; exit 1; }
 
-# Joue schema.sql deux fois puis les contrôles de droits, dans un Postgres jetable sans réseau
+# Joue schema.sql et les contrôles de droits (base neuve et migrations), dans un Postgres jetable sans réseau
 sql: (_besoin "docker")
     #!/usr/bin/env bash
     set -euo pipefail
@@ -142,11 +142,25 @@ sql: (_besoin "docker")
       [ "$essai" = 60 ] && { echo "Postgres n'a pas démarré." >&2; exit 1; }
       sleep 0.5
     done
-    for f in tests/bouchon-supabase schema schema tests/droits; do
-      echo "site/$f.sql"
-      docker exec -i "$nom" psql -qU postgres -v ON_ERROR_STOP=1 -c 'set client_min_messages = warning' -f - < "site/$f.sql"
+    jouer() { docker exec -i "$nom" psql -qU postgres -d "$1" -v ON_ERROR_STOP=1 -c 'set client_min_messages = warning' -f -; }
+    # Une base par départ : neuve, aux anciens noms sans la roadmap, aux anciens noms avec elle.
+    jouer postgres < site/tests/bouchon-supabase.sql
+    for base in neuve production complete; do
+      docker exec "$nom" psql -qU postgres -d template1 -c "create database $base template postgres"
+      echo "Base $base"
+      case $base in
+        production) sed '/^-- ROADMAP/,$d' site/tests/schema-francais.sql | jouer $base ;;
+        complete) jouer $base < site/tests/schema-francais.sql ;;
+      esac
+      [ $base = neuve ] || jouer $base < site/tests/migration-avant.sql
+      for fois in 1 2; do jouer $base < site/schema.sql; done
+      [ $base = neuve ] || jouer $base < site/tests/migration-apres.sql
+      structure=$(docker exec "$nom" pg_dump -sU postgres -d $base | sed -E '/^\\(un)?restrict /d')
+      [ $base != neuve ] || attendue=$structure
+      diff <(echo "$attendue") <(echo "$structure") || { echo "La base migrée diffère d'une base neuve." >&2; exit 1; }
+      jouer $base < site/tests/droits.sql
     done
-    echo "schema.sql passe, et se relance sans erreur."
+    echo "schema.sql passe, se relance sans erreur, et migre les anciens noms sans rien perdre."
 
 # Contrôle le vrai Supabase en lecture seule, avec config.js
 supabase: (_besoin "node")
@@ -170,17 +184,17 @@ supabase: (_besoin "node")
     }
     const reglages = await lire('/auth/v1/settings');
     if (reglages.statut !== 200) arret(`Supabase refuse la clé ou l’adresse (HTTP ${reglages.statut}).`);
-    for (const table of ['demandes', 'evenements', 'membres']) {
+    for (const table of ['requests', 'events', 'members', 'profiles', 'tasks']) {
       const { statut, corps } = await lire(`/rest/v1/${table}?select=*&limit=1`);
       if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just schema)`);
       else if (corps?.code === '42501') dire(true, `table ${table} présente, lecture anonyme refusée`);
       else if (statut < 300) dire(false, `table ${table} LISIBLE SANS COMPTE : rejouer schema.sql tout de suite`);
       else dire(false, `table ${table} : réponse inattendue (HTTP ${statut}, ${corps?.code ?? 'sans code'})`);
     }
-    const avis = await lire('/rest/v1/rpc/lire_avis?ref=00000000-0000-0000-0000-000000000000');
-    dire(avis.statut === 200 && Array.isArray(avis.corps) && !avis.corps.length, `lire_avis répond, sans rien pour une référence inconnue (HTTP ${avis.statut})`);
-    const mes = await lire('/rest/v1/rpc/mes_demandes');
-    dire(mes.corps?.code === '42501', `mes_demandes refusée sans compte (HTTP ${mes.statut})`);
+    const avis = await lire('/rest/v1/rpc/read_opinion?ref=00000000-0000-0000-0000-000000000000');
+    dire(avis.statut === 200 && Array.isArray(avis.corps) && !avis.corps.length, `read_opinion répond, sans rien pour une référence inconnue (HTTP ${avis.statut})`);
+    const mes = await lire('/rest/v1/rpc/my_requests');
+    dire(mes.corps?.code === '42501', `my_requests refusée sans compte (HTTP ${mes.statut})`);
     dire(!reglages.corps.disable_signup, 'attendu : inscriptions ouvertes');
     dire(reglages.corps.mailer_autoconfirm === true, 'attendu : confirmation par e-mail désactivée (« Confirm email »)');
     dire(!reglages.corps.external?.anonymous_users, 'attendu : connexion anonyme désactivée');
