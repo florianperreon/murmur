@@ -24,7 +24,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `retour-google.html`, `.js` | Retour de la connexion Google |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
-| `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
+| `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Mise en forme commune |
 
