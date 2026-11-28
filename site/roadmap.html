@@ -39,7 +39,8 @@
 
     <section data-vue="tableau" hidden>
       <div class="titre"><h1 tabindex="-1">Roadmap</h1><p class="note"><span id="email"></span> <span id="fraicheur"></span> <button type="button" id="actualiser" class="discret">Actualiser</button></p></div>
-      <p id="aide" hidden>Maj et une flèche déplacent la carte.</p>
+      <p id="aide" hidden>Maj et une flèche déplacent la carte dans Backlog et Prêt.</p>
+      <button type="button" id="ajouter" aria-label="Ajouter une carte">Ajouter</button>
       <div id="colonnes"></div>
     </section>
   </main>
@@ -49,17 +50,20 @@
   <dialog id="fiche" aria-labelledby="t-fiche">
     <form novalidate>
       <div class="titre"><h2 id="t-fiche">Carte</h2><button type="button" class="discret" data-fermer>Fermer</button></div>
-      <label class="champ">Titre <input name="title" maxlength="120" autocomplete="off"></label>
-      <label class="champ">Description <textarea name="description" rows="7" maxlength="4000"></textarea></label>
+      <label class="champ">Titre <input name="title" autocomplete="off" aria-describedby="j-title"></label>
+      <p id="j-title" class="jauge"></p>
+      <label class="champ">Description <textarea name="description" rows="7" aria-describedby="j-description"></textarea></label>
+      <p id="j-description" class="jauge"></p>
       <div class="deux">
-        <label class="champ">Colonne <select name="status"></select></label>
-        <label class="champ">Affectée à <select name="assignee_id"></select></label>
+        <div data-colonne><label class="champ">Colonne <select name="status" aria-describedby="fige"></select></label><p id="fige" class="jauge"></p></div>
+        <label class="champ">Responsable <select name="assignee_id"></select></label>
       </div>
+      <p data-agent></p>
       <div data-rendu hidden><h3>Compte rendu</h3><p data-rendu-texte></p></div>
       <p class="note" data-dates></p>
       <p class="conflit" role="status" data-conflit></p>
       <p class="erreur" role="alert" data-erreur></p>
-      <div class="gestes"><button type="button" class="discret" data-supprimer>Supprimer</button><button type="submit" class="bouton petit">Enregistrer</button></div>
+      <div class="gestes"><button type="button" class="discret" data-supprimer>Supprimer</button><button type="button" class="discret" data-annuler>Annuler</button><button type="submit" class="bouton petit">Enregistrer</button></div>
     </form>
   </dialog>
 
