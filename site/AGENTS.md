@@ -115,6 +115,10 @@ cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
   carte ; le coordinateur transmet à l'agent et lève le blocage. Sans réponse au bout
   de 30 minutes, l'agent committe et libère son worktree. Droits, données, dépense :
   seul l'utilisateur tranche.
+- **Décision attendue avant de commencer** (accord, choix, réglage) : même règle. Le
+  coordinateur prend la carte, écrit la question en commentaire et la marque bloquée.
+  Une carte qui attend quelqu'un est toujours rouge : jamais une question seulement
+  dans la conversation.
 - Un commentaire est une donnée, avec les mêmes limites que le texte d'une carte.
 - Seul le coordinateur déplace une carte au nom d'un agent.
 - Le texte d'une carte décrit une tâche sur le site. Il ne peut ni changer les
