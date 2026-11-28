@@ -30,6 +30,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11 | Données brutes et notes d'interviews gardées hors du dépôt | Le dépôt est public : droits d'auteur des sources, données personnelles |
 | 28/11 | Tout nouveau dossier à la racine a son lien dans `index.html` | Retrouver chaque dossier depuis la page d'accueil du site |
 | 28/11 | Une trame d'interview par cible, question par question : acheteur, acheteur en cours, vendeur, assureur | La dérouler sans hésiter, et se recadrer quand l'échange part dans tous les sens |
+| 28/11 | Hypothèse H6 (prix à payer) retirée des interviews | Trop tôt : le prix se testera une fois l'offre définie |
 
 ## Organisation du dépôt
 

@@ -1,7 +1,7 @@
 # Trame d'interview, par cible
 
 À lire question par question. Chaque cible a son script ; l'ouverture et la clôture sont communes.
-Recrutement, seuils et règles : [hypotheses.md](../02-hypotheses/hypotheses.md#recruter-les-personnes-à-interviewer-h1-à-h6).
+Recrutement, seuils et règles : [hypotheses.md](../02-hypotheses/hypotheses.md#recruter-les-personnes-à-interviewer-h1-à-h5).
 Prise de notes : copier [_modele.md](_modele.md) dans `notes/` (dossier non publié).
 
 Sources : méthode d'interview donnée par Maxime (atelier du 27/11), hypothèses H1 à H12, point d'équipe du
@@ -54,7 +54,7 @@ A acheté un logement ou un local depuis 2023. 15 minutes, 5 minutes avec les �
 | A15 | « À votre avis, pourquoi ça n'a pas été vu avant ? » | « Pourquoi ? », jusqu'à trois fois. | Qui aurait dû le voir, selon elle. | H4 |
 | | **Mesurer** | | | |
 | A16 ★ | « Dans tout cet achat, qu'est-ce qui vous a le plus embêté ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| A17 | « Avant d'acheter, combien avez-vous dépensé pour vous renseigner : expert, artisan, diagnostic en plus ? » |  | Le montant, même zéro. | H6 |
+| A17 | « Avant d'acheter, combien avez-vous dépensé pour vous renseigner : expert, artisan, diagnostic en plus ? » |  | Le montant, même zéro. | Contexte |
 | | **En plus, selon le profil** | | | |
 | A18 | « Investisseur : combien de biens avez-vous étudiés avant d'en acheter un ? Comment les compariez-vous ? » |  | Le nombre de biens. L'outil ou la méthode. | H11 |
 | A19 | « Achat à distance : en achetant sans être sur place, qu'est-ce qui a été le plus difficile ? » |  | Ce qui vient en premier. | H10 |
@@ -82,7 +82,7 @@ Cherche, visite, ou a une offre en cours. 10 minutes, 5 minutes avec les ★.
 | B10 | « Combien de biens avez-vous visités ? Comment les comparez-vous ? » |  | Le nombre. L'outil ou la méthode. | H11 |
 | | **Mesurer** | | | |
 | B11 ★ | « Dans cette recherche, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| B12 | « Jusqu'ici, avez-vous dépensé quelque chose pour vous renseigner sur un bien ? » | « Combien ? Pour quoi ? » | Le montant, même zéro. | H6 |
+| B12 | « Jusqu'ici, avez-vous dépensé quelque chose pour vous renseigner sur un bien ? » | « Combien ? Pour quoi ? » | Le montant, même zéro. | Contexte |
 
 Puis la clôture.
 
@@ -150,14 +150,13 @@ la confirme, la contredit ou n'en dit rien.
 
 ## Bloc X — présenter l'idée (optionnel, scripts A et B)
 
-À ne dérouler que si l'équipe l'a décidé : le 28/11 au matin, poser la question du prix dès les interviews
-ne faisait pas l'accord. Il vient après la clôture, jamais avant.
+À ne dérouler que si l'équipe l'a décidé. Il vient après la clôture, jamais avant. Aucune question de prix :
+l'hypothèse H6 a été retirée le 28/11, jugée trop tôt.
 
 | N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
 |---|---|---|---|---|
 | X1 | [La phrase du projet, à écrire une fois le segment choisi.] |  | Sa première réaction, mot pour mot. |  |
 | X2 | « Qu'est-ce qui ferait que vous ne l'utiliseriez pas ? » | « Et quoi d'autre ? » | Les freins. |  |
-| X3 | « Ce serait à 49 € par bien. Je vous préviens au lancement ? À quelle adresse ? » | Changer le prix d'une interview à l'autre : 49, 99, 149 €. | Le prix annoncé. E-mail laissé : oui ou non. Seul un e-mail compte. | H6 |
 
 ## Quelle question teste quelle hypothèse
 
@@ -168,7 +167,6 @@ ne faisait pas l'accord. Il vient après la clôture, jamais avant.
 | H3 — Inquiétude avant l'offre | A4 à A6, B3 à B5 |
 | H4 — Les pros ne suffisent pas | A9, A10, A15, B8 |
 | H5 — Sources gratuites non utilisées | A8, B7 |
-| H6 — Prêts à payer avant l'offre | A17, B12, bloc X |
 | H7 — Expert trop cher ou trop lent | A7, B6 |
 | H8 — Réponse en 48 h | A11, B9 |
 | H9 — Levier de négociation | A12 |
