@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baraque O Pourquoi ? Faut-il un expert avant d’acheter ?</title>
+  <meta name="description" content="Envoyez les photos du défaut qui vous inquiète. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="haut">
+    <a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a>
+    <a class="bouton petit" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
+  </header>
+
+  <main>
+    <section class="accroche">
+      <div>
+        <h1>Cette fissure, c’est grave&nbsp;?</h1>
+        <p class="chapeau">Prenez le défaut en photo pendant la visite. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.</p>
+        <p class="action">
+          <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
+          <span data-prix hidden></span>
+        </p>
+      </div>
+      <figure class="mur">
+        <svg viewBox="0 0 440 420" role="img" aria-label="Une fissure sur un mur, photographiée avec une pièce de un euro pour donner l’échelle">
+          <rect width="440" height="420" rx="6" class="enduit"/>
+          <path class="joint" d="M0 92h440M0 184h440M0 276h440M0 368h440M110 0v92M330 0v92M220 92v92M110 184v92M330 184v92M220 276v92M110 368v52M330 368v52"/>
+          <path class="fissure" d="M262 0l-10 36 20 30-22 38 12 42-34 34 10 40-30 36 8 44-26 38 6 40-14 42 8-44-2-38 24-40-8-42 30-38-10-40 34-34-12-40 20-38-20-30z"/>
+          <g class="repere"><path d="M190 214h-38"/><circle cx="236" cy="213" r="46"/></g>
+          <g class="piece"><circle cx="304" cy="228" r="27"/><circle cx="304" cy="228" r="18"/><text x="304" y="236" text-anchor="middle">1€</text></g>
+          <g class="etiquette"><rect x="20" y="196" width="132" height="36" rx="4"/><text x="86" y="219" text-anchor="middle">à mesurer</text></g>
+        </svg>
+        <figcaption>Une pièce de 1&nbsp;€ à côté du défaut donne l’échelle.</figcaption>
+      </figure>
+    </section>
+
+    <section class="etapes" aria-labelledby="t-etapes">
+      <h2 id="t-etapes">Comment ça se passe</h2>
+      <ol>
+        <li><h3>Vous photographiez</h3><p>On vous dit quoi cadrer, selon le défaut&nbsp;: fissure, humidité, électricité ou toiture.</p></li>
+        <li><h3>Un expert regarde</h3><p>Il lit vos photos avec l’époque de construction et le lieu du logement.</p></li>
+        <li><h3>Vous savez quoi faire</h3><p>Vous recevez un premier avis par e-mail&nbsp;: attendre, demander une expertise, ou le faire tout de suite.</p></li>
+      </ol>
+    </section>
+
+    <section class="exemple" aria-labelledby="t-exemple">
+      <div>
+        <h2 id="t-exemple">Un avis qui tient en une page</h2>
+        <p>Il dit ce qui se voit, ce qui reste à vérifier et qui appeler. Il ne remplace pas une expertise&nbsp;: il dit s’il en faut une.</p>
+        <ul class="niveaux">
+          <li class="ok">Rien d’urgent sur les photos reçues</li>
+          <li class="attention">Expert recommandé</li>
+          <li class="urgent">Expert urgent</li>
+        </ul>
+      </div>
+      <article class="fiche" aria-label="Exemple fictif d’avis">
+        <p class="note">Exemple fictif</p>
+        <p class="verdict attention">Expert recommandé</p>
+        <dl>
+          <dt>Ce qui se voit</dt><dd>Une fissure en escalier sous la fenêtre, plus large en haut.</dd>
+          <dt>Ce qu’on ne sait pas</dt><dd>Si elle évolue. Une photo ne suffit pas pour le dire.</dd>
+          <dt>Qui appeler</dt><dd>Un bureau d’études structure.</dd>
+          <dt>À demander au vendeur</dt><dd>Depuis quand elle est là, et si un sinistre a été déclaré.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section class="chiffre">
+      <p><strong>52&nbsp;%</strong> des acquéreurs récents ont découvert après l’achat des travaux indispensables.</p>
+      <p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a>, acquéreurs installés depuis moins de cinq ans.</p>
+    </section>
+
+    <section class="fin">
+      <h2>Un doute sur un logement&nbsp;?</h2>
+      <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les diagnostics obligatoires.</p>
+    <p>Projet du Startup Weekend 2026.</p>
+  </footer>
+
+  <script type="module" src="accueil.js"></script>
+  <script src="../auto-refresh.js" defer></script>
+</body>
+</html>

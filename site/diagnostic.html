@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envoyer mes photos · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="parcours">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><span id="avancement" aria-live="polite"></span></header>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: rien n’est envoyé. Remplir config.js pour brancher Supabase.</p>
+  <noscript><p class="bandeau">Ce formulaire a besoin de JavaScript.</p></noscript>
+
+  <main>
+    <form id="formulaire" novalidate>
+      <section data-etape>
+        <h1 tabindex="-1">Le logement</h1>
+        <fieldset><legend>C’est</legend><div class="choix">
+          <label><input type="radio" name="type_bien" value="maison" required> Une maison</label>
+          <label><input type="radio" name="type_bien" value="appartement"> Un appartement</label>
+        </div></fieldset>
+        <label class="champ">Adresse ou commune <small>facultatif, sert à connaître le sol et les risques</small>
+          <input name="lieu" maxlength="200" autocomplete="off"></label>
+        <label class="champ">Époque de construction
+          <select name="epoque" required>
+            <option value="">Choisir</option><option>Avant 1949</option><option>1949-1974</option><option>1975-1999</option><option>2000 et après</option><option>Je ne sais pas</option>
+          </select></label>
+        <label class="champ">Vous en êtes où&nbsp;?
+          <select name="moment" required>
+            <option value="">Choisir</option><option>Avant la visite</option><option>Après la visite</option><option>Offre en négociation</option><option>Compromis signé</option><option>Je suis propriétaire</option><option>Je suis agent immobilier</option>
+          </select></label>
+      </section>
+
+      <section data-etape hidden>
+        <h1 tabindex="-1">Ce qui vous inquiète</h1>
+        <fieldset><legend>Cochez tout ce qui s’applique</legend><div class="choix">
+          <label><input type="checkbox" name="doutes" value="fissures"> Fissures</label>
+          <label><input type="checkbox" name="doutes" value="humidite"> Humidité</label>
+          <label><input type="checkbox" name="doutes" value="electricite"> Électricité</label>
+          <label><input type="checkbox" name="doutes" value="toiture"> Toiture</label>
+          <label><input type="checkbox" name="doutes" value="autre"> Autre chose</label>
+        </div></fieldset>
+        <label class="champ">Ce que vous avez vu, ou ce qu’on vous a dit <small>facultatif</small>
+          <textarea name="description" rows="4" maxlength="2000"></textarea></label>
+      </section>
+
+      <section data-etape hidden>
+        <h1 tabindex="-1">Les photos</h1>
+        <p>Une seule suffit pour envoyer, mais chaque vue précise l’avis. Ne montez sur rien et ne démontez rien. Évitez les visages et les papiers.</p>
+        <div id="vues" class="vues"></div>
+      </section>
+
+      <section data-etape hidden>
+        <h1 tabindex="-1">Où envoyer l’avis&nbsp;?</h1>
+        <label class="champ">Votre e-mail <input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+        <label class="accord"><input type="checkbox" name="consentement" required> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label>
+        <details id="rgpd"><summary>Ce que deviennent vos données</summary>
+          <p>Vos réponses, vos photos et votre e-mail servent seulement à préparer et envoyer l’avis. Seuls l’équipe du projet et notre hébergeur, Supabase, y ont accès. Elles sont supprimées au plus tard trois mois après l’envoi. La position GPS est retirée des photos avant l’envoi.</p>
+          <p>Pour les consulter ou les faire supprimer plus tôt&nbsp;: <span data-contact>adresse de contact à venir</span>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+        </details>
+        <p class="note">L’avis porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.</p>
+      </section>
+
+      <p id="erreur" class="erreur" role="alert"></p>
+      <div class="boutons">
+        <button type="button" id="retour" class="discret" hidden>Retour</button>
+        <button type="submit" id="suite" class="bouton">Continuer</button>
+      </div>
+    </form>
+
+    <section id="merci" hidden>
+      <h1 tabindex="-1">Photos bien reçues</h1>
+      <p>Vous recevrez l’avis à <strong id="merci-email"></strong>.</p>
+      <p class="note">Votre référence&nbsp;: <code id="merci-ref"></code></p>
+      <a class="bouton" href="./">Revenir à l’accueil</a>
+    </section>
+  </main>
+
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait les photos et la saisie en cours. -->
+  <script type="module" src="diagnostic.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+:root {
+  --encre: #0c1222; --doux: #556074; --fond: #f3f4f8; --carte: #fff; --trait: #d5dae5;
+  --accent: #ff5a1f; --ok: #0b7a44; --attention: #9a5b00; --urgent: #c2382c;
+  --police: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1.0625rem/1.55 var(--police); }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.025em; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+a { color: inherit; }
+h1:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.note, small, footer { color: var(--doux); font-size: .9rem; }
+
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 18px 20px; }
+.marque { font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
+.bouton { display: inline-block; border: 0; border-radius: 8px; padding: 15px 24px; background: var(--accent); color: #1a0d05; font: 600 1.0625rem/1.2 var(--police); text-decoration: none; cursor: pointer; }
+.bouton:hover { background: #ff7a45; }
+.bouton:disabled { opacity: .6; cursor: wait; }
+.petit { padding: 10px 16px; font-size: .95rem; }
+.discret { border: 0; background: none; padding: 12px 4px; font: inherit; color: var(--doux); text-decoration: underline; cursor: pointer; }
+
+main > section { max-width: 1120px; margin: 0 auto; padding: clamp(32px, 4.5vw, 56px) 20px; }
+main > section.accroche { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding-top: 24px; }
+.chapeau { font-size: 1.25rem; max-width: 34ch; margin: 22px 0 28px; }
+.action { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
+.mur { margin: 0; }
+.mur svg { display: block; width: 100%; height: auto; }
+.mur figcaption { margin-top: 10px; color: var(--doux); font-size: .95rem; }
+.enduit { fill: #dfe3ec; } .joint { stroke: #cbd1de; stroke-width: 3; fill: none; }
+.fissure { fill: var(--encre); }
+.repere { fill: none; stroke: var(--accent); stroke-width: 3; }
+.piece circle { fill: #d9b44a; stroke: #8a6a14; stroke-width: 2; } .piece circle + circle { fill: #e8e9ec; }
+.piece text { font: 800 15px var(--police); fill: var(--encre); transform: translateY(-3px); }
+.etiquette rect { fill: var(--accent); } .etiquette text { font: 600 16px var(--police); fill: #1a0d05; }
+
+.etapes ol { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 32px 0 0; padding: 0; }
+.etapes li { counter-increment: n; border-top: 3px solid var(--encre); padding-top: 16px; }
+.etapes li::before { content: counter(n); display: block; font-weight: 800; font-size: 1.6rem; margin-bottom: 8px; }
+.etapes p { margin: 8px 0 0; }
+main > section.exemple { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.niveaux { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; font-weight: 600; }
+.niveaux li { padding-left: 16px; border-left: 6px solid; }
+.ok { color: var(--ok); } .attention { color: var(--attention); } .urgent { color: var(--urgent); }
+.fiche { background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; padding: clamp(20px, 3vw, 32px); }
+.fiche .note { margin: 0; }
+.verdict { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; margin: 4px 0 20px; }
+dt { font-weight: 600; } dd { margin: 2px 0 14px; }
+.chiffre p { margin: 0; font-size: clamp(1.3rem, 3vw, 1.9rem); max-width: 30ch; line-height: 1.25; }
+.chiffre strong { font-weight: 800; font-size: 1.6em; color: var(--urgent); }
+.chiffre p.note { font-size: .9rem; margin-top: 14px; max-width: none; }
+.fin h2 { margin-bottom: 24px; }
+footer { max-width: 1120px; margin: 0 auto; padding: 28px 20px 48px; border-top: 1px solid var(--trait); }
+footer p { max-width: 65ch; margin: 0 0 8px; }
+
+.parcours .haut, .parcours main { max-width: 680px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+.parcours main > section { padding: 32px 0; }
+.parcours h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin: 16px 0 20px; }
+.bandeau { margin: 0; padding: 10px 20px; background: #fff0c2; text-align: center; font-size: .95rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 24px; } legend, .champ { font-weight: 600; } legend { padding: 0; margin-bottom: 8px; }
+.champ { display: block; margin-bottom: 24px; } .champ small { display: block; font-weight: 400; }
+.champ input, .champ select, textarea { display: block; width: 100%; margin-top: 8px; padding: 13px 14px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); color: inherit; font: 400 1.0625rem/1.4 var(--police); }
+.choix { display: flex; flex-wrap: wrap; gap: 10px; }
+.choix label { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); cursor: pointer; }
+.choix label:has(:checked) { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--encre); flex: none; margin: 0; }
+.accord { display: flex; gap: 12px; margin-bottom: 20px; }
+.vues { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; margin-top: 24px; }
+.vue label { display: block; cursor: pointer; position: relative; } .vue strong, .vue small { display: block; line-height: 1.35; } .vue strong { font-weight: 600; }
+.vue input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.vue label:focus-within .cadre { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cadre { display: grid; place-items: center; aspect-ratio: 4/3; margin-bottom: 10px; border: 2px dashed #8b94a7; border-radius: 8px; overflow: hidden; background: var(--carte); color: var(--doux); }
+.cadre img { width: 100%; height: 100%; object-fit: cover; }
+.erreur { color: var(--urgent); font-weight: 600; min-height: 1.6em; margin: 16px 0 0; }
+.boutons { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 56px; } .boutons .bouton { margin-left: auto; }
+
+@media (max-width: 760px) {
+  main > section.accroche, main > section.exemple, .etapes ol { grid-template-columns: 1fr; }
+  .haut .petit { display: none; }
+}
