@@ -18,7 +18,7 @@
   <main>
     <section id="connexion" hidden>
       <h1 tabindex="-1">Espace expert</h1>
-      <p>Réservé à l’équipe. Les comptes sont créés par l’équipe, il n’y a pas d’inscription ici.</p>
+      <p>Réservé à l’équipe. Vous avez envoyé une demande&nbsp;? Retrouvez-la dans <a href="compte.html">votre compte</a>.</p>
       <form id="form-connexion">
         <label class="champ">E-mail <input type="email" name="email" required autocomplete="username"></label>
         <label class="champ">Mot de passe <input type="password" name="mdp" required autocomplete="current-password"></label>
@@ -32,6 +32,13 @@
       <p class="erreur" role="alert"></p>
       <ul id="demandes"></ul>
       <p id="vide" hidden>Aucune demande pour l’instant.</p>
+      <div id="abandonnees" hidden>
+        <h2>Photos sans demande</h2>
+        <p id="abandonnees-nombre" role="status"></p>
+        <details><summary>Voir la liste</summary><ul></ul></details>
+        <p class="erreur" role="alert"></p>
+        <button type="button" id="vider" class="second">Supprimer</button>
+      </div>
       <h2 id="t-compteurs">Passage sur le site</h2>
       <dl id="compteurs" aria-labelledby="t-compteurs"></dl>
       <p id="compteurs-note" class="note">Comptage anonyme depuis l’ouverture du site. Une même personne peut compter plusieurs fois.</p>
