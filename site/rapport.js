@@ -7,6 +7,8 @@ import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
 import { afficherAnnonce, afficherChapitres, afficherTitre, avancement } from './rapport-affichage.js';
+import './rapport-visite.js';
+import './rapport-autour.js';
 
 const $ = (id) => document.getElementById(id);
 const doux = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -151,7 +153,7 @@ async function lireEtAfficher(signal) {
   publierDossier({
     pret: true,
     libelle: bien.libelle, adresse: bien.echelle === 'adresse' ? bien.libelle : null, echelle: bien.echelle,
-    lat: bien.lat, lon: bien.lon, commune: bien.commune, codeCommune: bien.code,
+    id: bien.id, lat: bien.lat, lon: bien.lon, commune: bien.commune, codeCommune: bien.code,
     parcelle: resultats.cadastre?.valeur ?? null,
     annee, type,
     dpe: dernier && { numero: dernier.numero, etiquette: dernier.etiquette, ges: dernier.ges, etabli: dernier.etabli, finValidite: dernier.fin, surface: dernier.surface, certain },
@@ -187,9 +189,9 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   montrerPartie(a.dataset.vers);
 });
-// Sur papier, rien de replié.
+// Sur papier, rien de replié, sauf ce qui n'a pas été lu.
 let replies = [];
-addEventListener('beforeprint', () => { replies = [...document.querySelectorAll('#rapport details:not([open])')]; replies.forEach((d) => { d.open = true; }); });
+addEventListener('beforeprint', () => { replies = [...document.querySelectorAll('#rapport details:not([open], [data-etat="a-lire"])')]; replies.forEach((d) => { d.open = true; }); });
 addEventListener('afterprint', () => replies.forEach((d) => { d.open = false; }));
 
 addEventListener('hashchange', () => analyser(true));
