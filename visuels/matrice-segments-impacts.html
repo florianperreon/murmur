@@ -1,0 +1,228 @@
+<title>Matrice segments × impacts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : une grille d'analyse pour l'équipe
+   IDEA un tableau de contrôle des risques : chaque case est un voyant plus ou moins rouge
+   PICTURE la matrice elle-même, 11 segments × 8 impacts, cases teintées et commentées
+   COLOUR panneau acier, encre noire, rouge alarme en trois intensités ; nuit #16191c
+   TYPE Inter Tight 700 + Inter
+   LAYOUT titre-constat et légende en haut, matrice pleine largeur ; téléphone : matrice défilante, 1re colonne fixe */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#101214,#eef0f2);--mute:light-dark(#4d565e,#a3acb4);--line:light-dark(#d5dbe0,#2e343a);--red:#e8251a;--h0:light-dark(#f4f6f7,#1b1f22);--h1:light-dark(#fde3e1,#3a2222);--h2:light-dark(#f7a49d,#7a2a24);--h3:light-dark(#d81f14,#d8261b);--t3:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px) 12px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+.lead{color:var(--mute);margin:0;max-width:68ch}
+.lead b{color:var(--ink);font-weight:600}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:18px;height:18px;border-radius:3px;border:1px solid var(--line)}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.kpis{display:flex;gap:28px}
+.kpi b{display:block;font:700 34px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.wrap{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));padding-bottom:40px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;line-height:1.35}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--panel);z-index:2;text-align:left;font-weight:600;font-size:13px;padding:12px 10px;vertical-align:bottom}
+.seg{position:sticky;left:0;z-index:1;background:var(--panel);padding:10px 12px;width:190px;min-width:170px}
+thead .seg{z-index:3}
+.seg b{display:block;font-size:14px;font-weight:600}
+.seg i{font-style:normal;color:var(--mute);font-size:13px}
+td.c{padding:9px 10px;min-width:128px;color:var(--ink)}
+td.c .lv{display:block;font-weight:600;font-size:12px;margin-bottom:3px;letter-spacing:.01em}
+td.l0{background:var(--h0);color:var(--mute)}
+td.l1{background:var(--h1)}
+td.l2{background:var(--h2)}
+td.l3{background:var(--h3);color:var(--t3)}
+.compact td.c .tx{display:none}
+.compact td.c{min-width:64px;text-align:center}
+.compact td.c .lv{margin:0}
+.score{padding:10px 12px;min-width:96px;white-space:nowrap}
+.score b{font:700 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.score small{color:var(--mute)}
+.meter{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+tfoot th,tfoot td{background:var(--bg);font-weight:600;padding:10px}
+tfoot .seg{background:var(--bg)}
+tfoot td{font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td.top{color:var(--red)}
+tr:hover .seg{background:color-mix(in srgb,var(--panel) 88%,var(--red))}
+.notes{margin-top:16px;color:var(--mute);font-size:14px;max-width:90ch}
+.notes p{margin:6px 0}
+.hyp{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.hyp h2{font:700 clamp(24px,2.8vw,32px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.hyp h3{font:600 18px/1.3 "Inter Tight",Inter,sans-serif;margin:28px 0 4px}
+.hyp h3+p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.ht{font-size:14px;line-height:1.45}
+.ht th,.ht td{padding:12px;text-align:left}
+.ht thead th{position:static;font-size:13px;color:var(--mute)}
+.ht td:first-child{font:700 16px "Inter Tight",sans-serif;color:var(--red);white-space:nowrap;width:1%}
+.ht td b{font-weight:600}
+.ht .tag{display:inline-block;margin-top:6px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.ht td:nth-child(2){width:42%}
+.crit td:first-child{border-left:4px solid var(--red)}
+.rec{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.rec .ht td:first-child{font:600 14px Inter,sans-serif;color:var(--ink);white-space:normal;width:22%}
+.rec .ht td:last-child{font:700 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;width:1%}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--red);border:1px solid currentColor;border-radius:4px;padding:0 6px;margin:0 4px 4px 0;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 40px;margin-top:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.box p{margin:0 0 10px}
+.box small{color:var(--mute);font-size:13px}
+.rec ul{padding-left:18px;margin:8px 0}
+.rec li{margin:6px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.steps li::before{content:counter(s);font:700 16px "Inter Tight",sans-serif;color:var(--mute)}
+.steps .star{color:var(--red);font-weight:700}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+@media(max-width:760px){.ht thead{display:none}.ht tr{display:grid;padding-block:6px}.ht td{border-right:0;padding:6px 12px}.ht td:nth-child(2){width:auto}.ht td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}}
+@media(max-width:760px){.head{grid-template-columns:1fr}.seg{width:140px;min-width:140px}.kpis{gap:20px}}
+</style>
+
+<div class="band">
+  <div class="head">
+    <div>
+      <h1>Les acheteurs subissent presque tous les impacts</h1>
+      <p class="lead">Exposition de 11 segments aux 8 impacts relevés au brainstorming. <b>Notre estimation, à confirmer en interview</b> : sur le mur, les impacts n'étaient reliés qu'aux acheteurs.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="bar">
+    <div class="legend">
+      <span><i class="sw" style="background:var(--h3)"></i>Fort</span>
+      <span><i class="sw" style="background:var(--h2)"></i>Moyen</span>
+      <span><i class="sw" style="background:var(--h1)"></i>Faible</span>
+      <span><i class="sw" style="background:var(--h0)"></i>Non concerné</span>
+    </div>
+    <button id="tog" type="button" aria-pressed="false">Masquer les explications</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="scroll"><table id="m"></table></div>
+  <div class="notes">
+    <p>Score : fort = 3, moyen = 2, faible = 1, non concerné = 0, sur 24 par segment. Tous les impacts ont le même poids. La dernière ligne additionne chaque impact sur les 11 segments (sur 33).</p>
+    <p>¹ Le vendeur n'est touché par la précarité que s'il est condamné après la vente (vice caché ou autre) et doit rembourser ou indemniser l'acheteur.</p>
+    <p>Source : <code>docs/01-probleme/probleme.md</code>, section « Exposition des segments aux impacts ».</p>
+  </div>
+</div>
+
+<div class="wrap hyp">
+  <h2>Hypothèses à vérifier auprès des acheteurs</h2>
+  <p class="lead">Pour les 4 segments en tête de la matrice : particulier, à distance, investisseur locatif, pro non connaisseur. On fait raconter le dernier achat, on ne demande jamais « paieriez-vous ? ». Seuils proposés, à fixer en équipe avant les interviews, sur au moins 10 acheteurs.</p>
+  <div id="hyps"></div>
+  <p class="notes">Source : <code>docs/02-hypotheses/hypotheses.md</code>, où l'on note les statuts et les résultats.</p>
+</div>
+
+<div class="wrap rec">
+  <h2>Recruter les personnes à interviewer</h2>
+  <p class="lead">Pour tester les 6 hypothèses critiques, H1 à H6. Objectif : environ 16 interviews ce week-end. Est qualifiée une personne qui a acheté un logement ou un local <b>depuis 2023</b>, ou qui est <b>en train d'acheter</b>.</p>
+
+  <h3>Qui et où les trouver</h3>
+  <div class="scroll"><table class="ht">
+    <thead><tr><th>Profil</th><th>Hypothèses visées</th><th>Où les trouver ce week-end</th><th>Objectif</th></tr></thead>
+    <tbody>
+      <tr><td>Acheteur récent de sa résidence principale</td><td data-l="Hypothèses"><span class="chip">H1</span><span class="chip">H2</span><span class="chip">H4</span><span class="chip">H5</span><span class="chip">H6</span></td><td data-l="Où">Entourage de l'équipe, participants et mentors du Startup Weekend ; message LinkedIn ou WhatsApp ; magasins de bricolage le samedi (nouveaux propriétaires en travaux), avec l'accord du magasin.</td><td data-l="Objectif">6</td></tr>
+      <tr><td>Acheteur en cours (visites ou offre en cours)</td><td data-l="Hypothèses"><span class="chip">H3</span><span class="chip">H5</span><span class="chip">H6</span><br>Interrogé avant l'offre.</td><td data-l="Où">Groupes Facebook de primo-accédants et groupes de la ville ; courtiers et agents qui transmettent à leurs clients ; entourage.</td><td data-l="Objectif">4</td></tr>
+      <tr><td>Acheteur à distance (mutation, expatrié, retour en France)</td><td data-l="Hypothèses"><span class="chip">H3</span><span class="chip">H4</span><span class="chip">H6</span><span class="chip">H10</span></td><td data-l="Où">Groupes d'expatriés français, groupes « nouveaux arrivants » de la ville, collègues mutés de l'entourage ; en visio.</td><td data-l="Objectif">2</td></tr>
+      <tr><td>Investisseur locatif</td><td data-l="Hypothèses"><span class="chip">H1</span><span class="chip">H2</span><span class="chip">H5</span><span class="chip">H6</span><span class="chip">H11</span></td><td data-l="Où">Groupes Facebook et Discord d'investissement locatif, r/vosfinances, LinkedIn, mentors.</td><td data-l="Objectif">2</td></tr>
+      <tr><td>Acheteur pro (commerçant, artisan, profession libérale)</td><td data-l="Hypothèses"><span class="chip">H1</span><span class="chip">H2</span><span class="chip">H4</span><span class="chip">H12</span></td><td data-l="Où">Commerces du quartier aux heures creuses ; réseau des mentors et des organisateurs.</td><td data-l="Objectif">2</td></tr>
+      <tr><td>En plus : agent, notaire, courtier, expert bâtiment</td><td data-l="Hypothèses">Éclairent H1 et H4, ne valident rien.</td><td data-l="Où">Entourage, LinkedIn ; leur demander de transmettre à 2 clients récents.</td><td data-l="Objectif">1–2</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cols">
+    <div>
+      <h3>Message de recrutement</h3>
+      <div class="box">
+        <p>Bonjour ! On participe à un Startup Weekend et on étudie comment les gens choisissent un logement à acheter. Vous avez acheté (ou vous êtes en train d'acheter) un logement ou un local depuis 2023 ? Seriez-vous d'accord pour 15 minutes d'échange, par téléphone ou en visio, aujourd'hui ou demain ? Rien à vendre, seulement votre expérience. Merci !</p>
+        <small>Le message ne parle ni des risques ni de notre idée, pour ne pas orienter les réponses.</small>
+      </div>
+      <h3>Précautions</h3>
+      <ul>
+        <li>Recruter sur le fait d'avoir acheté, <b>jamais</b> sur « avez-vous eu une mauvaise surprise ? » : on ne trouverait que des gens qui en ont eu, et H1 serait faussement validée.</li>
+        <li>Les groupes de litiges ou de vices cachés renseignent H2, pas H1.</li>
+        <li>Les proches disent oui par politesse : pour H6, ne compter que les engagements (e-mail laissé, pré-réservation).</li>
+        <li>Pas plus de 2 personnes d'un même cercle.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Comment les interroger</h3>
+      <p class="lead" style="font-size:14px">15 à 20 min par téléphone ou visio, à deux (l'un questionne, l'autre note les phrases exactes). Sur le terrain, 5 min avec les seules questions <span class="star" style="color:var(--red)">★</span>. Faire raconter le passé, relancer par « pourquoi ? », « combien ? ». Demander l'accord pour les notes, ne garder que le prénom.</p>
+      <ol class="steps">
+        <li><span><b>Qualification.</b> Quand avez-vous acheté ? Résidence principale, investissement ou local pro ? Viviez-vous près du bien ?</span></li>
+        <li><span><span class="star">★</span> <span class="chip">H3</span> Avant l'offre, qu'est-ce qui vous inquiétait ? Qu'avez-vous vérifié ? Noter si le bâtiment vient spontanément.</span></li>
+        <li><span><span class="chip">H5</span> Où avez-vous cherché des informations ? Puis seulement : connaissez-vous Géorisques ?</span></li>
+        <li><span><span class="chip">H4</span> Quand avez-vous reçu les diagnostics ? Qu'en avez-vous compris ? À qui faisiez-vous confiance ?</span></li>
+        <li><span><span class="star">★</span> <span class="chip">H1</span> Depuis l'achat, avez-vous découvert quelque chose que vous auriez voulu savoir avant ?</span></li>
+        <li><span><span class="star">★</span> <span class="chip">H2</span> Combien ça vous a coûté ? Qu'est-ce que ça a changé ?</span></li>
+        <li><span><span class="chip">H6</span> Combien avez-vous dépensé pour vous informer avant l'achat ?</span></li>
+        <li><span><span class="chip">H6</span> Présenter l'idée en une phrase, annoncer un prix (49, 99 ou 149 € selon l'interview), demander l'e-mail pour être prévenu au lancement.</span></li>
+        <li><span>Qui d'autre devrais-je interroger ?</span></li>
+      </ol>
+      <p class="notes">Acheteur en cours : remplacer 5 et 6 par « Qu'est-ce qui vous inquiète sur le bien que vous regardez ? » Après chaque interview, remplir un fichier dans <code>docs/03-interviews/notes/</code> et noter pour chaque hypothèse : confirme, contredit ou rien.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const IMP=["Perte de valeur","Pertes financières","Dépenses imprévues","Pas de marge (crédit, sans épargne)","Précarité (bien inhabitable ou perdu)","Stress, relations","Procédure juridique","Négociation"];
+const LV=["Non concerné","Faible","Moyen","Fort"];
+const S=[
+["Acheteur particulier","Directement",[[3,"Revente sous le prix d'achat si le bien est décoté"],[3,"Paie seul ce qu'il n'avait pas vu"],[3,"Travaux découverts après la signature"],[3,"Gros crédit, épargne vidée par l'apport et les frais"],[3,"Souvent sa résidence principale : nulle part où aller"],[3,"Stress, tensions dans le couple et la famille"],[2,"Recours contre le vendeur, long et incertain"],[3,"Un risque connu avant l'offre fait baisser le prix"]]],
+["Acheteur à distance","Directement, sans visiter",[[3,"Achète sur photos, ne voit pas ce qui décote"],[3,"Mêmes pertes, découvertes plus tard"],[3,"Ne voit ni l'état réel ni le quartier"],[3,"Même montage financier que tout acheteur"],[3,"Peut emménager dans un logement inhabitable"],[3,"Mauvaise surprise loin de chez soi, sans réseau local"],[2,"Recours plus compliqué à distance"],[3,"N'a pas d'argument pour négocier"]]],
+["Investisseur locatif","Directement",[[3,"Patrimoine et revente dévalorisés"],[3,"Rentabilité effondrée : travaux, loyers perdus"],[3,"Travaux à financer sans loyer en face"],[2,"Souvent à crédit, mais avec plus de recul"],[3,"Logement indécent : plus de loyer, crédit à payer"],[1,"Moins d'affect, c'est un placement"],[3,"Litiges avec le locataire, obligation de décence"],[3,"Négocie sur la rentabilité, chaque défaut compte"]]],
+["Acheteur pro non connaisseur","Directement",[[2,"Le local vaut moins, mais reste un outil de travail"],[3,"Perte d'exploitation en plus des travaux"],[3,"Mises aux normes non anticipées"],[2,"Trésorerie de l'entreprise exposée"],[3,"Local inexploitable : l'activité s'arrête"],[2,"Pression sur le dirigeant et les salariés"],[2,"Recours contre le vendeur ou le bailleur"],[3,"Peut renégocier le prix ou le bail"]]],
+["Propriétaire vendeur","Directement",[[3,"Défaut connu = décote immédiate"],[2,"Vend moins cher, ou rembourse après la vente"],[1,"Travaux à faire avant de vendre"],[1,"Peu exposé : il encaisse le prix"],[1,"Seulement s'il est condamné pour vice caché ¹"],[2,"Vente qui traîne, peur d'un recours"],[3,"Action en vice caché après la vente"],[3,"Subit la négociation à la baisse"]]],
+["Syndic","Via les copropriétaires",[[1,"Valeur des lots, pas la sienne"],[1,"Impayés de charges, honoraires contestés"],[3,"Travaux urgents à faire voter et financer"],[2,"Copropriétaires sans trésorerie pour les appels de fonds"],[2,"Arrêté de péril, parties communes inutilisables"],[3,"Conflits entre copropriétaires, AG tendues"],[3,"Procédures contre copropriétaires ou entreprises"],[0,"Pas partie à la vente"]]],
+["Prêteur / banque","Via l'emprunteur",[[3,"Le bien qui garantit le prêt vaut moins"],[3,"L'emprunteur ne rembourse plus"],[2,"Les imprévus fragilisent l'emprunteur"],[3,"Prête à des ménages sans marge de sécurité"],[1,"Bien saisi, emprunteur à reloger"],[0,"—"],[1,"Saisie, recouvrement"],[0,"Pas partie à la négociation"]]],
+["Locataire","Directement",[[0,"N'est pas propriétaire"],[1,"Déménagement, double loyer"],[1,"Hausse des charges"],[0,"Pas de crédit immobilier"],[3,"Logement inhabitable, déménagement forcé"],[3,"Santé, vie de famille perturbée"],[2,"Litige avec le bailleur"],[1,"Peut négocier le loyer à l'entrée"]]],
+["Agence immo","Via ses clients",[[2,"Commission proportionnelle au prix"],[2,"Vente annulée = pas de commission"],[0,"—"],[0,"—"],[0,"—"],[1,"Relation client abîmée"],[2,"Responsabilité au titre du devoir de conseil"],[3,"Au cœur de son métier"]]],
+["Mairie","Via les habitants",[[1,"Attractivité du quartier, recettes fiscales"],[1,"Relogements d'urgence"],[1,"Travaux d'office à avancer"],[0,"—"],[3,"Habitat indigne, arrêtés de péril"],[2,"Habitants en détresse à accompagner"],[2,"Responsabilité du maire"],[0,"—"]]],
+["Assureur / protection juridique","Via ses assurés",[[0,"—"],[3,"Paie les sinistres"],[2,"Dégâts non anticipés, sinistres plus lourds"],[0,"—"],[2,"Prend en charge le relogement"],[0,"—"],[3,"La protection juridique paie les procédures"],[0,"—"]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const rows=S.map(([n,how,c])=>({n,how,c,score:c.reduce((a,x)=>a+x[0],0)})).sort((a,b)=>b.score-a.score);
+const col=IMP.map((_,j)=>rows.reduce((a,r)=>a+r.c[j][0],0));
+const max=Math.max(...col);
+const head=`<thead><tr><th class="seg">Segment</th>${IMP.map(t=>`<th>${esc(t)}</th>`).join('')}<th>Score</th></tr></thead>`;
+const body=`<tbody>${rows.map(r=>`<tr><th class="seg" scope="row"><b>${esc(r.n)}</b><i>${esc(r.how)}</i></th>${r.c.map(([l,t],j)=>`<td class="c l${l}" title="${esc(r.n+' · '+IMP[j]+' : '+LV[l])}"><span class="lv">${LV[l]}</span><span class="tx">${esc(t)}</span></td>`).join('')}<td class="score"><b>${r.score}</b><small> /24</small><div class="meter"><i style="width:${(r.score/24*100).toFixed(1)}%"></i></div></td></tr>`).join('')}</tbody>`;
+const foot=`<tfoot><tr><th class="seg" scope="row">Total par impact</th>${col.map(v=>`<td class="${v===max?'top':''}">${v} <small>/33</small></td>`).join('')}<td></td></tr></tfoot>`;
+const m=document.getElementById('m');
+m.innerHTML=head+body+foot;
+const tops=IMP.filter((_,j)=>col[j]===max);
+const strong=rows.filter(r=>r.score>=20).length;
+document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${strong} / ${rows.length}</b><span>segments à 20 points ou plus</span></div><div class="kpi"><b>${max} / 33</b><span>${esc(tops.join(' et '))}</span></div>`;
+const H=[
+["Critiques","Si l'une est fausse, il n'y a probablement pas de marché.",true,[
+["H1","Problème fréquent.","Beaucoup d'acheteurs découvrent après l'achat un problème sur le bâtiment ou son environnement qu'ils auraient voulu connaître avant.","Les 4","« Racontez votre dernier achat. Qu'avez-vous découvert après coup ? »","Au moins 1 acheteur sur 3"],
+["H2","Problème coûteux.","Ces surprises coûtent plus de 5 000 € ou bouleversent le projet (déménagement, revente, conflit).","Les 4","« Combien ça vous a coûté ? Qu'est-ce que ça a changé ? »","La moitié des cas de H1"],
+["H3","Inquiétude avant l'offre.","Avant l'offre, ils s'inquiètent de ce qu'ils ne voient pas dans le bâtiment. Sinon, ils ne cherchent rien au moment où une solution sert.","Les 4","« Avant l'offre, qu'est-ce qui vous inquiétait ? Qu'avez-vous vérifié ? » Noter si le bâtiment vient spontanément.","La moitié le cite sans qu'on le suggère"],
+["H4","Les pros ne suffisent pas.","Diagnostics, agent et notaire ne répondent pas à leurs questions : reçus trop tard, incompréhensibles, ou source jugée pas neutre.","Les 4","« Quand avez-vous reçu les diagnostics ? Qu'en avez-vous compris ? À qui faisiez-vous confiance ? »","La moitié les a reçus après l'offre, ne les a pas compris, ou s'en méfie"],
+["H5","Les sources gratuites ne sont pas utilisées.","Géorisques, état des risques, PLU, prix DVF : peu connus ou inutilisés. Sinon la valeur doit venir de la synthèse et du conseil.","Les 4","« Connaissez-vous Géorisques ? L'avez-vous utilisé ? Qu'en avez-vous tiré ? »","Moins d'1 sur 3 les a utilisées"],
+["H6","Prêts à payer avant l'offre.","Ils paieraient 50 à 200 € (fourchette à tester) pour une analyse claire des risques d'un bien avant l'offre.","Les 4","Ce qu'ils ont déjà dépensé pour s'informer, puis un prix annoncé en fin d'interview ou une page de pré-réservation.","Au moins 1 sur 5 laisse son e-mail ou pré-réserve"]]],
+["Importantes","Elles décident de la forme du produit.",false,[
+["H7","Expert trop cher ou trop lent.","Ceux qui ont pensé à un expert y ont renoncé pour le prix (400 à 1 500 €) ou le délai (3 à 10 jours).","Les 4","« Avez-vous pensé à faire venir un expert ? Pourquoi oui ou non ? »","La majorité des renoncements tient au prix ou au délai"],
+["H8","Réponse en 48 h.","Entre la visite et l'offre, l'acheteur n'a que quelques jours.","Les 4","« Combien de temps entre la visite et l'offre ? »","Délai médian de 7 jours ou moins"],
+["H9","Levier de négociation.","Un risque repéré avant l'offre sert à négocier le prix, ce qui rembourse l'analyse.","Les 4","« Avez-vous négocié ? Sur quel argument ? De combien ? »","Au moins 1 sur 3 a négocié sur un défaut du bien"]]],
+["Propres à un segment","",false,[
+["H10","","Ne pas voir le bâtiment ni le quartier est sa première inquiétude ; il paierait plus qu'un acheteur local.","Acheteur à distance","Interviewer des personnes qui ont acheté après une mutation ou depuis l'étranger.","La majorité cite ce point en premier"],
+["H11","","Il étudie plusieurs biens sans moyen rapide de comparer leurs risques ; il paierait à l'analyse ou par abonnement.","Investisseur locatif","« Combien de biens étudiés pour votre dernier achat ? Comment les compariez-vous ? »","5 biens ou plus en moyenne, sans outil dédié"],
+["H12","","Il découvre les mises aux normes (accessibilité, incendie) après l'achat ou le bail.","Acheteur pro non connaisseur","Interviewer des commerçants ou artisans qui ont acheté ou loué un local.","Au moins 1 sur 3 concerné"]]]
+];
+document.getElementById('hyps').innerHTML=H.map(([g,why,crit,items])=>`<h3>${esc(g)}</h3>${why?`<p>${esc(why)}</p>`:''}<div class="scroll"><table class="ht${crit?' crit':''}"><thead><tr><th>#</th><th>Hypothèse</th><th>Comment la tester</th><th>Validée si</th></tr></thead><tbody>${items.map(([id,t,d,seg,how,ok])=>`<tr><td>${id}</td><td data-l="Hypothèse">${t?`<b>${esc(t)}</b> `:''}${esc(d)}<br><span class="tag">${esc(seg)}</span></td><td data-l="Comment la tester">${esc(how)}</td><td data-l="Validée si">${esc(ok)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+const tog=document.getElementById('tog');
+tog.addEventListener('click',()=>{const on=m.classList.toggle('compact');tog.setAttribute('aria-pressed',on);tog.textContent=on?'Afficher les explications':'Masquer les explications';});
+}
+</script>

@@ -1,0 +1,18 @@
+date_fin_periode_12_mois,transactions_logements_anciens,serie,source_id,remarque
+2021-12,1176000,premiere_estimation_INSEE,T25,
+2022-12,1115000,premiere_estimation_INSEE,T25,
+2023-12,869000,premiere_estimation_INSEE,T25,avant changement de methode
+2024-01,915000,serie_revisee_Notaires,T30,serie revisee (obligations declaratives depuis ete 2021)
+2024-09,832000,serie_revisee_Notaires,T02;T30,point bas de la serie revisee
+2024-12,792000,premiere_estimation_INSEE,T22,avant revision ; la serie revisee est plus haute (~830-850k, estimation)
+2025-06,907000,serie_revisee_INSEE,T03,
+2025-09,921000,serie_revisee_Notaires,T30,revise a 926000 dans T03
+2025-09,926000,serie_revisee_INSEE,T03,
+2025-12,951000,serie_revisee_INSEE,T03,revise a 952000 dans T01
+2025-12,952000,serie_revisee_INSEE,T01,
+2026-02,958000,serie_revisee_Notaires,T11,
+2026-03,953000,serie_revisee_INSEE,T01,
+2026-05,949000,serie_revisee_Notaires,T02,
+2026-06,958000,serie_revisee_INSEE,T01,provisoire
+2026-08,951000,Notaires_note_oct2026_via_presse,T27,source secondaire
+2026-12,920000,projection_Notaires_via_presse,T27,projection et non resultat

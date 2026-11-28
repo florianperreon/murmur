@@ -1,0 +1,4 @@
+# Non publié : dépôt public
+data/raw/
+docs/03-interviews/notes/*
+!docs/03-interviews/notes/.gitkeep

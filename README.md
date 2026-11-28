@@ -1,2 +1,49 @@
 # murmur
+
 Baraque O Pourquoi
+
+**Thématique** (Startup Weekend 2026) : beaucoup de gens rencontrent des problèmes
+liés à un bâtiment ou à un local, qu'ils les ignorent, les craignent ou les
+connaissent (acheteur, assureur, agent immo…).
+
+**Le projet en une phrase** : _à écrire une fois le segment choisi._
+
+## Où en est-on
+
+- [x] Brainstorming : qui, impacts, alternatives → [docs/01-probleme/brainstorm/synthese.md](docs/01-probleme/brainstorm/synthese.md)
+- [ ] Choisir un segment → [docs/01-probleme/probleme.md](docs/01-probleme/probleme.md)
+- [x] Formuler les hypothèses (acheteurs) → [docs/02-hypotheses/hypotheses.md](docs/02-hypotheses/hypotheses.md)
+- [x] Étude de marché, phase 1 → [synthese-phase-1.md](docs/04-etude-marche/synthese-phase-1.md)
+- [x] Étude de marché, phase 2 : client / utilisateur, analogues, obligations légales, expertises, problèmes courants → [synthese-phase-2.md](docs/04-etude-marche/synthese-phase-2.md)
+- [ ] Interviews terrain → [docs/03-interviews/](docs/03-interviews/)
+- [ ] Solution / MVP → [docs/05-solution/](docs/05-solution/)
+- [ ] Business model / Lean Canvas → [docs/06-business-model/](docs/06-business-model/)
+- [ ] Pitch → [docs/07-pitch/](docs/07-pitch/)
+
+## Décisions
+
+Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
+
+| Date / heure | Décision | Pourquoi |
+|---|---|---|
+| 28/11 | Hypothèses d'abord testées sur les 4 segments acheteurs | Ils arrivent en tête de la matrice segments × impacts (20 à 23 points sur 24) |
+| 28/11 | Données brutes et notes d'interviews gardées hors du dépôt | Le dépôt est public : droits d'auteur des sources, données personnelles |
+
+## Organisation du dépôt
+
+| Chemin | Contenu |
+|---|---|
+| `index.html` | Page GitHub Pages |
+| `docs/01-probleme/` | Brainstorming (photo et transcription), énoncés du problème par segment |
+| `docs/02-hypotheses/` | Hypothèses, comment les tester, recrutement des interviews |
+| `docs/03-interviews/` | Modèle d'interview ; les notes vont dans `notes/`, **non publié** |
+| `docs/04-etude-marche/` | Brief, synthèses des phases 1 et 2, bibliographie, notes par axe (`notes/`) |
+| `docs/05-solution/` à `07-pitch/` | Étapes à venir |
+| `data/grilles/` | Tableaux produits par l'étude (concurrents, client / utilisateur, analogues, obligations, expertises, problèmes…) |
+| `data/sources/` | Registre des sources, un CSV par axe, avec URL et nom du fichier brut |
+| `data/raw/` | Fichiers téléchargés (PDF, HTML…), par axe ; **non publié** |
+| `visuels/` | Rendus HTML à montrer ; les données font foi dans les `.md` |
+| `todo.md` | Notes en vrac et prochaines actions |
+
+Les dossiers non publiés sont exclus par `.gitignore`. Pour les partager dans
+l'équipe, passer par le Drive (même arborescence).

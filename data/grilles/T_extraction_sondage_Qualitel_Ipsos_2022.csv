@@ -1,0 +1,16 @@
+indicateur,valeur_pct,base,source_id
+au_moins_une_mauvaise_surprise_apres_installation,68,acquereurs depuis moins de 5 ans,T08;T15
+travaux_indispensables_identifies_avant_achat,56,idem,T08;T15
+travaux_decouverts_apres_achat,52,idem,T08;T15
+visite_1_ou_2_fois_avant_offre,84,idem,T08
+auraient_voulu_revisiter_avant_decision,25,idem,T08
+offre_en_moins_d_une_semaine,89,idem,T08
+souhaitent_etre_accompagnes_par_pro_batiment_lors_des_visites,47,idem,T08;T15
+souhaitent_pro_batiment_parmi_ceux_avec_travaux_imprevus,55,idem,T08
+souhaitent_changer_de_logement,44,idem,T08
+souhaitent_changer_parmi_ceux_avec_nombreuses_surprises,61,idem,T08
+surprise_froid_hiver,17,idem,T08
+surprise_bruit_voisins,16,idem,T08
+surprise_chaleur_ete,13,idem,T08
+surprise_bruit_rue,12,idem,T08
+surprise_charges_depenses,11,idem,T08
