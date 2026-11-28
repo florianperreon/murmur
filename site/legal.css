@@ -10,6 +10,8 @@
 
 .sommaire { margin-top: 24px; border-block: 1px solid var(--trait); padding: 6px 0; }
 .sommaire ul { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; margin: 0; padding: 0; }
+.legal section .sommaire ul { margin: 0; padding: 0; }
+.legal section .sommaire li { margin: 0; }
 .sommaire a { display: inline-block; padding: 11px 0; font-weight: 600; }
 
 .legal main > section { max-width: none; margin-top: 24px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--trait); border-radius: 14px; background: var(--carte); scroll-margin-top: 16px; overflow-wrap: break-word; }
