@@ -18,17 +18,17 @@
       <section data-etape>
         <h1 tabindex="-1">Le logement</h1>
         <fieldset data-erreur="Dites si c’est une maison ou un appartement."><legend>C’est</legend><div class="choix">
-          <label><input type="radio" name="type_bien" value="maison" required> Une maison</label>
-          <label><input type="radio" name="type_bien" value="appartement"> Un appartement</label>
+          <label><input type="radio" name="property_type" value="maison" required> Une maison</label>
+          <label><input type="radio" name="property_type" value="appartement"> Un appartement</label>
         </div></fieldset>
         <label class="champ">Adresse ou commune <small>facultatif, sert à connaître le sol et les risques</small>
-          <input name="lieu" maxlength="200" autocomplete="off"></label>
+          <input name="location" maxlength="200" autocomplete="off"></label>
         <label class="champ" data-erreur="Choisissez une époque, même « Je ne sais pas ».">Époque de construction
-          <select name="epoque" required>
+          <select name="construction_period" required>
             <option value="">Choisir</option><option>Avant 1949</option><option>1949-1974</option><option>1975-1999</option><option>2000 et après</option><option>Je ne sais pas</option>
           </select></label>
         <label class="champ" data-erreur="Dites où vous en êtes.">Vous en êtes où&nbsp;?
-          <select name="moment" required>
+          <select name="purchase_stage" required>
             <option value="">Choisir</option><option>Avant la visite</option><option>Après la visite</option><option>Offre en négociation</option><option>Compromis signé</option><option>Je suis propriétaire</option><option>Je suis agent immobilier</option>
           </select></label>
       </section>
@@ -36,11 +36,11 @@
       <section data-etape hidden>
         <h1 tabindex="-1">Ce qui vous inquiète</h1>
         <fieldset data-erreur="Cochez au moins une case."><legend>Cochez tout ce qui s’applique</legend><div class="choix">
-          <label><input type="checkbox" name="doutes" value="fissures"> Fissures</label>
-          <label><input type="checkbox" name="doutes" value="humidite"> Humidité</label>
-          <label><input type="checkbox" name="doutes" value="electricite"> Électricité</label>
-          <label><input type="checkbox" name="doutes" value="toiture"> Toiture</label>
-          <label><input type="checkbox" name="doutes" value="autre"> Autre chose</label>
+          <label><input type="checkbox" name="concerns" value="fissures"> Fissures</label>
+          <label><input type="checkbox" name="concerns" value="humidite"> Humidité</label>
+          <label><input type="checkbox" name="concerns" value="electricite"> Électricité</label>
+          <label><input type="checkbox" name="concerns" value="toiture"> Toiture</label>
+          <label><input type="checkbox" name="concerns" value="autre"> Autre chose</label>
         </div></fieldset>
         <label class="champ">Ce que vous avez vu, ou ce qu’on vous a dit <small>facultatif</small>
           <textarea name="description" rows="4" maxlength="2000"></textarea></label>
@@ -68,7 +68,7 @@
       <section data-etape hidden>
         <h1 tabindex="-1">Envoyer vos photos</h1>
         <p class="connecte">Connecté&nbsp;: <strong data-compte-email></strong> <button type="button" id="changer" class="discret">Changer de compte</button></p>
-        <label class="accord" data-erreur="Cochez cette case pour envoyer vos photos."><input type="checkbox" name="consentement" required> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label>
+        <label class="accord" data-erreur="Cochez cette case pour envoyer vos photos."><input type="checkbox" name="consent" required> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label>
         <details id="rgpd"><summary>Ce que deviennent vos données</summary>
           <p>Vos réponses, vos photos et l’e-mail de votre compte servent seulement à préparer l’avis et à vous le rendre. Seuls l’équipe du projet et notre hébergeur, Supabase, y ont accès. L’avis publié, lui, se lit par toute personne qui a son lien. La position GPS est retirée des photos avant l’envoi.</p>
           <p>Vos demandes et leurs photos sont supprimées au plus tard trois mois après l’envoi. Vous pouvez les supprimer plus tôt, dans <a href="compte.html" target="_blank">Mon compte</a>. Le compte reste ouvert tant que vous n’en demandez pas la suppression.</p>
