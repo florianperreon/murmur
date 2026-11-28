@@ -14,6 +14,7 @@ const DELAI = 15000;
 const MAX = 500;
 const MAX_COMMENTAIRES = 200; // par carte
 const PAGE = 1000;           // lignes rendues par lecture, limite de l'API
+const MARGE = 120000;        // la question est parfois écrite juste avant que la carte soit marquée bloquée
 const RECUL = 60000;         // un commentaire daté d'avant le dernier lu peut arriver après lui
 const LIMITES = { title: 120, description: 4000, commentaire: 4000 }; // celles de schema.sql, en caractères
 const PROCHE = { title: 100, description: 3800, commentaire: 3800 };  // à partir d'ici, on affiche le compte
@@ -32,6 +33,8 @@ function moment(iso) {
   return { heure, jour: memeJour(d, ici) ? 'aujourd’hui' : `le ${date(iso, { day: 'numeric', month: 'long', ...(d.getFullYear() !== ici.getFullYear() && { year: 'numeric' }) })}` };
 }
 const quand = (iso) => `${moment(iso).jour} à ${moment(iso).heure}`;
+// Année dite seulement si ce n'est pas la nôtre.
+const livree = (iso) => `le ${date(iso, { day: 'numeric', month: 'short', ...(new Date(iso).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) })} à ${moment(iso).heure}`;
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const erreur = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 
@@ -149,6 +152,9 @@ let incertains = new Map(); // carte -> commentaire dont la réponse s'est perdu
 
 const trier = (a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
 const bloquee = (t) => t.blocked === true && t.status === 'in_progress';
+// À l'écran seulement, les positions ne changent pas : carte bloquée en tête, dernière livraison en haut de Terminé.
+const livraison = (t) => Date.parse(t.completed_at ?? '') || 0;
+const pourEcran = (a, b) => bloquee(b) - bloquee(a) || (a.status === 'done' ? livraison(b) - livraison(a) : 0);
 const cartes = (colonne) => [...taches.values()].filter((t) => t.status === colonne).sort(trier);
 
 function montrer(nom) {
@@ -356,6 +362,7 @@ async function chargerPersonnes() {
     dessiner();
     if (!fiche) return;
     remplirPersonnes(champs().assignee_id.value);
+    dessinerFixe(fiche.carte);
     verifierMoi();
   } catch (e) {
     if (e.code === 'session' && n === tour) demanderConnexion(e.message, true);
@@ -480,6 +487,23 @@ function nomDe(id) {
   return p ? p.email.split('@')[0] : 'Ancien admin';
 }
 
+const estMoi = (id) => Boolean(id) && id === moi?.id;
+const emailDe = (id) => (estMoi(id) ? moi.email : personnes?.find((p) => p.user_id === id)?.email) ?? '';
+const responsable = (id) => (estMoi(id) ? 'Vous' : id ? nomDe(id) : '');
+// Le nom court à l'écran, l'e-mail complet en infobulle et au lecteur d'écran.
+function dessinerResponsable({ assignee_id: id }) {
+  if (!id) return el('p', 'Sans responsable', 'qui');
+  const [p, nom, email] = [el('p', 'Responsable : ', 'qui'), el('strong'), emailDe(id)];
+  nom.append(el('span', responsable(id)));
+  if (email) {
+    nom.title = email;
+    if (!estMoi(id)) nom.firstChild.setAttribute('aria-hidden', 'true');
+    nom.append(el('span', estMoi(id) ? ` (${email})` : email, 'lecteur'));
+  }
+  p.append(nom);
+  return p;
+}
+
 // L'agent qui y travaille ; une fois terminée, la version du site qui la contient.
 const marque = (t) => (t.status === 'done' ? t.version && `v${t.version}` : t.agent && `Agent ${t.agent}`);
 
@@ -491,23 +515,58 @@ function dessinerCarte(t) {
   lien.setAttribute('role', 'button');
   const h3 = el('h3');
   h3.append(lien);
-  const qui = el('p', t.assignee_id ? 'Responsable : ' : '', 'qui');
-  if (t.assignee_id) qui.append(el('strong', nomDe(t.assignee_id)));
+  const posee = bloquee(t) && questionDe(t);
   if (bloquee(t)) {
     li.classList.add('bloquee');
     li.append(question(t));
   }
-  const infos = [marque(t), t.completed_at && `Terminée le ${date(t.completed_at)}`].filter(Boolean).join(' · ');
+  const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
   tete.append(h3, ...(li.draggable ? [boutonDeplacer(lien)] : []));
-  li.append(tete, ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...(t.assignee_id ? [qui] : []), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
+  li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
   return li;
 }
 const depuis = (t) => (t.blocked_at ? `depuis ${memeJour(new Date(t.blocked_at), new Date()) ? moment(t.blocked_at).heure : quand(t.blocked_at)}` : '');
+// La question posée : dernier commentaire d'un agent depuis le blocage.
+const questionDe = (t) => fils(t.id).findLast((c) => c.author_agent && Date.parse(c.created_at) >= Date.parse(t.blocked_at) - MARGE);
+// Qui demande, et qui doit répondre.
+function demande(t) {
+  const agent = questionDe(t)?.author_agent ?? t.agent;
+  const id = t.assignee_id;
+  const cible = estMoi(id) ? 'à vous' : id && !personnes ? 'au responsable' : emailDe(id) ? `à ${responsable(id)}` : 'à un admin';
+  return `Question de l’agent${agent ? ` ${agent}` : ''} ${cible}`;
+}
+const suite = (t) => (depuis(t) ? `, ${depuis(t)}` : '');
 function question(t) {
   const p = el('p', '', 'question');
-  p.append(el('strong', 'Question'), ` ${depuis(t)}`);
+  p.append(el('strong', demande(t)), suite(t));
   return p;
+}
+// En haut de page : les questions que le compte connecté doit trancher, la plus ancienne d'abord.
+let signatureRappel = '';
+function dessinerRappel() {
+  const miennes = [...taches.values()].filter((t) => bloquee(t) && estMoi(t.assignee_id)).sort((a, b) => (Date.parse(a.blocked_at) || 0) - (Date.parse(b.blocked_at) || 0));
+  const signature = JSON.stringify(miennes.map((t) => [t.id, t.title]));
+  if (signature === signatureRappel) return;
+  signatureRappel = signature;
+  const zone = $('#rappel');
+  const focus = zone.contains(document.activeElement);
+  const bouton = (t, texte) => {
+    const b = Object.assign(el('button', texte), { type: 'button', title: t.title });
+    b.addEventListener('click', () => repondre(t.id));
+    return b;
+  };
+  zone.replaceChildren(...(miennes.length === 1 ? [bouton(miennes[0], '1 question vous attend')]
+    : miennes.length ? [el('strong', `${miennes.length} questions vous attendent`), ...miennes.map((t) => bouton(t, abreger(t.title, 40)))] : []));
+  if (focus) (zone.querySelector('button') ?? $('[data-vue=tableau] h1')).focus({ preventScroll: true });
+}
+// La carte, ouverte sur sa discussion.
+function repondre(id) {
+  noeuds.get(id)?.li.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  ouvrirFiche(id);
+  if (fiche?.id !== id) return;
+  champs().commentaire.focus({ preventScroll: true });
+  $('[data-discussion]').scrollIntoView({ block: 'start' });
 }
 // Ce que la carte dit de sa discussion.
 function echanges(t) {
@@ -532,10 +591,10 @@ function dessiner() {
   lus = lireLus();
   for (const id of noeuds.keys()) if (!taches.has(id)) { noeuds.get(id).li.remove(); noeuds.delete(id); }
   for (const [colonne, z] of zones) {
-    const liste = cartes(colonne).sort((a, b) => bloquee(b) - bloquee(a)); // à l'écran seulement
+    const liste = cartes(colonne).sort(pourEcran);
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, t.assignee_id && nomDe(t.assignee_id), marque(t), t.completed_at, MOBILES.includes(t.status),
-        bloquee(t) && depuis(t), fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
+      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), t.completed_at && livree(t.completed_at), MOBILES.includes(t.status),
+        bloquee(t) && [demande(t), suite(t), questionDe(t)?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
         const li = dessinerCarte(t);
@@ -547,6 +606,7 @@ function dessiner() {
     z.nombre.textContent = charge ? liste.length : '';
     z.vide.hidden = !charge || liste.length > 0;
   }
+  dessinerRappel();
   if (focus !== document.activeElement && focus.isConnected && document.activeElement === document.body) focus.focus({ preventScroll: true });
 }
 function remplacer(ancien, neuf, focus) {
@@ -734,11 +794,11 @@ champs().title.addEventListener('paste', (e) => {
 function dessinerFixe(t) {
   $('[data-rendu]').hidden = !t.report;
   $('[data-rendu-texte]').textContent = t.report ?? '';
-  $('[data-question]').textContent = bloquee(t) ? `Question en attente d’une réponse ${depuis(t)}`.trim() : '';
+  $('[data-question]').textContent = bloquee(t) ? `${demande(t)}${suite(t)}` : '';
   const jour = { day: 'numeric', month: 'long', year: 'numeric' };
   $('[data-agent]').textContent = marque(t) || '';
   $('[data-dates]').textContent = !t.id ? '' : [`créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
-    t.completed_at && `terminée le ${date(t.completed_at, jour)}`].filter(Boolean).join(' · ');
+    t.completed_at && `livrée le ${date(t.completed_at, jour)} à ${moment(t.completed_at).heure}`].filter(Boolean).join(' · ');
 }
 function viderFiche() {
   formFiche.reset();
