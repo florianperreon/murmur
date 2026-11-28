@@ -1,5 +1,7 @@
 import { config } from './config.js';
 import { pret, compter, deposer } from './db.js';
+import { utilisateur, deconnecter, surChangement } from './session.js';
+import { monter } from './compte-formulaire.js';
 
 // Les vues demandées selon le doute. À relire par l'expert de l'équipe.
 const VUES = {
@@ -25,9 +27,12 @@ const cartes = new Map(); // nom de la vue -> sa carte, gardée d'une étape à 
 const id = crypto.randomUUID();
 const SAISIE = 'murmur-saisie';
 const ETAPE_PHOTOS = 2;
+const DERNIERE = etapes.length - 1;
 let courante = 0;
 let preparations = 0;
 let numero = 0;
+let compte; // { id, email }, null si déconnecté, undefined tant qu'on ne sait pas
+let formulaireCompte = null;
 let enCours = false;
 let envoye = false;
 let commence = false;
@@ -85,14 +90,48 @@ function afficher(n) {
   form.classList.toggle('etape-photos', n === ETAPE_PHOTOS);
   $('#avancement').textContent = `Étape ${n + 1} sur ${etapes.length}`;
   $('#retour').hidden = n === 0;
-  $('#suite').textContent = n === etapes.length - 1 ? 'Envoyer' : 'Continuer';
+  $('#suite').textContent = n === DERNIERE ? 'Envoyer' : 'Continuer';
   if (n === ETAPE_PHOTOS) dessinerVues();
   compterPhotos();
+  afficherCompte();
+  // Un échec réseau au chargement a pu faire croire qu'il n'y avait pas de session.
+  if (n === DERNIERE && compte === null) utilisateur().then((u) => u && adopter(u), () => {});
+}
+
+// La dernière étape demande un compte : sans lui, son formulaire remplace l'étape, sans rechargement.
+function afficherCompte(message = '') {
+  const demander = courante === DERNIERE && !compte;
+  form.hidden = demander;
+  $('#etape-compte').hidden = !demander;
+  $('#compte-message').textContent = message;
+  $('#compte-attente').hidden = compte !== undefined;
+  document.querySelectorAll('[data-compte-email]').forEach((e) => { e.textContent = compte?.email ?? ''; });
+  if (demander && compte === null) formulaireCompte ??= monter($('#compte-formulaire'), { surConnecte });
+  if (compte && formulaireCompte) { formulaireCompte.demonter(); formulaireCompte = null; }
+}
+
+const titreVisible = () => ($('#etape-compte').hidden ? etapes[courante] : $('#etape-compte')).querySelector('h1');
+
+function surConnecte(u, infos) {
+  if (infos?.nouveau) compter('compte_cree');
+  adopter(u);
+}
+
+// Le compte a pu changer ici, dans un autre onglet, ou par expiration.
+function adopter(nouveau, message) {
+  nouveau ??= null;
+  if (envoye || enCours || (compte?.id === nouveau?.id && compte !== undefined && !message)) return;
+  if (compte && compte.id !== nouveau?.id) form.elements.consentement.checked = false; // l'accord est personnel
+  compte = nouveau;
+  afficherCompte(message);
+  if (courante !== DERNIERE) return;
+  titreVisible().focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 
 function montrerEtape(n) {
   afficher(n);
-  etapes[n].querySelector('h1').focus({ preventScroll: true });
+  titreVisible().focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
@@ -211,6 +250,7 @@ function probleme(n) {
 
 function montrerMerci(ref, email) {
   form.hidden = true;
+  $('#etape-compte').hidden = true;
   $('#avancement').textContent = '';
   const lien = new URL(`avis.html#${ref}`, location.href).href;
   $('#merci-lien').value = lien;
@@ -243,6 +283,11 @@ form.addEventListener('input', () => {
   if (!commence) { commence = true; compter('debut_formulaire'); }
 });
 $('#retour').addEventListener('click', () => history.back());
+$('#compte-retour').addEventListener('click', () => history.back());
+$('#changer').addEventListener('click', async () => {
+  signaler();
+  try { await deconnecter(); adopter(null); } catch (err) { signaler(err.message); }
+});
 
 window.addEventListener('popstate', (e) => {
   if (envoye) { location.replace('./'); return; } // rien à reprendre : la suite mène à l'accueil
@@ -256,7 +301,7 @@ form.addEventListener('submit', async (e) => {
   const souci = probleme(courante);
   signaler(souci?.texte, souci?.conteneur);
   if (souci) return;
-  if (courante < etapes.length - 1) { aller(courante + 1); return; }
+  if (courante < DERNIERE) { aller(courante + 1); return; }
 
   // Les boutons du navigateur permettent de sauter une étape : on revérifie tout avant d'envoyer.
   const oubli = etapes.findIndex((_, i) => probleme(i));
@@ -269,16 +314,17 @@ form.addEventListener('submit', async (e) => {
 
   const f = new FormData(form);
   const texte = (n) => f.get(n).trim() || null;
+  const envoyePar = compte;
   const demande = {
     id, type_bien: f.get('type_bien'), lieu: texte('lieu'), epoque: f.get('epoque'), moment: f.get('moment'),
-    doutes: doutes(), description: texte('description'), email: texte('email'), consentement: true,
+    doutes: doutes(), description: texte('description'), consentement: true,
   };
   enCours = true;
   const boutons = [$('#suite'), $('#retour')];
   boutons.forEach((b) => { b.disabled = true; });
   $('#suite').textContent = 'Envoi…';
   try {
-    const ref = await deposer(demande, photosUtiles(), (i, total) => {
+    const ref = await deposer(demande, photosUtiles(), envoyePar, (i, total) => {
       $('#suite').textContent = `Photo ${i} sur ${total}…`;
       $('#compte').textContent = `Envoi de la photo ${i} sur ${total}`;
     });
@@ -286,9 +332,20 @@ form.addEventListener('submit', async (e) => {
     compter('envoi');
     try { sessionStorage.removeItem(SAISIE); } catch { /* sans effet */ }
     // La confirmation remplace cette étape : recharger la page la montre encore.
-    history.replaceState({ merci: ref, email: demande.email }, '');
-    montrerMerci(ref, demande.email);
+    history.replaceState({ merci: ref, email: envoyePar.email }, '');
+    montrerMerci(ref, envoyePar.email);
   } catch (err) {
+    enCours = false;
+    if (err.cas === 'limite') {
+      signaler('Ce compte a atteint son nombre maximal de demandes. Supprimez-en une dans « Mon compte », puis réessayez : vos photos sont toujours là.');
+      return;
+    }
+    if (err.cas) {
+      const suivant = err.cas === 'deconnecte' ? null : await utilisateur().catch(() => null);
+      adopter(suivant, suivant ? '' : 'Votre session a expiré. Reconnectez-vous : vos photos sont toujours là.');
+      if (suivant) signaler('Le compte a changé. Vérifiez l’adresse affichée, puis envoyez à nouveau.');
+      return;
+    }
     console.error(err);
     // Le serveur a répondu non (droits, contrainte, fichier refusé) : la connexion n'y est pour rien.
     const refus = /^(22|23|42|PGRST)/.test(err?.code) || /^4/.test(err?.status);
@@ -296,7 +353,6 @@ form.addEventListener('submit', async (e) => {
       ? `L’envoi a été refusé.${config.contact ? ` Écrivez-nous : ${config.contact}.` : ' Réessayez plus tard.'} Vos réponses et vos photos sont toujours là.`
       : 'L’envoi a échoué. Vérifiez votre connexion et réessayez : vos photos sont toujours là.');
   } finally {
-    enCours = false;
     boutons.forEach((b) => { b.disabled = false; });
     if (!envoye) { $('#suite').textContent = 'Envoyer'; $('#compte').textContent = ''; }
   }
@@ -318,4 +374,6 @@ if (history.state?.merci) {
   if (history.state?.etape === undefined) history.replaceState({ etape }, '');
   afficher(etape);
   if (etape < voulue) history.go(etape - voulue);
+  surChangement((u) => { if (!(u && formulaireCompte)) adopter(u); }); // monté, le formulaire s'en charge
+  utilisateur().catch(() => null).then((u) => { if (compte === undefined) adopter(u); });
 }
