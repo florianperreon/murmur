@@ -11,7 +11,7 @@ export function creer(balise, classe = '', ...contenu) {
   return e;
 }
 
-function lienExterne(texte, adresse) {
+export function lienExterne(texte, adresse) {
   const href = lienSur(adresse);
   if (!href) return texte;
   const a = creer('a', '', texte);

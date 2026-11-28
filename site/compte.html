@@ -12,7 +12,7 @@
 </head>
 <body class="parcours compte">
   <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
-  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: compte et demandes fictifs, rien n’est enregistré ni envoyé.</p>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: compte, demandes et analyses fictifs, rien n’est enregistré ni envoyé.</p>
   <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
 
   <main>
@@ -26,26 +26,40 @@
 
     <section data-vue="connexion" hidden>
       <h1 tabindex="-1">Mon compte</h1>
-      <p>Il garde vos demandes et vos avis au même endroit.</p>
+      <p>Il garde vos demandes, vos avis et les analyses que vous enregistrez au même endroit.</p>
       <p id="raison" class="erreur" role="status"></p>
       <div id="formulaire-compte"></div>
     </section>
 
     <section data-vue="demandes" hidden>
-      <h1 tabindex="-1">Mes demandes</h1>
+      <h1 tabindex="-1">Mon compte</h1>
       <p class="note">Connecté&nbsp;: <span id="email"></span><span id="admin" hidden> · <a href="roadmap.html">Roadmap</a> · <a href="design-system.html">Design system</a></span></p>
+      <h2 id="t-demandes" tabindex="-1">Mes demandes</h2>
       <p id="message" role="status"></p>
       <p id="erreur" class="erreur" role="alert"></p>
       <ul id="liste" class="demandes"></ul>
       <p id="vide" hidden>Vous n’avez pas encore de demande.</p>
       <p class="action"><a class="bouton" href="diagnostic.html">Envoyer des photos</a> <button type="button" class="discret" data-reessayer>Actualiser</button></p>
+
+      <h2 id="t-analyses" tabindex="-1">Mes analyses</h2>
+      <p id="message-analyses" role="status"></p>
+      <p id="erreur-analyses" class="erreur" role="alert"></p>
+      <ul id="analyses" class="demandes"></ul>
+      <p id="vide-analyses" hidden>Vous n’avez pas encore enregistré d’analyse. Ouvrez le rapport d’une adresse, puis «&nbsp;Enregistrer dans mon compte&nbsp;».</p>
+      <p class="action"><a class="bouton" href="rapport.html">Analyser une adresse</a> <button type="button" id="relire-analyses" class="discret">Actualiser</button></p>
+      <details class="donnees"><summary>Ce que deviennent vos données</summary>
+        <p>Une analyse n’est enregistrée que si vous cliquez sur «&nbsp;Enregistrer dans mon compte&nbsp;». Nous gardons l’adresse, sa position, sa commune, la date et le nombre de points à regarder ce jour-là. Ni le rapport, ni les documents que vous ouvrez ne sont envoyés ou gardés.</p>
+        <p>Sur ce site, vous seul voyez vos analyses&nbsp;: ni les autres comptes, ni l’expert. Elles sont gardées chez notre hébergeur, Supabase, que l’équipe du projet administre, jusqu’à ce que vous les supprimiez ici ou que votre compte soit supprimé. 50 analyses au plus par compte.</p>
+        <p>Rouvrir une analyse interroge de nouveau les sources publiques&nbsp;: le nombre de points peut avoir changé.</p>
+      </details>
     </section>
   </main>
+  <footer><nav class="pied-liens" aria-label="Pied de page"><a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav></footer>
 
   <dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
     <form method="dialog">
-      <h2 id="t-confirmer">Supprimer cette demande&nbsp;?</h2>
-      <p id="d-confirmer"><strong id="quoi"></strong><br>La demande, ses photos et son avis seront effacés. Vous ne pourrez pas les récupérer.</p>
+      <h2 id="t-confirmer"></h2>
+      <p id="d-confirmer"><strong id="quoi"></strong><br><span id="perte"></span></p>
       <div class="boutons"><button value="" class="discret" autofocus>Garder</button><button value="oui" class="bouton danger">Supprimer</button></div>
     </form>
   </dialog>

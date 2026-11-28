@@ -1,13 +1,19 @@
 /* Compte : s'ajoute à style.css. */
 .compte .haut .discret { padding: 8px 4px; }
 .compte .erreur { margin: 0 0 16px; }
-.compte .erreur:empty, #message:empty { display: none; }
+.compte .erreur:empty, #message:empty, #message-analyses:empty { display: none; }
 .compte #email { overflow-wrap: anywhere; }
-#message { font-weight: 600; }
+#message, #message-analyses { font-weight: 600; }
+.compte section > h2 { margin-top: 32px; font-size: 1.6rem; }
+#erreur-analyses { margin-top: 12px; }
+.compte section > h2:focus { outline: none; }
+.compte section > h2:not(:first-of-type) { margin-top: 64px; }
+.donnees { margin-top: 24px; }
+.donnees summary { padding: 10px 0; cursor: pointer; }
 .demandes { list-style: none; margin: 24px 0 28px; padding: 0; border-top: 3px solid var(--encre); }
 .demandes:empty { display: none; }
 .demandes li { padding: 18px 0; border-bottom: 1px solid var(--trait); }
-.demandes h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.demandes :is(h2, h3) { font-size: 1.25rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; overflow-wrap: anywhere; }
 .demandes p { margin: 4px 0 0; overflow-wrap: anywhere; }
 .demandes .etat { margin-top: 10px; padding-left: 12px; border-left: 6px solid; font-weight: 600; }
 .demandes .attente { color: var(--doux); }

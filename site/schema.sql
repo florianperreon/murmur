@@ -571,3 +571,72 @@ end $$;
 revoke all on function public.check_task_comment() from public, anon, authenticated;
 create or replace trigger check_task_comment after insert on public.task_comments
   for each row execute function public.check_task_comment();
+
+-- ANALYSES enregistrées dans un compte : l'adresse et le nombre de points, jamais le rapport ni un document.
+-- Le propriétaire seul les lit, en ajoute et en supprime : ni l'expert ni l'admin ne voient celles des autres.
+create table if not exists public.analyses (
+  id          uuid primary key default gen_random_uuid(),
+  user_id     uuid not null references auth.users (id) on delete cascade,
+  label       text not null check (char_length(label) <= 200 and label ~ '\S'),
+  lat         double precision not null check (lat between -90 and 90),
+  lon         double precision not null check (lon between -180 and 180),
+  city_code   text check (city_code ~ '^[0-9][0-9AB][0-9]{3}$'),
+  points      smallint not null check (points between 0 and 11),
+  created_at  timestamptz not null default now()
+);
+-- La même adresse, le même jour à Paris : une seule ligne par compte.
+create unique index if not exists analyses_one_per_day
+  on public.analyses (user_id, lower(label), ((created_at at time zone 'Europe/Paris')::date));
+alter table public.analyses enable row level security;
+revoke all on public.analyses from anon, authenticated;
+grant select, delete on public.analyses to authenticated;
+grant insert (label, lat, lon, city_code, points) on public.analyses to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'analyses'
+                 and policyname = 'analyses select own') then
+    create policy "analyses select own" on public.analyses for select to authenticated
+      using (user_id = (select auth.uid()));
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'analyses'
+                 and policyname = 'analyses insert own') then
+    create policy "analyses insert own" on public.analyses for insert to authenticated
+      with check (user_id = (select auth.uid()));
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'analyses'
+                 and policyname = 'analyses delete own') then
+    create policy "analyses delete own" on public.analyses for delete to authenticated
+      using (user_id = (select auth.uid()));
+  end if;
+end $$;
+
+-- Le compte et l'heure viennent de la base. Un compte anonyme n'a pas d'e-mail : il est refusé.
+create or replace function public.stamp_analysis() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  new.user_id := auth.uid();
+  new.created_at := now();
+  if not exists (select 1 from auth.users u where u.id = new.user_id and u.email <> '') then
+    raise exception 'compte_requis' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+revoke all on function public.stamp_analysis() from public, anon, authenticated;
+create or replace trigger stamp_analysis before insert on public.analyses
+  for each row execute function public.stamp_analysis();
+
+-- Après l'écriture : une analyse déjà enregistrée reçoit 23505, même quand le compte est plein.
+create or replace function public.check_analysis() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  -- Verrou par compte : des enregistrements simultanés ne dépassent pas la limite.
+  perform pg_advisory_xact_lock(hashtextextended('public.analyses ' || new.user_id, 0));
+  if (select count(*) from public.analyses a where a.user_id = new.user_id) > 50 then
+    raise exception 'limite_analyses' using errcode = 'P0001';
+  end if;
+  return null;
+end $$;
+revoke all on function public.check_analysis() from public, anon, authenticated;
+create or replace trigger check_analysis after insert on public.analyses
+  for each row execute function public.check_analysis();

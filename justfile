@@ -185,7 +185,7 @@ supabase: (_besoin "node")
     }
     const reglages = await lire('/auth/v1/settings');
     if (reglages.statut !== 200) arret(`Supabase refuse la clé ou l’adresse (HTTP ${reglages.statut}).`);
-    for (const table of ['requests', 'events', 'members', 'profiles', 'tasks', 'task_comments']) {
+    for (const table of ['requests', 'events', 'members', 'profiles', 'tasks', 'task_comments', 'analyses']) {
       const { statut, corps } = await lire(`/rest/v1/${table}?select=*&limit=1`);
       if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just copier-schema)`);
       else if (corps?.code === '42501') dire(true, `table ${table} présente, lecture anonyme refusée`);

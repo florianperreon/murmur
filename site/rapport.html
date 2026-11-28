@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Seuls ces services sont joignables. Nouvelle source, nouvelle version ou autre projet Supabase (config.js) : la mettre à jour. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; worker-src blob:; connect-src https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Rapport d’un logement · Baraque O Pourquoi ?</title>
@@ -13,6 +15,8 @@
   <link rel="stylesheet" href="accueil.css">
   <link rel="stylesheet" href="contexte.css">
   <link rel="stylesheet" href="rapport.css">
+  <link rel="stylesheet" href="rapport-visite.css">
+  <link rel="stylesheet" href="rapport-autour.css">
   <link rel="stylesheet" href="documents.css">
 </head>
 <body class="page-rapport">
@@ -38,6 +42,7 @@
     </div>
     <div id="annonce" class="annonce" hidden></div>
     <p id="imprecis" class="imprecis" hidden></p>
+    <div id="enregistrer"></div>
 
     <details id="autre" class="autre" open>
       <summary>Adresse ou lien d’annonce</summary>
@@ -52,7 +57,7 @@
         </div>
         <p id="message-adresse" class="message" role="status"></p>
         <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
-        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas.</p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte.</p>
       </form>
     </details>
 
@@ -67,6 +72,8 @@
         <a href="#" data-vers="en-bref">En bref</a>
         <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
         <a href="#" data-vers="chapitre-par-chapitre">Chapitre par chapitre</a>
+        <a href="#" data-vers="visite">Liste de visite</a>
+        <a href="#" data-vers="autour">Autour du bien</a>
         <a href="#" data-vers="sources">Sources</a>
       </nav>
 
@@ -98,6 +105,34 @@
         <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
       </section>
 
+      <section id="visite" class="partie" aria-labelledby="t-visite">
+        <h2 id="t-visite">Votre liste pour la visite</h2>
+        <p class="note">À cocher sur place, même sans réseau une fois cette page chargée.</p>
+        <div class="visite-etat"><p id="visite-compte"></p><p id="visite-ou" class="note"></p></div>
+        <div id="visite-liste" class="visite-liste"></div>
+        <div id="visite-actions" class="visite-actions">
+          <button type="button" id="visite-copier" class="bouton">Copier la liste</button>
+          <button type="button" id="visite-effacer" class="bouton sec">Effacer mes coches</button>
+        </div>
+        <div id="visite-copie" class="visite-copie" hidden><label>Le navigateur refuse la copie. Copiez ce texte&nbsp;:<textarea readonly></textarea></label></div>
+      </section>
+
+      <section id="autour" class="partie" aria-labelledby="t-autour">
+        <h2 id="t-autour">Autour du bien</h2>
+        <p class="note">Les données publiques détaillées. La carte se charge en arrivant ici, chaque partie quand vous l’ouvrez.</p>
+        <div id="carte-bloc">
+          <div id="carte-boite">
+            <div id="carte" class="carte" role="region" aria-label="Carte du quartier. Son contenu est écrit dessous."></div>
+            <ul id="carte-legende" class="carte-legende"><li><i class="l-bien"></i>Le bien</li><li><i class="l-rayon"></i>500 m</li><li><i class="l-site"></i>Ancien site industriel ou de service</li></ul>
+          </div>
+          <p id="carte-message" class="note"></p>
+          <p><button type="button" id="carte-reessayer" class="bouton sec petit" hidden>Réessayer la carte</button></p>
+          <div id="carte-texte"></div>
+        </div>
+        <div id="donnees-autour"></div>
+        <p id="autour-etat" class="hors-ecran" role="status"></p>
+      </section>
+
       <section id="sources" class="partie" aria-labelledby="t-sources">
         <h2 id="t-sources">Sources et limites</h2>
         <ul class="sources">
@@ -107,6 +142,8 @@
           <li>Bâtiment&nbsp;: <a href="https://bdnb.io/">Base de données nationale des bâtiments</a> (CSTB), version ouverte.</li>
           <li>DPE&nbsp;: <a href="https://data.ademe.fr/datasets/dpe03existant">observatoire des DPE de l’ADEME</a>, logements existants, depuis juillet 2021.</li>
           <li>Zones et servitudes d’urbanisme&nbsp;: <a href="https://www.geoportail-urbanisme.gouv.fr/">Géoportail de l’urbanisme</a>. Parcelle&nbsp;: cadastre (API Carto de l’IGN).</li>
+          <li>Prix de vente&nbsp;: <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres">demandes de valeurs foncières</a> (DGFiP), par data.gouv.fr, en médianes seulement.</li>
+          <li>Fond de carte&nbsp;: Plan IGN (Géoplateforme), affiché avec Leaflet (chargé depuis jsDelivr).</li>
           <li>Documents obligatoires&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798">service-public.gouv.fr</a> (pages F10798, F1142, F742, F31685, F16096), lues le 28/11/2026.</li>
         </ul>
         <p class="note">Ce rapport assemble des données publiques. Il ne remplace ni les diagnostics obligatoires, ni la visite d’un professionnel. Les données peuvent être incomplètes&nbsp;: l’absence d’une information ne vaut pas absence de risque.</p>

@@ -44,7 +44,7 @@ proposent dans leur rapport.
 
 ## Worktrees et livraison
 
-Le développement se fait dans quatre worktrees permanents, à côté de `murmur/`.
+Le développement se fait dans cinq worktrees permanents, à côté de `murmur/`.
 On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 
 | Worktree | Branche locale |
@@ -53,6 +53,7 @@ On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 | `murmur-w2` | `w2` |
 | `murmur-w3` | `w3` |
 | `murmur-w4` | `w4` |
+| `murmur-w5` | `w5` |
 
 Un worktree n'est lié à aucun sujet : il prend la tâche suivante.
 
@@ -100,6 +101,8 @@ cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
 - **Backlog** : personne n'y touche.
 - **Prêt** : dès qu'un agent est libre, le coordinateur prend la première carte de la
   colonne, affectée ou non, la passe En cours et lance l'agent.
+- **Modèle et effort** (`model`, `effort`, défaut Opus et medium) : ceux de l'agent que le
+  coordinateur lance pour la carte.
 - **Personne affectée** (`assignee_id`) : le responsable humain, qui suit la carte. Ne
   réserve rien. **Agent** (`agent`) : le worktree qui la traite, écrit par le
   coordinateur.
