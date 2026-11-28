@@ -288,7 +288,7 @@ push: (_besoin "git" "tar")
 
 #== Livrer
 
-# Livre une branche relue : fusion, contrôles, version, push, vérification (ship w1 SHA mineur, ou --dry-run)
+# Livre une branche relue, w1 à w9 : fusion, contrôles, version, push, vérification (ship w1 SHA mineur, ou --dry-run)
 ship $branche $relu *$suite:
     #!/usr/bin/env bash
     set -euf
