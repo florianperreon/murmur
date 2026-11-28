@@ -32,8 +32,9 @@ const motif = (valeur, regle) => (regle.test(String(valeur ?? '')) ? String(vale
 export async function suggerer(texte, signal, { communes = false } = {}) {
   // Le service échoue (erreur 500) sur des signes comme « < » ou « " », et refuse une requête qui ne
   // commence pas par une lettre ou un chiffre.
-  const q = String(texte ?? '').replace(/[^\p{L}\p{N}\s'’.,/()-]/gu, ' ').replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s+/g, ' ').trim().slice(0, 200);
-  if (q.length < 3) return [];
+  const q = String(texte ?? '').replace(/[^\p{L}\p{N}\s'’.,/()-]/gu, ' ').replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s+/g, ' ').trim();
+  // Plus long qu'aucune adresse : un texte collé, qui ne part pas, même coupé.
+  if (q.length < 3 || q.length > 160) return [];
   const parametres = { q, limit: 5, autocomplete: 1, ...(communes && { type: 'municipality' }) };
   const reponse = await lire(`${ADRESSES}?${new URLSearchParams(parametres)}`, signal, 6000);
   if (!Array.isArray(reponse?.features)) throw new Error('Réponse inattendue');
