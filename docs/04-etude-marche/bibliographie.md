@@ -38,7 +38,7 @@
 - **T33** — Note de conjoncture immobilière sur le 2e trimestre 2026 (page web) — Notaires de France — 2026-10 — <https://www.notaires.fr/fr/actualites/note-de-conjoncture-immobiliere-sur-le-2e-trimestre-2026> — [`data/raw/taille-marche/T33_Notaires_note_conjoncture_73_oct2026.html`](<../../data/raw/taille-marche/T33_Notaires_note_conjoncture_73_oct2026.html>)
 - **T35** — Les conditions de logement en France, édition 2017 - fiche 7.7 Travaux (enquête Logement 2013) — INSEE — 2017 — <https://www.insee.fr/fr/statistiques/fichier/2586026/LOGFRA17l7_F7.7.pdf> — [`data/raw/taille-marche/T35_INSEE_FranceLogement2017_fiche7.7_travaux.pdf`](<../../data/raw/taille-marche/T35_INSEE_FranceLogement2017_fiche7.7_travaux.pdf>)
 
-## Concurrents directs (C, 49 sources)
+## Concurrents directs (C, 68 sources)
 
 - **C01** — Géorisques et ERRIAL (état des risques en ligne) — Ministère de la Transition écologique / BRGM — n.d. — <https://www.georisques.gouv.fr/> ; <https://errial.georisques.gouv.fr/> — [`data/raw/concurrents-directs/C01_georisques_home.html`](<../../data/raw/concurrents-directs/C01_georisques_home.html>) ; [`data/raw/concurrents-directs/C01_errial_home.html`](<../../data/raw/concurrents-directs/C01_errial_home.html>)
 - **C02** — Preventimmo (ERP, urbanisme, données risques) — Preventimmo (Septeo ; ex-Kinaxia) — n.d. — <https://www.preventimmo.fr/> ; <https://www.preventimmo.septeo.com/notre-data> ; <https://www.septeo.com/en/products-and-services/notary-urban-planning-risk-statements-preventimmo> — [`data/raw/concurrents-directs/C02_preventimmo_home.html`](<../../data/raw/concurrents-directs/C02_preventimmo_home.html>) ; [`data/raw/concurrents-directs/C02_preventimmo_notre-data.html`](<../../data/raw/concurrents-directs/C02_preventimmo_notre-data.html>) ; [`data/raw/concurrents-directs/C02_preventimmo_septeo-notaires.html`](<../../data/raw/concurrents-directs/C02_preventimmo_septeo-notaires.html>)
@@ -89,6 +89,28 @@
 - **C47** — ClimaScore : risques, climat 2050 et prix à l'adresse (réutilisation) — data.gouv.fr — 2026 — <https://www.data.gouv.fr/reuses/climascore-risques-climat-2050-et-prix-a-ladresse> — [`data/raw/concurrents-directs/C47_datagouv_climascore-reuse.html`](<../../data/raw/concurrents-directs/C47_datagouv_climascore-reuse.html>)
 - **C48** — Procès verbal d'Assemblée Générale : pourquoi est-il utile pour votre achat immobilier ? — Pretto — n.d. — <https://www.pretto.fr/offre-achat/comment-faire-offre-achat/pv-ag/> — [`data/raw/concurrents-directs/C48_pretto_pv-ag.md`](<../../data/raw/concurrents-directs/C48_pretto_pv-ag.md>)
 - **C49** — Avec Kinaxia, l'information du risque s'ouvre au grand public — Le Journal des Entreprises — n.d. (ancien) — <https://www.lejournaldesentreprises.com/article/avec-kinaxia-linformation-du-risque-souvre-au-grand-public-10718> — [`data/raw/concurrents-directs/C49_journaldesentreprises_kinaxia.md`](<../../data/raw/concurrents-directs/C49_journaldesentreprises_kinaxia.md>)
+
+Ajoutées le 28/11 après l'atelier offre (relecture directs / indirects), non téléchargées :
+
+- **C50** — Analyste IA en inspection immobilière — Jenova — n.d. — <https://www.jenova.ai/fr/a/property-inspection-analyst>
+- **C51** — GreenTag - AI Home Inspection Tool — Product Hunt ; hunted.space — 2025-11-03 — <https://www.producthunt.com/posts/995824> ; <https://hunted.space/product/the-homebuyer-defect-detection-tool/launches/greentag-ai-home-inspection-tool>
+- **C52** — AI Home Inspector Pro — App Store — n.d. — <https://apps.apple.com/app/id6791003398>
+- **C53** — House Inspector - Home Scanner — App Store ; Product Hunt — n.d. — <https://apps.apple.com/us/app/-/id6757807666> ; <https://www.producthunt.com/p/house-inspector>
+- **C54** — Dwellable DIY Home Inspection — Google Play — n.d. — <https://play.google.com/store/apps/details?id=com.dwellable>
+- **C55** — AI-Powered Home Inspection by DunRite — DEV Community (billet promotionnel) — n.d. — <https://dev.to/roro_mad_6c86b81385d7664c/ai-powered-home-inspection-by-dunrite-get-a-professional-assessment-instantly-3en0>
+- **C56** — Majordomo releases app for pre-inspection home ratings — Inman — 2020-09-01 — <https://inman.com/2020/09/01/majordomo-releases-app-for-pre-inspection-home-ratings>
+- **C57** — Comment bien réussir la visite de son futur bien immobilier ? (Tonton j'achète) — SeLoger (publi-communiqué) — 2022-04-21 — <https://edito.seloger.com/conseils-d-experts/acheter/bien-reussir-visite-de-futur-bien-immobilier-article-13507.html>
+- **C58** — ExpertGo : avis clients — Trustpilot — 2026-10 — <https://fr.trustpilot.com/review/expertgo.fr>
+- **C59** — Micro-services d'indépendants : diagnostic bâtiment express à distance ; analyse de compromis et de diagnostics — ComeUp — n.d. — <https://comeup.com/fr/service/502913/realiser-un-diagnostic-batiment-express-a-distance> ; <https://comeup.com/fr/service/507202/analyser-votre-compromis-et-vos-diagnostics-avant-de-signer>
+- **C60** — Check-lists de visite et de contre-visite — MAIF ; Crédit Agricole e-immobilier ; Orpi ; SeLoger — 2026 — <https://www.maif.fr/habitation/achat-immobilier/visites> ; <https://e-immobilier.credit-agricole.fr/conseils/1er-achat/contre-visite-la-checklist-des-points-verifier> ; <https://www.orpi.com/agencebachere/visite-de-maison-ou-appartement-la-check-list-pour-bien-choisir-son-bien> ; <https://edito.seloger.com/node/17938>
+- **C61** — CLÉA, le Carnet d'Information du Logement (plaquette professionnels) — Association QUALITEL — n.d. — <https://www.qualitel.org/professionnels/uploads/Plaquette-pro-generique.pdf> ; <https://www.service-public.gouv.fr/particuliers/vosdroits/F10798>
+- **C62** — NF Habitat - NF Habitat HQE (plaquette) — CERQUAL Qualitel Certification — n.d. — <https://www.qualitel.org/professionnels/uploads/PlaquetteNF.pdf>
+- **C63** — Moody's agrees to acquire Cape Analytics ; Moody's to Acquire CAPE Analytics — TechCrunch ; Moody's ; Carrier Management — 2025-01-13 — <https://techcrunch.com/2025/01/13/moodys-agrees-to-acquire-cape-analytics-which-develops-geospatial-ai-for-insurance-providers> ; <https://ir.moodys.com/press-releases/news-details/2025/Moodys-to-Acquire-CAPE-Analytics-Adding-AI-Powered-Geospatial-Property-Risk-Intelligence-to-Its-Industry-Leading-Insurance-Risk-Models/default.aspx> ; <https://www.carriermanagement.com/news/2025/01/14/270543.htm>
+- **C64** — OfferWise AI — Product Hunt — n.d. — <https://www.producthunt.com/p/offerwise-ai>
+- **C65** — This Colorado-born AI tool can spot problems with houses before your inspector does — 5280 — 2026 — <https://5280.com/this-colorado-born-ai-tool-can-spot-problems-with-houses-before-your-inspector-does/>
+- **C66** — Paraspot AI sees the future of property inspection: Tech Review — Inman — 2025-11-17 — <https://www.inman.com/2025/11/17/paraspot-ai-sees-the-future-of-property-inspection-tech-review/>
+- **C67** — Check my House — Check my House — n.d. — <https://checkmy-house.fr>
+- **C68** — Ok Sherlock — Ok Sherlock — n.d. — <https://oksherlock.fr>
 
 ## Alternatives indirectes (A, 49 sources)
 

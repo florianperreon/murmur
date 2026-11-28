@@ -3,7 +3,7 @@
 Conventions de lecture :
 - Chaque fait renvoie à un identifiant de source (C01…C47), détaillé dans `data/sources/concurrents-directs.csv`. Les pages sont sauvegardées localement sous le préfixe correspondant.
 - Chaque affirmation porte un statut : **fait**, **estimation** ou **hypothèse**, avec une confiance **élevée**, **moyenne** ou **faible**. « Déclaratif » signale un chiffre annoncé par l'éditeur lui-même.
-- La grille complète (41 lignes, une par acteur) est dans `data/grilles/grille_concurrents.csv`.
+- La grille complète (60 lignes, une par acteur ; complétée et reclassée le 28/11 après l'atelier offre, colonnes `classe_vs_diagnostic` et `famille_vs_diagnostic`) est dans `data/grilles/grille_concurrents.csv`.
 - Limite de méthode : les prix et les offres ont été relevés sur les sites des éditeurs le 28/11/2026, sans test des produits. Plusieurs portails (SeLoger, Leboncoin, PAP, Figaro Immobilier, Meilleurs Agents) et Callendar bloquent les téléchargements automatiques (HTTP 403 ou Cloudflare). Pour ces sites, la note s'appuie sur des extraits ou des sources secondaires.
 - Une source pivot est le comparatif de 12 outils publié par Clairbien et relevé le 24/11/2026 ([C04](https://clairbien.fr/guide/outils-verifier-bien-immobilier)). Clairbien est lui-même l'un des acteurs comparés, d'où un biais possible. Chaque prix tiré de ce comparatif a été recoupé, autant que possible, avec la page de l'éditeur.
 

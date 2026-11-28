@@ -97,6 +97,127 @@ Cinq modèles économiques coexistent : le paiement à l'acte à bas prix, le gr
 
 Les portails restent en retrait. Leboncoin affiche les champs DPE réglementaires mais ne parle ni de Géorisques ni de copropriété ([C26](https://assistance.leboncoin.info/hc/fr/articles/4402989516818-Le-DPE-pour-les-annonces-de-location-ou-vente-immobili%C3%A8re)). Aucun portail vérifié ne propose de score de risque ou d'estimation de travaux. Leurs clients payants sont les vendeurs et les agences, ce qui crée un conflit d'intérêts structurel contre l'affichage de signaux négatifs (hypothèse). C'est la place que prennent les extensions de navigateur. Le premier risque concurrentiel reste toutefois qu'un portail du groupe Aviv (SeLoger, Meilleurs Agents) ajoute gratuitement un module de risques, ce qui lui coûterait peu (hypothèse, confiance faible).
 
+### Relecture après l'atelier offre : directs et indirects face à un diagnostic
+
+Ajoutée le 28/11 à 16 h 15. L'atelier offre a acté que l'offre est un **diagnostic** que
+l'acheteur fait lui-même : il alerte et dit s'il faut faire appel à un expert
+([compte rendu](../05-solution/solution.md)). Le classement ci-dessus rangeait les acteurs
+par type de produit ; celui-ci les range par rapport à cette offre.
+
+- **Direct** : un outil que l'acheteur utilise seul, avant d'acheter, et qui lui rend un avis
+  sur l'état du bien à partir de photos, d'une visite guidée ou de documents.
+- **Indirect** : ce qui répond au même besoin par un autre moyen (un expert, un label, une
+  garantie, un chiffrage), ou qui vend un diagnostic à quelqu'un d'autre que l'acheteur.
+
+**Directs en France, sur l'état du bien**
+
+| Acteur | Ce qu'il fait | Prix | Face à notre diagnostic |
+|---|---|---|---|
+| [Habiscope](https://habiscope.com/) ([C31](https://habiscope.com/)) | Lit les photos de l'annonce pièce par pièce (état, humidité, électricité) et chiffre les travaux. Check-list de visite, mise à jour après la visite. Lit aussi les PV d'AG et les diagnostics. | 4,90 € l'analyse, la première offerte | Le plus proche. Part des photos de l'annonce, choisies par le vendeur. Montants donnés comme ordres de grandeur, sans engagement. |
+| [Terva](https://terva.fr/) ([C32](https://terva.fr/)) | Coût réel du bien, dont les travaux estimés depuis les photos. Check-list, et une « contre-visite » à partir des documents du vendeur. | 6,99 € l'analyse, la première offerte | Centré sur le prix et la négociation ; l'état du bâti vient au second plan. |
+| [Jenova, analyste d'inspection](https://www.jenova.ai/fr/a/property-inspection-analyst) ([C50](https://www.jenova.ai/fr/a/property-inspection-analyst)) | Assistant IA : on lui envoie des photos, il classe les défauts par gravité, recommande la suite et dit ce que l'image ne prouve pas. | Non relevé | Même promesse que la nôtre sur la photo, mais généraliste : rien vu sur l'époque de construction ni sur le sol à l'adresse. |
+
+**Directs en France, sur les documents**
+
+| Acteur | Ce qu'il fait | Prix | Face à notre diagnostic |
+|---|---|---|---|
+| [VerifMonAchat](https://verifmonachat.fr/) ([C07](https://verifmonachat.fr/)) | Analyse par IA des PV d'AG, du pré-état daté, des diagnostics : travaux votés, impayés, litiges, questions à poser. | 4,90 à 24,90 € | Couvre la brique documents de notre diagnostic, surtout en copropriété. |
+| [Tomoia](https://tomoia.fr/) ([C08](https://tomoia.fr/)) | Espace qui lit diagnostics, PV d'AG, charges et offres de prêt, et alerte sur les risques. | Compte gratuit, puis à l'analyse (prix non lus) | Même brique, pour le particulier. |
+
+**Directs à l'étranger : le même concept**
+
+| Acteur | Ce qu'il fait | Prix | Face à notre diagnostic |
+|---|---|---|---|
+| [GreenTag](https://www.producthunt.com/posts/995824) ([C51](https://www.producthunt.com/posts/995824)) | Pour l'acheteur, avant l'offre : il scanne la maison avec son téléphone, l'IA signale les défauts ou donne le feu vert. | Non relevé | Le même concept que le nôtre. Lancé en novembre 2025 ; 8 abonnés sur sa fiche de lancement. |
+| [AI Home Inspector Pro](https://apps.apple.com/app/id6791003398) ([C52](https://apps.apple.com/app/id6791003398)) | Une photo analysée, ou une inspection guidée pièce par pièce ; rapport PDF avec gravité et coûts. | 4,99 $ | Inspection guidée, comme notre parcours photo. Se présente comme une aide, non certifiée. |
+| [House Inspector](https://apps.apple.com/us/app/-/id6757807666) ([C53](https://apps.apple.com/us/app/-/id6757807666)) | Repère les défauts et chiffre les réparations selon la région ; dit combien retirer de l'offre. | Non relevé | Va jusqu'au chiffrage, ce que nous avons écarté. 4 abonnés sur sa fiche de lancement. |
+| [Dwellable](https://play.google.com/store/apps/details?id=com.dwellable) ([C54](https://play.google.com/store/apps/details?id=com.dwellable)) | Inspection de précaution à faire soi-même pendant les visites. | Gratuit, achats intégrés | Plus de 1 000 téléchargements et 7 avis. |
+| [DunRite AI Inspection](https://dev.to/roro_mad_6c86b81385d7664c/ai-powered-home-inspection-by-dunrite-get-a-professional-assessment-instantly-3en0) ([C55](https://dev.to/roro_mad_6c86b81385d7664c/ai-powered-home-inspection-by-dunrite-get-a-professional-assessment-instantly-3en0)) | Photos envoyées, problèmes signalés avec annotations et étapes recommandées. | Non relevé | Connu par un billet promotionnel seulement. |
+| [Domoscore (Majordomo)](https://inman.com/2020/09/01/majordomo-releases-app-for-pre-inspection-home-ratings) ([C56](https://inman.com/2020/09/01/majordomo-releases-app-for-pre-inspection-home-ratings)) | Dès 2020 : pré-inspection à faire soi-même, note de 0 à 10 000. | Non relevé | L'idée a six ans. Activité actuelle non vérifiée. |
+
+Aux États-Unis, ces outils se placent avant une inspection que la plupart des acheteurs
+commandent de toute façon ([N25](https://cdn-e1.nachi.org/documents/energy/NAR-Home-Inspector-Study.pdf)).
+En France, cette inspection n'est pas dans les usages : le diagnostic serait souvent le seul regard technique.
+
+**Substituts gratuits**
+
+| Acteur | Ce qu'il fait | Prix | Face à notre diagnostic |
+|---|---|---|---|
+| [Check-lists de visite](https://www.maif.fr/habitation/achat-immobilier/visites) ([C60](https://www.maif.fr/habitation/achat-immobilier/visites)) | MAIF, Crédit Agricole, Orpi, SeLoger publient des listes de points à vérifier. | Gratuit | Elles disent quoi regarder, pas ce que ça veut dire. |
+| Un assistant IA généraliste | Photos et documents donnés à un assistant du commerce. Un membre de l'équipe l'a fait pour son propre achat. | Gratuit ou abonnement déjà payé | Sans protocole ni données de l'adresse. Aucune source : c'est un constat d'équipe. |
+| Le proche qui s'y connaît | Quatre acheteurs sur sept, dans nos entretiens, s'en remettent à un proche compétent. | Gratuit | Il donne justement un avis. Source : nos comptes rendus. |
+
+**Indirects — Experts humains et mise en relation**
+
+C'est vers eux que notre diagnostic envoie l'acheteur quand il alerte : des débouchés autant que des concurrents.
+
+| Acteur | Ce qu'il fait | Prix |
+|---|---|---|
+| [IZYMO, via la MAIF](https://www.maif.fr/habitation/expert-avant-achat-immo) ([C20](https://www.maif.fr/habitation/expert-avant-achat-immo)) | Un expert visite le bien et remet un rapport écrit chiffré, avant l'offre. | Sur devis, remise sociétaires |
+| [Texa, via la MAIF](https://www.maif.fr/files/live/sites/maif-fr/files/pdf/particuliers/habitation/texa-expert-achat-immo.pdf) ([A03](https://www.maif.fr/files/live/sites/maif-fr/files/pdf/particuliers/habitation/texa-expert-achat-immo.pdf)) | Tour du bien avec avis oral pendant la visite ; rapport écrit en option. | Sur devis |
+| [Check my House](https://checkmy-house.fr) ([C67](https://checkmy-house.fr)) | Inspection sur place en 195 points, plus de 65 experts, pour acheteurs et vendeurs. | Sur devis |
+| [Construires](https://www.construires.fr/expertise-batiment/prix-expert-batiment/) ([A01](https://www.construires.fr/expertise-batiment/prix-expert-batiment/)) | Cabinet d'architectes en Île-de-France : avis à distance sur photos et documents, ou expertise sur place. | 290 € à distance, 690 € sur place |
+| [Ok Sherlock](https://oksherlock.fr) ([C68](https://oksherlock.fr)) | Un architecte accompagne la visite. Activité à confirmer. | À partir de 120 € |
+| [Archidvisor](https://www.mysweetimmo.com/2019/10/22/archidvisor-lance-une-nouvelle-offre-de-visite-conseil-avec-un-architecte/) ([A14](https://www.mysweetimmo.com/2019/10/22/archidvisor-lance-une-nouvelle-offre-de-visite-conseil-avec-un-architecte/)) | Visite-conseil avec un architecte, compte rendu sous 72 heures. | 299 € en 2019 |
+| [ExpertGo](https://fr.trustpilot.com/review/expertgo.fr) ([C58](https://fr.trustpilot.com/review/expertgo.fr)) | Plateforme en ligne : on décrit sa situation, un expert indépendant est attribué sous 24 heures, visite sur place, rapport signé. | Affiché avant commande, non relevé |
+| [Tonton j'achète](https://edito.seloger.com/conseils-d-experts/acheter/bien-reussir-visite-de-futur-bien-immobilier-article-13507.html) ([C57](https://edito.seloger.com/conseils-d-experts/acheter/bien-reussir-visite-de-futur-bien-immobilier-article-13507.html)) | Application pour réserver un expert qui accompagne la visite ; rapport dans l'application. Connu par un publi-communiqué de 2022, activité à confirmer. | Non indiqué |
+| [Indépendants sur ComeUp](https://comeup.com/fr/service/502913/realiser-un-diagnostic-batiment-express-a-distance) ([C59](https://comeup.com/fr/service/502913/realiser-un-diagnostic-batiment-express-a-distance)) | Diagnostic express à distance sur photos, ou relecture du compromis. Aucune vente affichée. | Environ 34 $ la relecture |
+
+**Indirects — Labels, carnets et garanties**
+
+La piste mise de côté en atelier. Rien de ce qui existe ne porte sur l'état d'une maison ancienne au moment de la vente.
+
+| Acteur | Ce qu'il fait | Prix |
+|---|---|---|
+| [CLÉA (Qualitel)](https://www.qualitel.org/professionnels/uploads/Plaquette-pro-generique.pdf) ([C61](https://www.qualitel.org/professionnels/uploads/Plaquette-pro-generique.pdf)) | Carnet numérique d'information du logement : l'historique du bien. Plus de 200 000 logements annoncés. | Gratuit pour le particulier |
+| [NF Habitat](https://www.qualitel.org/professionnels/uploads/PlaquetteNF.pdf) ([C62](https://www.qualitel.org/professionnels/uploads/PlaquetteNF.pdf)) | Certification de la construction, de la rénovation et de la copropriété, payée par le professionnel. | Non public |
+| Diagnostics obligatoires (A06) (A15) | Le dossier payé par le vendeur : énergie, plomb, amiante, électricité, gaz. Ni la structure, ni les fissures, ni la toiture. | 265 à 605 € le pack |
+| Garantie vices cachés #1641 (A11) (A38) | Assurance lancée en 2019 : indemnise un vice caché découvert dans les deux ans. Disponibilité actuelle douteuse. | 495 à 1 650 € |
+| Protec+ (A12) | Protection juridique offerte à l'acheteur par un réseau d'agents. | Offert |
+
+**Indirects — Estimation du coût des travaux**
+
+La brique que nous avons écartée : alerter sans chiffrer.
+
+| Acteur | Ce qu'il fait | Prix |
+|---|---|---|
+| [Habiscope et Terva](https://habiscope.com/) ([C31](https://habiscope.com/)) ([C32](https://terva.fr/)) | Chiffrent les travaux à partir des photos de l'annonce. | 4,90 et 6,99 € |
+| [Devis d'artisans, Habitatpresto](https://www.habitatpresto.com/devis-travaux/devis-renovation-immobiliere) (A46) ([A48](https://www.habitatpresto.com/devis-travaux/devis-renovation-immobiliere)) | Jusqu'à cinq devis gratuits ; la plateforme est payée par les artisans. | Gratuit |
+
+**Indirects — Outils pour les professionnels et les assureurs**
+
+Le second temps de notre trajectoire : agents, experts, assureurs.
+
+| Acteur | Ce qu'il fait | Prix |
+|---|---|---|
+| [CAPE Analytics (Moody's)](https://techcrunch.com/2025/01/13/moodys-agrees-to-acquire-cape-analytics-which-develops-geospatial-ai-for-insurance-providers) ([C63](https://techcrunch.com/2025/01/13/moodys-agrees-to-acquire-cape-analytics-which-develops-geospatial-ai-for-insurance-providers)) | États-Unis : état et risques d'un bâtiment à l'adresse, par images aériennes et satellites. Vendu aux assureurs et aux banques. 75 M$ levés, racheté par Moody's en 2025. | Sur devis |
+| [Munich Re, PriceHubble](https://www.munichre.com/rmp/en/resources/free-report-france.html) ([C22](https://www.munichre.com/rmp/en/resources/free-report-france.html)) ([C23](https://www.pricehubble.com/fr/)) | Scores de risque et de valeur vendus aux assureurs, banques et courtiers. | Sur devis |
+| [Preventimmo (Septeo)](https://www.preventimmo.fr/) ([C02](https://www.preventimmo.fr/)) | États des risques et urbanisme pour notaires, diagnostiqueurs et agents. | Non public |
+| [Clairbien Pro, Hartemont Pro, Keyzia](https://clairbien.fr/) ([C04](https://clairbien.fr/)) ([C34](https://hartemont.fr/)) ([C09](https://keyzia.fr/)) | Rapports en marque blanche et assistants IA pour agents et investisseurs. | 29 à 149 € par mois |
+| [Alpine Intelligence, Paraspot](https://5280.com/this-colorado-born-ai-tool-can-spot-problems-with-houses-before-your-inspector-does/) ([C65](https://5280.com/this-colorado-born-ai-tool-can-spot-problems-with-houses-before-your-inspector-does/)) ([C66](https://www.inman.com/2025/11/17/paraspot-ai-sees-the-future-of-property-inspection-tech-review/)) | États-Unis : prédiction des défauts probables pour les agents ; capture vidéo de l'état intérieur avant la mise en vente. | Gratuit ; non relevé |
+| [Check & Visit](https://checkandvisit.com/fr/) ([C41](https://checkandvisit.com/fr/)) | Réseau de 450 experts de terrain pour bailleurs, gestionnaires et assureurs. | Sur devis |
+
+**Indirects — Rapports de données à l'adresse ou à l'annonce**
+
+Ils ne regardent pas le bâtiment. C'est la matière première de notre diagnostic, déjà gratuite.
+
+| Acteur | Ce qu'il fait | Prix |
+|---|---|---|
+| [Clairbien, Score Adresse, EnCasa, ClaireAdresse](https://clairbien.fr/) ([C04](https://clairbien.fr/)) (C03) (C35) (C36) | Rapports gratuits croisant les sources publiques, avec un verdict par thème. | Gratuit |
+| [ClimaScore, ImmoLeaks, Hartemont, Fonciris](https://climascore.fr/) ([C06](https://climascore.fr/)) ([C13](https://immoleaks.fr/)) ([C34](https://hartemont.fr/)) (C15) | Rapports payants : climat, nuisances, prix, risques. | 9,90 à 29 € |
+| [Géorisques, Go-Rénove, registre des copropriétés](https://www.georisques.gouv.fr/) ([C01](https://www.georisques.gouv.fr/)) (C43) (C44) | Les références publiques elles-mêmes. | Gratuit |
+
+**Ce que ça change**
+
+- **Le concurrent direct n'est plus le rapport de données.** C'est l'outil qui lit des photos et des documents pour quelques euros : Habiscope et Terva en France, et un assistant IA généraliste que l'acheteur a déjà.
+- **Le concept existe à l'étranger, sans traction visible.** Six applications au moins font un diagnostic à faire soi-même. Les chiffres relevés sont minuscules : 8 abonnés, 4 abonnés, 7 avis. L'idée seule ne protège pas ; la distribution fera la différence, comme l'a rappelé un coach.
+- **Ce que nous n'avons vu nulle part en France.** Des photos guidées prises sur place, lues avec l'époque de construction et le sol à l'adresse, pour dire s'il faut appeler un expert. C'est une lecture des pages publiques, pas un test : à vérifier en passant la même maison dans Habiscope, Terva et notre prototype.
+- **Le prix de marché d'un diagnostic acheteur est de 0 à 7 €.** Difficile de faire payer plus à l'acheteur pour la même promesse. Cela pèse pour la piste où l'expert finance le service en échange de contacts (offre n° 9 de l'atelier). C'est une interprétation.
+- **Les experts sont des débouchés.** Une dizaine d'acteurs vendent l'expertise sur place ou à distance, de 120 à 890 €. Un diagnostic qui dit quand appeler un expert leur amène des clients.
+- **Côté assureurs, le marché existe aux États-Unis.** CAPE Analytics évalue l'état des bâtiments pour près de la moitié des 50 premiers assureurs habitation américains, d'après l'entreprise. Mais par images aériennes : l'extérieur seulement, pas l'intérieur ni les fissures vues de près.
+
+Limites : Une recherche par catégorie, faite le 28/11/2026 ; aucun produit testé. Les chiffres des applications sont ceux affichés ce jour-là. Aucun outil français de diagnostic de fissure sur photo n'a été trouvé, ce qui ne prouve pas qu'il n'en existe pas. Tonton j'achète et Ok Sherlock : activité à confirmer.
+
 ## Les professionnels font circuler l'information sans examiner le bâti
 
 Les acteurs humains du parcours forment une chaîne où **personne ne produit d'avis technique indépendant avant l'offre**. L'expert bâtiment est le seul à examiner l'état réel du bien. Son métier n'est pas réglementé, il n'a pas de prix publics et il est distribué par des assureurs et des cabinets locaux. Une expertise écrite coûte **400 à 1 500 €** ([A04](https://www.matmut.fr/assurance/habitation/conseils/expertise-pre-achat-immobilier)). Le délai se décompose ainsi : devis sous 48 h ouvrées chez MAIF/Izymo ([A02](https://www.maif.fr/habitation/expert-avant-achat-immo)), intervention sous 72 h, puis rapport sous 7 jours ([A16](https://www.construires.fr/expertise-batiment/expertise-avant-achat-immobilier/)). Ce délai **dépasse la fenêtre de décision de 89 % des acheteurs**. Le fondateur d'Archidvisor l'a résumé en 2019 : « le temps de trouver le bon professionnel […] le bien était déjà vendu » ([A14](https://www.mysweetimmo.com/2019/10/22/archidvisor-lance-une-nouvelle-offre-de-visite-conseil-avec-un-architecte/)). L'expertise reste aussi visuelle : elle exclut les « éléments non visibles » ([A32](https://www.elex.fr/wp-content/uploads/2026/07/ELEX-EXPERTISE-AVANT-ACHAT-IMMO-2-SPECIMEN.pdf)). Le délai de rétractation de 10 jours est la fenêtre où elle serait la plus utile, et un prestataire la décrit comme celle « que presque personne n'utilise » ([A16](https://www.construires.fr/expertise-batiment/expertise-avant-achat-immobilier/)).
