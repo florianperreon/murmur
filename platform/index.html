@@ -1323,7 +1323,7 @@ function masquerFloutes(){
   document.querySelectorAll('#c-impacts .chap~.chap .corps,#c-impacts .chap~.chap .niv,.tab-chap tr~tr .niv,.section[id]:not(#s-impacts) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
-  if(!R)return;const g=$('#gate-etat');masquerFloutes();
+  if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
   const c=credits(),aCredit=!!(user&&c>0);
   document.querySelectorAll('.btn-debloquer').forEach(b=>b.textContent=aCredit?'Utiliser 1 crédit':'Débloquer le rapport');
   document.querySelectorAll('.solde').forEach(e=>{e.textContent=aCredit?`Il vous reste ${c} crédit${c>1?'s':''}`:'32,99 € le rapport, dès 19,99 € en pack';e.hidden=false});
