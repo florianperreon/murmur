@@ -181,6 +181,25 @@ est PV2 lue en sens inverse. L'assureur en a trois, PA1 à PA3 ; H13 recoupe PA3
 | H31 | Vendeur | **Les vendeurs ne veulent pas savoir.** Un défaut connu les oblige à le déclarer et fait baisser le prix. | E6 | à tester |
 | H16 | Vendeur | **Vendeur payeur.** Un vendeur paierait un rapport d'état joint à l'annonce s'il réduit la renégociation ou le risque de recours. Pas de question de prix pour l'instant. | Étude, phase 2 | plus tard |
 
+## 6. Recentrage — le tri qui dit quand appeler l'expert
+
+Recentrage proposé le 28/11 après-midi
+([solution.md](../05-solution/solution.md)) et précisé par Jérémy. Le produit
+est un **tri sur photos** qui dit s'il faut faire venir un expert. C'est
+l'expertise, pas la photo, qui couvre l'agent. Deux moments : l'estimation ou la
+vente qui dure pour l'agent, la négociation pour l'acheteur. La cible vendeur
+est mise de côté : elle semble moins intéressée, ce qui se comprend
+juridiquement (vice caché contre dol). À tester en priorité.
+
+| # | Priorité | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
+|---|---|---|---|---|---|---|---|
+| H41 | Haute | **L'agent ne sait pas quand appeler l'expert.** Face à un défaut (fissure, humidité), il décide au jugé : il fait venir un expert pour rien, ou trop tard, après plusieurs visites ratées. | Aux agents : « La dernière fois que vous avez vu une fissure dans un bien, qu'avez-vous fait ? Comment avez-vous décidé ? » | La majorité décrit une décision au jugé ou tardive | Recentrage 28/11 ; Aurélie fait souvent venir son expert pour un défaut sans gravité | à tester | |
+| H42 | Haute | **Le tri sur photos est fiable.** Sur photos et données de l'adresse, l'expert sait dire s'il faut une expertise sur place, sans visite, dans la plupart des cas. Le risque est un « pas besoin » qui se trompe. | Faire trier 10 cas réels à notre expert ; comparer avec une visite quand c'est possible | Au moins 7 cas sur 10 tranchés sans visite, aucun « pas besoin » démenti | Recentrage 28/11 | à tester | |
+| H43 | Haute | **Côté agent, le bon moment est l'estimation ou la vente qui dure.** Un défaut y pèse sur le prix ; un bien qui stagne bute souvent sur le même défaut à chaque visite. | Aux agents : « Parmi vos biens en vente depuis plus de 3 mois, qu'est-ce qui bloque ? » | Un défaut du bâti cité pour au moins 1 bien qui stagne sur 3 | Recentrage 28/11 ; Nicolas, Aurélie | à tester | |
+| H44 | Haute | **Côté acheteur, le bon moment est la négociation.** Entre la visite et l'offre ou le compromis, savoir s'il faut une expertise sert à négocier ou à poser une condition. Recoupe H9, H14 et H20. | Aux acheteurs : ce qu'ils ont fait entre la visite et l'offre, et sur quel argument le prix a bougé (Q7, Q13) | 1 acheteur sur 3 a négocié ou posé une condition sur un défaut | Recentrage 28/11 | à tester | |
+| H45 | Moyenne | **L'acheteur croit un avis remis par l'agent.** Un avis signé d'un expert indépendant, remis par l'agent, n'est pas pris pour un argument de vente. Recoupe P2. | Aux acheteurs : « Quels documents l'agent vous a-t-il donnés ? Quel crédit leur avez-vous accordé ? » | La majorité accorde du crédit à un document signé d'un tiers | Recentrage 28/11 | à tester | |
+| H46 | Moyenne | **L'agent paie le tri.** Un tri à petit prix, payé par l'agent ou inclus dans ses honoraires, lui coûte moins qu'un expert déplacé pour rien ou qu'une baisse de prix. Recoupe H32. | Test d'offre auprès des agents : présenter le tri et un prix, demander un bien réel | 2 agents confient un bien réel | Recentrage 28/11 | à tester | |
+
 ## Retirée
 
 | # | Hypothèse | Pourquoi |
