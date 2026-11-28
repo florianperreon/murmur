@@ -25,9 +25,8 @@ Sources : méthode d'interview donnée par Maxime (atelier du 27/11), hypothèse
 | N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
 |---|---|---|---|---|
 | O1 | « Bonjour, on participe à un sprint créatif : on doit construire une entreprise en un week-end, sur un sujet autour de l'immobilier. Vous auriez quelques minutes pour répondre à mes questions ? » | Si non : remercier, ne pas insister. |  |  |
-| O2 | « Je peux prendre des notes ? Je ne garde que votre prénom. » | Si on enregistre : « Et enregistrer, pour ne rien oublier ? » | Accord : oui ou non. |  |
-| O3 | « Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent. » |  |  |  |
-| O4 | « Vous avez acheté un logement ou un local récemment, vous êtes en train d'acheter, ou vous vendez ? » | A acheté depuis 2023 : script A. Achat en cours : script B. Vend ou a vendu : script V. A acheté et vendu : script A, puis V à partir de V3. Rien de tout ça : « Vous connaissez quelqu'un dans ce cas ? », puis remercier. | Le script choisi. |  |
+| O2 | « Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent. » |  |  |  |
+| O3 | « Vous avez acheté un logement ou un local récemment, vous êtes en train d'acheter, ou vous vendez ? » | A acheté depuis 2023 : script A. Achat en cours : script B. Vend ou a vendu : script V. A acheté et vendu : script A, puis V à partir de V3. Rien de tout ça : « Vous connaissez quelqu'un dans ce cas ? », puis remercier. | Le script choisi. |  |
 
 ## Script A — Acheteur qui a acheté
 
