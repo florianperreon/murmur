@@ -162,6 +162,9 @@ l'hypothèse H6 a été retirée le 28/11, jugée trop tôt.
 
 | Hypothèse | Questions |
 |---|---|
+| **P1 — Pas de conscience au moment d'acheter** (prioritaire) | A4, A5, A6, A13, A14 · B3, B4, B5 |
+| **P2 — Confiance dans les professionnels** (prioritaire) | A9, A10, A15 · B8 |
+| **P3 — Le sujet compte pour l'acheteur** (prioritaire) | A16 · B11, en partie |
 | H1 — Problème fréquent | A13 |
 | H2 — Problème coûteux | A14 |
 | H3 — Inquiétude avant l'offre | A4 à A6, B3 à B5 |

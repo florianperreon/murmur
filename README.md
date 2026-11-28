@@ -31,6 +31,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11 | Tout nouveau dossier à la racine a son lien dans `index.html` | Retrouver chaque dossier depuis la page d'accueil du site |
 | 28/11 | Une trame d'interview par cible, question par question : acheteur, acheteur en cours, vendeur, assureur | La dérouler sans hésiter, et se recadrer quand l'échange part dans tous les sens |
 | 28/11 | Hypothèse H6 (prix à payer) retirée des interviews | Trop tôt : le prix se testera une fois l'offre définie |
+| 28/11, 11 h | Trois hypothèses prioritaires pour les interviews acheteurs : P1 pas de conscience au moment d'acheter, P2 confiance dans les professionnels, P3 le sujet compte pour l'acheteur | On ne peut pas tout vérifier en une matinée ; si l'acheteur s'en fiche, ce n'est pas lui le client |
 
 ## Organisation du dépôt
 

@@ -5,6 +5,30 @@ le résultat, on ne l'efface pas si elle tombe.
 
 Statut : à tester · validée · invalidée · nuancée
 
+## Les 3 hypothèses prioritaires — acheteur
+
+Choisies en équipe le 28/11 vers 11 h, pour les interviews du samedi. Elles sont
+notées **P1 à P3** pour ne pas se confondre avec H1 à H12, qui restent le détail
+plus bas. Leur formulation ne bouge plus avant la fin des interviews.
+
+| # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
+|---|---|---|---|---|---|---|
+| P1 | **Pas de conscience au moment d'acheter.** Au moment d'acheter, les acheteurs n'ont pas conscience des mauvaises surprises possibles sur le bien, ni de leurs conséquences. | En parlent-ils d'eux-mêmes ? Ont-ils une idée de ce que ça peut coûter ? Si c'est un sujet pour eux : comment le traitent-ils. Si ce n'en est pas un : pourquoi, sans finir la phrase à leur place. | A4, A5, A6, A13, A14 · B3, B4, B5 | H3, lue à l'envers ; H1 et H2 pour les conséquences | à tester | |
+| P2 | **Confiance dans les professionnels.** Les acheteurs s'en remettent aux professionnels de la vente. | À quel professionnel exactement : agent immobilier, notaire, courtier, diagnostiqueur ? S'ils n'ont pas confiance : pourquoi, qu'est-ce qui cloche ? Après un problème, qu'est-ce que ça a changé ? | A9, A10, A15 · B8 | H4 | à tester | |
+| P3 | **Le sujet compte pour l'acheteur.** Une fois le sujet amené, l'acheteur le juge important et s'y intéresse. S'il s'en fiche, ce n'est pas lui le client. | L'importance qu'il lui donne, sur 10. Ceux qui ont déjà eu un problème sont-ils devenus plus vigilants ? | A16 · B11, en partie : aucune question ne porte encore directement sur l'importance du sujet | Formulation du 27/11 : « l'acheteur s'en fiche-t-il vraiment ? » | à tester | |
+
+- **Les mots à garder** : « mauvaises surprises » pour P1, « conflit de valeur »
+  pour P2. Le second vient d'une acheteuse entendue le 28/11 au matin, à propos
+  des agents immobiliers (vendre à tout prix) : un premier signal, pas une
+  validation.
+- **P1 et H3 mesurent la même chose, en sens inverse.** Si P1 se confirme, H3
+  (« les acheteurs s'inquiètent avant l'offre ») tombe, et tout repose sur P3 :
+  s'intéressent-ils au sujet une fois qu'on le leur montre ?
+- **Seuils** : à fixer en équipe avant de compter les résultats.
+- Source : point d'équipe du 28/11. P1 et P2 d'après l'enregistrement de la
+  séance ; P3 d'après la formulation donnée par Florian, l'enregistrement
+  s'arrêtant juste avant.
+
 ## Acheteurs : y a-t-il un marché non adressé ?
 
 Segments : acheteur particulier, acheteur à distance, investisseur locatif,
