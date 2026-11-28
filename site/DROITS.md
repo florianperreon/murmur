@@ -49,8 +49,8 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
 | Remplir le parcours sans l'envoyer | Oui | Oui | Oui | Oui | Fait |
-| Déposer une demande (10 par compte) | Non | Siennes | Siennes | Siennes | En cours |
-| Déposer des photos (200 par compte) | Non | Siennes | Siennes | Siennes | En cours |
+| Déposer une demande (10 par compte) | Non | Siennes | Siennes | Siennes | Fait |
+| Déposer des photos (200 par compte) | Non | Siennes | Siennes | Siennes | Fait |
 | Voir ses demandes et leur état | Non | Siennes | Siennes | Siennes | En cours |
 | Lire les demandes des autres, e-mail compris | Non | Non | Toutes | Toutes | Écart |
 | Voir les photos | Non | Siennes | Toutes | Toutes | Fait |

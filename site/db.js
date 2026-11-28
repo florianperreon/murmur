@@ -34,7 +34,7 @@ let nouvelId = null;
 export async function deposer(demande, photos, compte, progres) {
   const actuel = await utilisateur();
   if (!actuel) throw new ErreurCompte('deconnecte');
-  if (actuel.id !== compte.id) throw new ErreurCompte('compte-change');
+  if (actuel.id !== compte?.id) throw new ErreurCompte('compte-change');
   if (!pret) { console.info('Mode démo, rien n’est envoyé :', demande, photos); return demande.id; }
   try {
     return await envoyer(demande, photos, compte, progres);
