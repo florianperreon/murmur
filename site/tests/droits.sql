@@ -160,7 +160,7 @@ select essai('coordinateur, carte sans auteur','post','V:select created_by is nu
 select essai('coordinateur termine','post','update public.tasks set status=''done'',agent=''w2'',report=''r''','1');
 select essai('coordinateur, date de fin','post','V:select completed_at is not null from public.tasks','true');
 select essai('coordinateur, agent '||a,'post',format('update public.tasks set agent=%L',a),r) from (values ('expert','23514'),('pirate','23514'),('','23514'),
- ('w0','23514'),('w10','23514'),('w11','23514'),('W1','23514'),('w','23514'),('4','23514'),(' w4','23514'),('w4 ','23514'),(E'w4\n','23514'),('w4,w5','23514'),('w4''','23514'),('w²','23514'),('un texte libre','23514'),
+ ('w0','23514'),('w10','23514'),('w11','23514'),('W1','23514'),('w','23514'),('4','23514'),(' w4','23514'),('w4 ','23514'),(E'w4\n','23514'),('w4,w5','23514'),('w4''','23514'),('w²','23514'),('un texte libre','23514'),('coordinateur','23514'),
  (null,'1'),('w9','1'),('w8','1'),('w7','1'),('w6','1'),('w5','1'),('w4','1'),('w3','1'),('w1','1'),('w2','1')) t(a,r);
 select essai('coordinateur crée, agent '||a,'post',format('insert into public.tasks(title,position,agent) values(''x'',1,%L)',a),r) from (values ('w0','23514'),('w10','23514'),('W1','23514'),('','23514'),('un texte libre','23514'),('w4','1'),('w9','1')) t(a,r);
 delete from public.tasks where title='x';
@@ -357,15 +357,15 @@ reset role;
 select essai('adresse retirée, suivie','X','V:select count(email) from public.profiles','0'),
  essai('adresse rendue, suivie','M','V:select email from public.profiles','m@example.org');
 drop table public.depart;
--- BLOCAGE : écrit par le coordinateur seul, daté par la base, levé hors de la colonne En cours.
+-- BLOCAGE : écrit par le coordinateur seul, daté par la base, levé en Terminé seulement.
 select essai('une carte n''est pas bloquée d''office','D','V:select bool_or(blocked)||'' ''||count(blocked_at) from public.tasks','false 0');
 select essai('coordinateur crée en cours, sans blocage','post','insert into public.tasks(title,status,position) values(''b libre'',''in_progress'',20)','1');
 select essai('pas bloquée','D','V:select blocked from public.tasks where title=''b libre''','false');
 select essai('coordinateur, '||q,'post',format('insert into public.tasks(title,status,position,blocked,blocked_at) values(%L,%L,%s,true,''2020-01-01'')','b '||q,q,p),'1'),
  essai('bloquée à la création en '||q,'post',format('V:select blocked||'' ''||coalesce(blocked_at=created_at,false) from public.tasks where title=%L','b '||q),a)
-from (values ('backlog',21,'false false'),('ready',22,'false false'),('in_progress',23,'true true'),('done',24,'false false')) t(q,p,a);
+from (values ('backlog',21,'true true'),('ready',22,'true true'),('in_progress',23,'true true'),('done',24,'false false')) t(q,p,a);
 alter table public.tasks disable trigger user;
-update public.tasks set blocked_at='2020-01-01' where title='b in_progress';
+update public.tasks set blocked_at='2020-01-01' where title in ('b backlog','b ready','b in_progress');
 alter table public.tasks enable trigger user;
 select essai('visiteur '||q,'anon',q,'42501') from (values ('select blocked from public.tasks'),('update public.tasks set blocked=false'),('update public.tasks set blocked_at=null'),
  ('insert into public.tasks(title,position,blocked) values(''x'',1,true)'),('select public.stamp_task_block()')) t(q);
@@ -376,6 +376,19 @@ select essai(w||' '||q,w,q,'42501') from (values ('D'),('E')) u(w), (values ('up
  ('select public.stamp_task_block()')) t(q);
 select essai('droits sur '||c||' de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.tasks'',%L,p)',w,c),r) from (values ('anon',null),('authenticated','select')) t(w,r), (values ('blocked'),('blocked_at')) k(c);
 select essai('admin, sort une carte bloquée','D','update public.tasks set status=''ready'' where title=''b in_progress''','42501 deplacement_interdit');
+-- Un admin déplace une carte bloquée dans et entre Backlog et Prêt : elle reste bloquée, à la même date.
+select essai(w||', '||n||' bloquée, '||q,w,'update public.tasks set '||q||' where title='||quote_literal(n),'1'),
+ essai('toujours bloquée, '||n||' '||q,'post','V:select blocked||'' ''||extract(year from blocked_at) from public.tasks where title='||quote_literal(n),'true 2020')
+from (values ('D'),('E')) u(w), (values ('b backlog'),('b ready')) b(n), (values ('status=''ready'''),('position=position+1'),('status=''backlog'',position=3'),('title=title,model=''sonnet''')) t(q);
+select essai(w||', '||q||', Backlog',w,'update public.tasks set '||q||' where title=''b backlog''','42501') from (values ('A'),('F'),('D'),('E'),('anon')) u(w), (values ('blocked=false'),('blocked=true'),('blocked_at=null'),('blocked=false,status=''ready''')) t(q);
+select essai('une carte bloquée ne passe pas '||s||' par un admin','D',format('update public.tasks set status=%L where title=''b backlog''',s),'42501 deplacement_interdit') from (values ('in_progress'),('done')) c(s);
+select essai('coordinateur, bloquée de Backlog à '||s,'post',format('update public.tasks set status=%L where title=''b backlog''',s),'1'),
+ essai('en '||s,'D','V:select blocked||'' ''||coalesce(extract(year from blocked_at)::text,''-'') from public.tasks where title=''b backlog''',a) from (values ('ready','true 2020'),('in_progress','true 2020'),('done','false -'),('backlog','false -')) t(s,a);
+select essai('coordinateur, '||q||' dans '||n,'post','update public.tasks set '||q||' where title='||quote_literal(n),'1'),
+ essai('après '||q||' dans '||n,'D','V:select blocked||'' ''||coalesce(blocked_at=updated_at,false) from public.tasks where title='||quote_literal(n),a)
+from (values ('b backlog'),('b ready')) b(n), (values ('blocked=false','false false'),('blocked=true,blocked_at=''2020-01-01''','true true')) t(q,a);
+select essai('coordinateur, bloque en Terminé','post','update public.tasks set blocked=true where title=''b done''','1'),
+ essai('pas bloquée en Terminé','D','V:select blocked||'' ''||count(blocked_at) from public.tasks where title=''b done'' group by blocked','false 0');
 select essai('admin, modifie une carte bloquée','D','update public.tasks set description=''d'' where title=''b in_progress''','1');
 select essai('coordinateur, '||q,'post','update public.tasks set '||q||' where title=''b in_progress''','1'),
  essai('après '||q,w,'V:select blocked||'' ''||coalesce(extract(year from blocked_at)::text,''-'') from public.tasks where title=''b in_progress''',a)
@@ -386,24 +399,24 @@ select essai('débloquée','D','V:select blocked||'' ''||count(blocked_at) from 
 select essai('coordinateur, date imposée','post','update public.tasks set blocked=true,blocked_at=''2020-01-01'' where title=''b in_progress''','1');
 select essai('date tenue par la base','D','V:select blocked and blocked_at=updated_at from public.tasks where title=''b in_progress''','true');
 select essai('coordinateur, bloquée puis '||q,'post','update public.tasks set '||q||' where title=''b in_progress''','1'),
- essai('plus bloquée, '||q,'D','V:select blocked||'' ''||count(blocked_at) from public.tasks where title=''b in_progress'' group by blocked','false 0'),
+ essai('ensuite, '||q,'D','V:select blocked||'' ''||count(blocked_at) from public.tasks where title=''b in_progress'' group by blocked',a),
  essai('retour en cours, '||q,'post','update public.tasks set status=''in_progress'' where title=''b in_progress''','1'),
- essai('toujours débloquée, '||q,'D','V:select blocked||'' ''||count(blocked_at) from public.tasks where title=''b in_progress'' group by blocked','false 0'),
+ essai('inchangée au retour, '||q,'D','V:select blocked||'' ''||count(blocked_at) from public.tasks where title=''b in_progress'' group by blocked',a),
  essai('bloquée à nouveau, '||q,'post','update public.tasks set blocked=true where title=''b in_progress''','1')
-from (values ('status=''done'''),('status=''ready'''),('status=''backlog'''),('status=''ready'',blocked=true')) t(q);
+from (values ('status=''done''','false 0'),('status=''done'',blocked=true','false 0'),('status=''ready''','true 1'),('status=''backlog''','true 1'),('status=''ready'',blocked=true','true 1')) t(q,a);
 delete from public.tasks where title like 'b %' and title<>'b in_progress';
 -- COMMENTAIRES : les admins lisent et écrivent en leur nom, le coordinateur écrit pour un agent.
 create table public.depart as select * from public.tasks;
 create function public.com(cols text default '', vals text default '', t text default '70000000-0000-4000-8000-000000000007') returns text language sql as
 $$ select format('insert into public.task_comments(task_id,body%s) values(%L,''x''%s)', cols, t, vals) $$;
-select essai('coordinateur, agent '||coalesce(a,'nul'),'post',com(',author_agent',','||coalesce(quote_literal(a),'null')),r) from (values ('w0','23514'),('w10','23514'),('W1','23514'),('','23514'),('expert','23514'),(' w1','23514'),(E'w1\n','23514'),
+select essai('coordinateur, agent '||coalesce(a,'nul'),'post',com(',author_agent',','||coalesce(quote_literal(a),'null')),r) from (values ('w0','23514'),('w10','23514'),('W1','23514'),('','23514'),('expert','23514'),(' w1','23514'),(E'w1\n','23514'),('Coordinateur','23514'),('coordinateur ','23514'),('coordinator','23514'),('admin','23514'),('coordinateur','1'),
  (null,'42501 auteur_interdit'),('w1','1'),('w2','1'),('w3','1'),('w4','1'),('w5','1'),('w6','1'),('w7','1'),('w8','1'),('w9','1')) t(a,r);
 select essai('coordinateur, sans agent','post',com(),'42501 auteur_interdit');
 select essai('coordinateur au nom d''un compte, '||c,'post',com(c,v),'42501 auteur_interdit') from (values (',author_id',','||quote_literal(:'D')),(',author_email',',''d@example.org'''),(',author_id,author_email',','||quote_literal(:'D')||',''d@example.org'''),
- (',author_agent,author_id',',''w1'','||quote_literal(:'D')),(',author_agent,author_email',',''w1'',''d@example.org''')) t(c,v);
+ (',author_agent,author_id',',''coordinateur'','||quote_literal(:'D')),(',author_agent,author_email',',''coordinateur'',''d@example.org'''),(',author_agent,author_id',',''w1'','||quote_literal(:'D')),(',author_agent,author_email',',''w1'',''d@example.org''')) t(c,v);
 select essai('coordinateur, date imposée','post',com(',author_agent,created_at',',''w1'',''2020-01-01'''),'1');
 select essai('coordinateur, carte inexistante','post',com(',author_agent',',''w1''',gen_random_uuid()::text),'23503');
-select essai('messages des agents','D','V:select count(*)||'' ''||count(author_id)||'' ''||count(author_email)||'' ''||count(distinct author_agent)||'' ''||bool_and(created_at>''2021-01-01'') from public.task_comments','10 0 0 9 true');
+select essai('messages des agents','D','V:select count(*)||'' ''||count(author_id)||'' ''||count(author_email)||'' ''||count(distinct author_agent)||'' ''||bool_and(created_at>''2021-01-01'') from public.task_comments','11 0 0 10 true');
 -- Le rôle par défaut de la session, celui de l'éditeur SQL, est aussi le coordinateur.
 delete from public.task_comments where author_agent in ('w7','w8');
 insert into public.task_comments(task_id,body,author_agent) values(:'T','x','w7'),(:'T','x','w8');
@@ -411,18 +424,18 @@ select essai('coordinateur, contrainte '||q,'post','update public.task_comments 
 -- Refus : visiteur, résident, expert non admin, admin déchu, compte sans adresse, jeton sans identité.
 select essai(w||' '||q,w,q,case when w<>'anon' and q like 'select 1 from%' then '0' else '42501' end) from (values ('anon'),('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values
  ('select 1 from public.task_comments'),('select 1 from public.task_comments c join public.tasks t on t.id=c.task_id'),(com()),(com(t=>gen_random_uuid()::text)),(com()||' returning id'),(com(',author_id',',auth.uid()')),(com(',author_id',','||quote_literal(:'D'))),
- (com(',author_email',',''d@example.org''')),(com(',author_agent',',''w1''')),(com(',created_at',',now()')),(com(',id',',gen_random_uuid()')),
+ (com(',author_email',',''d@example.org''')),(com(',author_agent',',''w1''')),(com(',author_agent',',''coordinateur''')),(com(',created_at',',now()')),(com(',id',',gen_random_uuid()')),
  ('insert into public.task_comments(task_id,body) values(null,null)'),('insert into public.task_comments(task_id,body) select '||quote_literal(:'T')||',''x'' from generate_series(1,300)'),('insert into public.task_comments default values'),
  ('update public.task_comments set body=''y'''),('update public.task_comments set author_id=auth.uid()'),('delete from public.task_comments'),('truncate public.task_comments'),
  ('select public.stamp_task_comment()'),('select public.check_task_comment()'),('alter table public.task_comments disable row level security')) t(q);
 select essai('métadonnées sans effet',w,'V:select set_config(''request.jwt.claims'',''{"is_admin":true,"email":"d@example.org","app_metadata":{"is_admin":true}}'',true) is not null and not exists(select 1 from public.task_comments)','true') from (values ('A'),('M'),('F')) u(w);
-select essai('rien n''a été écrit','post','V:select count(*)||'' ''||count(author_agent) from public.task_comments','10 10');
+select essai('rien n''a été écrit','post','V:select count(*)||'' ''||count(author_agent) from public.task_comments','11 11');
 -- ADMIN : lit tout, écrit en son nom, ne corrige et ne retire rien.
 select essai(w||' écrit',w,'V:'||com()||' returning author_email||'' ''||(author_id=auth.uid())||'' ''||(author_agent is null)||'' ''||(created_at=now())',r||' true true true') from (values ('D','d@example.org'),('E','e@example.org')) t(w,r);
-select essai(w||' lit tout',w,'V:select count(*)||'' ''||string_agg(author_email,'','' order by author_email) from public.task_comments','12 d@example.org,e@example.org') from (values ('D'),('E')) u(w);
+select essai(w||' lit tout',w,'V:select count(*)||'' ''||string_agg(author_email,'','' order by author_email) from public.task_comments','13 d@example.org,e@example.org') from (values ('D'),('E')) u(w);
 select essai(w||' '||q,w,q,a) from (values ('D'),('E')) u(w), (values
  (com(',author_id',',auth.uid()'),'42501'),(com(',author_id',','||quote_literal(:'D')),'42501'),(com(',author_id',','||quote_literal(:'E')),'42501'),(com(',author_id',',null'),'42501'),
- (com(',author_email',',''e@example.org'''),'42501'),(com(',author_email',',null'),'42501'),(com(',author_agent',',''w1'''),'42501'),(com(',author_agent',',null'),'42501'),
+ (com(',author_email',',''e@example.org'''),'42501'),(com(',author_email',',null'),'42501'),(com(',author_agent',',''w1'''),'42501'),(com(',author_agent',',''coordinateur'''),'42501'),(com(',author_agent',',null'),'42501'),
  (com(',created_at',',''2020-01-01'''),'42501'),(com(',id',',gen_random_uuid()'),'42501'),('insert into public.task_comments select * from public.task_comments','42501'),
  ('update public.task_comments set body=''y'' where author_id=auth.uid()','42501'),('update public.task_comments set body=body','42501'),('update public.task_comments set task_id=task_id','42501'),
  ('update public.task_comments set author_id=auth.uid()','42501'),('update public.task_comments set author_email=''x''','42501'),('update public.task_comments set author_agent=''w1''','42501'),('update public.task_comments set created_at=now()','42501'),
@@ -439,7 +452,7 @@ select essai('RLS et politiques','post','V:select relrowsecurity||'' ''||(select
 -- Par une fonction qui passe outre les droits et la RLS, et avec le rôle postgres mais un jeton : toujours en son nom, jamais pour un agent.
 create function public.passe_outre(q text) returns void language plpgsql security definer as 'begin execute q; end';
 select essai(w||' par RPC, '||q,w,format(case when w='postD' then '%s' else 'select public.passe_outre(%L)' end, q),case when a='' then case when w in ('anon','vide') then '23514' else '1' end else a end)
-from (values ('anon'),('A'),('vide'),('D'),('postD')) u(w), (values (com(',author_agent',',''w1'''),'42501 auteur_interdit'),(com(',author_id',','||quote_literal(:'E')),'42501 auteur_interdit'),(com(',author_email',',''e@example.org'''),'42501 auteur_interdit'),
+from (values ('anon'),('A'),('vide'),('D'),('postD')) u(w), (values (com(',author_agent',',''w1'''),'42501 auteur_interdit'),(com(',author_agent',',''coordinateur'''),'42501 auteur_interdit'),(com(',author_id',','||quote_literal(:'E')),'42501 auteur_interdit'),(com(',author_email',',''e@example.org'''),'42501 auteur_interdit'),
  (com(',created_at',',''2020-01-01'''),'')) t(q,a);
 drop function public.passe_outre(text);
 select essai('en son nom, à l''heure','post','V:select string_agg(distinct author_email,'','')||'' ''||(min(created_at)>''2021-01-01'') from public.task_comments','a@example.org,d@example.org,e@example.org true');

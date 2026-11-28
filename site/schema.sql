@@ -484,7 +484,7 @@ alter table public.tasks
   add column if not exists version text check (char_length(version) <= 20 and version ~ '^[0-9]+\.[0-9]+\.[0-9]+$');
 
 -- Carte bloquée par une question : écrit par le coordinateur seul, blocked_at par la base.
--- Seule une carte en cours peut être bloquée : la sortir de cette colonne lève le blocage.
+-- Dans Backlog, Prêt ou En cours. La base lève le blocage quand la carte passe en Terminé, jamais avant.
 alter table public.tasks
   add column if not exists blocked     boolean not null default false,
   add column if not exists blocked_at  timestamptz;
@@ -493,7 +493,7 @@ create or replace function public.stamp_task_block() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  new.blocked := new.blocked and new.status = 'in_progress';
+  new.blocked := new.blocked and new.status <> 'done';
   if not new.blocked then
     new.blocked_at := null;
   elsif tg_op = 'INSERT' or not old.blocked then
@@ -507,20 +507,30 @@ revoke all on function public.stamp_task_block() from public, anon, authenticate
 create or replace trigger stamp_task_block before insert or update on public.tasks
   for each row execute function public.stamp_task_block();
 
--- Discussion sur une carte. Un message vient d'un compte ou d'un agent, jamais des deux. L'e-mail est
+-- Discussion sur une carte. Un message vient d'un compte, ou d'un agent ou du coordinateur, jamais des deux. L'e-mail est
 -- copié à l'écriture : il reste lisible si le compte n'est plus admin, ou est supprimé.
 create table if not exists public.task_comments (
   id            uuid primary key default gen_random_uuid(),
   task_id       uuid not null references public.tasks (id) on delete cascade,
   author_id     uuid references auth.users (id) on delete set null,
   author_email  text,
-  author_agent  text check (author_agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9')),
+  author_agent  text check (author_agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'coordinateur')),
   body          text not null check (char_length(body) <= 4000 and body ~ '\S'),
   created_at    timestamptz not null default now(),
   constraint task_comments_one_author check (
     (author_agent is null) <> (author_email is null) and (author_agent is null or author_id is null)
   )
 );
+-- Une base d'avant n'acceptait que les agents : la contrainte est remplacée, une seule fois.
+do $$ begin
+  if not exists (select 1 from pg_constraint where conrelid = 'public.task_comments'::regclass
+                 and conname = 'task_comments_author_agent_check' and pg_get_constraintdef(oid) like '%''coordinateur''%') then
+    alter table public.task_comments
+      drop constraint if exists task_comments_author_agent_check,
+      add constraint task_comments_author_agent_check
+        check (author_agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9', 'coordinateur'));
+  end if;
+end $$;
 create index if not exists task_comments_task_id on public.task_comments (task_id, created_at);
 alter table public.task_comments enable row level security;
 revoke all on public.task_comments from anon, authenticated;
@@ -540,7 +550,7 @@ do $$ begin
 end $$;
 
 -- L'auteur et l'heure viennent de la base. Le coordinateur (même critère que guard_task_move) donne
--- seulement l'agent ; tout autre écrit en son nom.
+-- seulement l'agent, ou « coordinateur » ; tout autre écrit en son nom.
 create or replace function public.stamp_task_comment() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
