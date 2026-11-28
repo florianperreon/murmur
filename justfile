@@ -21,7 +21,7 @@ up $port="8000": (_besoin "python3" "git")
     set -euo pipefail
     principal=$(git rev-parse --path-format=absolute --git-common-dir); principal=${principal%/.git}
     # Jamais la racine du dépôt : elle contient des notes d'interviews privées.
-    exec python3 -c '
+    exec python3 -I -c '
     import errno, functools, http.server, os, sys
     dossier, port = sys.argv[1], sys.argv[2]
     if not os.path.isfile(os.path.join(dossier, "index.html")) or os.path.basename(dossier) != "site":
@@ -187,7 +187,7 @@ supabase: (_besoin "node")
     if (reglages.statut !== 200) arret(`Supabase refuse la clé ou l’adresse (HTTP ${reglages.statut}).`);
     for (const table of ['requests', 'events', 'members', 'profiles', 'tasks']) {
       const { statut, corps } = await lire(`/rest/v1/${table}?select=*&limit=1`);
-      if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just schema)`);
+      if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just copier-schema)`);
       else if (corps?.code === '42501') dire(true, `table ${table} présente, lecture anonyme refusée`);
       else if (statut < 300) dire(false, `table ${table} LISIBLE SANS COMPTE : rejouer schema.sql tout de suite`);
       else dire(false, `table ${table} : réponse inattendue (HTTP ${statut}, ${corps?.code ?? 'sans code'})`);
