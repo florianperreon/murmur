@@ -49,14 +49,26 @@ button{font:inherit;cursor:pointer}
 .precise{margin-top:18px;max-width:820px;background:var(--blanc);border:1.5px solid var(--joint);border-radius:14px;padding:18px;display:none}
 .precise .ligne{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .precise input{flex:1 1 260px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;min-height:44px}
-.verrou>:not(.titre-rapport):not(#gate):not(.cordeau){display:none}
-.verrou #copier{display:none}
+/* Aperçu gratuit : le premier chapitre (le plus important) est offert, le reste est flouté jusqu'au déblocage */
+.apercu #copier,.apercu .depot-docs,.apercu #docs-etat,.apercu #docs-liste{display:none}
+.apercu .chap~.chap .corps{filter:blur(6px);user-select:none;pointer-events:none;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.apercu .chap~.chap header h3::after{content:" 🔒";font-size:.85em}
+.apercu .chap:first-of-type{border-color:var(--ardoise);border-left-color:var(--fissure)}
+.apercu .chap:first-of-type header h3::before{content:"Offert";font-family:var(--texte);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
+.apercu .section[id]:not(#s-impacts) .carte{position:relative;max-height:250px;overflow:hidden}
+.apercu .section[id]:not(#s-impacts) .carte>:not(h2):not(.sous){filter:blur(6px);user-select:none;pointer-events:none}
+.apercu .section[id]:not(#s-impacts) .carte::after{content:"🔒 Inclus dans le rapport complet";position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;text-align:center;font-weight:600;color:var(--ardoise);background:linear-gradient(rgba(255,255,255,0),#fff 55%)}
+.deblocage{display:none}
+.apercu .deblocage{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:4px 0 16px;background:#EEF2FE;border:1.5px solid var(--cordeau);border-radius:12px;padding:16px 18px}
+.deblocage b{font-family:var(--titre);font-size:1.15rem}.deblocage p{color:#2B3B44;margin-top:2px;font-size:.95rem;max-width:58ch}
+.deblocage .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #gate{margin-top:6px}
-.gate{display:grid;gap:20px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--ardoise)}
-@media(min-width:820px){.gate{grid-template-columns:1fr 1fr;align-items:center}}
-.gate h2{margin-bottom:8px}.gate p{color:#2B3B44}
-#gate-etat{margin:12px 0 18px;font-size:1.05rem}
-.gate .actions{display:flex;flex-wrap:wrap;gap:10px}
+.gate{display:grid;gap:16px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:16px;padding:20px 22px;box-shadow:6px 6px 0 var(--ardoise)}
+@media(min-width:820px){.gate{grid-template-columns:1fr auto;align-items:center}}
+.gate h2{margin-bottom:6px}.gate p{color:#2B3B44}
+#gate-etat{font-size:1.02rem}
+.gate .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.solde{font-size:.9rem;color:var(--pierre)}
 .verrous{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .verrous div{border-radius:10px;background:var(--enduit);padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:var(--pierre)}
 .verrous i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#DDE3E4,#EEF1F1);flex:1;margin-left:8px}
@@ -319,13 +331,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <section id="gate" hidden>
     <div class="gate">
       <div>
-        <h2>Votre analyse est prête à être consultée</h2>
-        <p>Débloquez le rapport complet pour voir le détail des chapitres, votre liste pour la visite, et retrouver cette analyse à tout moment.</p>
+        <h2>Aperçu gratuit</h2>
         <p id="gate-etat">Analyse en cours…</p>
-        <div class="actions"><button class="btn" id="gate-creer" type="button">Débloquer le rapport</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
         <p class="prix-gate" id="gate-prix">32,99&nbsp;€ le rapport, dès 19,99&nbsp;€ en pack. <button class="lien" type="button" id="gate-tarifs">Voir les tarifs</button></p>
       </div>
-      <div class="verrous" aria-hidden="true"><div>Le sol<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Murs et structure<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Toiture<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Fenêtres<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Électricité<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Chauffage<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Aération<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Plomb et amiante<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Eaux usées<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Énergie<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Urbanisme<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div></div>
+      <div class="actions"><button class="btn btn-debloquer" id="gate-creer" type="button">Débloquer le rapport</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
     </div>
   </section>
   <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
@@ -958,12 +968,12 @@ function renderChapitres(){
   $('#b-texte').textContent=`sur 11 chapitres : ${cpt('alerte')} en alerte, ${cpt('vigilance')} point${cpt('vigilance')>1?'s':''} de vigilance${cpt('document')?', '+cpt('document')+' document'+(cpt('document')>1?'s':'')+' à demander':''}`;
   $('#voyants').innerHTML=`<table class="tab-chap"><tbody>${C.map(c=>`<tr><td><a href="#${c.id}">${c.n}. ${esc(c.titre)}</a></td><td><span class="niv n-${c.niv}">${NIV[c.niv]}</span></td></tr>`).join('')}</tbody></table>`;
   $('#c-impacts').className='';
-  $('#c-impacts').innerHTML=C.map(c=>`<article class="chap c-${c.niv}" id="${c.id}"><header><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIV[c.niv]}</span></header>
+  $('#c-impacts').innerHTML=C.map(c=>`<article class="chap c-${c.niv}" id="${c.id}"><header><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIV[c.niv]}</span></header><div class="corps">
     <h4>Le constat</h4><ol>${c.constat.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="lien-src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}
     ${c.niv!=='sans'&&c.effet?`<h4>Ce que ça peut faire à la maison</h4><p>${esc(c.effet)}</p>`:''}
     ${c.regarder.length?`<h4>À regarder pendant la visite</h4><ol>${c.regarder.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${c.niv!=='sans'&&c.docs.length?`<h4>Dans les documents, cherchez</h4><ul>${c.docs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
-    ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</article>`).join('');
+    ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></article>${c.n===1&&C.length>1?carteDeblocage(C):''}`).join('');
   const vis=[...new Set(C.flatMap(c=>c.regarder))],qs=[...new Set(C.flatMap(c=>c.demander))],v=$('#c-visite');
   if(!vis.length&&!qs.length){v.className='absent';v.textContent='Rien de particulier à vérifier en plus des diagnostics obligatoires.';return}
   v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(t=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(t=>`<li><label><input type="checkbox"> ${esc(t.replace(/^Demandez : /,''))}</label></li>`).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
@@ -1026,7 +1036,7 @@ function renderCompte(){
   const btT='<button class="lien" id="btn-tarifs" type="button">Tarifs</button>';
   if(!user){z.innerHTML=btT+'<button class="lien-compte" id="btn-connexion" type="button">Se connecter</button>';$('#btn-connexion').onclick=()=>ouvrirCompte('connexion');$('#btn-tarifs').onclick=()=>afficherTarifs();return}
   const n=analyses().length,c=credits();
-  z.innerHTML=btT+`<span class="credits" title="Rapports disponibles">${c} rapport${c>1?'s':''}</span><button class="lien-compte" id="btn-mes" type="button">Mes analyses${n?' ('+n+')':''}</button><button class="avatar" id="btn-avatar" type="button" aria-label="Mon compte" title="${esc(user.email)}">${esc((user.nom||user.email)[0].toUpperCase())}</button><div class="menu" id="menu-compte" hidden><p>${esc(user.nom||'')}<br><span>${esc(user.email)}</span><br><span>${c} rapport${c>1?'s':''} disponible${c>1?'s':''}</span></p><button type="button" id="btn-deco">Se déconnecter</button></div>`;
+  z.innerHTML=btT+`<span class="credits" title="1 crédit = 1 rapport complet">${c} crédit${c>1?'s':''}</span><button class="lien-compte" id="btn-mes" type="button">Mes analyses${n?' ('+n+')':''}</button><button class="avatar" id="btn-avatar" type="button" aria-label="Mon compte" title="${esc(user.email)}">${esc((user.nom||user.email)[0].toUpperCase())}</button><div class="menu" id="menu-compte" hidden><p>${esc(user.nom||'')}<br><span>${esc(user.email)}</span><br><span>${c} crédit${c>1?'s':''} disponible${c>1?'s':''}</span></p><button type="button" id="btn-deco">Se déconnecter</button></div>`;
   $('#btn-mes').onclick=afficherMesAnalyses;$('#btn-tarifs').onclick=()=>afficherTarifs();
   $('#btn-avatar').onclick=()=>{const m=$('#menu-compte');m.hidden=!m.hidden};
   $('#btn-deco').onclick=()=>{user=null;ST.set('previo_session',null);renderCompte();$('#mes').style.display='none';if(R){verrouiller(true);majGate()}};
@@ -1067,20 +1077,30 @@ function afficherMesAnalyses(){
   el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function verrouiller(on){
-  $('#rapport').classList.toggle('verrou',on);$('#gate').hidden=!on;
+  $('#rapport').classList.toggle('apercu',on);$('#gate').hidden=!on;masquerFloutes();
   if(!on&&carte)setTimeout(()=>carte.invalidateSize(),60);
 }
+function masquerFloutes(){
+  const on=$('#rapport').classList.contains('apercu');
+  document.querySelectorAll('#c-impacts .chap~.chap .corps,.section[id]:not(#s-impacts) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+}
 function majGate(){
-  if(!R)return;const g=$('#gate-etat');
-  const c=credits();
-  $('#gate-creer').textContent=user&&c>0?`Débloquer avec 1 de mes ${c} rapport${c>1?'s':''}`:'Débloquer le rapport';
-  $('#gate-connecter').hidden=!!user;$('#gate-prix').hidden=!!(user&&c>0);
+  if(!R)return;const g=$('#gate-etat');masquerFloutes();
+  const c=credits(),aCredit=!!(user&&c>0);
+  document.querySelectorAll('.btn-debloquer').forEach(b=>b.textContent=aCredit?'Utiliser 1 crédit':'Débloquer le rapport');
+  document.querySelectorAll('.solde').forEach(e=>{e.textContent=aCredit?`Il vous reste ${c} crédit${c>1?'s':''}`:'32,99 € le rapport, dès 19,99 € en pack';e.hidden=false});
+  $('#gate-connecter').hidden=!!user;$('#gate-prix').hidden=aCredit;
   if(!R.fini){g.textContent='Analyse en cours : sol, eau, bâtiment, énergie, environnement, prix…';return}
   const pts=nbPoints();
-  g.innerHTML=`Analyse prête : <b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance.`;
+  g.innerHTML=`<b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance. Le plus important est offert ci-dessous ; un crédit débloque tout le rapport.`;
 }
 $('#docs-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)lireDiagnostics(f)});
-$('#gate-creer').onclick=()=>{if(user&&credits()>0){debloquer();return}afficherTarifs()};
+function clicDebloquer(){if(user&&credits()>0){debloquer();return}afficherTarifs()}
+document.addEventListener('click',e=>{if(e.target.closest('.btn-debloquer'))clicDebloquer()});
+function carteDeblocage(C){
+  const n=C.length-1,pts=C.slice(1).filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
+  return `<div class="deblocage"><div><b>${n} autres chapitres dans le rapport complet</b><p>${pts?`Dont ${pts} avec une alerte ou un point de vigilance. `:''}Avec votre liste pour la visite, les ventes autour, l'énergie et le sol.</p></div><div class="actions"><span class="solde"></span><button class="btn btn-debloquer" type="button">Débloquer le rapport</button></div></div>`;
+}
 $('#gate-tarifs').onclick=()=>afficherTarifs();
 $('#gate-connecter').onclick=()=>ouvrirCompte('connexion');
 $('#f-compte').addEventListener('submit',e=>{e.preventDefault();
@@ -1123,7 +1143,7 @@ function afficherTarifs(){
 }
 function achatFait(n){
   const c=credits();
-  $('#t-ok').textContent=`Paiement accepté : vous avez ${c} rapport${c>1?'s':''} disponible${c>1?'s':''}.`;
+  $('#t-ok').textContent=`Paiement accepté : vous avez ${c} crédit${c>1?'s':''} (1 crédit = 1 rapport complet).`;
   if(R&&!estDebloque())debloquer();
 }
 document.querySelectorAll('.pack').forEach(b=>{
