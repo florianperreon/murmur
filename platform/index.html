@@ -49,6 +49,46 @@ button{font:inherit;cursor:pointer}
 .precise{margin-top:18px;max-width:820px;background:var(--blanc);border:1.5px solid var(--joint);border-radius:14px;padding:18px;display:none}
 .precise .ligne{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .precise input{flex:1 1 260px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;min-height:44px}
+.verrou>:not(.titre-rapport):not(#gate):not(.cordeau){display:none}
+.verrou #copier{display:none}
+#gate{margin-top:6px}
+.gate{display:grid;gap:20px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:16px;padding:22px;box-shadow:6px 6px 0 var(--ardoise)}
+@media(min-width:820px){.gate{grid-template-columns:1fr 1fr;align-items:center}}
+.gate h2{margin-bottom:8px}.gate p{color:#2B3B44}
+#gate-etat{margin:12px 0 18px;font-size:1.05rem}
+.gate .actions{display:flex;flex-wrap:wrap;gap:10px}
+.verrous{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.verrous div{border-radius:10px;background:var(--enduit);padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;color:var(--pierre)}
+.verrous i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#DDE3E4,#EEF1F1);flex:1;margin-left:8px}
+.verrous svg{width:16px;height:16px;flex:none}
+#compte{display:flex;align-items:center;gap:10px;position:relative}
+.lien-compte{background:none;border:1.5px solid var(--ardoise);border-radius:10px;padding:0 14px;min-height:40px;font-weight:600;color:var(--ardoise)}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--cordeau);color:#fff;font-family:var(--titre);font-weight:700;font-size:1.05rem}
+.menu{position:absolute;right:0;top:48px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:12px;padding:12px;min-width:230px;z-index:1100}
+.menu p{font-weight:600;margin-bottom:10px}.menu span{font-weight:400;color:var(--pierre);font-size:.9rem}
+.menu button{width:100%;text-align:left;background:var(--enduit);border:0;border-radius:8px;padding:10px;min-height:40px}
+.lien{background:none;border:0;padding:0;color:var(--cordeau);text-decoration:underline;font:inherit;cursor:pointer}
+dialog#dlg{border:1.5px solid var(--ardoise);border-radius:16px;padding:24px;max-width:440px;width:calc(100% - 32px);box-shadow:8px 8px 0 var(--ardoise);color:var(--ardoise)}
+dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
+#dlg h2{font-size:1.6rem}#dlg-sous{color:var(--pierre);margin:6px 0 18px}
+#dlg label{display:block;font-weight:600;font-size:.95rem;margin-top:12px}
+#dlg input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:11px 12px;min-height:44px}
+#dlg .btn{width:100%;margin-top:18px}
+.google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:1.5px solid #AEB8BC;border-radius:10px;background:var(--blanc);font-weight:600}
+.google svg{width:18px;height:18px}
+.ou{display:flex;align-items:center;gap:10px;color:var(--pierre);font-size:.88rem;margin:16px 0 2px}.ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--joint)}
+#f-err{color:var(--fissure);min-height:1.3em;margin-top:8px;font-weight:500}
+#bascule{text-align:center;margin-top:14px;font-size:.93rem}
+.demo{font-size:.8rem;color:var(--pierre);text-align:center;margin-top:10px}
+#dlg-fermer{position:absolute;top:12px;right:14px;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--pierre);width:40px;height:40px}
+#r-enr{display:inline-block;margin-top:6px;font-size:.88rem;color:var(--ok);font-weight:600}
+#mes{display:none;margin-bottom:28px}
+.mes-tete{display:flex;justify-content:space-between;align-items:baseline}
+.mes-liste{display:grid;gap:8px;margin-top:14px}
+.mes-item{display:flex;gap:10px;align-items:center}
+.mes-ouvrir{flex:1;text-align:left;background:var(--enduit);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.mes-ouvrir:hover{border-color:var(--cordeau)}
+.mes-ouvrir span{font-size:.88rem;color:var(--pierre)}.mes-ouvrir .mes-pts.a{color:var(--ambre);font-weight:600}
 .etat{margin-top:14px;color:var(--fissure);font-weight:500;min-height:1.5em}
 .deux-voies{display:grid;gap:14px;margin-top:14px}@media(min-width:760px){.deux-voies{grid-template-columns:1.4fr 1fr}}
 .deux-voies>div{background:var(--enduit);border-radius:12px;padding:14px}.deux-voies p{font-size:.92rem;color:var(--pierre);margin:4px 0 10px}
@@ -134,7 +174,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="page">
   <header class="entete">
     <a class="marque" href="./"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="#1E4FD8"/><path d="M7 15.5h4v-4h4v-4h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Previo</a>
-    <span>Données publiques, en direct</span>
+    <div id="compte"></div>
   </header>
   <div class="cordeau"></div>
 
@@ -154,13 +194,25 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </section>
 </div>
 
+<div class="page" id="mes"></div>
 <main id="rapport" class="page" aria-live="polite">
   <div class="cordeau"></div>
   <div class="titre-rapport">
-    <div><h2 id="r-titre"></h2><p class="meta" id="r-meta"></p></div>
+    <div><h2 id="r-titre"></h2><p class="meta" id="r-meta"></p><p id="r-enr" hidden></p></div>
     <button class="btn sec" id="copier" type="button">Copier le lien du rapport</button>
   </div>
 
+  <section id="gate" hidden>
+    <div class="gate">
+      <div>
+        <h2>Votre analyse est prête à être consultée</h2>
+        <p>Créez votre compte gratuit pour voir le détail et retrouver cette analyse à tout moment.</p>
+        <p id="gate-etat">Analyse en cours…</p>
+        <div class="actions"><button class="btn" id="gate-creer" type="button">Créer mon compte gratuit</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
+      </div>
+      <div class="verrous" aria-hidden="true"><div>Sol<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Eau<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Bâtiment<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Énergie<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Environnement<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Prix<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div></div>
+    </div>
+  </section>
   <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
   <div class="tete">
     <div class="carte">
@@ -192,6 +244,22 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div></section>
 </main>
 
+<dialog id="dlg" aria-labelledby="dlg-titre">
+  <button id="dlg-fermer" type="button" aria-label="Fermer">×</button>
+  <h2 id="dlg-titre">Créez votre compte gratuit</h2>
+  <p id="dlg-sous"></p>
+  <button class="google" id="f-google" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.7H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.8a5.4 5.4 0 0 1 0-3.5V5H.9a9 9 0 0 0 0 8.1l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>Continuer avec Google</button>
+  <div class="ou">ou avec votre e-mail</div>
+  <form id="f-compte" novalidate>
+    <label id="f-nom-l">Prénom<input id="f-nom" type="text" autocomplete="given-name"></label>
+    <label>E-mail<input id="f-email" type="email" autocomplete="email" required></label>
+    <label>Mot de passe<input id="f-mdp" type="password" autocomplete="new-password" required minlength="8" placeholder="8 caractères minimum"></label>
+    <p id="f-err" role="alert"></p>
+    <button class="btn" id="f-ok" type="submit">Créer mon compte</button>
+  </form>
+  <p id="bascule"></p>
+  <p class="demo">Maquette : la connexion est simulée, aucune donnée ne quitte votre navigateur.</p>
+</dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../auto-refresh.js" defer></script>
@@ -359,7 +427,7 @@ function ecartPrix(med,lib){
 /* ---------- Rapport ---------- */
 let carte,calque,R;
 function lancer(ctx){
-  R={ctx,voy:{}};blocAnnonce();
+  R={ctx,voy:{}};blocAnnonce();$('#r-enr').hidden=true;verrouiller(!user);majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -395,7 +463,7 @@ function bilan(){
   const b=R.voy.bati;if(b&&b.niv==='inconnu'&&R.anneeDpe&&R.ctx.id)R.voy.bati={niv:R.anneeDpe<1949?'verif':'info',txt:`Construit vers ${R.anneeDpe}, d’après le DPE.`};
   VOY.forEach(([k])=>{if(!R.voy[k])R.voy[k]={niv:'inconnu',txt:'Source indisponible pour le moment.'}});renderVoyants();
   const vs=Object.values(R.voy),a=vs.filter(v=>v.niv==='alerte').length,w=vs.filter(v=>v.niv==='verif').length,o=vs.filter(v=>v.niv==='ok').length;
-  $('#b-alerte').textContent=a+w;$('#b-texte').textContent=`point${a+w>1?'s':''} d’attention (${a} à surveiller, ${w} à vérifier) · ${o} rassurant${o>1?'s':''}`}
+  $('#b-alerte').textContent=a+w;$('#b-texte').textContent=`point${a+w>1?'s':''} d’attention (${a} à surveiller, ${w} à vérifier) · ${o} rassurant${o>1?'s':''}`;R.fini=true;majGate();enregistrer()}
 const vide=(k,t)=>{const el=$('#c-'+k);el.className='absent';el.textContent=t};
 const fill=(k,h)=>{const el=$('#c-'+k);el.className='';el.innerHTML=h};
 const chiffre=(l,v,n)=>`<div class="chiffre"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${n?`<div class="n">${esc(n)}</div>`:''}</div>`;
@@ -573,6 +641,76 @@ async function env(ctx){
   fill('env',h);
   voyant('env',seveso.length?'alerte':(proches||nbSis||nbCav||rc===3)?'verif':'ok',seveso.length?'Site Seveso à moins de 1 km.':[proches?proches+' ancien(s) site(s) industriel(s) tout proche(s)':null,nbSis?'sol pollué connu à moins de 1 km':null,rc===3?'radon significatif':null,nbCav?'cavités à proximité':null].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+(proches||nbSis||rc===3||nbCav?'.':'Rien de notable à proximité.'));
 }
+
+/* ---------- Compte (simulé pour la maquette : rien ne quitte le navigateur) ---------- */
+const ST={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let user=ST.get('previo_session',null);
+const cleAnalyses=()=>'previo_analyses_'+(user?user.email:'');
+const analyses=()=>ST.get(cleAnalyses(),[]);
+function renderCompte(){
+  const z=$('#compte');
+  if(!user){z.innerHTML='<button class="lien-compte" id="btn-connexion" type="button">Se connecter</button>';$('#btn-connexion').onclick=()=>ouvrirCompte('connexion');return}
+  const n=analyses().length;
+  z.innerHTML=`<button class="lien-compte" id="btn-mes" type="button">Mes analyses${n?' ('+n+')':''}</button><button class="avatar" id="btn-avatar" type="button" aria-label="Mon compte" title="${esc(user.email)}">${esc((user.nom||user.email)[0].toUpperCase())}</button><div class="menu" id="menu-compte" hidden><p>${esc(user.nom||'')}<br><span>${esc(user.email)}</span></p><button type="button" id="btn-deco">Se déconnecter</button></div>`;
+  $('#btn-mes').onclick=afficherMesAnalyses;
+  $('#btn-avatar').onclick=()=>{const m=$('#menu-compte');m.hidden=!m.hidden};
+  $('#btn-deco').onclick=()=>{user=null;ST.set('previo_session',null);renderCompte();$('#mes').style.display='none';if(R)verrouiller(true)};
+}
+let modeCompte='creation';
+function ouvrirCompte(mode){
+  modeCompte=mode||'creation';const d=$('#dlg');
+  $('#dlg-titre').textContent=modeCompte==='creation'?'Créez votre compte gratuit':'Connectez-vous';
+  $('#dlg-sous').textContent=modeCompte==='creation'?'Votre analyse s’affiche dès la création du compte, et reste enregistrée dans votre espace.':'Retrouvez vos analyses enregistrées.';
+  $('#f-nom-l').style.display=modeCompte==='creation'?'block':'none';
+  $('#f-ok').textContent=modeCompte==='creation'?'Créer mon compte':'Se connecter';
+  $('#bascule').innerHTML=modeCompte==='creation'?'Déjà un compte ? <button type="button" class="lien">Se connecter</button>':'Pas encore de compte ? <button type="button" class="lien">Créer un compte</button>';
+  $('#bascule button').onclick=()=>ouvrirCompte(modeCompte==='creation'?'connexion':'creation');
+  $('#f-err').textContent='';
+  if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');
+  setTimeout(()=>$('#f-email').focus(),30);
+}
+function connecter(u){
+  user=u;ST.set('previo_session',u);$('#dlg').close?$('#dlg').close():$('#dlg').removeAttribute('open');
+  renderCompte();if(R){verrouiller(false);enregistrer()}
+}
+function enregistrer(){
+  if(!user||!R||!R.fini)return;
+  const vs=Object.values(R.voy),pts=vs.filter(v=>v.niv==='alerte'||v.niv==='verif').length;
+  const a=R.ctx.annonce;const ctx={...R.ctx,annonce:a?{...a,texteNorm:undefined}:undefined};
+  const l=analyses().filter(x=>x.label!==R.ctx.label);
+  l.unshift({label:R.ctx.label,date:new Date().toISOString(),pts,mode:R.ctx.mode,annonce:a?{site:a.site,prix:a.prix,surface:a.surface}:null,voy:R.voy,ctx});
+  ST.set(cleAnalyses(),l.slice(0,50));renderCompte();
+  const m=$('#r-enr');m.textContent='Analyse enregistrée dans votre compte';m.hidden=false;
+}
+function afficherMesAnalyses(){
+  const l=analyses(),el=$('#mes');el.style.display='block';
+  el.innerHTML=`<div class="carte"><div class="mes-tete"><h2>Mes analyses</h2><button class="lien" type="button" id="mes-fermer">Fermer</button></div>${l.length?'<div class="mes-liste">'+l.map((x,i)=>`<div class="mes-item"><button type="button" class="mes-ouvrir" data-i="${i}"><b>${esc(x.label)}</b><span>${new Date(x.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${x.annonce?'annonce '+esc(x.annonce.site||'')+(x.annonce.prix?' · '+eur(x.annonce.prix):''):x.mode==='commune'?'commune':'adresse'}</span><span class="mes-pts${x.pts?' a':''}">${x.pts} point${x.pts>1?'s':''} d’attention</span></button><button type="button" class="lien mes-suppr" data-i="${i}" aria-label="Supprimer l’analyse">Supprimer</button></div>`).join('')+'</div>':'<p class="absent" style="margin-top:10px">Aucune analyse enregistrée. Lancez une recherche ci-dessus.</p>'}</div>`;
+  $('#mes-fermer').onclick=()=>{el.style.display='none'};
+  el.querySelectorAll('.mes-ouvrir').forEach(b=>b.onclick=()=>{el.style.display='none';const x=l[+b.dataset.i];input.value=x.label;lancer(x.ctx)});
+  el.querySelectorAll('.mes-suppr').forEach(b=>b.onclick=()=>{const k=analyses();k.splice(+b.dataset.i,1);ST.set(cleAnalyses(),k);renderCompte();afficherMesAnalyses()});
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function verrouiller(on){
+  $('#rapport').classList.toggle('verrou',on);$('#gate').hidden=!on;
+  if(!on&&carte)setTimeout(()=>carte.invalidateSize(),60);
+}
+function majGate(){
+  if(!R)return;const g=$('#gate-etat');
+  if(!R.fini){g.textContent='Analyse en cours : sol, eau, bâtiment, énergie, environnement, prix…';return}
+  const vs=Object.values(R.voy),pts=vs.filter(v=>v.niv==='alerte'||v.niv==='verif').length;
+  g.innerHTML=`Analyse prête : <b>${pts} point${pts>1?'s':''} d’attention</b> détecté${pts>1?'s':''} sur 6 thèmes.`;
+}
+$('#gate-creer').onclick=()=>ouvrirCompte('creation');
+$('#gate-connecter').onclick=()=>ouvrirCompte('connexion');
+$('#f-compte').addEventListener('submit',e=>{e.preventDefault();
+  const email=$('#f-email').value.trim(),mdp=$('#f-mdp').value,nom=$('#f-nom').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('#f-err').textContent='Adresse e-mail invalide.';return}
+  if(mdp.length<8){$('#f-err').textContent='Le mot de passe doit faire au moins 8 caractères.';return}
+  connecter({email,nom:nom||email.split('@')[0],via:'email'})});
+$('#f-google').onclick=()=>connecter({email:'demo.google@previo.fr',nom:'Compte Google (démo)',via:'google'});
+$('#dlg-fermer').onclick=()=>{$('#dlg').close?$('#dlg').close():$('#dlg').removeAttribute('open')};
+document.addEventListener('click',e=>{const m=$('#menu-compte');if(m&&!m.hidden&&!e.target.closest('#compte'))m.hidden=true});
+renderCompte();
 
 /* Lien partagé : ?q= */
 const hp=location.hash.startsWith('#annonce=')?new URLSearchParams(location.hash.slice(1)):null;
