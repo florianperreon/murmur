@@ -267,3 +267,22 @@ push: (_besoin "git" "tar")
     read -r -p "Pousser ? Tapez oui : " reponse < /dev/tty || { echo "Pas de terminal : rien poussé." >&2; exit 1; }
     [ "$reponse" = oui ] || { echo "Rien poussé."; exit 1; }
     git push origin "$sha:refs/heads/main"
+
+#== Livrer
+
+# Livre une branche relue : fusion, contrôles, version, push, vérification (ship w1 SHA mineur, ou --dry-run)
+ship $branche $relu *$suite:
+    #!/usr/bin/env bash
+    set -euf
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" "$branche" "$relu" $suite
+
+# Montre tout ce qui partirait, sans rien écrire ni pousser
+ship-essai $branche $relu *$suite:
+    #!/usr/bin/env bash
+    set -euf
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" "$branche" "$relu" $suite --dry-run
+
+# Crée le commit qui annule la dernière version livrée, après confirmation
+rollback:
+    #!/usr/bin/env bash
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" --annuler
