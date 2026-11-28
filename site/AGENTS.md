@@ -86,9 +86,11 @@ Les tâches vivent dans la page `roadmap.html` (table `tasks`). Quatre colonnes,
 cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
 
 - **Backlog** : personne n'y touche.
-- **Prêt** : dès qu'un agent est libre, le coordinateur prend la première carte sans
-  personne affectée, la passe En cours et lance l'agent. Une carte affectée à
-  quelqu'un lui est réservée.
+- **Prêt** : dès qu'un agent est libre, le coordinateur prend la première carte de la
+  colonne, affectée ou non, la passe En cours et lance l'agent.
+- **Personne affectée** (`assignee_id`) : le responsable humain, qui suit la carte. Ne
+  réserve rien. **Agent** (`agent`) : le worktree qui la traite, écrit par le
+  coordinateur.
 - **Terminé** : après livraison par `ship` et vérification en ligne. Le coordinateur y note
   la version publiée, qui remplace le nom de l'agent, et un compte rendu court.
 - Seul le coordinateur déplace une carte au nom d'un agent.
