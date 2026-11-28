@@ -82,6 +82,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Désigner un admin responsable d'une carte | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
 | Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
+| Lire les commentaires d'une carte (auteur et heure) | Non | Non | Non | Toutes | En cours |
+| Écrire un commentaire, en son nom seulement | Non | Non | Non | Toutes | En cours |
+| Modifier ou supprimer un commentaire | Non | Non | Non | Non | En cours |
+| Écrire au nom d'un agent, marquer ou lever un blocage | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
 ### Design system
