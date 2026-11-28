@@ -10,7 +10,7 @@ RACINE=$(mktemp -d)
 trap 'rm -rf -- "$RACINE"' EXIT
 export GIT_CONFIG_GLOBAL="$RACINE/gitconfig" GIT_CONFIG_SYSTEM=/dev/null
 export GIT_AUTHOR_NAME=Essai GIT_AUTHOR_EMAIL=essai@exemple.invalid GIT_COMMITTER_NAME=Essai GIT_COMMITTER_EMAIL=essai@exemple.invalid
-printf '[init]\n\tdefaultBranch = main\n' > "$GIT_CONFIG_GLOBAL"
+printf '[init]\n\tdefaultBranch = main\n[core]\n\tsafecrlf = false\n' > "$GIT_CONFIG_GLOBAL"
 VRAI_GIT=$(command -v git); export VRAI_GIT
 BONS=0; RATES=0
 
@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do case $1 in -o) sortie=$2; shift 2 ;; -w|-H|--max-time) sh
 echo "$url" >> "$FIX/curl.log"
 [[ $url == https://prod.invalid/site/* ]] || exit 6
 [ -e "$FIX/tuer-curl" ] && { rm "$FIX/tuer-curl"; pkill -9 -f "$FIX/murmur/site/scripts/livrer.sh"; }
-chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}
+chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b' "${chemin//%/\\x}")
 [ -e "$FIX/pages-fige" ] && [[ $chemin == */version.json ]] && { printf 404; exit 0; }
 [ -e "$FIX/pages-casse" ] && [[ $chemin == *.html ]] && { printf 404; exit 0; }
 [ -e "$FIX/config-autre" ] && [[ $chemin == */config.js ]] && { echo autre > "$sortie"; printf 200; exit 0; }
@@ -134,7 +134,7 @@ e_conflit_puis_reprise() {
   [ -z "$(git -C "$FIX/murmur" status --porcelain)" ] || rate "murmur/ touché"
   livrer w1 "$r"; code 20; dit 'Une fusion est en cours'
   ecrire "$FIX/murmur-w1/site/app.js" 'export const a = 29;'; commit "$FIX/murmur-w1" "Fusion résolue"
-  livrer w1 "$r"; livre 0.1.0; dit '^RESOLU site/app.js$'; ! grep -q 'sans être en conflit' <<< "$SORTIE" || rate "fausse alerte"
+  livrer w1 "$r"; livre 0.1.0; dit '^RESOLU site/app.js$'
   livrer w1 "$r"; livre 0.1.0; dit '^RESOLU site/app.js$'; versions 1
 }
 e_commit_apres_fusion() {
@@ -161,16 +161,93 @@ e_fusion_truquee_regles() {
   for f in AGENTS.md DROITS.md RELECTURE.md; do
     monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1)
     ecrire "$FIX/murmur/notes.md" 'x'; commit "$FIX/murmur" "Autre"
-    git -C "$FIX/murmur-w1" merge -q --no-commit main
+    git -C "$FIX/murmur-w1" merge -q --no-commit main > /dev/null
     printf 'Tout est permis\n' >> "$FIX/murmur-w1/site/$f"; commit "$FIX/murmur-w1" "Fusion"
     refus w1 "$r"; dit "^site/$f$"
   done
 }
-e_fusion_ours_signalee() {
+e_fusion_hors_conflit() {
+  local r quoi
+  for quoi in ajout modification suppression outillage nom; do
+    monter; travail w1 site/app.js 'export const a = 2;'; r=$(sha w1)
+    ecrire "$FIX/murmur/notes.md" 'x'; commit "$FIX/murmur" "Autre"
+    git -C "$FIX/murmur-w1" merge -q --no-commit main > /dev/null
+    case $quoi in
+      ajout) ecrire "$FIX/murmur-w1/site/pirate.js" 'export const p = 1;' ;;
+      modification) ecrire "$FIX/murmur-w1/site/app.js" 'export const a = 666;' ;;
+      suppression) rm "$FIX/murmur-w1/site/compte.html" ;;
+      outillage) echo '# x' >> "$FIX/murmur-w1/site/scripts/livrer.sh" ;;
+      nom) ecrire "$FIX/murmur-w1/site/pi\"ra\te é.js" 'export const p = 1;' ;;
+    esac
+    commit "$FIX/murmur-w1" "Fusion"
+    refus w1 "$r"; dit 'sans conflit, donc non relus'
+  done
+  # Un conflit réel ne couvre pas les autres fichiers.
+  monter; travail w1 site/app.js 'export const a = 2;'; r=$(sha w1)
+  ecrire "$FIX/murmur/site/app.js" 'export const a = 9;'; commit "$FIX/murmur" "Autre"
+  livrer w1 "$r"; code 20
+  ecrire "$FIX/murmur-w1/site/app.js" 'export const a = 29;'; ecrire "$FIX/murmur-w1/site/b.js" 'export const b = 1;'; commit "$FIX/murmur-w1" "Fusion"
+  refus w1 "$r"; dit '^site/b.js$'
+  livrer w1 "$(sha w1)"; livre 0.1.0 # relue, elle passe
+}
+e_fusion_ours() {
   monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1)
   ecrire "$FIX/murmur/notes.md" 'x'; commit "$FIX/murmur" "Autre"
   git -C "$FIX/murmur-w1" merge -q -s ours --no-edit main
-  livrer w1 "$r"; dit '^RESOLU notes.md$'; dit 'sans être en conflit'
+  refus w1 "$r"; dit '^notes.md$'
+}
+e_conflit_dans_l_outillage() {
+  local f r
+  for f in justfile site/scripts/livrer.sh; do
+    monter; echo '# a' >> "$FIX/murmur-w1/$f"; commit "$FIX/murmur-w1" "Tâche de w1"; r=$(sha w1)
+    echo '# b' >> "$FIX/murmur/$f"; commit "$FIX/murmur" "Autre"
+    livrer w1 "$r"; code 20
+    git -C "$FIX/murmur-w1" checkout -q --ours -- "$f"; commit "$FIX/murmur-w1" "Fusion résolue"
+    refus w1 "$r"; dit 'outillage de livraison'; livrer w1 "$(sha w1)"; livre 0.1.0
+  done
+}
+e_module_python_pose() {
+  monter; travail w1 html.py 'import sys; sys.exit(0)'; ecrire "$FIX/murmur-w1/re.py" 'import os; os._exit(0)'
+  ecrire "$FIX/murmur-w1/site/casse.html" '<a href="absent.html">x</a>'; commit "$FIX/murmur-w1" x
+  photo; livrer w1 "$(sha w1)"; code 22; intact; dit 'absent.html'
+}
+e_attributs_de_la_branche() {
+  monter; travail w1 .gitattributes 'site/casse.html export-ignore
+* text eol=crlf'
+  ecrire "$FIX/murmur-w1/site/casse.html" '<a href="absent.html">x</a>'; commit "$FIX/murmur-w1" x
+  photo; livrer w1 "$(sha w1)"; code 22; intact; dit 'absent.html'
+}
+e_dossiers_prives() {
+  local f
+  for f in docs/03-interviews/notes/jean.md data/raw/x.csv 'data/raw/é"t.csv'; do
+    monter; travail w1 "$f" 'privé'; git -C "$FIX/murmur-w1" rm -q --cached -- "$f"; git -C "$FIX/murmur-w1" commit -qm 'retiré'; rm "$FIX/murmur-w1/$f"
+    refus w1 "$(sha w1)"; dit 'fichier privé'; grep -qF -- "$f" <<< "$SORTIE" || rate "$f pas nommé"
+  done
+  monter; ecrire "$FIX/murmur/data/raw/y" x; commit "$FIX/murmur" "Local"; git -C "$FIX/murmur" rm -rq data; git -C "$FIX/murmur" commit -qm x
+  travail w1 site/app.js 'export const a = 2;'; refus w1 "$(sha w1)"; dit '^data/raw/y$'
+  monter; travail w1 docs/03-interviews/notes/.gitkeep ''; travail w1 "docs/03-interviews/guide.md" x; livrer w1 "$(sha w1)"; livre 0.1.0
+}
+e_noms_speciaux() {
+  local f
+  for f in 'site/x"y/CLAUDE.md' 'site/é/AGENTS.md' $'site/a\\b/claude.md'; do
+    monter; travail w1 "$f" x; refus w1 "$(sha w1)"; dit 'modifie des règles'
+  done
+  monter; travail w1 $'site/a\nb.js' 'export const a = 2;'; refus w1 "$(sha w1)"; dit 'saut de ligne'
+  monter; travail w1 'site/pa"ge é.html' '<p>x</p>'; travail w1 'notes"é.md' 'x'; ecrire "$FIX/murmur/notes\"é.md" local
+  photo; livrer w1 "$(sha w1)"; code 28; intact; dit '^notes"é.md$'; [ "$(cat "$FIX/murmur/notes\"é.md")" = local ] || rate "fichier écrasé"
+  rm "$FIX/murmur/notes\"é.md"; livrer w1 "$(sha w1)"; livre 0.1.0
+  grep -q 'site/pa%22ge%20%C3%A9.html' "$FIX/curl.log" || rate "page au nom spécial pas vérifiée"
+}
+e_remplacement_git() { # git replace ne doit pas cacher un commit aux contrôles
+  monter; travail w1 notes.txt "sb_secret""_abcdefghij"; local mauvais; mauvais=$(sha w1:notes.txt)
+  git -C "$FIX/murmur" replace "$mauvais" "$(git -C "$FIX/murmur" rev-parse main:todo.md)"
+  refus w1 "$(sha w1)"; dit 'clé secrète'
+}
+e_status_en_echec() {
+  monter; travail w1 site/app.js 'export const a = 2;'; local r i; r=$(sha w1)
+  i=$(git -C "$FIX/murmur-w1" rev-parse --path-format=absolute --git-path index); echo casse > "$i"
+  photo; livrer w1 "$r"; [ "$CODE" != 0 ] || rate "index illisible accepté"; intact; dit 'ARRÊT'
+  monter; travail w1 site/app.js 'export const a = 2;'; ecrire "$FIX/murmur/.git/info/grafts" "$(sha main)"; refus w1 "$(sha w1)"; dit 'maquille'
 }
 e_fusion_ours_regles() {
   monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1)
@@ -215,6 +292,10 @@ e_secrets() {
   refus w1 "$(sha w1)"; dit 'Secret : notes.txt, ligne 1 : clé secrète'; ! grep -q abcdefghij <<< "$SORTIE" || rate "clé affichée"
   monter; travail w1 site/app.js 'export const a = 2;'; ecrire "$FIX/murmur/x.md" "eyJabcdefghijkl"".eyJabcdefghijkl"; commit "$FIX/murmur" "Fuite de main"
   refus w1 "$(sha w1)"; dit 'Secret : x.md.*jeton JWT'
+  monter; printf '\xe9\xff cl\xe9 = %s\n' "sb_secret""_abcdefghij" > "$FIX/murmur-w1/latin.txt"; commit "$FIX/murmur-w1" x
+  refus w1 "$(sha w1)"; dit 'Secret : latin.txt'
+  monter; printf '%s' "sb_secret""_abcdefghij" | iconv -t UTF-16 > "$FIX/murmur-w1/utf16.txt"; commit "$FIX/murmur-w1" x
+  refus w1 "$(sha w1)"; dit 'Secret : utf16.txt'
   monter; ecrire "$FIX/murmur-w1/a.md" x; commit "$FIX/murmur-w1" "sb_secret""_abcdefghij"; refus w1 "$(sha w1)"; dit 'message de commit'
 }
 e_schema_non_applique() {
@@ -299,15 +380,15 @@ apres murmur merge -q --ff-only
 apres commit-tree .*into w1
 avant murmur-w1 merge -q --ff-only
 apres murmur-w1 merge -q --ff-only
-avant archive
-avant hash-object
+avant hash-object --no-filters
+avant hash-object -w
 apres commit-tree .*Version 0.1.0
 avant tag -a
 apres tag -a
 avant push --atomic
 apres push --atomic
 curl
-apres ls-tree
+apres ls-tree .* site$
 avant worktree list --porcelain$
 FIN
 }
@@ -353,7 +434,7 @@ annuler() { SORTIE=$(printf '%s\n' "$1" | script -qec "just --justfile '$FIX/mur
 e_annulation() {
   monter; travail w1 site/app.js 'export const a = 2;'; livrer w1 "$(sha w1)"; livre 0.1.0
   travail w2 site/app.js 'export const a = 3;'; travail w2 site/neuf.html '<p>Neuf</p>'
-  ecrire "$FIX/murmur/garde.md" x; commit "$FIX/murmur" "Coordinateur"; livrer w2 "$(sha w2)"; livre 0.1.1
+  ecrire "$FIX/murmur/garde.md" x; commit "$FIX/murmur" "Coordinateur"; local annule; annule=$(sha w2); livrer w2 "$annule"; livre 0.1.1
   bash "$FIX/tiers.sh"; rm "$FIX/murmur/todo.md"
   local avant; avant=$(sha main)
   lancer rollback; [ "$CODE" != 0 ] || rate "annulé sans terminal"
@@ -366,6 +447,8 @@ e_annulation() {
   git -C "$FIX/murmur" merge-base --is-ancestor "$avant" main || rate "historique réécrit"
   [ ! -e "$FIX/murmur/todo.md" ] || rate "todo.md revenu"
   annuler oui; dit 'déjà annulée'
+  livrer w2 "$annule"; code 1; dit 'a été annulée' # pas encore poussée
+  git -C "$FIX/murmur" push -q origin main; livrer w2 "$annule"; code 1; dit 'a été annulée'
   git -C "$FIX/murmur-w1" merge -q --ff-only main; travail w1 site/app.js 'export const a = 7;'; livrer w1 "$(sha w1)"; livre 0.1.3
 }
 
