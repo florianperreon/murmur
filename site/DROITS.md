@@ -10,7 +10,7 @@ pas écrit ici est interdit.
 | **Visiteur** | Toute personne sans compte | Rien à faire |
 | **Résident** | Le particulier qui envoie des photos : acheteur ou propriétaire (« acheteur » dans le code) | Il crée son compte |
 | **Expert** | Le professionnel du bâtiment qui rédige les avis | Ajouté par un admin, jamais par lui-même |
-| **Admin** | L'équipe du projet | L'utilisateur met `is_admin` à vrai dans Supabase, table `profils` |
+| **Admin** | L'équipe du projet | L'utilisateur met `is_admin` à vrai dans Supabase, table `profiles` |
 
 Expert et admin ont aussi les droits d'un résident sur leurs propres demandes.
 Une même personne peut être expert et admin : elle cumule les deux.
@@ -82,16 +82,16 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Changer `is_admin` | Non | Non | Non | Non | En cours (tableau de bord Supabase seulement) |
 
 `is_admin` n'ouvre pour l'instant que la roadmap : les droits sur les demandes
-restent ceux de `membres`.
+restent ceux de `members`.
 
 ## Écarts connus
 
-La base ne connaît aujourd'hui qu'un groupe, `membres`, sans distinguer expert
+La base ne connaît aujourd'hui qu'un groupe, `members`, sans distinguer expert
 et admin. Un membre peut donc :
 
 - supprimer les demandes et les photos de tout le monde (réservé à l'admin) ;
 - voir les compteurs (réservé à l'admin) ;
 - rédiger et publier un avis même s'il n'est qu'admin (réservé à l'expert).
 
-Tant que ces écarts existent, n'ajouter dans `membres` que des personnes de
+Tant que ces écarts existent, n'ajouter dans `members` que des personnes de
 confiance.
