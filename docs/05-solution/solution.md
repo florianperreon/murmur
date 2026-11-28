@@ -101,3 +101,110 @@ agents rappelés ne confient rien, ou si les vendeurs refusent de voir un défau
    payant ; d'abord pour ceux qui n'ont aucun proche compétent, avec le proche
    qui s'y connaît comme relais.
 3. Assureur : la base d'avis accumulés, et la garantie de revente à étudier.
+
+## Atelier offre du 28/11, 14 h 45 à 16 h — compte rendu
+
+Brainstorming en équipe sur l'offre : qui paie, pour quel service, et ce que ça
+lui rapporte. Compte rendu rédigé à partir de l'enregistrement de l'atelier et
+des notes de Florian, dans nos mots.
+
+**Décision : l'offre est un diagnostic.** Il alerte et dit s'il faut faire appel
+à un expert, sans engager notre responsabilité. Label et garantie sont mis de
+côté.
+
+### Déroulé
+
+1. Chacun écrit ses idées sur post-it, sans les juger, idées absurdes comprises.
+2. Mise en commun, puis regroupement par cible et par offre.
+3. Liste des offres, une par une : l'offre, à qui on la vend, ce qu'il y gagne.
+4. Tour de table sur la nature de l'offre : diagnostic, label ou garantie.
+
+### Les dix offres listées
+
+Rangées en quatre familles. Le client est celui qui paie, l'utilisateur celui
+qui s'en sert.
+
+**A. Diagnostic pour l'acheteur**
+
+| # | Offre | Client (qui paie) | Utilisateur | Ce qu'il y gagne |
+|---|---|---|---|---|
+| 1 | Guide méthodologique de visite | Acheteur | Acheteur | Il sait ce qu'il va acheter |
+| 2 | Diagnostic de réassurance : plus d'informations, une deuxième vérification, une juste estimation | Acheteur | Acheteur | Pas de coûts cachés ni de mauvaises surprises |
+| 3 | Outil d'estimation du coût des travaux : des mesures, puis un chiffrage | Acheteur | Acheteur | Il sait combien ça va lui coûter |
+| 4 | Mise en relation avec des spécialistes | Acheteur | Acheteur | Rassuré sur un point précis avant la vente |
+
+**B. Vérification des documents**
+
+| # | Offre | Client (qui paie) | Utilisateur | Ce qu'il y gagne |
+|---|---|---|---|---|
+| 5 | Vérification du compromis et de tout document transmis | Acheteur | Acheteur | Cohérence vérifiée, aucune petite ligne manquée |
+
+**C. Label et garantie**
+
+| # | Offre | Client (qui paie) | Utilisateur | Ce qu'il y gagne |
+|---|---|---|---|---|
+| 6 | Label posé sur une vente, qui atteste qu'une méthode de vérification a été suivie | Acheteur | Acheteur | Sérénité |
+| 7 | Garantie « pas de mauvaise surprise » | Banque, qui la refacture à l'acheteur | Acheteur | Acheteur rassuré, pas de coût non anticipé ; la banque sécurise son emprunteur |
+
+**D. Diagnostic vendu aux professionnels**
+
+| # | Offre | Client (qui paie) | Utilisateur | Ce qu'il y gagne |
+|---|---|---|---|---|
+| 8 | Outil de diagnostic pour évaluer un bien | Agents immobiliers (côté vendeur), chasseurs immobiliers (côté acheteur) | Les mêmes | Estimation, comparaison, négociation ; pour l'agent, réputation et ventes qui ne capotent pas |
+| 9 | Service de diagnostic gratuit pour les acheteurs | Experts, qui le financent | Acheteurs | Des contacts qualifiés dès qu'un problème est détecté, moins de déplacements |
+| 10 | Évaluation des biens assurés | Assureurs | Assureurs | Anticiper le risque et le coût des sinistres |
+
+### Ce qui a été acté
+
+- **L'offre est un diagnostic.** Tour de table vers 16 h, sans objection. La plupart des offres listées tournaient déjà autour du diagnostic, qui était aussi le point de départ du projet.
+- **Un diagnostic qui alerte, pas une expertise.** Il informe, sensibilise et alerte. Il dit s'il faut faire appel à un expert, et s'arrête là : le reste est le métier de l'expert ou de l'artisan.
+- **Sans engager notre responsabilité.** Le résultat reste informatif. C'est une probabilité, pas une preuve, et pas un chiffrage.
+- **Simple et rapide.** Peu d'étapes, faisable en un après-midi par n'importe qui, et qui donne envie d'essayer.
+- **Fondé sur le visible et le contexte.** Des photos guidées de ce qui se voit, l'époque de construction et ses défauts connus, les données de l'adresse (sol, pente, événements). Le tout forme un faisceau d'indices.
+- **La vérification des documents entre dans le diagnostic.** En complément : on enrichit le diagnostic avec les papiers que l'acheteur a de son côté.
+- **Tout se joue avant la vente.** Avant, une découverte sert à se projeter, comparer et négocier. Après, elle n'apporte que du stress et un budget à revoir.
+
+Trois postes sont cités comme ceux qui coûtent le plus après un achat : les
+fissures, l'électricité et l'humidité. Ils viennent d'un seul entretien.
+
+### Écarté ou reporté
+
+- **Label et garantie (n° 6 et 7).** Mis de côté. Un label engage la responsabilité de celui qui le pose, demande un organisme capable de certifier et les reins solides derrière. Vu comme une évolution à terme, que le diagnostic préparerait.
+- **L'assureur (n° 10).** Gardé dans la liste, mais pour un second temps. Le pari exprimé : l'usage par les particuliers amène ensuite les professionnels. Un assureur pourrait aussi offrir le service à ses assurés.
+- **L'État.** Retiré du vote, jugé être un autre projet.
+- **Le vendeur particulier.** Écarté comme payeur : connaître les risques de son bien l'obligerait à les communiquer.
+- **Les formules à plusieurs niveaux.** Une modalité de vente, pas une offre. À reprendre au moment du business model.
+- **Voir à l'intérieur des murs.** Les appareils existent (détection de métaux, de câbles, de canalisations) mais ne montrent pas la pathologie : il faut percer pour savoir. L'idée est fondue dans la mise en relation avec des spécialistes (n° 4).
+- **L'achat intermédiaire par une banque.** Reformulé en garantie : c'est le n° 7.
+
+### Les hypothèses, relues en séance
+
+Lecture faite à voix haute sur le tableau des
+[comptes rendus](../03-interviews/comptes-rendus.md), qui fait foi.
+
+- **Pas de conscience au moment d'acheter.** Partagé chez les acheteurs, environ moitié-moitié.
+- **Confiance dans les professionnels.** La plupart des acheteurs sont mitigés ou n'ont pas confiance.
+- **Le sujet compte pour l'acheteur.** Entre oui et mitigé.
+- **Le vendeur ne connaît pas les risques de son bien.** Oui, selon les agents immobiliers.
+- **Le vendeur veut les connaître pour se protéger.** Mitigé à non.
+- **Ceux qui s'y connaissent.** Ils vérifient eux-mêmes, à la main, sur les sites publics : nature du sol, zone inondable, constructions autour, droits à construire. Sur deux d'entre eux, l'un paierait, l'autre non.
+
+### Ce qui reste ouvert
+
+- **La cible.** L'acheteur qui ne s'y connaît pas, celui qui s'y connaît, ou les deux. Le point de départ évoqué est l'acheteur particulier ; les professionnels (famille D) ne sont pas tranchés.
+- **Le contenu du diagnostic.** Ses fonctionnalités, et jusqu'où il va.
+- **L'existant.** Est-ce que ça a déjà été fait, et par qui ? Sinon, pourquoi : quels freins ? C'est la question posée pour la suite.
+- **La distribution.** Rappel d'un coach : pour chaque cible, savoir comment l'atteindre pour lui vendre. Un modèle de distribution qui tient peut faire la différence dimanche.
+- **Le prix.** Aucun montant discuté en séance, aucun testé à ce jour.
+
+Pour choisir, une coach propose trois critères : l'envie de le défendre ce
+week-end, le réalisme d'en sortir quelque chose de présentable, et un troisième
+à définir en équipe. Elle demande aussi de dire ce qu'on ne veut pas faire.
+
+### Points de vigilance
+
+Relevés à la rédaction, pas dits en séance.
+
+- **Le payeur change par rapport à la proposition de 13 h 30.** Elle recommandait d'entrer par le vendeur et son agent. L'atelier écarte le vendeur comme payeur, ce qui rejoint le recentrage noté dans les hypothèses (section 6) ; l'agent, lui, reste dans la famille D sans être tranché.
+- **Le n° 3 contredit la promesse.** Un outil qui chiffre les travaux ne tient pas avec un diagnostic qui alerte sans chiffrer. À garder comme piste, pas comme promesse.
+- **La lecture des hypothèses faite en séance est approximative.** Elle a été faite à voix haute sur le tableau des comptes rendus. Biais relevé par l'équipe : parmi les personnes appelées, plusieurs sont averties, ce qui pèse sur l'hypothèse « pas de conscience au moment d'acheter ».
