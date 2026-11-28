@@ -28,17 +28,12 @@ export const dateFr = (d) => d.toLocaleDateString('fr-FR');
 
 // ---------- Ce que dit le dossier du rapport ----------
 
-const IGNORES = /^(titre|id|niveau|niv|regarder|demander|questions?|effet|consequences?|sources?|liens?|url|u)$/i;
-function phrases(objet, profondeur = 0) {
-  if (typeof objet === 'string') return objet.length > 8 && objet.length < 600 ? [objet] : [];
-  if (!objet || typeof objet !== 'object' || profondeur > 4) return [];
-  return Object.entries(objet).filter(([k]) => Array.isArray(objet) || !IGNORES.test(k)).flatMap(([, v]) => phrases(v, profondeur + 1));
-}
-const RASSURANTE = /aucun|rien|pas de|n'est pas|non concern|non connu|hors (de )?(la |toute )?zone|faible|inconnu|n'a pas repondu|ne renseigne pas|ailleurs|dans la commune/;
+// Seuls les constats comptent (rapport-chapitres.js) : le reste des chapitres décrit ce qu'il faut chercher.
+const constats = (d) => (d?.chapitres ?? []).flatMap((c) => (Array.isArray(c?.constat) ? c.constat : [])).filter((x) => typeof x === 'string');
+const RASSURANTE = /aucun|rien|pas de|n'est pas|non concern|non connu|hors (de )?(la |toute )?zone|faible|inconnu|n'a pas repondu|ne renseigne pas|ailleurs|dans la commune|precisez|se lit|peut-etre/;
 /** Phrase des données publiques qui signale ce risque à l'adresse, ou null. */
 export function fait(dossier, motif) {
-  if (dossier?.echelle === 'commune') return null;
-  return phrases(dossier?.chapitres ?? []).find((p) => motif.test(sansAccents(p)) && !RASSURANTE.test(sansAccents(p))) ?? null;
+  return constats(dossier).find((p) => motif.test(sansAccents(p)) && !RASSURANTE.test(sansAccents(p))) ?? null;
 }
 const annee = (d) => Number.isInteger(d?.annee) && d.annee > 1000 && d.annee < 2100 ? d.annee : null;
 const lettre = (d) => /^[A-G]$/.test(d?.dpe?.etiquette ?? '') && d.dpe.certain !== false ? d.dpe.etiquette : null;
@@ -50,7 +45,7 @@ export function obligation(type, dossier, dpe, maintenant = new Date()) {
   const an = annee(dossier), quinze = maintenant.getFullYear() - 15;
   const nul = (pourquoi) => ({ oui: null, pourquoi });
   if (type === 'erp') {
-    const vu = fait(dossier, /plan de prevention|\bppr[nmti]?\b|radon[^.]{0,60}(3|significatif)|sismicite[^.]{0,30}[2-5]|trait de cote|debroussaill/);
+    const vu = fait(dossier, /plan de prevention|\bppr[nmti]?\b|radon[^.]*categorie 3|zone sismique [2-5] sur 5|trait de cote|debroussaill/);
     return vu ? { oui: true, pourquoi: `Données publiques : « ${vu} »` }
       : nul('Obligatoire dans une zone à risques : plan de prévention, sismicité 2 à 5, radon 3, recul du trait de côte, débroussaillement.');
   }
@@ -148,11 +143,11 @@ export function validite(type, lignes, lu, dpe, maintenant = new Date()) {
   const nv = (dit, l = []) => ({ etat: 'nonverifie', dit, lignes: l });
   if (type === 'dpe' && dpe?.date) {
     const fin = finDpe(dpe.date);
-    return fin < maintenant ? { etat: 'perime', dit: `Établi le ${dateFr(dpe.date)} selon l’ADEME, plus valable depuis le ${dateFr(fin)}.`, lignes: [] }
-      : { etat: 'ok', dit: `Valable jusqu’au ${dateFr(fin)} (ADEME).`, lignes: [] };
+    return fin < maintenant ? { etat: 'perime', dit: `non. Établi le ${dateFr(dpe.date)} selon l’ADEME, plus valable depuis le ${dateFr(fin)}.`, lignes: [] }
+      : { etat: 'ok', dit: `jusqu’au ${dateFr(fin)} (ADEME).`, lignes: [] };
   }
-  if (type === 'plomb' && lu.favorable) return { etat: 'sanslimite', dit: 'Sans limite de durée (plomb sous le seuil).', lignes: [] };
-  if (type === 'amiante') return { etat: 'sanslimite', dit: 'Sans limite de durée. À refaire si des travaux ont eu lieu depuis.', lignes: [] };
+  if (type === 'plomb' && lu.favorable) return { etat: 'sanslimite', dit: 'sans limite de durée (plomb sous le seuil).', lignes: [] };
+  if (type === 'amiante') return { etat: 'sanslimite', dit: 'sans limite de durée. À refaire si des travaux ont eu lieu depuis.', lignes: [] };
   const regle = type === 'dpe' ? { dit: '10 ans' } : duree(type, lu);
   if (!regle) {
     if (type === 'plomb') return nv('1 an si du plomb dépasse le seuil, sinon sans limite.');
@@ -165,8 +160,8 @@ export function validite(type, lignes, lu, dpe, maintenant = new Date()) {
   if (date > maintenant) return { ...nv(`Date lue dans le futur (${dateFr(date)}) : à vérifier sur le document.`, ext), futur: true };
   const fin = type === 'dpe' ? finDpe(date) : plusMois(date, regle.mois);
   if (ext.some((l) => l.doute)) return nv(`Date lue sur un scan : ${dateFr(date)}. Valable ${regle.dit} : à vérifier sur le document.`, ext);
-  return fin < maintenant ? { etat: 'perime', dit: `Daté du ${dateFr(date)}, plus valable depuis le ${dateFr(fin)} (${type === 'dpe' && date < new Date(2021, 6, 1) && date >= new Date(2013, 0, 1) ? 'ancien modèle de DPE' : `durée : ${regle.dit}`}).`, lignes: ext }
-    : { etat: 'ok', dit: `Daté du ${dateFr(date)}, valable si vous signez avant le ${dateFr(fin)}.`, lignes: ext };
+  return fin < maintenant ? { etat: 'perime', dit: `non. Daté du ${dateFr(date)}, plus valable depuis le ${dateFr(fin)} (${type === 'dpe' && date < new Date(2021, 6, 1) && date >= new Date(2013, 0, 1) ? 'ancien modèle de DPE' : `durée : ${regle.dit}`}).`, lignes: ext }
+    : { etat: 'ok', dit: `jusqu’au ${dateFr(fin)} (daté du ${dateFr(date)}).`, lignes: ext };
 }
 
 // ---------- 3. Bonne adresse, bonne parcelle ? ----------
@@ -192,7 +187,7 @@ function adresseDu(lignes, dossier) {
   if (!numero || !rue.length) return nv('Adresse du bien trop imprécise pour comparer.');
   const commeElle = lignes.filter((l) => { const t = ` ${mots(l.t)} `; return rue.every((m) => t.includes(` ${m} `)); });
   const bonne = commeElle.find((l) => new RegExp(`\\b${numero}\\b( bis| ter| [a-d])?,?( [a-z']+)? `).test(mots(l.t)));
-  if (bonne) return { etat: 'ok', dit: 'L’adresse correspond.', lignes: [bonne] };
+  if (bonne) return { etat: 'ok', dit: 'correspond.', lignes: [bonne] };
   const doute = (l) => l.some((x) => x.doute);
   const annoncees = lignes.flatMap((l, i) => {
     const t = sansAccents(l.t);
@@ -203,7 +198,7 @@ function adresseDu(lignes, dossier) {
   const autre = annoncees.find((ls) => uneAdresse.test(mots(ls.map((l) => l.t).join(' '))));
   if (autre) {
     const memeRue = rue.every((m) => ` ${mots(autre.map((l) => l.t).join(' '))} `.includes(` ${m} `));
-    if (memeRue && new RegExp(`\\b${numero}\\b`).test(mots(autre.map((l) => l.t).join(' ')))) return { etat: 'ok', dit: 'L’adresse correspond.', lignes: autre };
+    if (memeRue && new RegExp(`\\b${numero}\\b`).test(mots(autre.map((l) => l.t).join(' ')))) return { etat: 'ok', dit: 'correspond.', lignes: autre };
     const dit = memeRue ? 'Même rue, mais autre numéro.' : 'Le document annonce une autre adresse.';
     return doute(autre) ? { ...nv(`${dit} Lue sur un scan : à vérifier sur le document.`, autre), autre: true } : { etat: 'differente', dit, lignes: autre };
   }
@@ -222,7 +217,7 @@ function parcelleDu(lignes, dossier) {
   });
   if (!lues.length) return nv('Parcelle non trouvée dans le document.');
   const bonne = lues.find((x) => x.section === section && x.numero === numero);
-  if (bonne) return { etat: 'ok', dit: `La parcelle ${section} ${numero} correspond.`, lignes: [bonne.l] };
+  if (bonne) return { etat: 'ok', dit: `${section} ${numero} correspond.`, lignes: [bonne.l] };
   if (lues[0].l.doute) return { etat: 'nonverifie', dit: 'Parcelle lue sur un scan : à vérifier sur le document.', lignes: [lues[0].l] };
   return { etat: 'differente', dit: `Le document cite la parcelle ${lues[0].section} ${lues[0].numero}, pas ${section} ${numero}.`, lignes: [lues[0].l] };
 }

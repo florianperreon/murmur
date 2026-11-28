@@ -20,6 +20,9 @@ const court = (s, max = 90) => { const t = s.replace(/[|;:,.\-\s]+$/, '').trim()
 
 // Cases cochées. « oui ☒ non ☐ », « ☐ oui ☒ non » ou un seul mot. Sinon null : à vérifier.
 const PLEINE = '☒|☑|✓|✔|✗|✘|■|\\[x\\]|\\(x\\)', VIDE = '☐|□|▢|\\[ ?\\]|\\( ?\\)';
+// Un modèle officiel imprime toutes les conclusions possibles : celle dont la case est vide ne compte pas.
+const decochee = (l) => new RegExp(`^(${VIDE})`).test(n(l)) && !/\b(oui|non)\b/.test(n(l));
+const cochee = (l) => new RegExp(`^(${PLEINE})`).test(n(l));
 export function ouiNon(texte) {
   const t = sansAccents(texte), o = /\boui\b/.test(t), non = /\bnon\b(?!\s*(realises|encore|conforme|visite|bati|concern))/.test(t);
   if (o && !non) return new RegExp(`(${VIDE})\\s*oui|oui\\s*(${VIDE})`).test(t) ? null : true;
@@ -76,13 +79,13 @@ const REGLES = {
     poser(/trait de cote/, 'vigilance', 'Le bien est dans une zone exposée au recul du trait de côte.', { effet: 'La mer peut gagner du terrain.', demander: ['L’échéance indiquée par le document d’urbanisme'] });
     poser(/debroussaill/, 'vigilance', 'Le terrain est soumis à une obligation de débroussailler.', { effet: 'C’est un secteur exposé aux feux de forêt ; le terrain est à entretenir.', demander: ['Le débroussaillement déjà fait'] });
     poser(/radon/, 'vigilance', 'La commune est en zone radon 3 : ce gaz du sol peut s’accumuler dans la maison.', { regarder: ['Sous-sol ou vide sanitaire sans aération'], demander: ['Une mesure de radon, si elle existe'] });
-    for (const [nom, dansDoc, public_] of [
-      ['l’inondation', /inondation|crue|submersion/, /inond/], ['la remontée de nappe', /nappe/, /nappe/],
-      ['les mouvements de terrain', /mouvements? de terrain|glissement|cavite/, /mouvements? de terrain|glissement/],
-      ['l’argile du sol', /argile|secheresse/, /argile|retrait-gonflement/], ['le radon', /radon/, /radon/]]) {
+    for (const [nom, de, dansDoc, public_] of [
+      ['l’inondation', 'de l’inondation', /inondation|crue|submersion/, /inond/], ['la remontée de nappe', 'de la remontée de nappe', /nappe/, /nappe/],
+      ['les mouvements de terrain', 'des mouvements de terrain', /mouvements? de terrain|glissement|cavite/, /mouvements? de terrain|glissement/],
+      ['l’argile du sol', 'de l’argile du sol', /argile|secheresse/, /argile|retrait-gonflement/], ['le radon', 'du radon', /radon/, /radon/]]) {
       const vu = fait(d, public_);
       if (vu && !L.some((l) => dansDoc.test(n(l)))) s.push(S('vigilance', [], `Les mots qui désignent ${nom} n’ont pas été trouvés dans le document.`,
-        { absent: `Données publiques : « ${vu} »`, demander: [`Pourquoi le document ne parle pas de ${nom.replace(/^les /, 'ces ')}`] }));
+        { absent: `Données publiques : « ${vu} »`, demander: [`Pourquoi le document ne parle pas ${de}`] }));
     }
     return { s, favorable: sinistre?.reponse === false && !s.length ? bons : null };
   },
@@ -135,12 +138,12 @@ const REGLES = {
     const autres = uniques(L.filter((l) => !pris.has(l) && /anomalie|non conforme/.test(n(l)) && !sain.test(n(l).replace('non conforme', '')) && !titre.test(n(l)) && l.t.length > 30 && !/(une ou (plusieurs|des)|des) anomalies|comporte[^.]{0,20}anomalies/.test(n(l))));
     if (autres.length) s.push(S('vigilance', autres, `Le diagnostic relève ${autres.length > 1 ? `${autres.length} autres défauts` : 'un autre défaut'}.`, danger));
     const general = L.filter((l) => /comporte (une|des|plusieurs)[^.]{0,30}anomalies?/.test(n(l)));
-    if (general.length && !s.length) s.push(S('vigilance', general, 'Le diagnostic annonce des anomalies ; leur détail n’a pas été reconnu.', danger));
+    const bon = L.filter((l) => /(ne comporte|ne presente) (aucune|pas d') ?anomalie|aucune anomalie (n'a ete )?(constatee|relevee|decelee)/.test(n(l)));
+    if (general.length && !s.length && (!bon.length || general.some(cochee))) s.push(S('vigilance', general, 'Le diagnostic annonce des anomalies ; leur détail n’a pas été reconnu.', danger));
     uniques(L.filter((l) => /non (examine|couvert|visite|verifie)/.test(n(l)) && !/neant|aucun/.test(n(l)) && !titre.test(n(l)))).slice(0, 2)
       .forEach((l) => s.push(S('vigilance', [l], `« ${court(l.t)} » : cette partie n’a pas été vérifiée.`)));
     if (s.some((x) => x.niveau === 'alerte')) s[0].demander = ['Un devis de mise en sécurité par un électricien'];
-    const bon = L.filter((l) => /(ne comporte|ne presente) (aucune|pas d') ?anomalie|aucune anomalie (n'a ete )?(constatee|relevee|decelee)/.test(n(l)));
-    if (bon.length && general.length) { s.unshift(S('verifier', [bon[0], general[0]], 'Le document porte deux conclusions, dont une seule est cochée.')); return { s }; }
+    if (bon.length && general.length && !general.some(cochee)) { s.unshift(S('verifier', [bon[0], general[0]], 'Le document porte deux conclusions, dont une seule est cochée.')); return { s }; }
     return { s, favorable: bon.length ? bon : null };
   },
 
@@ -157,9 +160,10 @@ const REGLES = {
     ep.slice(0, 3).forEach((l) => s.push(S('vigilance', [l], `${materiau(l)} : amiante, à contrôler régulièrement (évaluation périodique).`,
       { effet: 'Percer, poncer ou déposer ce matériau demande des précautions et une entreprise qualifiée.', regarder: [`${materiau(l)} : cassé, fendu, effrité ?`], demander: ['Le dernier contrôle de ces matériaux'] })));
     const vu = L.filter((l) => /il a ete repere|ont ete reperes|presence (de|d')[^.]{0,40}amiante (averee|confirmee)/.test(n(l)) && /amiante/.test(n(l)) && !/pas|aucun|ni /.test(n(l)));
-    if (vu.length && !s.length) s.push(S('vigilance', vu.slice(0, 2), 'Le rapport dit qu’un matériau contenant de l’amiante a été repéré.', { effet: 'Percer, poncer ou déposer ce matériau demande des précautions et une entreprise qualifiée.', demander: ['La liste et la place des matériaux repérés'] }));
-    s.push(...nonVisite(L));
     const bon = L.filter((l) => /(il )?n'a pas ete repere[^.]{0,80}amiante|aucun (materiau|produit)[^.]{0,80}amiante|absence de (materiaux?|produits?)[^.]{0,60}amiante|ne contien(t|nent) pas d'amiante/.test(n(l)));
+    if (vu.length && bon.length && !s.length && !vu.some(cochee)) s.push(S('verifier', [vu[0], bon[0]], 'Deux conclusions sont imprimées : voyez laquelle est cochée, ou si elles visent des matériaux différents.'));
+    else if (vu.length && !s.length) s.push(S('vigilance', vu.slice(0, 2), 'Le rapport dit qu’un matériau contenant de l’amiante a été repéré.', { effet: 'Percer, poncer ou déposer ce matériau demande des précautions et une entreprise qualifiée.', demander: ['La liste et la place des matériaux repérés'] }));
+    s.push(...nonVisite(L));
     return { s, favorable: bon.length ? bon : null };
   },
 
@@ -199,8 +203,11 @@ const REGLES = {
     return { s };
   },
 
-  gaz(L) {
+  gaz(toutes) {
     const s = [];
+    // Phrases du modèle (« comporte des anomalies de type A1… ») : un choix possible, pas un constat.
+    const modele = toutes.filter((l) => /comporte[^.]{0,20}anomalies? de type|anomalies? de type (a1|a2|dgi)/.test(n(l)) && !cochee(l));
+    const L = toutes.filter((l) => !modele.includes(l));
     const dgi = uniques(L.filter((l) => /\bDGI\b/.test(l.t) || /danger grave et immediat|alimentation[^.]{0,30}interrompue/.test(n(l)))).filter((l) => !/aucun danger|aucune? anomalie|absence (de danger|d'anomalie)|pas (de danger|d'anomalie)|neant/.test(n(l)));
     if (dgi.length) s.push(S('alerte', dgi, 'Danger grave et immédiat : le diagnostiqueur coupe le gaz jusqu’à la réparation.', { effet: 'Une fuite de gaz ou de monoxyde de carbone peut tuer.', regarder: ['Gaz coupé, appareil condamné'], demander: ['La preuve de la réparation et de la remise en service'] }));
     const c32 = uniques(L.filter((l) => /\b32\s?c\b/i.test(l.t) && !/aucune? anomalie|neant/.test(n(l))));
@@ -210,6 +217,7 @@ const REGLES = {
       if (ls.length) s.push(S(niveau, ls, sens, { effet: code === 'A2' ? 'Risque de fuite ou de mauvaise combustion.' : null, regarder: ['Traces noires autour de la chaudière', 'Grille d’aération bouchée'], demander: ['Les réparations faites depuis le diagnostic'] }));
     }
     const bon = L.filter((l) => /(ne comporte|ne presente) (aucune|pas d') ?anomalie|aucune anomalie/.test(n(l)));
+    if (modele.length && !s.length && !bon.some(cochee)) s.push(S('verifier', [...bon.slice(0, 1), ...modele.slice(0, 2)], 'Plusieurs conclusions sont imprimées ; la case cochée ne se lit pas.'));
     return { s, favorable: bon.length ? bon : null };
   },
 
@@ -270,9 +278,11 @@ function coupees(type, L, lu, dossier, dpe, dejaCitees) {
     const b = L[i + 1];
     return a.p === b.p && !dejaCitees.has(a) && !dejaCitees.has(b) ? [{ p: a.p, t: `${a.t} ${b.t}`, doute: a.doute || b.doute, de: [a, b] }] : [];
   });
-  const { s } = REGLES[type](paires, { ...lu }, dossier, dpe);
+  const regle = (l) => REGLES[type](l, { ...lu }, dossier, dpe).s;
+  const seule = (l) => regle([l]).length > 0; // déjà jugée sur sa ligne : rien de neuf à deux
+  const s = regle(paires);
   const vues = new Set();
-  return s.flatMap((x) => x.lignes.slice(0, 1)).filter((l) => l.de && !l.de.some((o) => vues.has(o)) && l.de.forEach((o) => vues.add(o)) === undefined)
+  return s.flatMap((x) => x.lignes.slice(0, 1)).filter((l) => l.de && !l.de.some((o) => vues.has(o) || seule(o)) && l.de.forEach((o) => vues.add(o)) === undefined)
     .slice(0, 2).map((l) => S('verifier', l.de, 'Ces deux lignes forment peut-être une seule phrase : lisez-la sur le document.'));
 }
 
@@ -292,7 +302,7 @@ export function analyser(piece, { dossier = null, dpe = null, numero = null, tot
   const manquent = piece.pages.filter((p) => p.etat !== 'texte' && p.etat !== 'scan').map((p) => p.n);
   const lues = piece.lignes.reduce((s, l) => s + l.t.length, 0);
   if (lues < 60) return { niveau: 'illisible', raison: 'Son texte n’a pas pu être lu. Lisez-le vous-même.', lignes: [], surprises: [], notes: [], obligatoire: oblig };
-  const L = piece.lignes.filter((l) => !horsSujet(l)), lu = { numero };
+  const L = piece.lignes.filter((l) => !horsSujet(l) && !decochee(l)), lu = { numero };
   const { s, favorable = null, bien = null } = REGLES[type](L, lu, dossier, dpe);
   s.push(...coupees(type, L, lu, dossier, dpe, new Set([...s.flatMap((x) => x.lignes), ...(favorable ?? [])])));
   const { adresse, parcelle } = localisation(piece.lignes, dossier);
@@ -311,7 +321,7 @@ export function analyser(piece, { dossier = null, dpe = null, numero = null, tot
   if (adresse.etat === 'nonverifie' && adresse.lignes.length) notes.push(`Adresse : ${adresse.dit}`);
   const perime = val.etat === 'perime';
   if (surprises.length) return { ...base, surprises, perime, niveau: adresse.autre ? 'verifier' : perime && surprises[0].niveau === 'verifier' ? 'perime' : surprises[0].niveau, raison: '', lignes: [] };
-  if (perime) return { ...base, surprises, perime, niveau: 'perime', raison: `${val.dit} Demandez-en un nouveau au vendeur.`, lignes: val.lignes };
+  if (perime) return { ...base, surprises, perime, niveau: 'perime', raison: 'Demandez-en un nouveau au vendeur.', lignes: val.lignes };
   if (!favorable) return { ...base, surprises, niveau: 'verifier', raison: 'Aucune des lignes recherchées n’a été reconnue. Cela ne prouve pas l’absence de problème : lisez la conclusion.', lignes: [] };
   if (val.futur) return { ...base, surprises, niveau: 'verifier', raison: val.dit, lignes: val.lignes };
   if (scan || manquent.length || tronque || parcelle.etat === 'differente') return { ...base, surprises, niveau: 'verifier', raison: `Une conclusion favorable est lue, ${scan ? 'sur un scan' : manquent.length || tronque ? 'mais des pages n’ont pas été lues' : 'mais la parcelle diffère'} : à vérifier sur le document.`, lignes: favorable.slice(0, 2) };

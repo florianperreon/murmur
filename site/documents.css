@@ -51,16 +51,18 @@
 .doc-rien { color: var(--ok); }
 .doc-verifier, .doc-illisible, .doc-nondepose, .doc-reconnu, .doc-pasoblig { color: var(--doux); }
 
-.doc-carte { margin: 0 0 18px; padding: 18px 22px; border: 1px solid var(--trait); border-left: 10px solid #8b94a7; border-radius: 10px; background: var(--carte); scroll-margin-top: 64px; }
+.doc-carte { margin: 0 0 18px; padding: 18px 22px; border: 1px solid var(--trait); border-left: 10px solid #8b94a7; border-radius: 10px; background: var(--carte); scroll-margin-top: calc(var(--barre, 0px) + 12px); }
 .doc-bord-alerte { border-left-color: var(--urgent); }
 .doc-bord-vigilance, .doc-bord-adresse, .doc-bord-perime { border-left-color: var(--attention, #9a5b00); }
 .doc-carte > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
-.doc-carte h4 { margin: 0; font: 800 1.3rem/1.2 var(--titre, var(--police)); letter-spacing: -.01em; scroll-margin-top: 72px; }
+.documents > h2 { margin-bottom: 14px; }
+.doc-carte h4 { margin: 0; font: 800 1.3rem/1.2 var(--titre, var(--police)); letter-spacing: -.01em; scroll-margin-top: calc(var(--barre, 0px) + 24px); }
 .doc-carte h4 small { font: 400 .88rem/1.4 var(--police); color: var(--doux); letter-spacing: 0; }
 .doc-carte h5 { margin: 14px 0 2px; font-size: 1rem; font-weight: 600; }
 .doc-pastilles { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .doc-carte ul { margin: 4px 0 0; padding-left: 22px; }
 .doc-surprise + .doc-surprise, details .doc-surprise { margin-top: 16px; padding-top: 2px; border-top: 1px solid var(--trait); }
+.documents .doc-sens { margin-top: 8px; } .doc-sens b { font-weight: 600; }
 .doc-carte details { margin-top: 14px; } .doc-carte summary { min-height: 44px; padding: 10px 0; font-weight: 600; cursor: pointer; }
 .doc-extrait { margin-top: 4px; padding: 10px 12px; border: 1px solid #efe3b0; border-radius: 6px; background: #fffbea; font: 400 .88rem/1.55 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .doc-extrait p { white-space: pre-wrap; } .doc-extrait p + p { margin-top: 4px; }
@@ -73,7 +75,7 @@
 
 @media (max-width: 700px) {
   .doc-tete .bouton, .doc-saisie .bouton { width: 100%; }
-  .doc-table, .doc-table tbody, .doc-table tr, .doc-table th, .doc-table td { display: block; width: auto; border: 0; padding: 0; }
+  .doc-table, .doc-table tbody, .doc-table tr, .doc-table tbody th, .doc-table td { display: block; width: auto; border: 0; padding: 0; }
   .doc-table { border: 1px solid var(--trait); }
   .doc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doc-table tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 12px 16px; border-bottom: 1px solid var(--trait); }
@@ -83,9 +85,10 @@
   .doc-carte { padding: 16px; border-left-width: 6px; }
 }
 @media print {
-  .doc-tete .bouton, .doc-barre, .doc-depot > .bouton, .doc-depot .lien, .doc-ademe, .doc-voir, .entete .liens { display: none !important; }
+  .doc-tete .bouton, .doc-barre, .doc-depot > .bouton, .doc-depot .lien, .doc-ademe, .doc-choix, .doc-voir, .entete .liens { display: none !important; }
   .doc-depot { border: 0; padding: 0; }
-  .doc-carte, .doc-table tr, .doc-surprise { break-inside: avoid; }
+  .doc-table tr, .doc-surprise, .doc-extrait { break-inside: avoid; }
+  .doc-sous, .doc-carte > header, .doc-carte h5, .doc-resultats > h3 { break-after: avoid; }
   .doc-carte, .doc-extrait, .doc-table { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .doc-carte details::details-content { display: block; content-visibility: visible; block-size: auto; }
 }

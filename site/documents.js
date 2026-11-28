@@ -2,7 +2,7 @@
 // Aucun contenu de document ne sort, rien n'est gardé : tout vit dans cette page, jusqu'à sa fermeture.
 // Le numéro de DPE part vers l'ADEME seulement si la personne appuie sur le bouton.
 //
-//   const docs = monter(conteneur, { dossier, surAnalyse });
+//   const docs = monter(conteneur, { dossier, surAnalyse, titre }); // titre : un h2, facultatif
 //   docs.majDossier(dossier);   // quand le rapport change (rapport-dossier.js, surDossier)
 //   docs.demonter();
 //
@@ -21,7 +21,7 @@ import { el, bilan, tableau, carte, trier } from './documents-affichage.js';
 
 let compteur = 0;
 
-export function monter(conteneur, { dossier = null, surAnalyse = null } = {}) {
+export function monter(conteneur, { dossier = null, surAnalyse = null, titre = null } = {}) {
   const fin = new AbortController();
   let bien = dossier, documents = [], arret = null, enCours = false;
 
@@ -41,7 +41,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null } = {}) {
         el('p', { class: 'note' }, 'En PDF : glissez-les ici ou choisissez-les. Chaque fichier est reconnu et lu dans votre navigateur. Rien n’est envoyé, rien n’est gardé : fermez la page, tout disparaît.')),
       bouton, entree),
     etat, barre, stop, fichiers, effacer);
-  const racine = el('div', { class: 'documents' }, zone, ademe, resultat);
+  const racine = el('div', { class: 'documents' }, titre && el('h2', {}, titre), zone, ademe, resultat);
   conteneur.append(racine);
 
   // ---------- Dépôt ----------
@@ -108,7 +108,9 @@ export function monter(conteneur, { dossier = null, surAnalyse = null } = {}) {
     barre.hidden = stop.hidden = true;
     peindre();
     const rates = documents.filter((d) => d.etat === 'erreur').length;
-    dire([avis, lus().length ? bilan(cartes(), lus().length) : '', rates ? `${rates} fichier${rates > 1 ? 's' : ''} non lu${rates > 1 ? 's' : ''} : voir la liste.` : ''].filter(Boolean).join(' '));
+    dire([avis, documents.length ? 'Lecture terminée.' : '', rates ? `${rates} fichier${rates > 1 ? 's' : ''} non lu${rates > 1 ? 's' : ''} : voir la liste.` : ''].filter(Boolean).join(' '));
+    // Le bilan est écrit plus bas ; le lecteur d'écran l'entend ici.
+    if (lus().length) etat.append(el('span', { class: 'doc-sr' }, ` ${bilan(cartes(), lus().length)}`));
   }
 
   function retirer(d) {
@@ -214,7 +216,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null } = {}) {
       const plusieurs = (c) => liste.filter((x) => x.deposee && x.type === c.type).length > 1 || l.length > 1;
       const details = liste.map((c) => carte(c, { plusieurs })).filter(Boolean);
       resultat.replaceChildren(
-        el('h3', {}, 'Les documents du vendeur'), el('p', { class: 'doc-bilan' }, bilan(liste, l.length)), tableau(liste, { plusieurs }),
+        el('h3', {}, 'Les diagnostics du vendeur'), el('p', { class: 'doc-bilan' }, bilan(liste, l.length)), tableau(liste, { plusieurs }),
         ...(details.length ? [el('h3', { class: 'doc-sous' }, 'Le détail'), ...details] : []),
         el('p', { class: 'note' }, 'Lecture automatique d’une liste fermée de points. Elle ne remplace ni la lecture des documents, ni un professionnel, et ne dit pas s’il faut acheter.'));
     }

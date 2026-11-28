@@ -37,8 +37,9 @@ function controles(c) {
   return el('ul', { class: 'doc-controles' },
     ligne('Obligatoire ici', c.obligatoire.oui === null ? 'nv' : 'ok', c.obligatoire.oui === null ? oblig : `${oblig}. ${c.obligatoire.pourquoi}`),
     c.validite && ligne('Valable', PREUVE[c.validite.etat], suite(c.validite)),
-    c.adresse && ligne('Adresse', PREUVE[c.adresse.etat], suite(c.adresse)),
-    c.parcelle && ligne('Parcelle', PREUVE[c.parcelle.etat], suite(c.parcelle)));
+    c.adresse?.etat === 'ok' && c.parcelle.etat === 'ok' ? ligne('Adresse et parcelle', 'ok', 'correspondent.') : null,
+    c.adresse && !(c.adresse.etat === 'ok' && c.parcelle.etat === 'ok') && ligne('Adresse', PREUVE[c.adresse.etat], suite(c.adresse)),
+    c.parcelle && !(c.adresse.etat === 'ok' && c.parcelle.etat === 'ok') && ligne('Parcelle', PREUVE[c.parcelle.etat], suite(c.parcelle)));
 }
 
 /** Phrase de bilan, aussi annoncée au lecteur d'écran. */
@@ -46,7 +47,7 @@ export function bilan(cartes, nb) {
   const n = (k) => cartes.filter((c) => c.niveau === k).length;
   const suite = [[n('alerte'), 'avec une alerte', 'avec une alerte'], [n('vigilance'), 'avec un point de vigilance', 'avec un point de vigilance'], [n('adresse'), 'à une autre adresse', 'à une autre adresse'],
     [cartes.filter((c) => c.perime).length, 'périmé'], [n('manquant'), 'manquant'], [n('verifier'), 'à vérifier vous-même', 'à vérifier vous-même'], [n('illisible'), 'illisible']]
-    .filter(([x], i) => x || i < 2).map(([x, mot, plur]) => pluriel(x, mot, plur));
+    .filter(([x], i) => x || (i === 0 && nb)).map(([x, mot, plur]) => pluriel(x, mot, plur));
   return `${nb ? `${pluriel(nb, 'fichier lu', 'fichiers lus')} : ` : 'Aucun fichier lu : '}${suite.join(', ')}.`;
 }
 
@@ -65,10 +66,10 @@ export function tableau(cartes, { plusieurs }) {
 }
 
 const VISIBLES = 5;
-function surprise(s) {
+function surprise(s, i) {
   return el('div', { class: 'doc-surprise' }, s.niveau === 'verifier' ? pastille('verifier') : null,
-    el('h5', {}, s.lignes.length ? 'Ce qui est écrit dans le document' : 'D’où ça vient'), extrait(s.lignes, uniques([s.absent])),
-    el('h5', {}, 'Ce que ça veut dire'), el('p', {}, s.sens));
+    i ? null : el('h5', {}, s.lignes.length ? 'Ce qui est écrit dans le document' : 'D’où ça vient'), extrait(s.lignes, uniques([s.absent])),
+    el('p', { class: 'doc-sens' }, el('b', {}, 'Ce que ça veut dire : '), s.sens));
 }
 const liste = (titre, l) => (l.length ? [el('h5', {}, titre), el('ul', {}, l.map((t) => el('li', {}, /[?!.]$/.test(t) ? t : `${t}.`)))] : []);
 
@@ -88,7 +89,7 @@ export function carte(c, { plusieurs }) {
     el('header', {}, el('h4', { id: `doc-${c.id}`, tabindex: '-1' }, TITRES[c.type], plusieurs(c) && el('small', {}, c.nom)),
       el('span', { class: 'doc-pastilles' }, pastille(c.niveau), c.perime && c.niveau !== 'perime' ? pastille('perime') : null, aRelire(c))),
     c.niveau === 'adresse' ? [extrait(c.lignes), el('p', {}, c.raison)] : null,
-    c.perime ? [el('p', { class: 'doc-raison' }, c.validite.dit), c.validite.lignes.length ? extrait(c.validite.lignes) : null] : null,
+    c.perime ? [el('p', { class: 'doc-raison' }, el('b', {}, 'Valable : '), c.validite.dit), c.validite.lignes.length ? extrait(c.validite.lignes) : null] : null,
     c.surprises.slice(0, VISIBLES).map(surprise),
     reste.length ? el('details', {}, el('summary', {}, `${pluriel(reste.length, 'autre point', 'autres points')} de ce document`), reste.map(surprise)) : null,
     liste('Ce que ça peut faire', uniques(c.surprises.map((s) => s.effet?.replace(/\.$/, ''))).slice(0, 3)),
