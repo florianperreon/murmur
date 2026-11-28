@@ -34,6 +34,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11, 11 h | Trois hypothèses prioritaires pour les interviews acheteurs : P1 pas de conscience au moment d'acheter, P2 confiance dans les professionnels, P3 le sujet compte pour l'acheteur | On ne peut pas tout vérifier en une matinée ; si l'acheteur s'en fiche, ce n'est pas lui le client |
 | 28/11, 11 h | Interviews du week-end centrées sur les acheteurs ; les vendeurs joignables par le réseau sont interviewés quand même, sur deux hypothèses : PV1 le vendeur ne connaît pas les risques de son bien, PV2 il veut les connaître pour se protéger | Les acheteurs sont les plus faciles à joindre ; deux vendeurs sont disponibles dans le réseau de l'équipe |
 | 28/11, 11 h | Une hypothèse prioritaire côté assureur : PA1 l'assureur a intérêt à connaître les mauvaises surprises d'un bien avant le contrat | Avoir un point de départ si un assureur accepte un échange ; aucun n'est dans les contacts à ce stade |
+| 28/11 | Trois hypothèses prioritaires côté assureur : PA1 complétée (il ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat), PA2 cette méconnaissance lui coûte cher, PA3 il veut proposer l'analyse à son client au moment de l'achat | Couvrir les trois questions qui décident du rôle de l'assureur : sait-il, est-ce que ça lui coûte, en veut-il |
 
 ## Organisation du dépôt
 

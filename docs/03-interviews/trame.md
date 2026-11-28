@@ -130,7 +130,7 @@ Accroche à la place de O1 : « Bonjour, [prénom] m'a donné votre contact. On 
 | P6 | « Quels litiges avec vos assurés reviennent le plus souvent ? » | Protection juridique : « Après un achat immobilier, quels litiges voyez-vous le plus ? » | Les deux ou trois premiers. | Litiges avec les assurés |
 | | **Ce qui existe déjà** | | | |
 | P7 | « Qu'avez-vous déjà essayé pour mieux connaître les biens avant de les assurer ? » | « Qu'est-ce que ça a donné ? » | Outils, prestataires et données déjà utilisés. | Alternatives existantes |
-| P11 | « L'expertise avant de signer un contrat existe pour l'industrie ou les objets d'art. Pourquoi pas pour une maison individuelle ? » | « Qu'est-ce qui l'empêche ? » | La raison donnée : coût, droit, habitude, autre. | PA1 |
+| P11 | « L'expertise avant de signer un contrat existe pour l'industrie ou les objets d'art. Pourquoi pas pour une maison individuelle ? » | « Qu'est-ce qui l'empêche ? » | La raison donnée : coût, droit, habitude, autre. | PA1, PA3 |
 | P8 | « La dernière fois que vous avez acheté un outil ou une donnée pour ça, qui a décidé ? » | « Sur quel budget ? En combien de temps ? » | Qui paie (le client) et qui s'en sert (l'utilisateur). | Client et utilisateur |
 | | **Mesurer** | | | |
 | P9 ★ | « Dans ces dossiers, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
@@ -168,7 +168,9 @@ l'hypothèse H6 a été retirée le 28/11, jugée trop tôt.
 | **P3 — Le sujet compte pour l'acheteur** (prioritaire, acheteur) | A16 · B11, en partie |
 | **PV1 — Le vendeur ne connaît pas les risques de son bien** (prioritaire, vendeur) | V3, V4, V6 |
 | **PV2 — Le vendeur veut les connaître, pour se protéger** (prioritaire, vendeur) | V5, V8, V9, V10 |
-| **PA1 — L'assureur a intérêt à savoir avant le contrat** (prioritaire, assureur) | P2, P3, P7, P11 |
+| **PA1 — L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat** (prioritaire, assureur) | P2, P3, P7, P11 |
+| **PA2 — Cette méconnaissance lui coûte cher** (prioritaire, assureur) | P4, P5, P6 |
+| **PA3 — L'assureur veut proposer cette analyse à son client au moment de l'achat** (prioritaire, assureur) | P8, P11 |
 | H1 — Problème fréquent | A13 |
 | H2 — Problème coûteux | A14 |
 | H3 — Inquiétude avant l'offre | A4 à A6, B3 à B5 |

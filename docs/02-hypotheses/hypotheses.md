@@ -5,7 +5,7 @@ le résultat, on ne l'efface pas si elle tombe.
 
 - **Statut** : à tester · validée · invalidée · nuancée
 - **Priorités** : l'équipe a choisi 3 hypothèses côté acheteur (P1 à P3), 2
-  côté vendeur (PV1, PV2) et 1 côté assureur (PA1), ci-dessous. Les autres sont classées **haute** (rattachées à P1-P3),
+  côté vendeur (PV1, PV2) et 3 côté assureur (PA1 à PA3), ci-dessous. Les autres sont classées **haute** (rattachées à P1-P3),
   **moyenne** (si le temps le permet) ou **basse** (plus tard, ou déjà éclairées
   par l'étude de marché : question d'échauffement seulement).
 - **Numéros** : ils ne changent jamais, la trame d'interview y renvoie. Une
@@ -21,8 +21,8 @@ seuils sont des propositions, à fixer en équipe **avant** les interviews.
 ## Hypothèses prioritaires
 
 Choisies en équipe le 28/11 vers 11 h, pour les interviews du samedi : trois
-pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**), une pour
-l'assureur (**PA1**, A pour assureur). Leur code et
+pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**), trois pour
+l'assureur (**PA1 à PA3**, A pour assureur). Leur code et
 leur formulation ne bougent plus avant la fin des interviews. Le week-end reste
 centré sur les acheteurs ; les vendeurs joignables par le réseau de l'équipe
 sont interviewés quand même. À ne pas confondre avec les questions P1 à P11 du
@@ -66,21 +66,23 @@ script assureur de la trame.
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| PA1 | **L'assureur a intérêt à savoir avant le contrat.** L'assureur a intérêt à connaître les éventuelles mauvaises surprises d'un bien en amont du contrat, parce qu'il aura moins de sinistres à payer ensuite. | Ce qu'il sait du bien avant de l'assurer. S'il y a déjà réfléchi, si c'est possible, si ça l'intéresse. Pourquoi l'expertise préalable se pratique pour l'industrie et les objets d'art, et pas pour une maison individuelle. | P2, P3, P7, P11 | H13 (prescripteur aligné) | à tester | |
+| PA1 | **L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat.** Au moment d'assurer un logement, l'assureur ne connaît pas son état ; il a intérêt à connaître les éventuelles mauvaises surprises en amont du contrat. | Ce qu'il sait du bien avant de l'assurer, et d'où vient l'information. À quel moment quelqu'un de chez lui voit le bien. S'il y a déjà réfléchi, si c'est possible, si ça l'intéresse. | P2, P3, P7, P11 | Énoncé du problème assureur : « il n'expertise qu'après le sinistre » | à tester | |
+| PA2 | **Cette méconnaissance lui coûte cher.** Les dossiers les plus lourds et une part des litiges avec ses assurés auraient pu être anticipés si l'état du bien avait été connu. | Les dossiers habitation qui coûtent le plus. Ce qui aurait pu être su avant, et par qui. Les litiges qui reviennent. | P4, P5, P6 | Chiffres de sinistralité de l'étude de marché, à croiser | à tester | |
+| PA3 | **L'assureur veut proposer cette analyse à son client au moment de l'achat.** Il la proposerait avec le contrat habitation ou la protection juridique. | Son rôle : payeur, distributeur, ou ni l'un ni l'autre. Qui décide chez lui, et sur quel budget. Ce qui l'en empêcherait. | P8, P11 | H13 (prescripteur aligné) | à tester | |
 
-- **Une seule hypothèse assureur à ce stade.** Elle a été posée en séance pour
-  avoir un point de départ ; la raison donnée (« moins de sinistres à payer »)
-  a été jugée incomplète par un membre de l'équipe.
-- **L'usage imaginé** : au moment de l'achat, l'assureur propose déjà un contrat
-  habitation et une protection juridique ; il pourrait y ajouter une analyse du
-  bien.
-- **Le frein à vérifier** : il a été dit en séance qu'avant la signature, les
-  déclarations relèvent de la responsabilité du souscripteur, et que connaître
-  le risque en amont change la situation de l'assureur. Point de droit non
-  vérifié.
+- **Historique** : PA1 a été posée en séance le 28/11 vers 11 h 13 (« l'assureur
+  a intérêt à savoir avant le contrat ») ; elle a été complétée par « il ne
+  connaît pas l'état du bien », et PA2 et PA3 ajoutées, à la demande de Florian
+  le même jour.
+- **Le frein à vérifier, pour PA3** : il a été dit en séance qu'avant la
+  signature, les déclarations relèvent de la responsabilité du souscripteur, et
+  que connaître le risque en amont change la situation de l'assureur. Point de
+  droit non vérifié.
+- **PA2 se documente aussi sans interview**, par les chiffres de sinistralité.
 - **Qui interroger** : aucun assureur dans les contacts actuels ; un membre de
   l'équipe tente d'en joindre un.
-- Source : enregistrement du point d'équipe du 28/11, de 11 h 09 à 11 h 14.
+- Source : enregistrement du point d'équipe du 28/11, de 11 h 09 à 11 h 14, pour
+  la première formulation de PA1.
 
 ## 1. Acheteur particulier — cœur de cible
 
@@ -153,7 +155,7 @@ mandataires.
 ## 4. Autres cibles — reprises pour mémoire, non priorisées
 
 Le vendeur a deux hypothèses prioritaires, PV1 et PV2, en tête de fichier : H31
-est PV2 lue en sens inverse. L'assureur en a une, PA1, que H13 prolonge.
+est PV2 lue en sens inverse. L'assureur en a trois, PA1 à PA3 ; H13 recoupe PA3.
 
 | # | Cible | Hypothèse | Équipe | Statut |
 |---|---|---|---|---|
