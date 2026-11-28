@@ -26,6 +26,7 @@ const REFUS = {
   limite_taches: `La roadmap est pleine (${MAX} cartes). Supprimez-en avant d’en créer.`,
 };
 const ABSENTE = 'Cette carte n’existe plus : elle a été supprimée ailleurs.';
+const PARTIE = 'Elle a été déplacée ou supprimée ailleurs.';
 
 async function demander(requete) {
   const sb = await supabase();
@@ -39,6 +40,7 @@ async function demander(requete) {
   if (!status) throw erreur('reseau', 'La connexion a échoué. Vérifiez votre réseau, puis réessayez.', error);
   console.error(error);
   if (error.message in REFUS) throw erreur('refus', REFUS[error.message], error);
+  if (error.code === '23503') throw erreur('refus', REFUS.assigne_non_admin, error); // compte supprimé entre-temps
   if (['42501', '23514', 'P0001'].includes(error.code)) throw erreur('refus', 'La base a refusé cette modification.', error);
   throw erreur('serveur', 'Le service ne répond pas comme prévu. Réessayez plus tard.', error);
 }
@@ -49,7 +51,11 @@ const reel = {
   taches: () => demander((sb) => sb.from('tasks').select(LUS).order('position')),
   creer: async (v) => (await demander((sb) => sb.from('tasks').insert(v).select(LUS)))[0],
   // Rien en retour : la carte n'existe plus, ou l'accès a été retiré.
-  modifier: async (id, v) => (await demander((sb) => sb.from('tasks').update(v).eq('id', id).select(LUS)))[0],
+  // `status` : n'écrit que si la carte est encore dans cette colonne.
+  modifier: async (id, v, status) => (await demander((sb) => {
+    const r = sb.from('tasks').update(v).eq('id', id);
+    return (status ? r.eq('status', status) : r).select(LUS);
+  }))[0],
   supprimer: async (id) => (await demander((sb) => sb.from('tasks').delete().eq('id', id).select('id'))).length > 0,
 };
 
@@ -66,9 +72,9 @@ const demo = {
     fictives.set(t.id, t);
     return structuredClone(t);
   },
-  async modifier(id, v) {
+  async modifier(id, v, status) {
     const t = fictives.get(id);
-    if (!t) return undefined;
+    if (!t || (status && t.status !== status)) return undefined;
     const avant = t.status;
     Object.assign(t, v, { updated_at: new Date().toISOString() });
     if (t.status !== avant) t.completed_at = t.status === 'done' ? t.updated_at : null;
@@ -88,8 +94,9 @@ let serveur = new Map(); // dernières cartes connues de la base
 let taches = new Map();  // cartes affichées : déplacements en cours compris
 let charge = false;
 let personnes = null;    // admins, ou null si inconnus
-let fiche = null;        // carte ouverte : { id, origine, recu }
+let fiche = null;        // carte ouverte : { id, origine, recu, annonce, suivis }
 let enregistre = false;
+let fermeture = false;   // la carte ouverte se ferme parce qu'on l'a voulu
 let menuDe = null;       // carte du menu « Déplacer »
 let glisse = null;       // carte tenue à la souris
 let garde = null;        // saisie mise de côté quand la session expire
@@ -123,6 +130,8 @@ if (!pret) {
     ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
   ].forEach(([status, title, plus], i) => demo.creer({ status, title, position: (i + 1) * PAS, created_by: null, ...plus }));
 }
+// Plusieurs gestes peuvent échouer d'un coup : aucun n'est tu.
+const completer = (message) => alerter([$('#erreur').textContent, message].filter(Boolean).join(' '));
 
 // ---------- Compte ----------
 
@@ -131,7 +140,8 @@ if (!pret) {
 function vider(garder = false) {
   const rapides = Object.fromEntries([...zones].map(([c, z]) => [c, z.champ.value]));
   if (garder && moi && vue === 'tableau') {
-    const brouillon = fiche && modifies().length ? { ...fiche, valeurs: lireFiche() } : null;
+    // Une saisie mise de côté et pas encore rendue reste en attente.
+    const brouillon = fiche && modifies().length ? { ...fiche, valeurs: lireFiche() } : garde?.brouillon ?? null;
     garde = brouillon || Object.values(rapides).some(Boolean) ? { compte: moi.id, brouillon, rapides } : null;
   } else if (!garder) garde = null;
   tour++;
@@ -139,7 +149,7 @@ function vider(garder = false) {
   charge = enregistre = false;
   serveur = new Map();
   taches = new Map();
-  $('#email').textContent = $('#fraicheur').textContent = '';
+  $('#email').textContent = $('#fraicheur').textContent = $('#t-confirmer').textContent = $('#d-confirmer').textContent = '';
   dire();
   alerter();
   $('#menu').hidePopover();
@@ -301,28 +311,30 @@ function ecrire(action) {
   return resultat;
 }
 
-async function modifier(id, valeurs) {
-  const t = await base.modifier(id, valeurs);
-  if (t) serveur.set(id, t); else serveur.delete(id);
+async function modifier(id, valeurs, status) {
+  const t = await base.modifier(id, valeurs, status);
+  if (t) serveur.set(id, t); else if (!status) serveur.delete(id);
   return t;
 }
 
 // ---------- Priorité ----------
 
 // Place à l'indice donné dans une liste triée. Trop serré : les suivantes descendent juste assez.
+// Un peu de hasard : deux admins au même instant ne tombent pas sur la même position.
 // `decalees` va du bas vers le haut : l'ordre reste juste même si l'écriture s'arrête en route.
+const hasard = () => 0.5 + Math.random() / 2;
 function placer(liste, indice) {
   const [avant, apres] = [liste[indice - 1]?.position, liste[indice]?.position];
-  if (avant === undefined) return { position: apres === undefined ? PAS : apres - PAS, decalees: [] };
-  if (apres === undefined) return { position: avant + PAS, decalees: [] };
-  const milieu = (avant + apres) / 2;
+  if (avant === undefined) return { position: apres === undefined ? PAS * hasard() : apres - PAS * hasard(), decalees: [] };
+  if (apres === undefined) return { position: avant + PAS * hasard(), decalees: [] };
+  const milieu = avant + (apres - avant) * (0.25 + hasard() / 3);
   if (apres - avant >= ECART && milieu > avant && milieu < apres) return { position: milieu, decalees: [] };
-  const position = avant + 1;
+  const position = avant + hasard();
   const decalees = [];
   let p = position;
   for (const t of liste.slice(indice)) {
     if (t.position >= p + ECART) break;
-    decalees.unshift({ id: t.id, position: ++p });
+    decalees.unshift({ id: t.id, position: p += hasard() });
   }
   return { position, decalees };
 }
@@ -344,10 +356,11 @@ function deplacer(id, colonne, indice) {
   dire(`« ${t.title} » : ${COLONNES[colonne]}, ${rang + 1} sur ${liste.length + 1}.`);
   const n = tour;
   ecrire(async () => {
-    for (const d of decalees) await modifier(d.id, { position: d.position });
-    if (!await modifier(id, valeurs)) throw erreur('absente', ABSENTE);
+    for (const d of decalees) await modifier(d.id, { position: d.position }, colonne);
+    if (!await modifier(id, valeurs, t.status)) throw erreur('absente', PARTIE);
   }).catch((e) => {
-    if (n === tour && e.code !== 'annule') alerter(`Le déplacement de « ${t.title} » n’a pas été enregistré. ${e.message}`);
+    if (n !== tour) return;
+    completer(`Le déplacement de « ${t.title} » n’a pas été enregistré. ${e.code === 'annule' ? 'Refaites-le.' : e.message}`);
   });
 }
 
@@ -401,6 +414,7 @@ async function ajouter(colonne, { champ, bouton }) {
     await ecrire(async () => {
       const t = await base.creer({ title: titre, status: colonne, position: placer(cartes(colonne), 0).position });
       serveur.set(t.id, t);
+      taches.set(t.id, t); // la création suivante en tient compte, même si d'autres écritures attendent
     });
   } catch (e) {
     echec = e;
@@ -411,7 +425,7 @@ async function ajouter(colonne, { champ, bouton }) {
     && [...serveur.values()].some((t) => !connues.has(t.id) && t.title === titre && t.created_by === moi.id)) echec = null;
   if (n !== tour) return;
   bouton.disabled = champ.readOnly = false;
-  if (echec) return alerter(`La carte n’a pas été créée. ${echec.message || 'Réessayez.'}`);
+  if (echec) return completer(`La carte n’a pas été créée. ${echec.message || 'Réessayez.'}`);
   champ.value = '';
   dire(`Carte créée dans ${COLONNES[colonne]}.`);
   if (document.activeElement === document.body || document.activeElement === bouton) champ.focus();
@@ -622,8 +636,9 @@ function ouvrirFiche(id, reprise) {
   if (!t || $('#fiche').open) return;
   if (menuDe) $('#menu').hidePopover();
   viderFiche();
-  // `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante.
-  fiche = { id, origine: {}, recu: {} };
+  // `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante ;
+  // `annonce` : la valeur d'un autre, affichée comme bientôt remplacée ; `suivis` : champs mis à jour sous le curseur.
+  fiche = { id, origine: {}, recu: {}, annonce: {}, suivis: new Set() };
   for (const c of Object.keys(CHAMPS)) {
     remplir(c, versChamp(t, c));
     fiche.recu[c] = versChamp(t, c);
@@ -655,35 +670,40 @@ function occuper(oui, texte = 'Enregistrer') {
 }
 
 // La base a changé pendant l'édition : les champs intacts suivent, les champs modifiés sont gardés
-// et l'écart est dit. Rend les champs en conflit.
+// et l'écart est dit. Rend les conflits, { champ: valeur de la base }.
 function synchroniser() {
-  if (!fiche || enregistre) return [];
+  if (!fiche || enregistre) return {};
   const t = serveur.get(fiche.id);
   if (!t) {
     occuper(false);
     formFiche.querySelector('[type=submit]').disabled = $('[data-supprimer]').disabled = true;
     $('[data-conflit]').textContent = `${ABSENTE} Votre texte reste ici : copiez-le avant de fermer.`;
-    return [];
+    return {};
   }
-  const conflits = [];
+  fiche.annonce = {};
   for (const c of Object.keys(CHAMPS)) {
     const actuelle = versChamp(t, c);
     if (actuelle === fiche.recu[c]) continue;
     const champ = champs()[c];
     if (champ.value !== fiche.origine[c]) {
-      if (actuelle !== champ.value) conflits.push(c);
+      fiche.suivis.delete(c);
+      if (actuelle !== champ.value) fiche.annonce[c] = actuelle;
       continue;
     }
-    if (document.activeElement === champ) continue; // rien ne bouge sous le curseur
+    // Rien de saisi : le champ suit, même sous le curseur, qui ne bouge pas.
+    const curseur = document.activeElement === champ ? [champ.selectionStart, champ.selectionEnd] : null;
     remplir(c, actuelle);
     fiche.recu[c] = actuelle;
     fiche.origine[c] = champ.value;
+    if (curseur) fiche.suivis.add(c);
+    if (curseur && champ.setSelectionRange) champ.setSelectionRange(...curseur);
   }
   const lisible = (c) => ({ status: COLONNES[t.status], assignee_id: t.assignee_id ? nomDe(t.assignee_id) : 'Personne' }[c] ?? (String(t[c] ?? '').slice(0, 300) || 'vide'));
-  const texte = conflits.map((c) => `${CHAMPS[c]} : changé ailleurs pendant votre saisie. Enregistrer remplacera « ${lisible(c)} ».`).join('\n');
+  const texte = [...Object.keys(fiche.annonce).map((c) => `${CHAMPS[c]} : changé ailleurs pendant votre saisie. Enregistrer remplacera « ${lisible(c)} ».`),
+    ...[...fiche.suivis].map((c) => `${CHAMPS[c]} : changé ailleurs, le champ montre la nouvelle valeur.`)].join('\n');
   if ($('[data-conflit]').textContent !== texte) $('[data-conflit]').textContent = texte;
   dessinerFixe(t);
-  return conflits;
+  return fiche.annonce;
 }
 
 formFiche.addEventListener('submit', async (e) => {
@@ -697,17 +717,17 @@ formFiche.addEventListener('submit', async (e) => {
     $('[data-erreur]').textContent = 'Donnez un titre à la carte.';
     return champs().title.focus();
   }
-  // L'état de la base d'abord : on n'écrase pas sans le dire ce qu'un autre vient d'écrire.
-  const vus = synchroniser().join();
+  // L'état de la base d'abord : on n'écrase que les valeurs annoncées à l'écran avant ce clic.
+  const vus = { ...fiche.annonce };
   occuper(true, 'Enregistrement…');
   await file;
   const lu = await charger();
   if (n !== tour || fiche?.id !== id) return;
   if (!lu) { occuper(false); $('[data-erreur]').textContent = 'L’enregistrement a échoué. Votre texte est toujours là, réessayez.'; return; }
   enregistre = false;
-  const conflits = synchroniser().join();
+  const conflits = Object.entries(synchroniser());
   if (!serveur.has(id)) return;
-  if (conflits && conflits !== vus) return occuper(false);
+  if (conflits.some(([c, valeur]) => vus[c] !== valeur)) return occuper(false);
   const valeurs = Object.fromEntries(modifies().map((c) => [c, c === 'title' ? champs().title.value.trim() : champs()[c].value || null]));
   if (!Object.keys(valeurs).length) { occuper(false); return fermerFiche(true); }
   occuper(true, 'Enregistrement…');
@@ -734,9 +754,14 @@ formFiche.addEventListener('submit', async (e) => {
 async function fermerFiche(sansDemander = false) {
   if (!fiche || enregistre) return;
   if (!sansDemander && modifies().length && !await confirmer('Fermer sans enregistrer ?', 'Vos modifications de cette carte seront perdues.', 'Continuer', 'Fermer')) return;
+  fermeture = true;
   $('#fiche').close();
 }
 $('#fiche').addEventListener('close', () => {
+  // Deux retours de suite sur Android ferment sans passer par `cancel` : la saisie revient.
+  const voulue = fermeture;
+  fermeture = false;
+  if (fiche && !voulue && (enregistre || modifies().length)) return $('#fiche').showModal();
   const id = fiche?.id;
   fiche = null;
   viderFiche();
@@ -792,7 +817,7 @@ for (const b of document.querySelectorAll('[data-reessayer]')) b.addEventListene
 $('#actualiser').addEventListener('click', async () => { if (await charger()) dire('Cartes à jour.'); });
 $('#souci button').addEventListener('click', () => alerter());
 
-const saisieEnCours = () => (fiche && modifies().length > 0) || [...zones.values()].some((z) => z.champ.value.trim());
+const saisieEnCours = () => Boolean(garde) || (fiche && modifies().length > 0) || [...zones.values()].some((z) => z.champ.value.trim());
 addEventListener('beforeunload', (e) => { if (saisieEnCours() || attente) e.preventDefault(); });
 
 function actualiser() {
