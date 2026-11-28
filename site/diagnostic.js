@@ -40,7 +40,7 @@ let commence = false;
 $('#demo').hidden = pret;
 if (config.contact) document.querySelector('[data-contact]').textContent = config.contact;
 
-const doutes = () => [...form.querySelectorAll('[name=doutes]:checked')].map((c) => c.value);
+const doutes = () => [...form.querySelectorAll('[name=concerns]:checked')].map((c) => c.value);
 const vuesUtiles = () => ['toujours', ...doutes()].flatMap((d) => VUES[d]);
 const photosUtiles = () => vuesUtiles().filter(([nom]) => photos.has(nom))
   .map(([nom]) => ({ nom, fichier: photos.get(nom).fichier, numero: photos.get(nom).numero }));
@@ -49,7 +49,7 @@ const photosUtiles = () => vuesUtiles().filter(([nom]) => photos.has(nom))
 // gardées jusqu'à la fermeture de l'onglet (pas l'accord, ni les photos).
 function garderSaisie() {
   try {
-    const entrees = [...new FormData(form)].filter(([nom]) => nom !== 'consentement');
+    const entrees = [...new FormData(form)].filter(([nom]) => nom !== 'consent');
     sessionStorage.setItem(SAISIE, JSON.stringify(entrees));
   } catch { /* stockage refusé : tant pis */ }
 }
@@ -121,7 +121,7 @@ function surConnecte(u, infos) {
 function adopter(nouveau, message) {
   nouveau ??= null;
   if (envoye || enCours || (compte?.id === nouveau?.id && compte !== undefined && !message)) return;
-  if (compte && compte.id !== nouveau?.id) form.elements.consentement.checked = false; // l'accord est personnel
+  if (compte && compte.id !== nouveau?.id) form.elements.consent.checked = false; // l'accord est personnel
   compte = nouveau;
   afficherCompte(message);
   if (courante !== DERNIERE) return;
@@ -316,8 +316,8 @@ form.addEventListener('submit', async (e) => {
   const texte = (n) => f.get(n).trim() || null;
   const envoyePar = compte;
   const demande = {
-    id, type_bien: f.get('type_bien'), lieu: texte('lieu'), epoque: f.get('epoque'), moment: f.get('moment'),
-    doutes: doutes(), description: texte('description'), consentement: true,
+    id, property_type: f.get('property_type'), location: texte('location'), construction_period: f.get('construction_period'), purchase_stage: f.get('purchase_stage'),
+    concerns: doutes(), description: texte('description'), consent: true,
   };
   enCours = true;
   const boutons = [$('#suite'), $('#retour')];
