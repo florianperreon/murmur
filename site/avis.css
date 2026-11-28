@@ -64,7 +64,7 @@
   .haut { padding: 0 0 4mm; border-bottom: 1px solid #999; }
   .parcours .haut, .parcours main { max-width: none; padding-left: 0; padding-right: 0; }
   .parcours main > section { padding: 6mm 0 0; }
-  .mon-compte, .bandeau, .exemples, .boutons, #avis .action, .haut a[href]::after { display: none !important; }
+  .mon-compte, .bandeau, .exemples, .boutons, footer, #avis .action, .haut a[href]::after { display: none !important; }
   .sur-papier { display: inline; }
   .fiche { border: 0; border-radius: 0; padding: 0; }
   .parcours #avis h1 { font-size: 24pt; }

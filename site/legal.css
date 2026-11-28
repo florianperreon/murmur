@@ -1,0 +1,50 @@
+/* Pages légales : s'ajoute à style.css et accueil.css, dont il reprend les couleurs. */
+.legal .page, .legal footer { max-width: 900px; }
+.legal main { max-width: 900px; margin: 0 auto; padding: clamp(24px, 4vw, 40px) var(--marge) 0; }
+.legal main p, .legal main li { max-width: 72ch; }
+.legal h1 { font-size: clamp(1.9rem, 4.6vw, 2.8rem); hyphens: manual; }
+.legal main > p { margin: 14px 0 0; }
+.legal .bandeau { max-width: none; padding: 14px 18px; border-radius: 10px; text-align: left; }
+.trou { border-radius: 4px; padding: 0 4px; background: #fff0c2; color: #5a3a00; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.bandeau .trou { background: #fff; }
+
+.sommaire { margin-top: 24px; border-block: 1px solid var(--trait); padding: 6px 0; }
+.sommaire ul { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; margin: 0; padding: 0; }
+.sommaire a { display: inline-block; padding: 11px 0; font-weight: 600; }
+
+.legal main > section { max-width: none; margin-top: 24px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--trait); border-radius: 14px; background: var(--carte); scroll-margin-top: 16px; overflow-wrap: break-word; }
+.legal section p, .legal section ul { margin: 8px 0 0; }
+.legal section ul { padding-left: 22px; }
+.legal section li { margin-top: 5px; }
+.legal section h3 { margin-top: 28px; scroll-margin-top: 16px; }
+
+.legal table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.legal th, .legal td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--trait); text-align: left; vertical-align: top; }
+.legal th:last-child, .legal td:last-child { padding-right: 0; }
+.legal thead th { color: var(--doux); font-size: .9rem; }
+.legal tbody th { width: 27%; }
+.legal th { font-weight: 600; }
+
+/* Sur un téléphone, une ligne devient un bloc. Les rôles écrits dans la page gardent le tableau aux lecteurs d'écran. */
+@media (max-width: 700px) {
+  .legal table, .legal tbody, .legal tr, .legal tbody th, .legal td { display: block; width: auto; }
+  .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal tr { padding: 14px 0; border-top: 1px solid var(--trait); }
+  .legal tbody th, .legal td { padding: 0; border: 0; }
+  .legal td { margin-top: 6px; }
+  .legal td::before { content: attr(data-titre) '\00a0: '; color: var(--doux); font-weight: 600; }
+}
+
+@media print {
+  @page { size: A4; margin: 15mm 16mm; }
+  .legal { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.4; }
+  .entete .liens, .sommaire, footer { display: none !important; }
+  .legal .page, .legal main { max-width: none; padding: 0; }
+  .legal h1 { font-size: 20pt; } .legal h2 { font-size: 15pt; }
+  .legal main > section { margin-top: 8mm; padding: 0; border: 0; border-radius: 0; }
+  .legal h2, .legal h3 { break-after: avoid; }
+  .legal tr, .legal li { break-inside: avoid; }
+  .legal table { font-size: 9.5pt; }
+  .legal a { color: inherit; }
+  .bandeau, .trou { border: 1px solid #999; background: none; }
+}
