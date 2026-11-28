@@ -55,7 +55,9 @@
 @media print {
   #carte-bloc, .autour-reessayer, .tout summary, #autour > .note, .donnee:not([data-etat=ok]) { display: none !important; }
   #autour:not(:has(.donnee[data-etat=ok])) { display: none; }
-  .donnee { border: 0; break-inside: avoid; margin-top: 10pt; }
+  .donnee { border: 0; margin-top: 10pt; }
+  .donnee > summary { break-after: avoid; }
+  .donnee tr, .chiffres > div, .echelle, .donnee-contenu > p { break-inside: avoid; }
   .donnee > summary { padding: 0; min-height: 0; list-style: none; border: 0 !important; }
   .donnee-contenu { padding: 4pt 0 0; }
   .donnee-contenu > * { margin-bottom: 6pt; }
