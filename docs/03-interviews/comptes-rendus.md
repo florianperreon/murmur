@@ -37,6 +37,47 @@ que plusieurs entretiens ne concordent pas.
 - **Le prix reste sans chiffre** (David, l'acheteur averti, Philippe). Gratuit pour l'un, un abonnement pour l'autre, une assurance pour le troisième. Personne n'a donné de montant. Seul repère : selon Aurélie, une expertise coûte 1 500 à 2 000 €, payée par le vendeur sur conseil de l'agent, contre 15 000 à 20 000 € par baisse de prix.
 - **L'état du bien ne fait pas capoter les ventes, il fait le prix** (Nicolas, Aurélie). Deux agents sur deux : quasi aucune annulation pour cause de bâtiment, mais un défaut repéré pèse sur l'estimation et la négociation. Reporté dans hypotheses.md pour H27 et H9.
 
+## Hypothèses à vérifier : ce que disent les entretiens
+
+Les huit hypothèses prioritaires, plus le prix (H32) et la réassurance (H33),
+face aux neuf entretiens et au signal de terrain. Case vide : sujet non abordé.
+Oui = confirme ou appuie ; Mitigé = nuance, ou vrai en partie ; Non = contredit.
+Les verdicts sont les nôtres, à partir de notes parfois très courtes.
+
+| Hypothèse | Sophie (acheteuse) | Acheteur (vu par Tom) | Acheteur averti (vu par Mark) | Philippe (aguerri) | David (aguerri) | Nicolas (agent) | Agente (vue par l'expert) | Aurélie (agente) | SMS (agent) | Courtier (assurance) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **P1** Pas de conscience au moment d'acheter | Oui | Oui | Oui | Non | Non |  |  | Oui |  |  |
+| **P2** Confiance dans les professionnels | Oui | Non | Mitigé | Mitigé | Mitigé | Mitigé |  |  |  |  |
+| **P3** Le sujet compte pour l'acheteur | Mitigé | Mitigé |  | Oui | Oui |  |  |  |  |  |
+| **PV1** Le vendeur ne connaît pas les risques de son bien |  |  |  | Mitigé |  | Oui |  | Oui |  |  |
+| **PV2** Le vendeur veut les connaître, pour se protéger |  |  | Mitigé | Non |  | Mitigé |  | Mitigé |  |  |
+| **PA1** L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir |  |  |  |  |  |  |  |  |  | Mitigé |
+| **PA2** Cette méconnaissance lui coûte cher |  |  |  |  |  |  |  |  |  | Non |
+| **PA3** L'assureur veut proposer l'analyse à son client |  |  |  | Oui |  |  |  |  |  | Mitigé |
+| **H32** Le payeur est le professionnel, pas l'acheteur |  |  |  | Mitigé | Mitigé | Mitigé |  | Mitigé |  |  |
+| **H33** Besoin d'être rassuré, même sans fondement |  |  |  |  | Oui |  |  | Oui |  |  |
+
+### Bilan par hypothèse
+
+- **P1 — Pas de conscience au moment d'acheter** : se confirme chez ceux qui ne s'y connaissent pas. Trois acheteurs sur cinq ne regardent pas l'état du bâtiment ; les deux qui le regardent sont aguerris. Une agente le constate aussi : acheteurs et vendeurs en savent peu, et l'expertise est méconnue. _Ce qu'il manque :_ Des acheteurs ordinaires, interrogés avec la trame complète, pour voir si le bâtiment vient de lui-même.
+- **P2 — Confiance dans les professionnels** : partagée. Vraie avant un problème, fausse après : Sophie se fiait à tous, l'acheteur vu par Tom ne se fie plus à personne. Les aguerris ne s'y fient pas pour eux-mêmes, et un agent admet que tous ses confrères ne vérifient pas. _Ce qu'il manque :_ Savoir à quel professionnel, précisément, les acheteurs s'en remettent : la question n'a pas été posée ainsi.
+- **P3 — Le sujet compte pour l'acheteur** : non mesurée. Il compte pour ceux qui savent déjà, et pour Sophie depuis ses déboires. Pour l'acheteur vu par Tom, l'administratif passe avant. _Ce qu'il manque :_ La note sur 10 n'a été demandée à personne. C'est la question la plus rapide à ajouter.
+- **PV1 — Le vendeur ne connaît pas les risques de son bien** : deux agents le constatent, aucun vendeur interrogé. Deux agents disent repérer eux-mêmes la plupart des défauts, les vendeurs ne voyant que l'esthétique. Un acheteur aguerri pense que certains savent et se taisent. _Ce qu'il manque :_ Aucun vendeur n'a été interrogé en tant que vendeur.
+- **PV2 — Le vendeur veut les connaître, pour se protéger** : mitigée. Le réflexe décrit côté vendeur est d'en dire le moins possible, et certains refusent la mauvaise nouvelle. Mais un devis ou un écrit d'expert les protège, et une agente les y pousse. _Ce qu'il manque :_ Un vendeur en cours de vente : a-t-il fait vérifier quelque chose de plus que l'obligatoire, et pourquoi ?
+- **PA1 — L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir** : à moitié. Il ne le connaît pas : confirmé. Rien ne montre qu'il veuille le connaître, puisque la fausse déclaration le protège. _Ce qu'il manque :_ Une compagnie, pas un courtier, et la question sur la maison individuelle.
+- **PA2 — Cette méconnaissance lui coûte cher** : contredite, sur un seul entretien. Ce qui coûte au courtier, c'est le vol et la tempête, pas l'état du bâti. _Ce qu'il manque :_ Les chiffres de sinistralité de l'étude de marché diront mieux qu'un entretien ce que pèse la sécheresse.
+- **PA3 — L'assureur veut proposer l'analyse à son client** : idée bien reçue, canal incertain. Un acheteur imagine de lui-même une assurance d'achat ; le courtier décrit des produits grand public sans sur-mesure. _Ce qu'il manque :_ Trouver qui vend déjà la garantie de revente, et à quelles conditions.
+- **H32 — Le payeur est le professionnel, pas l'acheteur** : une piste : le vendeur. Les acheteurs aguerris ne paieraient pas, et un agent ne paie rien aujourd'hui. Pour Aurélie, c'est au vendeur de payer, sur le conseil de son agent : une expertise à 1 500 ou 2 000 € évite une baisse de prix de 15 000 à 20 000 €. _Ce qu'il manque :_ Poser la question à un vendeur, et le prix à un acheteur ordinaire sans présenter le projet avant.
+- **H33 — Besoin d'être rassuré, même sans fondement** : deux signaux. La seconde personne de l'entretien de David aurait renoncé à tort devant un enduit abîmé. Aurélie voit qu'un écrit d'expert rassure acheteurs et vendeurs, même pour un défaut sans gravité. _Ce qu'il manque :_ La question « Sur quoi aviez-vous besoin d'être rassuré ? » n'a encore été posée à personne.
+
+**Ce qui tient le mieux** : P1. Ceux qui ne s'y connaissent pas ne regardent pas
+l'état du bâtiment.
+
+**Ce qui bloque** : aucun acheteur ne s'est dit prêt à payer ; la question n'a
+été posée proprement à aucun. La piste la plus
+sérieuse est le vendeur, conseillé par son agent, et aucun vendeur n'a encore
+été interrogé.
+
 ## Modèle
 
 Copier ce bloc pour chaque nouvel entretien.
