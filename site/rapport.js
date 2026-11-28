@@ -7,6 +7,7 @@ import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
 import { afficherAnnonce, afficherChapitres, afficherTitre, avancement } from './rapport-affichage.js';
+import { monter as monterEnregistrement } from './rapport-enregistrer.js';
 import './rapport-visite.js';
 import './rapport-autour.js';
 
@@ -19,6 +20,7 @@ let bien, resultats;
 let typeAnnonce = null; // type lu dans le lien d'annonce, gardé quand on précise l'adresse
 
 compterDeparts();
+monterEnregistrement($('enregistrer'));
 const recherche = brancherRecherche({
   surAdresse: (adresse) => aller(fragmentAdresse({ ...adresse, type: typeAnnonce })),
   surLien: (lien) => aller(fragmentLien(lien)),
