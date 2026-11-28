@@ -39,7 +39,7 @@ fin() {
     printf '\nARRÊT inattendu à l’étape %s (code %s).\nReprise : relancez la même commande, c’est sans risque.\n' "$ETAPE" "$code" >&2
   fi
 }
-usage() { MESSAGE_DIT=1; printf 'Usage : just ship <w1|w2|w3> <sha relu, 40 caractères> [mineur|majeur] [--dry-run]\n        just rollback\n' >&2; exit 2; }
+usage() { MESSAGE_DIT=1; printf 'Usage : just ship <w1 à w9> <sha relu, 40 caractères> [mineur|majeur] [--dry-run]\n        just rollback\n' >&2; exit 2; }
 
 g() { git -C "$PRINCIPAL" "$@"; }
 contenu() { g merge-base --is-ancestor "$1" "$2"; } # $1 est-il contenu dans $2 ?
@@ -565,7 +565,7 @@ livrer() {
     case $a in
       --dry-run|--essai) ESSAI=1 ;;
       correctif|mineur|majeur) NIVEAU=$a ;;
-      w[123]) BRANCHE=$a ;;
+      w[123456789]) BRANCHE=$a ;; # son worktree doit exister : voir controles
       *) [ -z "$RELU" ] && [[ $a =~ ^[0-9a-f]{40}$ ]] || usage; RELU=$a ;;
     esac
   done

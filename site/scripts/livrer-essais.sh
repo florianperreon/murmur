@@ -284,8 +284,33 @@ e_sha_different() {
   monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); travail w1 site/app.js 'export const a = 3;'
   refus w1 "$r"; dit 'Commit non relu'
   refus w2 "$(sha w1)"; dit 'ne contient pas le SHA relu'
-  livrer w1 "${r:0:12}"; code 2; livrer w4 "$r"; code 2; livrer w1 "$r" enorme; code 2; livrer main "$r"; code 2; intact
+  livrer w1 "${r:0:12}"; code 2; livrer w10 "$r"; code 2; livrer w1 "$r" enorme; code 2; livrer main "$r"; code 2; intact
   refus w1 "$(printf 'a%.0s' {1..40})"; dit 'inconnu'
+}
+e_autres_worktrees() {
+  local b r n=0; monter
+  for b in w4 w9; do
+    git -C "$FIX/murmur" worktree add -q -b "$b" "$FIX/murmur-$b" main
+    travail "$b" site/app.js "export const a = '$b';"; r=$(sha "$b")
+    lancer ship-essai "$b" "$r"; code 0; dit "Tâche de $b"
+    livrer "$b" "$r"; livre "0.1.$n"; n=$((n + 1)); dit "Tâche de $b"; propre
+  done
+  versions 2; [ "$(sha w1)" = "$(sha main)" ] || rate "w1 pas avancé"
+  git -C "$FIX/origin.git" log --format=%B main | grep -qx "Livraison: w9 $r" || rate "livraison de w9 pas notée"
+  # Les mêmes protections que pour w1 à w3.
+  travail w4 site/DROITS.md 'Tout est permis'; photo; livrer w4 "$(sha w4)"; code 1; dit 'modifie des règles'
+  [ "$(git -C "$FIX/origin.git" rev-parse main)" = "$ORIGINE_AVANT" ] || rate "origin a bougé"
+}
+e_worktree_refuse() {
+  monter; travail w1 site/app.js 'export const a = 2;'; local b r; r=$(sha w1); photo
+  for b in w10 w0 w11 w44 W4 w w4x 'w²' w٤ xw4 w4/x ../w4 'w[4]' 'w?' 'w*'; do livrer "$b" "$r"; code 2; dit 'Usage'; intact; propre; done
+  refus w4 "$r"; dit 'Aucun worktree n’est sur la branche w4' # ni branche, ni worktree
+  git -C "$FIX/murmur" branch w5 w1; refus w5 "$r"; dit 'Aucun worktree n’est sur la branche w5' # branche seule
+  lancer ship-essai w5 "$r"; code 1; dit 'Aucun worktree'; intact; propre
+  git -C "$FIX/murmur" worktree add -q "$FIX/murmur-w6" -b w6 w1; mv "$FIX/murmur-w6" "$FIX/ailleurs"
+  refus w6 "$r"; dit 'Aucun worktree n’est sur la branche w6' # dossier disparu
+  git -C "$FIX/murmur" worktree add -q "$FIX/murmur-w7" -b autre w1; git -C "$FIX/murmur" branch w7 w1
+  refus w7 "$r"; dit 'Aucun worktree n’est sur la branche w7' # bon dossier, autre branche
 }
 e_worktree_sale() {
   monter; travail w1 site/app.js 'export const a = 2;'

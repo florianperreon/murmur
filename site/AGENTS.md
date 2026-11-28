@@ -64,8 +64,9 @@ Ces branches restent locales : seul `main` est poussé.
      l'étape 1. `RELU` : le coordinateur applique le schéma et met à jour
      `schema-applique.txt`, sans quoi `ship` refuse.
    - **La base ne change pas** : pas de relecture. Le coordinateur répond `GO <sha>`.
-5. Sur `GO <sha>` ou `RELU <sha>`, transmis par le coordinateur, **l'auteur** lance
-   lui-même, depuis « Startup Weekend 2026 » :
+5. L'utilisateur a donné un accord permanent pour les livraisons par `ship` (28/11/2026) :
+   on ne le lui redemande pas. Sur `GO <sha>` ou `RELU <sha>`, transmis par le
+   coordinateur, **l'auteur** lance, seule, sans rien avant ni après, depuis « Startup Weekend 2026 » :
    `just --justfile murmur/justfile --working-directory murmur ship <w> <sha>`.
    Conflit : le script échoue, il résout, committe et relance la même commande. Toute
    autre erreur : corriger, ou la signaler au coordinateur.
