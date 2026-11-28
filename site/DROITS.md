@@ -92,7 +92,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
-| Voir la page design system | Non | Non | Non | Oui | En cours |
+| Voir la page design system | Non | Non | Non | Oui | Fait |
 
 Page statique d'un dépôt public : l'affichage est réservé, le code reste lisible. Elle
 ne contient rien de sensible.

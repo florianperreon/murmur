@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Design system · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="design-system.css">
+</head>
+<body class="ds">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" id="sortir" class="discret" hidden>Se déconnecter</button></header>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: compte fictif, rien n’est enregistré ni envoyé.</p>
+  <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+
+  <main>
+    <section data-vue="attente" class="etroit"><h1 tabindex="-1">Design system</h1><p role="status">Ouverture…</p></section>
+
+    <section data-vue="panne" class="etroit" hidden>
+      <h1 tabindex="-1">Design system</h1>
+      <p id="panne" class="erreur" role="alert"></p>
+      <p class="action"><button type="button" class="bouton" data-reessayer>Réessayer</button></p>
+    </section>
+
+    <section data-vue="connexion" class="etroit" hidden>
+      <h1 tabindex="-1">Design system</h1>
+      <p>Réservé aux admins de l’équipe.</p>
+      <p id="raison" class="erreur" role="status"></p>
+      <div id="formulaire-compte"></div>
+    </section>
+
+    <section data-vue="refus" class="etroit" hidden>
+      <h1 tabindex="-1">Design system</h1>
+      <p>Votre compte n’y a pas accès&nbsp;: cette page est réservée aux admins de l’équipe.</p>
+      <p class="action"><a class="bouton" href="compte.html">Mon compte</a> <button type="button" class="discret" data-reessayer>Vérifier à nouveau</button></p>
+    </section>
+
+    <section data-vue="charte" hidden>
+      <h1 tabindex="-1">Design system</h1>
+      <p class="note">Connecté&nbsp;: <span id="email"></span> · <a href="compte.html">Mon compte</a> · <a href="roadmap.html">Roadmap</a></p>
+      <div id="charte"></div>
+    </section>
+  </main>
+
+  <!-- Limite connue : cette page est statique et le dépôt est public, son code se lit donc sans compte.
+       Seul l'affichage est réservé aux admins (is_admin, voir DROITS.md) : n'y mettre rien de sensible,
+       ni donnée réelle. Tous les exemples sont fictifs.
+
+       Chaque <template data-nom> ci-dessous est une variante : du HTML repris tel quel d'une page du site, affiché
+       avec les vraies feuilles de style de cette page, sans copie de règle.
+         data-css    feuilles en plus de style.css    data-corps  classes du <body> de la page d'origine
+         data-large  sur toute la largeur             data-haut   hauteur réservée, en px
+         data-typo   affiche taille, graisse et interligne       data-bord   sans marge, bord à bord
+       data-force="hover" (ou focus-visible…) fige un état ; il n'apparaît pas dans le code à copier. -->
+  <template id="modele-charte">
+    <div class="ds-page">
+      <nav class="ds-sommaire" aria-label="Sommaire"><ul></ul></nav>
+      <div class="ds-corps">
+
+        <section id="principes">
+          <h2>Principes et ton</h2>
+          <p>Repris de ce que les pages du site disent et font déjà. À relire avant d’écrire un écran.</p>
+          <ul class="ds-principes">
+            <li><h3>Un premier avis, pas une expertise</h3><p>Il porte sur les seules photos reçues et ne remplace ni une visite, ni les documents obligatoires. On l’écrit partout où un avis apparaît.</p></li>
+            <li><h3>Dire ce qu’on ne sait pas</h3><p>Chaque avis a sa rubrique «&nbsp;Ce qu’on ne sait pas&nbsp;». Une absence d’information n’est jamais présentée comme une bonne nouvelle.</p></li>
+            <li><h3>Rassurer autant qu’alerter</h3><p>La plupart des fissures sont sans gravité. Pas de score, pas de rouge sans raison, pas d’urgence inventée.</p></li>
+            <li><h3>Trois niveaux, toujours les mêmes mots</h3><p>Rien d’urgent, expert recommandé, expert urgent. Le mot est écrit à côté de la couleur, jamais la couleur seule.</p></li>
+            <li><h3>Ni prix, ni entreprise</h3><p>L’avis dit quel métier appeler. Il ne chiffre pas de travaux et ne recommande personne.</p></li>
+            <li><h3>Un chiffre a sa source</h3><p>Chaque chiffre et chaque fait public porte le nom et le lien de sa source.</p></li>
+            <li><h3>Le faux se dit</h3><p>Un exemple porte «&nbsp;Exemple fictif&nbsp;», le mode démo un bandeau.</p></li>
+            <li><h3>Les données, avant la saisie</h3><p>On dit où part une adresse ou une photo, et combien de temps elle est gardée, avant de la demander.</p></li>
+            <li><h3>La personne d’abord</h3><p>«&nbsp;Ne montez sur rien et ne démontez rien.&nbsp;» La sécurité et l’accord de l’occupant passent avant la photo.</p></li>
+          </ul>
+          <h3>Écrire</h3>
+          <ul>
+            <li>En français, en vouvoyant, avec des phrases courtes. Le mot de tous les jours avant le mot du métier.</li>
+            <li>Un bouton dit ce qui va se passer&nbsp;: «&nbsp;Envoyer mes photos&nbsp;», «&nbsp;Copier le lien&nbsp;». Jamais «&nbsp;OK&nbsp;» ni «&nbsp;Valider&nbsp;».</li>
+            <li>Une erreur dit ce qui s’est passé, ce qui est gardé et quoi faire&nbsp;: «&nbsp;L’enregistrement a échoué. Votre texte est toujours là, réessayez.&nbsp;»</li>
+            <li>Une suppression dit ce qui disparaît, et que c’est définitif, avant d’agir.</li>
+            <li>Majuscule au premier mot seulement. Apostrophe courbe, espace insécable devant «&nbsp;:&nbsp;», «&nbsp;?&nbsp;», «&nbsp;!&nbsp;» et dans les guillemets.</li>
+          </ul>
+          <h3>Construire</h3>
+          <ul>
+            <li>HTML, CSS et modules JS, sans framework ni compilation. Les valeurs communes sont les variables de <code>style.css</code>, que <code>accueil.css</code> remplace sur l’accueil.</li>
+            <li>Le téléphone d’abord&nbsp;: 390&nbsp;px sans défilement horizontal, puis le bureau.</li>
+            <li>Tout se fait au clavier, le focus reste visible, et une nouvelle vue place le focus sur son titre.</li>
+            <li>Une seule erreur à la fois, sous son champ, annoncée et reliée par <code>aria-describedby</code>.</li>
+            <li>Contraste du texte d’au moins 4,5 (3 à partir de 24&nbsp;px, ou 18,7&nbsp;px en gras), 3 pour un contour utile.</li>
+          </ul>
+        </section>
+
+        <section id="couleurs">
+          <h2>Couleurs</h2>
+          <p>Les variables de <code>:root</code>, lues à l’ouverture de cette page. Le contraste est mesuré avec chaque fond. L’accueil a sa propre palette, dans <code>accueil.css</code>&nbsp;: les mêmes noms, d’autres valeurs.</p>
+          <div id="ds-variables"></div>
+          <h3>Couleurs écrites en dur</h3>
+          <p>Elles ne passent par aucune variable. Avant d’en ajouter une, chercher ici et au-dessus.</p>
+          <div id="ds-dures" class="ds-defile" tabindex="0" role="region" aria-label="Couleurs écrites en dur"></div>
+        </section>
+
+        <section id="typographie">
+          <h2>Typographie</h2>
+          <p>Deux piles, servies par Bunny Fonts&nbsp;: <span id="ds-police"></span>. Les tailles ci-dessous sont mesurées à la largeur de la fenêtre, <span id="ds-largeur"></span>.</p>
+          <div class="ds-variantes">
+            <template data-nom="Titre de page, accueil" data-css="accueil contexte" data-typo data-large><h1>Ce qu’il faut savoir sur un bien, avant de faire une offre.</h1></template>
+            <template data-nom="Titre de parcours" data-corps="parcours" data-typo data-large><h1>Ce qui vous inquiète</h1></template>
+            <template data-nom="Titre de section, accueil" data-css="accueil contexte" data-typo><h2>Un avis qui tient en une page</h2></template>
+            <template data-nom="Titre de section, sans classe" data-typo><h2>Un avis qui tient en une page</h2></template>
+            <template data-nom="Titre de bloc, accueil" data-css="accueil contexte" data-typo><h3>Vous photographiez</h3></template>
+            <template data-nom="Titre de bloc" data-css="expert" data-corps="expert" data-typo><h3>Prévenir l’acheteur</h3></template>
+            <template data-nom="Verdict, accueil" data-css="accueil contexte" data-typo><p class="verdict attention">Expert recommandé</p></template>
+            <template data-nom="Chapeau, accueil" data-css="accueil contexte" data-typo><p class="chapo">Sol, inondations, catastrophes passées&nbsp;: les données publiques autour d’une adresse.</p></template>
+            <template data-nom="Texte courant, accueil" data-css="accueil contexte" data-typo><p>Il dit ce qui se voit, ce qui reste à vérifier et qui appeler.</p></template>
+            <template data-nom="Texte courant" data-corps="parcours" data-typo><p>Vos photos et vos réponses restent ici, prêtes à partir.</p></template>
+            <template data-nom="Note, petit texte" data-typo><p class="note">Toujours sur les seules photos reçues.</p></template>
+            <template data-nom="Marque" data-corps="parcours" data-typo><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a></template>
+          </div>
+        </section>
+
+        <section id="espacements">
+          <h2>Espacements et rayons</h2>
+          <p>Il n’y a pas d’échelle déclarée&nbsp;: voici les valeurs réellement écrites, de la plus fréquente à la moins fréquente. Reprendre une valeur du haut de chaque liste.</p>
+          <div id="ds-mesures" class="ds-mesures"></div>
+          <h3>Largeurs</h3>
+          <ul>
+            <li>1180&nbsp;px&nbsp;: accueil. 1120&nbsp;px&nbsp;: espace expert.</li>
+            <li>680&nbsp;px&nbsp;: parcours d’envoi, avis, compte, et les vues étroites (connexion, refus).</li>
+            <li>1560&nbsp;px&nbsp;: tableau de la roadmap.</li>
+            <li>Marge latérale de 20&nbsp;px&nbsp;; sur l’accueil, 4&nbsp;% de la largeur et 16&nbsp;px au moins.</li>
+          </ul>
+        </section>
+
+        <section id="boutons" data-composant>
+          <h2>Boutons</h2>
+          <p>Une seule action pleine par écran, orange, bleue sur l’accueil&nbsp;: celle qu’on attend. Le reste est secondaire ou discret. Pendant un envoi, le bouton est désactivé et son texte dit ce qui se passe.</p>
+          <div class="ds-variantes">
+            <template data-nom="Principal"><button type="button" class="bouton">Continuer</button></template>
+            <template data-nom="Principal, survol"><button type="button" class="bouton" data-force="hover">Continuer</button></template>
+            <template data-nom="Principal, focus clavier"><button type="button" class="bouton" data-force="focus-visible">Continuer</button></template>
+            <template data-nom="Principal, en cours"><button type="button" class="bouton" disabled>Envoi…</button></template>
+            <template data-nom="Principal, lien"><a class="bouton" href="diagnostic.html">Envoyer mes photos</a></template>
+            <template data-nom="Petit (en-tête, fenêtre)"><button type="submit" class="bouton petit">Enregistrer</button></template>
+            <template data-nom="Danger" data-css="compte" data-corps="parcours compte"><button value="oui" class="bouton danger">Supprimer</button></template>
+            <template data-nom="Danger, survol" data-css="compte" data-corps="parcours compte"><button value="oui" class="bouton danger" data-force="hover">Supprimer</button></template>
+            <template data-nom="Principal, accueil" data-css="accueil contexte"><button type="submit" class="bouton">Analyser</button></template>
+            <template data-nom="Principal, accueil, survol" data-css="accueil contexte"><button type="submit" class="bouton" data-force="hover">Analyser</button></template>
+            <template data-nom="Principal, accueil, focus clavier" data-css="accueil contexte"><button type="submit" class="bouton" data-force="focus-visible">Analyser</button></template>
+            <template data-nom="Secondaire, accueil" data-css="accueil contexte"><a class="bouton sec" href="diagnostic.html">Envoyer mes photos</a></template>
+            <template data-nom="Secondaire, accueil, survol" data-css="accueil contexte"><a class="bouton sec" href="diagnostic.html" data-force="hover">Envoyer mes photos</a></template>
+            <template data-nom="Secondaire petit, accueil" data-css="accueil contexte"><a class="bouton sec petit" href="compte.html">Mon compte</a></template>
+            <template data-nom="Bouton-lien, accueil" data-css="accueil contexte"><button type="button" class="lien">Réessayer les sources sans réponse</button></template>
+            <template data-nom="Secondaire, expert" data-css="expert" data-corps="expert"><button type="button" class="second">Copier le lien</button></template>
+            <template data-nom="Secondaire, expert, survol" data-css="expert" data-corps="expert"><button type="button" class="second" data-force="hover">Copier le lien</button></template>
+            <template data-nom="Secondaire, expert, inactif" data-css="expert" data-corps="expert"><button type="button" class="second" disabled>Envoyée</button></template>
+            <template data-nom="Ajouter, roadmap" data-css="roadmap" data-corps="roadmap"><button type="button" id="ajouter" aria-label="Ajouter une carte">Ajouter</button></template>
+            <template data-nom="Discret"><button type="button" class="discret">Retour</button></template>
+            <template data-nom="Discret, focus clavier"><button type="button" class="discret" data-force="focus-visible">Retour</button></template>
+            <template data-nom="Rangée de parcours" data-corps="parcours" data-large><div class="boutons"><button type="button" class="discret">Retour</button><button type="submit" class="bouton">Continuer</button></div></template>
+            <template data-nom="Rangée d’action" data-corps="parcours" data-large><p class="action"><button type="button" class="bouton">Copier le lien</button> <a href="avis.html">Ouvrir la page de suivi</a></p></template>
+            <template data-nom="Rangée de fiche expert" data-css="expert" data-corps="expert" data-large><div class="actions"><button type="button" class="discret">Enregistrer le brouillon</button><button type="submit" class="bouton">Publier</button></div></template>
+          </div>
+        </section>
+
+        <section id="liens" data-composant>
+          <h2>Liens</h2>
+          <p>Soulignés. De la couleur du texte, jamais orange&nbsp;; bleus sur l’accueil. Un lien qui ouvre un onglet le dit dans son nom accessible.</p>
+          <div class="ds-variantes">
+            <template data-nom="Dans un texte"><p>Vous avez envoyé une demande&nbsp;? Retrouvez-la dans <a href="compte.html">votre compte</a>.</p></template>
+            <template data-nom="Focus clavier"><p>Retrouvez-la dans <a href="compte.html" data-force="focus-visible">votre compte</a>.</p></template>
+            <template data-nom="Accueil" data-css="accueil contexte"><p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a></p></template>
+            <template data-nom="Accueil, focus clavier" data-css="accueil contexte"><p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296" data-force="focus-visible">Qualitel / Ipsos 2022</a></p></template>
+            <template data-nom="Retour" data-css="expert" data-corps="expert"><p><a href="#" class="retour">Toutes les demandes</a></p></template>
+          </div>
+        </section>
+
+        <section id="champs" data-composant>
+          <h2>Champs</h2>
+          <p>L’étiquette est écrite au-dessus (exception&nbsp;: l’adresse de l’accueil). Une aide ou «&nbsp;facultatif&nbsp;» se met dans <code>&lt;small&gt;</code>. Le texte fait 17&nbsp;px&nbsp;: sous 16, un iPhone zoome à la saisie.</p>
+          <div class="ds-variantes">
+            <template data-nom="Texte" data-corps="parcours"><label class="champ">E-mail <input type="email" autocomplete="off"></label></template>
+            <template data-nom="Texte, aide" data-corps="parcours"><label class="champ">Adresse ou commune <small>facultatif, sert à connaître le sol et les risques</small>
+  <input name="location" maxlength="200" autocomplete="off"></label></template>
+            <template data-nom="Focus clavier" data-corps="parcours"><label class="champ">E-mail <input type="email" autocomplete="off" data-force="focus-visible"></label></template>
+            <template data-nom="Erreur (parcours d’envoi)" data-css="avis" data-corps="parcours"><div data-etape><label class="champ">E-mail <input type="email" value="camille" aria-invalid="true" aria-describedby="e1" autocomplete="off"></label>
+<p id="e1" class="erreur" role="alert">Indiquez une adresse e-mail valide.</p></div></template>
+            <template data-nom="Mot de passe" data-corps="parcours"><label class="champ">Mot de passe <small id="aide-mdp">8 caractères au moins</small><input type="password" aria-describedby="aide-mdp" autocomplete="new-password"></label>
+<label class="accord"><input type="checkbox"> <span>Afficher le mot de passe</span></label></template>
+            <template data-nom="Texte long" data-css="expert" data-corps="expert"><label class="champ">Ce qui se voit <textarea name="observed" rows="4" maxlength="2000">Une fissure en escalier sous la fenêtre.</textarea></label></template>
+            <template data-nom="Lecture seule, lien de suivi" data-css="avis" data-corps="parcours"><div class="fiche suivi"><h2>Votre lien de suivi</h2><input type="text" readonly aria-label="Lien de suivi" value="https://exemple.fr/avis.html#00000000"><p class="action"><button type="button" class="bouton">Copier le lien</button></p></div></template>
+            <template data-nom="Adresse, accueil" data-css="accueil contexte" data-large><div class="cherche">
+<div class="barre">
+  <div class="combo">
+    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="false" placeholder="Une adresse, avec la commune">
+    <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
+  </div>
+  <button type="submit" class="bouton">Analyser</button>
+</div>
+<p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien">Une adresse d’exemple</button></p>
+</div></template>
+            <template data-nom="Adresse, focus" data-css="accueil contexte" data-large><div class="cherche">
+<div class="barre" data-force="focus-within">
+  <div class="combo">
+    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="false" placeholder="Une adresse, avec la commune">
+  </div>
+  <button type="submit" class="bouton">Analyser</button>
+</div></div></template>
+            <template data-nom="Adresse, suggestions" data-css="accueil contexte" data-large data-haut="280"><div class="cherche">
+<div class="barre">
+  <div class="combo">
+    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="true" value="1 rue Exemple">
+    <ul id="suggestions" role="listbox" aria-label="Adresses proposées"><li role="option" aria-selected="true">1 rue Exemple, Commune fictive</li><li role="option" aria-selected="false">2 rue Exemple, Commune fictive</li></ul>
+  </div>
+  <button type="submit" class="bouton">Analyser</button>
+</div></div></template>
+            <template data-nom="Adresse, erreur de saisie" data-css="accueil contexte" data-large><div class="cherche">
+<div class="barre">
+  <div class="combo">
+    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="false" aria-invalid="true" aria-describedby="message-adresse" value="ru">
+  </div>
+  <button type="submit" class="bouton">Analyser</button>
+</div>
+<p id="message-adresse" class="message en-erreur" role="status">Entrez au moins trois caractères.</p>
+</div></template>
+            <template data-nom="Champ de fenêtre, roadmap" data-css="roadmap" data-corps="roadmap"><div id="fiche"><label class="champ">Titre <input name="title" autocomplete="off"></label></div></template>
+          </div>
+        </section>
+
+        <section id="listes" data-composant>
+          <h2>Listes</h2>
+          <p>Liste déroulante pour un choix rare ou long. Les listes d’éléments sont des filets, sans cadre, sous un trait épais.</p>
+          <div class="ds-variantes">
+            <template data-nom="Liste déroulante" data-corps="parcours"><label class="champ">Époque de construction
+  <select name="construction_period" required><option value="">Choisir</option><option>Avant 1949</option><option>1949-1974</option><option>Je ne sais pas</option></select></label></template>
+            <template data-nom="Liste déroulante, focus" data-corps="parcours"><label class="champ">Époque de construction
+  <select name="construction_period" data-force="focus-visible"><option value="">Choisir</option><option>Avant 1949</option></select></label></template>
+            <template data-nom="Mes demandes" data-css="compte" data-corps="parcours compte" data-large><ul class="demandes">
+  <li><h2 id="d-1">Maison, fissures, humidité</h2><p class="note">Exemple fictif · envoyée le 27 novembre 2026 · 2 photos</p><p class="etat attention">Expert recommandé</p><div class="gestes"><a href="avis.html" aria-describedby="d-1">Lire l’avis</a><button type="button" class="discret" aria-describedby="d-1">Supprimer</button></div></li>
+  <li><h2 id="d-2">Maison, fissures</h2><p class="note">Exemple fictif · envoyée le 28 novembre 2026 · 3 photos</p><p class="etat attente">En attente de lecture par un expert</p><div class="gestes"><a href="avis.html" aria-describedby="d-2">Ouvrir le lien de suivi</a><button type="button" class="discret" aria-describedby="d-2">Supprimer</button></div></li>
+</ul></template>
+            <template data-nom="Demandes, espace expert" data-css="expert" data-corps="expert" data-large><ul id="demandes">
+  <li><a href="#"><strong>Maison, Commune fictive</strong><span class="etat nouvelle">Nouvelle</span><small>Exemple fictif · Avant la visite · 3 photos</small></a></li>
+  <li><a href="#"><strong>Appartement, Commune fictive</strong><span class="etat cours">En cours</span><small>Exemple fictif · Après la visite · 2 photos</small></a></li>
+</ul></template>
+            <template data-nom="Demandes, espace expert, survol" data-css="expert" data-corps="expert" data-large><ul id="demandes"><li><a href="#" data-force="hover"><strong>Appartement, Commune fictive</strong><span class="etat cours">En cours</span><small>Exemple fictif · Après la visite · 2 photos</small></a></li></ul></template>
+            <template data-nom="Limites, accueil" data-css="accueil contexte" data-large><div class="limites"><ul>
+  <li><strong>Une expertise sur place.</strong> Une photo ne montre ni l’intérieur d’un mur, ni les fondations.</li>
+  <li><strong>Une garantie.</strong> Ce qui n’est pas sur les photos n’est pas vu.</li>
+</ul></div></template>
+            <template data-nom="Questions, accueil" data-css="accueil contexte" data-large><div class="questions"><div>
+  <details open><summary>Qui lit mes photos&nbsp;?</summary><p>Un expert du bâtiment. L’avis n’est pas produit par un logiciel.</p></details>
+  <details><summary>Combien de photos faut-il&nbsp;?</summary><p>Une seule suffit pour envoyer.</p></details>
+</div></div></template>
+            <template data-nom="Infos d’une demande" data-css="expert" data-corps="expert" data-large><dl class="infos"><dt>Construction</dt><dd>1949-1974</dd><dt>Étape</dt><dd>Non précisé</dd></dl></template>
+            <template data-nom="Étapes numérotées, accueil" data-css="accueil contexte" data-large><div class="etapes"><ol>
+  <li><h3>Vous photographiez</h3><p>On vous dit quoi cadrer, selon le défaut.</p></li>
+  <li><h3>Un expert regarde</h3><p>Il lit vos photos avec l’époque de construction.</p></li>
+  <li><h3>Vous savez quoi faire</h3><p>Vous lisez un premier avis dans votre compte.</p></li>
+</ol></div></template>
+          </div>
+        </section>
+
+        <section id="choix" data-composant>
+          <h2>Cases et choix</h2>
+          <p>Toute la pastille se touche. Le choix se voit par le contour, pas seulement par la couleur.</p>
+          <div class="ds-variantes">
+            <template data-nom="Un seul choix" data-corps="parcours"><fieldset><legend>C’est</legend><div class="choix">
+  <label><input type="radio" name="property_type" value="maison" checked> Une maison</label>
+  <label><input type="radio" name="property_type" value="appartement"> Un appartement</label>
+</div></fieldset></template>
+            <template data-nom="Plusieurs choix" data-corps="parcours"><fieldset><legend>Cochez tout ce qui s’applique</legend><div class="choix">
+  <label><input type="checkbox" name="concerns" value="fissures" checked> Fissures</label>
+  <label><input type="checkbox" name="concerns" value="humidite"> Humidité</label>
+  <label><input type="checkbox" name="concerns" value="toiture"> Toiture</label>
+</div></fieldset></template>
+            <template data-nom="Focus clavier" data-corps="parcours"><div class="choix"><label><input type="radio" name="property_type" value="maison" data-force="focus-visible"> Une maison</label></div></template>
+            <template data-nom="Erreur" data-css="avis" data-corps="parcours"><div data-etape><fieldset><legend>C’est</legend><div class="choix">
+  <label><input type="radio" name="property_type" value="maison" aria-invalid="true" aria-describedby="e2"> Une maison</label>
+  <label><input type="radio" name="property_type" value="appartement"> Un appartement</label>
+</div></fieldset>
+<p id="e2" class="erreur" role="alert">Dites si c’est une maison ou un appartement.</p></div></template>
+            <template data-nom="Accord" data-corps="parcours" data-large><label class="accord"><input type="checkbox" name="consent"> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label></template>
+            <template data-nom="Niveau, espace expert" data-css="expert" data-corps="expert"><fieldset><legend>Niveau</legend><div class="choix niveaux-choix">
+  <label class="ok"><input type="radio" name="verdict" value="rien d'urgent"> rien d’urgent</label>
+  <label class="attention"><input type="radio" name="verdict" value="expert recommandé" checked> expert recommandé</label>
+  <label class="urgent"><input type="radio" name="verdict" value="expert urgent"> expert urgent</label>
+</div></fieldset></template>
+          </div>
+        </section>
+
+        <section id="photos" data-composant>
+          <h2>Photos</h2>
+          <p>Deux boutons sur un écran tactile, un seul ailleurs&nbsp;: «&nbsp;Prendre une photo&nbsp;» n’y ferait rien.</p>
+          <div class="ds-variantes">
+            <template data-nom="Vue à prendre" data-css="avis" data-corps="parcours"><div class="vue" role="group" aria-label="La fissure de près">
+  <div class="texte"><strong>La fissure de près</strong><span class="aide">Avec une pièce de 1&nbsp;€ à côté.</span></div>
+  <div class="prises">
+    <label class="prise prendre"><span>Prendre une photo</span><input type="file" accept="image/*" capture="environment"></label>
+    <label class="prise choisir"><span>Choisir une photo</span><input type="file" accept="image/*"></label>
+  </div>
+</div></template>
+            <template data-nom="En préparation" data-css="avis" data-corps="parcours"><div class="vue" role="group" aria-label="La fissure de près" aria-busy="true">
+  <div class="texte"><strong>La fissure de près</strong><span class="aide">Avec une pièce de 1&nbsp;€ à côté.</span></div>
+  <div class="prises"><label class="prise choisir"><span>Choisir une photo</span><input type="file" accept="image/*"></label></div>
+</div></template>
+            <template data-nom="Photo refusée" data-css="avis" data-corps="parcours"><div class="vue" role="group" aria-label="La fissure de près">
+  <div class="texte"><strong>La fissure de près</strong><span class="aide">Avec une pièce de 1&nbsp;€ à côté.</span></div>
+  <div class="prises"><label class="prise choisir"><span>Choisir une photo</span><input type="file" accept="image/*" aria-describedby="e3"></label></div>
+  <p id="e3" class="erreur" role="alert">Cette image ne peut pas être lue. Essayez en JPEG ou en PNG.</p>
+</div></template>
+            <template data-nom="Photo indisponible, expert" data-css="expert" data-corps="expert"><div class="photos"><figure><p class="absente">Photo indisponible.</p><figcaption>La fissure de près</figcaption></figure></div></template>
+            <template data-nom="Échelle" data-css="avis" data-corps="parcours" data-large><figure class="echelle">
+  <svg viewBox="0 0 320 150" role="img" aria-label="À gauche, à faire : la pièce de 1 euro à plat contre le mur, juste à côté de la fissure. À droite, à éviter : la pièce posée sur la fissure.">
+    <g><rect width="152" height="118" rx="6" class="enduit"/><path class="fissure" d="M84 0l-8 24 12 22-14 26 10 22-10 24 5 0 11-24-9-22 14-26-12-22 7-24z"/></g>
+    <g class="piece"><circle cx="46" cy="60" r="19"/><circle cx="46" cy="60" r="12.5"/><text x="46" y="67" text-anchor="middle">1€</text></g>
+    <g transform="translate(168)"><rect width="152" height="118" rx="6" class="enduit"/><path class="fissure" d="M84 0l-8 24 12 22-14 26 10 22-10 24 5 0 11-24-9-22 14-26-12-22 7-24z"/><g class="piece"><circle cx="80" cy="60" r="19"/><circle cx="80" cy="60" r="12.5"/><text x="80" y="67" text-anchor="middle">1€</text></g></g>
+    <path class="coche" d="M8 134l6 6 12-13"/><text class="legende" x="34" y="141">À côté, à plat</text>
+    <path class="croix" d="M177 128l13 13m0-13l-13 13"/><text class="legende" x="200" y="141">Pas dessus</text>
+  </svg>
+  <figcaption><strong>La pièce de 1&nbsp;€ donne l’échelle.</strong> Tenez-la à plat contre le mur, juste à côté.</figcaption>
+</figure></template>
+          </div>
+        </section>
+
+        <section id="compteur" data-composant>
+          <h2>Compteurs</h2>
+          <p>Un compte de caractères n’apparaît qu’à l’approche de la limite. Il explique, il ne coupe pas la saisie.</p>
+          <div class="ds-variantes">
+            <template data-nom="Caractères, proche" data-css="roadmap" data-corps="roadmap"><div id="fiche"><label class="champ">Titre <input name="title" value="Prévenir quand une photo est floue" autocomplete="off" aria-describedby="j-title"></label>
+<p id="j-title" class="jauge">112 caractères sur 120.</p></div></template>
+            <template data-nom="Caractères, dépassé" data-css="roadmap" data-corps="roadmap"><div id="fiche"><label class="champ">Titre <input name="title" value="Prévenir quand une photo est floue" autocomplete="off" aria-describedby="j-title" aria-invalid="true"></label>
+<p id="j-title" class="jauge trop">124 caractères sur 120 : enlevez-en 4.</p></div></template>
+            <template data-nom="Photos, au pied du parcours" data-css="avis" data-corps="parcours"><div class="etape-photos"><div class="pied"><p class="note" role="status">2 photos sur 4 vues proposées</p><div class="boutons"><button type="button" class="discret">Retour</button><button type="submit" class="bouton">Continuer</button></div></div></div></template>
+            <template data-nom="Étape, en-tête du parcours" data-corps="parcours" data-large data-bord><header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><span aria-live="polite">Étape 2 sur 4</span></header></template>
+            <template data-nom="Usage, espace expert" data-css="expert" data-corps="expert" data-large><dl id="compteurs"><div><dt>Vues de l’accueil (exemple)</dt><dd>124</dd></div><div><dt>Clics pour commencer (exemple)</dt><dd>18</dd></div></dl></template>
+          </div>
+        </section>
+
+        <section id="messages" data-composant>
+          <h2>Messages et bandeaux</h2>
+          <p>Une erreur est annoncée (<code>role="alert"</code>), une confirmation l’est sans interrompre (<code>role="status"</code>). Le bandeau jaune est réservé au mode démo et à l’absence de JavaScript.</p>
+          <div class="ds-variantes">
+            <template data-nom="Erreur"><p class="erreur" role="alert">La connexion a échoué. Vérifiez votre réseau, puis réessayez.</p></template>
+            <template data-nom="Confirmation, compte" data-css="compte" data-corps="parcours compte"><p id="message" role="status">Demande supprimée.</p></template>
+            <template data-nom="Message, accueil" data-css="accueil contexte"><p class="message" role="status">2 adresses proposées.</p></template>
+            <template data-nom="Bandeau" data-large data-bord><p class="bandeau">Mode démo&nbsp;: rien n’est enregistré ni envoyé.</p></template>
+            <template data-nom="Alerte du parcours" data-css="avis" data-corps="parcours"><p class="alerte">Vos réponses ont été gardées. Les photos, elles, sont à reprendre.</p></template>
+            <template data-nom="Conflit de saisie, roadmap" data-css="roadmap" data-corps="roadmap"><p class="conflit" role="status">Cette carte n’existe plus : elle a été supprimée ailleurs. Votre texte reste ici : copiez-le avant de fermer.</p></template>
+            <template data-nom="Annonce, roadmap" data-css="roadmap" data-corps="roadmap" data-haut="90"><div id="annonces"><p id="message" role="status">Cartes à jour.</p></div></template>
+            <template data-nom="Annonce d’erreur, roadmap" data-css="roadmap" data-corps="roadmap" data-haut="110"><div id="annonces"><div id="souci"><p id="erreur" role="alert">La base a refusé cette modification.</p><button type="button" class="discret">Fermer</button></div></div></template>
+          </div>
+        </section>
+
+        <section id="avis" data-composant>
+          <h2>Fiche d’avis et niveaux</h2>
+          <p>Vert, ocre, rouge, toujours avec le mot. Les rubriques gardent cet ordre&nbsp;: ce qui se voit, ce qu’on ne sait pas, qui appeler, à demander au vendeur, puis les limites.</p>
+          <div class="ds-variantes">
+            <template data-nom="Les trois niveaux, accueil" data-css="accueil contexte"><ul class="niveaux">
+  <li class="ok">Rien d’urgent</li>
+  <li class="attention">Expert recommandé</li>
+  <li class="urgent">Expert urgent</li>
+</ul></template>
+            <template data-nom="Aperçu, accueil" data-css="accueil contexte"><article class="fiche" aria-label="Exemple fictif d’avis">
+  <p class="note">Exemple fictif</p>
+  <p class="verdict attention">Expert recommandé</p>
+  <dl><dt>Ce qui se voit</dt><dd>Une fissure en escalier sous la fenêtre, plus large en haut.</dd><dt>Ce qu’on ne sait pas</dt><dd>Si elle évolue. Une photo ne suffit pas pour le dire.</dd></dl>
+</article></template>
+            <template data-nom="Avis complet" data-css="avis" data-corps="parcours" data-large><div id="avis"><article class="fiche">
+  <p class="exemple-fictif">Exemple fictif</p>
+  <div class="niveau-avis attention">
+    <p class="note">Premier avis · Maison, fissures</p>
+    <h1><span id="niveau">expert recommandé</span></h1>
+    <p class="sens">Faites voir ce défaut par un expert avant de vous engager.</p>
+  </div>
+  <dl>
+    <div><dt>Ce qui se voit</dt><dd>Une fissure en escalier sous la fenêtre, plus large en haut.</dd></div>
+    <div><dt>Ce qu’on ne sait pas</dt><dd>Si la fissure évolue, et si elle traverse le mur.</dd></div>
+    <div><dt>Qui appeler</dt><dd>Un bureau d’études structure.</dd></div>
+    <div><dt>À demander au vendeur</dt><dd>Depuis quand la fissure est là.</dd></div>
+  </dl>
+  <div class="limites"><h2>Les limites de cet avis</h2><p>Il est indicatif et porte sur les seules photos reçues.</p><p class="note">Publié le 28 novembre 2026. Référence&nbsp;: <code>00000000</code></p></div>
+</article></div></template>
+            <template data-nom="Niveau, rien d’urgent" data-css="avis" data-corps="parcours"><div id="avis"><div class="niveau-avis ok"><h1><span id="niveau">rien d’urgent</span></h1><p class="sens">Les photos reçues ne montrent rien qui presse. Elles ne montrent pas tout le logement.</p></div></div></template>
+            <template data-nom="Niveau, expert urgent" data-css="avis" data-corps="parcours"><div id="avis"><div class="niveau-avis urgent"><h1><span id="niveau">expert urgent</span></h1><p class="sens">Faites venir un expert sans attendre.</p></div></div></template>
+            <template data-nom="Faits publics à une adresse" data-css="accueil contexte" data-large><div class="resultat" aria-busy="false"><h2>1 rue Exemple, Commune fictive</h2><ul class="faits">
+  <li class="fait a-verifier"><p class="niveau">À vérifier</p><h3>Exemple fictif&nbsp;: sol argileux</h3><p>Zone d’exposition moyenne.</p><p class="source">Source&nbsp;: <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener noreferrer" aria-label="Géorisques (nouvel onglet)">Géorisques</a></p></li>
+  <li class="fait ras"><p class="niveau">Rien de signalé</p><h3>Exemple fictif&nbsp;: cavités</h3><p>Aucune cavité connue à proximité.</p><p class="source">Source&nbsp;: <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener noreferrer" aria-label="Géorisques (nouvel onglet)">Géorisques</a></p></li>
+  <li class="fait inconnu"><p class="niveau">Pas d’information</p><h3>Exemple fictif&nbsp;: inondation</h3><p>La source n’a pas répondu.</p><p class="source">Source&nbsp;: <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener noreferrer" aria-label="Géorisques (nouvel onglet)">Géorisques</a></p></li>
+</ul></div></template>
+          </div>
+        </section>
+
+        <section id="cartes" data-composant>
+          <h2>Cartes</h2>
+          <p>Fond blanc, filet, rayon. Une carte cliquable contient un vrai lien ou bouton, atteignable au clavier.</p>
+          <div class="ds-variantes">
+            <template data-nom="Fiche"><article class="fiche"><h3>Prévenir l’acheteur</h3><p>Copiez le lien de l’avis, puis envoyez-le.</p></article></template>
+            <template data-nom="Carte de roadmap" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: prévenir quand une photo est floue</a></h3><button type="button" class="discret deplacer">Déplacer</button></div><p class="extrait">Avant l’envoi, sur le téléphone, sans bloquer la personne.</p><p class="qui">Responsable&nbsp;: <strong>camille</strong></p></li></ol></template>
+            <template data-nom="Carte, survol" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte" data-force="hover"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
+            <template data-nom="Carte, focus clavier" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button" data-force="focus-visible">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
+            <template data-nom="Colonnes" data-css="roadmap" data-corps="roadmap" data-large><div id="colonnes">
+  <section class="colonne"><h2>Backlog<span class="nombre">1</span></h2><button type="button" id="ajouter" aria-label="Ajouter une carte">Ajouter</button><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: traduire l’accueil</a></h3></div></li></ol></section>
+  <section class="colonne vise"><h2>Prêt<span class="nombre">0</span></h2><ol class="cartes"></ol><p class="vide">Aucune carte.</p></section>
+  <section class="colonne"><h2>En cours<span class="nombre">1</span></h2><p class="note">Cartes déplacées par le coordinateur.</p><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: page roadmap</a></h3></div><p class="qui">Agent w2</p></li></ol></section>
+  <section class="colonne"><h2>Terminé<span class="nombre">0</span></h2><ol class="cartes"></ol><p class="vide">Aucune carte.</p></section>
+</div></template>
+            <template data-nom="Chiffre clé, accueil" data-css="accueil contexte" data-large><section class="chiffre">
+  <p><strong>52&nbsp;%</strong> <span>des acquéreurs récents ont découvert après l’achat des travaux indispensables.</span></p>
+  <p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a>, acquéreurs installés depuis moins de cinq ans.</p>
+</section></template>
+          </div>
+        </section>
+
+        <section id="fenetres" data-composant>
+          <h2>Fenêtres et menus</h2>
+          <p>Une <code>&lt;dialog&gt;</code> native&nbsp;: Échap la ferme, le focus y reste, puis revient au bouton. Une confirmation place le focus sur le choix sans risque et nomme ce qui disparaît.</p>
+          <div class="ds-variantes">
+            <template data-nom="Confirmation, compte" data-css="compte" data-corps="parcours compte"><dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
+  <form method="dialog">
+    <h2 id="t-confirmer">Supprimer cette demande&nbsp;?</h2>
+    <p id="d-confirmer"><strong>Maison, fissures</strong><br>La demande, ses photos et son avis seront effacés. Vous ne pourrez pas les récupérer.</p>
+    <div class="boutons"><button value="" class="discret" autofocus>Garder</button><button value="oui" class="bouton danger">Supprimer</button></div>
+  </form>
+</dialog></template>
+            <template data-nom="Confirmation, roadmap" data-css="roadmap" data-corps="roadmap"><dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
+  <form method="dialog">
+    <h2 id="t-confirmer">Supprimer cette carte&nbsp;?</h2>
+    <p id="d-confirmer">«&nbsp;Exemple fictif&nbsp;» sera effacée. Vous ne pourrez pas la récupérer.</p>
+    <div class="gestes"><button value="" class="discret" autofocus>Garder</button><button value="oui" class="bouton petit danger">Supprimer</button></div>
+  </form>
+</dialog></template>
+            <template data-nom="Fiche de saisie, roadmap" data-css="roadmap" data-corps="roadmap"><dialog id="fiche" aria-labelledby="t-fiche">
+  <form novalidate>
+    <div class="titre"><h2 id="t-fiche">Nouvelle carte</h2></div>
+    <label class="champ">Titre <input name="title" autocomplete="off"></label>
+    <label class="champ">Description <textarea name="description" rows="4"></textarea></label>
+    <div class="deux"><label class="champ">Colonne <select name="status"><option>Backlog</option></select></label><label class="champ">Responsable <select name="assignee_id"><option>Personne</option></select></label></div>
+    <p class="erreur" role="alert"></p>
+    <div class="gestes"><button type="button" class="discret">Annuler</button><button type="submit" class="bouton petit">Enregistrer</button></div>
+  </form>
+</dialog></template>
+            <template data-nom="Photo en grand, expert" data-css="expert" data-corps="expert"><dialog id="zoom" aria-label="Photo en grand">
+  <form method="dialog"><span>La fissure de près</span><button class="second">Fermer</button></form>
+  <div tabindex="0"></div>
+</dialog></template>
+            <template data-nom="Menu, roadmap" data-css="roadmap" data-corps="roadmap"><div id="menu" popover role="group" aria-label="Déplacer la carte"><button type="button" disabled>Monter</button><button type="button">Descendre</button><hr><button type="button">Vers Prêt</button></div></template>
+          </div>
+        </section>
+
+        <section id="badges" data-composant>
+          <h2>Badges et états</h2>
+          <p>Un état se lit sans couleur. Le fond jaune marque le fictif&nbsp;; sur l’accueil, les faits publics portent une pastille.</p>
+          <div class="ds-variantes">
+            <template data-nom="Exemple fictif" data-css="avis" data-corps="parcours"><p class="exemple-fictif">Exemple fictif</p></template>
+            <template data-nom="État d’une demande, compte" data-css="compte" data-corps="parcours compte"><div class="demandes"><p class="etat ok">Rien d’urgent</p><p class="etat attention">Expert recommandé</p><p class="etat urgent">Expert urgent</p><p class="etat attente">En attente de lecture par un expert</p></div></template>
+            <template data-nom="Statut d’une demande, expert" data-css="expert" data-corps="expert"><p><span class="etat nouvelle">Nouvelle</span> · <span class="etat cours">En cours</span> · <span class="etat">Envoyée</span></p></template>
+            <template data-nom="Exemples d’avis, démo" data-css="avis" data-corps="parcours" data-large><nav class="exemples" aria-label="Exemples fictifs"><p class="note">Voir un exemple</p><ul><li><a href="#">Rien d’urgent</a></li><li><a href="#" aria-current="true">Expert recommandé</a></li><li><a href="#">Expert urgent</a></li></ul></nav></template>
+          </div>
+        </section>
+
+        <section id="en-tete" data-composant>
+          <h2>Navigation d’en-tête</h2>
+          <p>La marque ramène à l’accueil. Sur l’accueil, sous 600&nbsp;px, «&nbsp;Envoyer mes photos&nbsp;» quitte l’en-tête&nbsp;: le bouton est juste sous la recherche.</p>
+          <div class="ds-variantes">
+            <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><div class="page">
+  <header class="entete">
+    <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="toit" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path class="fente" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg> Baraque O Pourquoi&nbsp;?</a>
+    <nav class="liens" aria-label="Compte et envoi"><a class="vers-photos" href="diagnostic.html">Envoyer mes photos</a> <a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
+  </header>
+  <div class="cordeau"></div>
+</div></template>
+            <template data-nom="Avis" data-css="avis" data-corps="parcours" data-large data-bord><header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><a class="mon-compte" href="compte.html">Mon compte</a></header></template>
+            <template data-nom="Compte connecté" data-css="compte" data-corps="parcours compte" data-large data-bord><header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" class="discret">Se déconnecter</button></header></template>
+          </div>
+        </section>
+
+        <section id="pied" data-composant>
+          <h2>Pied de page</h2>
+          <p>Il rappelle les limites de l’avis. Présent sur l’accueil seulement.</p>
+          <div class="ds-variantes">
+            <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><footer>
+  <nav class="pied-liens" aria-label="Pied de page"><a href="diagnostic.html">Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="#donnees">Données personnelles</a></nav>
+  <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p>
+  <p>Projet du Startup Weekend 2026.</p>
+</footer></template>
+          </div>
+        </section>
+
+        <section id="etats" data-composant>
+          <h2>Vide, chargement, erreur</h2>
+          <p>Chaque liste a ses trois états. Vide dit quoi faire ensuite, chargement est annoncé, erreur propose de réessayer sans rien perdre.</p>
+          <div class="ds-variantes">
+            <template data-nom="Vide, compte" data-css="compte" data-corps="parcours compte"><p>Vous n’avez pas encore de demande.</p>
+<p class="action"><a class="bouton" href="diagnostic.html">Envoyer des photos</a> <button type="button" class="discret">Actualiser</button></p></template>
+            <template data-nom="Vide, roadmap" data-css="roadmap" data-corps="roadmap"><p class="vide">Aucune carte.</p></template>
+            <template data-nom="Chargement d’une page" data-css="compte" data-corps="parcours compte"><h1>Mon compte</h1><p role="status">Ouverture…</p></template>
+            <template data-nom="Chargement d’une liste, accueil" data-css="accueil contexte"><div class="resultat" aria-busy="true"><h2>1 rue Exemple, Commune fictive</h2><ul class="faits"></ul></div></template>
+            <template data-nom="Erreur de page" data-css="compte" data-corps="parcours compte"><h1>Mon compte</h1><p class="erreur" role="alert">La connexion a échoué. Vérifiez votre réseau, puis réessayez.</p><p class="action"><button type="button" class="bouton">Réessayer</button></p></template>
+            <template data-nom="Erreur d’avis" data-css="avis" data-corps="parcours"><h1>L’avis n’a pas pu être chargé</h1><p>Vérifiez votre connexion, puis réessayez. Votre demande n’est pas perdue.</p><p class="action"><button type="button" class="bouton">Réessayer</button></p></template>
+            <template data-nom="Données vieilles, roadmap" data-css="roadmap" data-corps="roadmap"><p class="note"><span id="fraicheur" class="vieux">· actualisation impossible, dernières cartes connues</span></p></template>
+            <template data-nom="Accès refusé" data-css="roadmap" data-corps="roadmap"><div class="etroit"><h1>Roadmap</h1><p>Votre compte n’y a pas accès&nbsp;: elle est réservée aux admins de l’équipe.</p><p class="action"><a class="bouton" href="compte.html">Mon compte</a> <button type="button" class="discret">Vérifier à nouveau</button></p></div></template>
+          </div>
+        </section>
+
+        <section id="incoherences">
+          <h2>Incohérences relevées</h2>
+          <p>Constatées, pas corrigées. Les trois premiers tableaux se recalculent à chaque ouverture&nbsp;; la liste qui suit a été lue dans le code le 28/11/2026 (version 0.1.3).</p>
+          <h3>Contrastes insuffisants</h3>
+          <div id="ds-contrastes" class="ds-defile" tabindex="0" role="region" aria-label="Contrastes insuffisants"></div>
+          <h3>Même sélecteur dans plusieurs feuilles</h3>
+          <div id="ds-doublons" class="ds-defile" tabindex="0" role="region" aria-label="Même sélecteur dans plusieurs feuilles"></div>
+          <h3>Couleurs dont la valeur existe déjà en variable</h3>
+          <div id="ds-copies" class="ds-defile" tabindex="0" role="region" aria-label="Couleurs dont la valeur existe déjà en variable"></div>
+          <h3>Lues dans le code</h3>
+          <ul>
+            <li><strong>Deux chartes.</strong> L’accueil est bleu, en Instrument Sans, avec filets épais et ombres pleines&nbsp;; tout le reste est orange, en Bricolage Grotesque. On en change en cliquant sur «&nbsp;Envoyer mes photos&nbsp;» ou «&nbsp;Mon compte&nbsp;». Les mêmes classes (<code>.bouton</code>, <code>.fiche</code>, <code>.marque</code>, <code>.verdict</code>) y ont deux dessins.</li>
+            <li><strong>Icône d’onglet</strong> restée orange sur l’accueil bleu, et absente des autres pages.</li>
+            <li><strong>Bouton secondaire&nbsp;: trois versions.</strong> <code>.bouton.sec</code> (accueil), <code>.second</code> (expert) et <code>#ajouter</code> (roadmap). Et deux boutons-liens&nbsp;: <code>.lien</code> (accueil, bleu) et <code>.discret</code> (ailleurs, gris).</li>
+            <li><strong>Bouton danger défini deux fois</strong>, à l’identique, dans <code>compte.css</code> et <code>roadmap.css</code>. L’espace expert supprime, lui, avec un <code>.discret</code> rouge.</li>
+            <li><strong>Confirmation&nbsp;: trois formes.</strong> Fenêtre du compte, fenêtre de la roadmap (marges, titre et boutons différents), <code>confirm()</code> du navigateur dans l’espace expert.</li>
+            <li><strong>Champ en erreur&nbsp;: contour rouge absent sur Mon compte, la roadmap et cette page.</strong> <code>aria-invalid</code> y est posé, mais la règle qui le montre n’est que dans <code>avis.css</code>. L’accueil a la sienne, sur toute la barre.</li>
+            <li><strong>Champs&nbsp;: trois marges intérieures.</strong> 13 × 14&nbsp;px (parcours), 10 × 12 (fenêtre de roadmap), 10 (adresse). Le lien de suivi, lui, est en police à chasse fixe.</li>
+            <li><strong>Focus invisible sur l’adresse en erreur</strong> (accueil)&nbsp;: la barre reste rouge, que le champ ait le focus ou non.</li>
+            <li><strong>Étiquette de champ invisible sur l’accueil.</strong> L’adresse n’a qu’un texte indicatif et un <code>aria-label</code>&nbsp;; partout ailleurs l’étiquette est écrite.</li>
+            <li><strong>Un même nom, deux sens.</strong> <code>.limites</code> (liste de l’accueil, encadré de l’avis), <code>.repere</code> (dessin, barre de dépôt de la roadmap), <code>.titre</code>, <code>.etat</code>, <code>.niveau</code> et <code>#niveau</code>, <code>.message</code> et <code>#message</code>, <code>.fiche</code> et <code>#fiche</code>, <code>.vide</code> et <code>#vide</code>.</li>
+            <li><strong>Règles mortes dans <code>style.css</code></strong> depuis la nouvelle page d’accueil&nbsp;: <code>.accroche</code>, <code>.chapeau</code>, <code>.mur</code>, <code>.joint</code>, <code>.etiquette</code>, <code>.repere</code> et <code>.haut .petit</code>. Les styles <code>.etapes</code>, <code>.chiffre</code> et <code>.verdict</code> y sont presque entièrement réécrits par <code>accueil.css</code>.</li>
+            <li><strong>Titre de page&nbsp;: cinq tailles</strong> (accueil, parcours, avis, expert, roadmap), et deux pour les fenêtres modales.</li>
+            <li><strong><code>.erreur</code> réserve une ligne vide</strong>, puis chaque page annule cette marge à sa façon (compte, expert, roadmap, avis).</li>
+            <li><strong><code>.discret</code> dans l’en-tête</strong>&nbsp;: la même marge est redéfinie dans trois feuilles.</li>
+            <li><strong>Filet d’un niveau</strong>&nbsp;: 6&nbsp;px ou 8&nbsp;px, retrait de 12, 16 ou 18&nbsp;px selon la page. Les faits de l’accueil portent, eux, une pastille.</li>
+            <li><strong>Casse des niveaux.</strong> «&nbsp;rien d’urgent&nbsp;» en minuscules chez l’expert, «&nbsp;Rien d’urgent&nbsp;» ailleurs.</li>
+            <li><strong>Jaune d’avertissement</strong>&nbsp;: bandeau, badge et conflit partagent <code>#fff0c2</code> sans variable, un fait à vérifier a son propre ton (<code>#fff1dc</code>). L’alerte du parcours, de même rôle, est blanche à filet ocre.</li>
+            <li><strong>Mots différents pour un même geste.</strong> «&nbsp;Se connecter&nbsp;» (expert) et «&nbsp;Me connecter&nbsp;»&nbsp;; «&nbsp;Envoyer mes photos&nbsp;» et «&nbsp;Envoyer des photos&nbsp;»&nbsp;; «&nbsp;Réessayer&nbsp;», «&nbsp;Vérifier à nouveau&nbsp;» et «&nbsp;Actualiser&nbsp;».</li>
+            <li><strong>Bandeau de démo</strong>&nbsp;: deux pages disent de «&nbsp;remplir config.js&nbsp;», une consigne d’équipe affichée au public.</li>
+            <li><strong>En-tête et pied.</strong> Lien «&nbsp;Mon compte&nbsp;» sur l’accueil et l’avis seulement, plus petit à toucher sur l’avis&nbsp;; pied de page sur l’accueil seulement.</li>
+            <li><strong>Points de bascule</strong>&nbsp;: 480, 600, 760, 860 et 1000&nbsp;px, sans règle commune.</li>
+            <li><strong>Deux sessions.</strong> L’espace expert garde sa connexion à part&nbsp;: on s’y reconnecte, même déjà connecté à Mon compte.</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </template>
+
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'e-mail et le mot de passe en cours de saisie. -->
+  <script type="module" src="design-system.js"></script>
+</body>
+</html>
