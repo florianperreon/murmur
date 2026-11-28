@@ -166,6 +166,15 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .lien-src{margin-top:6px;font-size:.9rem}
 .depot-docs{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#EEF2FE;border-radius:12px;padding:14px 16px;margin-bottom:8px}.depot-docs p{font-size:.92rem;color:var(--pierre);margin-top:2px;max-width:60ch}.depot-docs label.btn{display:inline-flex;align-items:center;cursor:pointer}
 .docs-liste{margin:6px 0 14px;padding-left:20px;font-size:.92rem}
+.renvoi-docs{margin:-4px 0 14px;font-size:.95rem}
+.tab-docs{margin-bottom:8px}.docs-bilan{font-size:.92rem;color:var(--pierre);margin:6px 0 16px}
+.dchap{border:1.5px solid var(--joint);border-left:6px solid var(--joint);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:20px}
+.dchap.c-alerte{border-left-color:var(--fissure)}.dchap.c-vigilance{border-left-color:var(--ambre)}.dchap.c-sans{border-left-color:var(--ok)}.dchap.c-indispo{border-left-color:#8FA0A8}
+.dchap header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.dchap h4{margin:12px 0 4px;font-size:.92rem;color:var(--pierre)}.dchap ol,.dchap ul{margin:0;padding-left:22px}.dchap li{margin:3px 0}.dchap p{max-width:75ch}
+.extrait{background:#FBF8F1;border:1px solid #E6DFCF;border-radius:6px;padding:10px 12px;font:13.5px/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;color:#2B2A26;overflow-x:auto;margin-top:4px}
+.extrait p{margin:2px 0;max-width:none;white-space:pre-wrap}.extrait .pg{display:inline-block;min-width:3.6em;color:#6B6455;margin-right:6px}.extrait .abs{font-family:var(--texte);font-style:italic;color:var(--pierre)}
+.note-doc{margin-top:10px;font-size:.86rem;color:var(--pierre)}.src-loi{margin-top:10px;font-size:.82rem;color:var(--pierre)}.src-loi a{color:var(--pierre)}
 .etat{margin-top:14px;color:var(--fissure);font-weight:500;min-height:1.5em}
 .deux-voies{display:grid;gap:14px;margin-top:14px}@media(min-width:760px){.deux-voies{grid-template-columns:1.4fr 1fr}}
 .deux-voies>div{background:var(--enduit);border-radius:12px;padding:14px}.deux-voies p{font-size:.92rem;color:var(--pierre);margin:4px 0 10px}
@@ -350,7 +359,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div>
 
-  <section class="section" id="s-impacts"><div class="carte"><h2>La maison, du sol au toit</h2><p class="sous">Onze chapitres, du plus important au moins important, chacun avec le constat, ce que ça peut faire à la maison, quoi regarder pendant la visite et quoi demander au vendeur.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et complètent les chapitres.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
+  <section class="section" id="s-impacts"><div class="carte"><h2>La maison, du sol au toit</h2><p class="sous">Onze chapitres, du plus important au moins important, chacun avec le constat, ce que ça peut faire à la maison, quoi regarder pendant la visite et quoi demander au vendeur.</p><p class="renvoi-docs"><a href="#s-docs">Ajoutez les diagnostics du vendeur</a> : ils complètent ces chapitres.</p><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
+  <section class="section" id="s-docs"><div class="carte"><h2>Les diagnostics du vendeur</h2><p class="sous">Pour chaque document, seulement les mauvaises surprises : la ligne exacte du document et sa page, puis ce qu’elle veut dire en mots simples. Les documents obligatoires absents ou périmés sont signalés.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et sont comparés aux données publiques.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-docs" class="attente">Analyse en cours…</div></div></section>
   <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
   <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
   <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
@@ -366,6 +376,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Bâtiment, copropriété, dernière vente du bâtiment : Base de données nationale des bâtiments (BDNB, CSTB), version ouverte.</li>
       <li>DPE : observatoire des DPE de l'ADEME (logements existants, depuis juillet 2021). L’adresse probable d’une annonce vient du croisement de son DPE (consommation, émissions, surface) avec cette base : un DPE antérieur à juillet 2021 ne peut pas être retrouvé.</li>
       <li>Ventes : DVF open data, via l'API du Cerema.</li>
+      <li>Diagnostics du vendeur : lus dans votre navigateur (pdf.js, et Tesseract pour les scans), rien n’est envoyé. Le DPE est lu par son numéro dans l’observatoire de l’ADEME ; la parcelle vient du cadastre (API Carto de l’IGN). Règles d’obligation et de validité : service-public.gouv.fr (pages F10798, F1142, F742, F12239, F3150, F31685, F16096), lues le 28/11/2026. Lecture des sigles amiante, gaz, plomb et électricité : à confirmer dans les arrêtés officiels.</li>
     </ul>
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
   </div></section>
@@ -417,7 +428,7 @@ function pick(i){const f=items[i];input.value=f.properties.label;closeSugg();lan
 function closeSugg(){items=[];sugg.style.display='none';input.setAttribute('aria-expanded','false')}
 $('#f').addEventListener('submit',e=>{e.preventDefault();closeSugg();traiter(input.value.trim())});
 
-function fromFeature(f){const p=f.properties,[lon,lat]=f.geometry.coordinates;return{label:p.label,lon,lat,id:p.type==='housenumber'?p.id:null,citycode:p.citycode,city:p.city,postcode:p.postcode,mode:p.type==='municipality'?'commune':'adresse',precision:p.type}}
+function fromFeature(f){const p=f.properties,[lon,lat]=f.geometry.coordinates;return{label:p.label,lon,lat,street:p.street||(p.type==='street'?p.name:null),housenumber:p.housenumber||null,id:p.type==='housenumber'?p.id:null,citycode:p.citycode,city:p.city,postcode:p.postcode,mode:p.type==='municipality'?'commune':'adresse',precision:p.type}}
 async function geocode(txt,type){const d=await j(GEO+'search?limit=1&q='+encodeURIComponent(txt)+(type?'&type='+type:''),10000);if(!d.features||!d.features.length)throw new Error('introuvable');return fromFeature(d.features[0])}
 
 const SITES=[['leboncoin','Leboncoin'],['seloger','SeLoger'],['pap.fr','PAP'],['bienici','Bien’ici'],['logic-immo','Logic-Immo'],['figaro','Figaro Immobilier'],['orpi','Orpi'],['century21','Century 21'],['laforet','Laforêt'],['iadfrance','iad'],['safti','Safti'],['meilleursagents','Meilleurs Agents'],['paruvendu','ParuVendu'],['ouestfrance-immo','Ouest-France Immo']];
@@ -560,7 +571,7 @@ function lancer(ctx){
   $('#rapport').style.display='block';
   $('#r-titre').textContent=ctx.label;
   $('#r-meta').textContent=(ctx.mode==='commune'?'Rapport à l’échelle de la commune':ctx.precision==='street'?'Rapport à l’échelle de la rue':'Rapport à l’adresse')+' · généré le '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  ['impacts','visite','bati','sol','catnat','energie','prix','env'].forEach(k=>{$('#c-'+k).className='attente';$('#c-'+k).textContent='Chargement…'});
+  ['impacts','docs','visite','bati','sol','catnat','energie','prix','env'].forEach(k=>{$('#c-'+k).className='attente';$('#c-'+k).textContent='Chargement…'});
   $('#b-alerte').textContent='…';$('#b-texte').textContent='Lecture des sources en cours';renderVoyants();
   initCarte(ctx);
   setTimeout(()=>$('#rapport').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),60);
@@ -777,7 +788,7 @@ const pire=l=>l.reduce((a,b)=>RANG[b]<RANG[a]?b:a,'sans');
 const m_=v=>v<1000?Math.round(v)+' m':(v/1000).toFixed(1).replace('.',',')+' km';
 const DOCTXT=()=>(R.docs||[]).filter(d=>d.ok).map(d=>d.texte).join('\n');
 const aDoc=t=>(R.docs||[]).some(d=>d.ok&&d.types.includes(t));
-const docTxt=t=>(R.docs||[]).filter(d=>d.ok&&d.types.includes(t)).map(d=>d.texte).join('\n');
+const docTxt=t=>(R.docs||[]).filter(d=>d.ok&&d.parts&&d.parts[t]).map(d=>d.parts[t]).join('\n');
 function iso(q){const v=(q||'').toLowerCase();return v.startsWith('insuff')?'insuffisante':v.startsWith('moy')?'moyenne':v.startsWith('très')||v.startsWith('tres')?'très bonne':v.startsWith('bon')?'bonne':null}
 function fiches(){
   const F={},so=R.so||{},dp=R.dpe||null,rep=R.dpeRep||null,e=R.env||{},an=R.an,annee=new Date().getFullYear();
@@ -974,7 +985,8 @@ function renderChapitres(){
     ${c.regarder.length?`<h4>À regarder pendant la visite</h4><ol>${c.regarder.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${c.niv!=='sans'&&c.docs.length?`<h4>Dans les documents, cherchez</h4><ul>${c.docs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
     ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div></article>${c.n===1&&C.length>1?carteDeblocage(C):''}`).join('');
-  const vis=[...new Set(C.flatMap(c=>c.regarder))],qs=[...new Set(C.flatMap(c=>c.demander))],v=$('#c-visite');
+  renderDocsAnalyse();const D=(R.docCartes||[]).filter(c=>c.S);
+  const vis=[...new Set([...C.flatMap(c=>c.regarder),...D.flatMap(c=>c.regarder)])],qs=[...new Set([...C.flatMap(c=>c.demander),...D.flatMap(c=>c.demander).map(t=>'Demandez : '+t.charAt(0).toLowerCase()+t.slice(1))])],v=$('#c-visite');
   if(!vis.length&&!qs.length){v.className='absent';v.textContent='Rien de particulier à vérifier en plus des diagnostics obligatoires.';return}
   v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map(t=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul></div><div><h3>À demander au vendeur</h3><ul class="coches">${qs.map(t=>`<li><label><input type="checkbox"> ${esc(t.replace(/^Demandez : /,''))}</label></li>`).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
   $('#copier-visite').onclick=async()=>{const txt=`Visite : ${R.ctx.label}\n\nPendant la visite\n${vis.map(t=>'- '+t).join('\n')}\n\nÀ demander au vendeur\n${qs.map(t=>'- '+t.replace(/^Demandez : /,'')).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('#copier-visite').textContent='Liste copiée'}catch(e){$('#copier-visite').textContent='Copie impossible'}};
@@ -988,12 +1000,12 @@ async function sousSol(ctx){
   const dist=(lat,lon)=>{const t=Math.PI/180;return 6371e3*2*Math.asin(Math.sqrt(Math.sin((lat-ctx.lat)*t/2)**2+Math.cos(ctx.lat*t)*Math.cos(lat*t)*Math.sin((lon-ctx.lon)*t/2)**2))};
   const pt=encodeURIComponent(JSON.stringify({type:'Point',coordinates:[ctx.lon,ctx.lat]}));
   const getTxt=async u=>{const c=new AbortController();const id=setTimeout(()=>c.abort(),20000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.text()}finally{clearTimeout(id)}};
-  const [bss,nap,azi,tri,ssp,gpu,sup]=await Promise.all([
+  const [bss,nap,azi,tri,ssp,gpu,sup,cad]=await Promise.all([
     j(`https://geoservices.brgm.fr/geologie?SERVICE=WFS&VERSION=1.1.0&REQUEST=GetFeature&TYPENAME=ms:BSS_TOTAL_SANS_LABEL&BBOX=${ctx.lat-dlat},${ctx.lon-dlon},${ctx.lat+dlat},${ctx.lon+dlon},EPSG:4326&MAXFEATURES=400&OUTPUTFORMAT=geojson`).catch(()=>null),
     getTxt(`https://geoservices.brgm.fr/risques?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=REMNAPPE_FR&QUERY_LAYERS=REMNAPPE_FR&SRS=EPSG:4326&BBOX=${ctx.lon-.001},${ctx.lat-.001},${ctx.lon+.001},${ctx.lat+.001}&WIDTH=101&HEIGHT=101&X=50&Y=50&INFO_FORMAT=text/plain`).catch(()=>null),
     j(GR+'gaspar/azi?latlon='+ll).catch(()=>null),j(GR+'tri_zonage?latlon='+ll).catch(()=>null),
     j(GR+'ssp?rayon=500&latlon='+ll).catch(()=>null),
-    j('https://apicarto.ign.fr/api/gpu/zone-urba?geom='+pt).catch(()=>null),j('https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom='+pt).catch(()=>null)]);
+    j('https://apicarto.ign.fr/api/gpu/zone-urba?geom='+pt).catch(()=>null),j('https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom='+pt).catch(()=>null),j('https://apicarto.ign.fr/api/cadastre/parcelle?geom='+pt).catch(()=>null)]);
   if(bss&&bss.features){so.bssOk=true;const l=bss.features.map(f=>{const p=f.properties;const lat=+p.latitude,lon=+p.longitude;return{id:p.bss_id,d:dist(lat,lon),nature:p.nature||'ouvrage',prof:p.prof_atteinte||'',eau:p.prof_eau_sol?+p.prof_eau_sol:null,date:p.date_eau_sol||'',coupe:/pr[ée]sente?/i.test(p.coupe_geologique||'')||/pr[ée]sent/i.test(p.log_geol_valide||''),lat,lon}}).filter(x=>x.lat).sort((a,b)=>a.d-b.d);
     so.forage=l.find(x=>x.coupe)||l.find(x=>x.prof)||null;so.forageEau=l.find(x=>x.eau!=null)||null;
     if(so.forage&&so.forage.lat)point(so.forage.lat,so.forage.lon,{radius:5,weight:1.5,color:'#fff',fillColor:'#B86E00',fillOpacity:.95},`Forage ${so.forage.id} (${Math.round(so.forage.d)} m)`)}
@@ -1004,27 +1016,247 @@ async function sousSol(ctx){
     const s=dd(ssp.conclusions_sis),c=dd(ssp.casias);so.sisD=s.length?Math.min(...s):null;so.casD=c.length?Math.min(...c):null}
   if(gpu&&gpu.features){so.gpuOk=true;const z=gpu.features[0];so.zone=z?z.properties:null}
   so.sup=sup&&sup.features?sup.features.map(f=>f.properties):[];
+  if(cad&&cad.features&&cad.features[0]){const c=cad.features[0].properties;so.parcelle={idu:c.idu,section:c.section,numero:c.numero}}
 }
 
 /* Diagnostics du vendeur : lecture des PDF dans le navigateur (pdf.js) */
 let pdfjsP=null;
 function chargerPdfjs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
   pdfjsP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)};s.onerror=ko;document.head.appendChild(s)});return pdfjsP}
-const TYPES_DOC=[['dpe','DPE',/performance [ée]nerg[ée]tique|\bDPE\b/i],['erp','État des risques',/[ée]tat des risques/i],['amiante','Amiante',/amiante/i],['plomb','Plomb',/plomb|CREP|constat de risque d.exposition/i],['elec','Électricité',/installation int[ée]rieure d.[ée]lectricit[ée]|diagnostic [ée]lectri/i],['gaz','Gaz',/installation int[ée]rieure de gaz|diagnostic gaz/i],['termites','Termites',/termites/i],['merule','Mérule',/m[ée]rule/i],['assain','Assainissement',/assainissement non collectif|\bSPANC\b/i],['sol','Étude de sol',/[ée]tude (de sol|g[ée]otechnique)|\bG1\b.*g[ée]otechni/i]];
+const TYPES_DOC=[['audit','Audit énergétique',/audit [ée]nerg[ée]tique/i],['erp','État des risques',/[ée]tat des risques|[ée]tat des servitudes|\bERP\b|\bERNMT\b/i],['plomb','Plomb',/constat de risque d.exposition au plomb|\bCREP\b|plomb/i],['amiante','Amiante',/rep[ée]rage (des mat[ée]riaux )?.{0,40}amiante|amiante/i],['elec','Électricité',/installation int[ée]rieure d.[ée]lectricit[ée]|diagnostic [ée]lectri|[ée]tat de l.installation [ée]lectrique/i],['gaz','Gaz',/installation int[ée]rieure de gaz|diagnostic gaz|[ée]tat de l.installation (int[ée]rieure )?de gaz/i],['termites','Termites',/termites/i],['merule','Mérule',/m[ée]rule/i],['assain','Assainissement',/contr[ôo]le (de l.|des installations d.)?assainissement|assainissement non collectif|\bSPANC\b|raccordement au (r[ée]seau|tout.[àa].l.[ée]gout)/i],['bruit','Diagnostic bruit',/diagnostic bruit|plan d.exposition au bruit|zone de bruit/i],['carnet','Carnet d’information',/carnet d.information du logement/i],['dpe','DPE',/diagnostic de performance [ée]nerg[ée]tique|performance [ée]nerg[ée]tique|\bDPE\b/i],['sol','Étude de sol',/[ée]tude (de sol|g[ée]otechnique)|\bG1\b.*g[ée]otechni/i]];
+// Type d'une page : le titre en haut de page ; une page sans titre suit la précédente (dossier de diagnostics en un seul PDF).
+function typePage(t){const h=t.slice(0,500);let best=null;TYPES_DOC.forEach(([k,,re])=>{const m=h.match(re);if(m&&(best===null||m.index<best[1]))best=[k,m.index]});return best&&best[0]}
+function lignesPage(items){const out=[];let cur='',y=null;for(const it of items){const yy=Math.round((it.transform||[0,0,0,0,0,0])[5]);if(y!==null&&Math.abs(yy-y)>3&&cur.trim()){out.push(cur);cur=''}const s=it.str||'';cur+=(cur&&s&&!/\s$/.test(cur)&&!/^\s/.test(s)?' ':'')+s;y=yy;if(it.hasEOL){if(cur.trim())out.push(cur);cur='';y=null}}if(cur.trim())out.push(cur);return out.map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l.length>1)}
+let tessP=null;
+function chargerOcr(){if(window.Tesseract)return Promise.resolve(window.Tesseract);if(tessP)return tessP;tessP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=ko;document.head.appendChild(s)});return tessP}
+async function ocrPdf(pdf,st,nom){const T=await chargerOcr();const w=await T.createWorker('fra');const pages=[];try{for(let i=1;i<=Math.min(pdf.numPages,12);i++){st.textContent=`Lecture du scan « ${nom} » : page ${i} sur ${Math.min(pdf.numPages,12)}…`;const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const r=await w.recognize(c);pages.push(r.data.text.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l.length>1))}}finally{await w.terminate()}return pages}
 async function lireDiagnostics(files){
   const st=$('#docs-etat');st.textContent='Lecture des documents…';
   let lib;try{lib=await chargerPdfjs()}catch(e){st.textContent='Le lecteur de PDF n’a pas pu être chargé.';return}
   R.docs=R.docs||[];
-  for(const f of files){const d={nom:f.name,types:[],ok:false};
-    try{const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;let t='';for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}
-      d.texte=t;d.ok=t.replace(/\s/g,'').length>200;d.types=TYPES_DOC.filter(([k,,re])=>re.test(t)).map(([k])=>k);
-      if(d.types.includes('dpe')){const m=t.match(/\b(\d{4}[A-Z]\d{7}[A-Z])\b/);const L=t.match(/(?:classe|[ée]tiquette)\s*(?:[ée]nergie\s*)?:?\s*([A-G])\b/i);if(m){R.docDpe={num:m[1],lettre:L?L[1].toUpperCase():null};
-        try{const r=await j(ADEME+'lines?size=1&qs='+encodeURIComponent('numero_dpe:'+m[1]));if(r.results&&r.results[0]&&!R.dpe)R.dpe=r.results[0]}catch(e){}}}
+  for(const f of files){const d={nom:f.name,types:[],ok:false,lignes:[],parts:{}};
+    try{const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;let pages=[];
+      for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();pages.push(lignesPage(c.items))}
+      if(pages.flat().join('').replace(/\s/g,'').length<60){d.scan=true;try{pages=await ocrPdf(pdf,st,f.name)}catch(e){console.warn(e)}}
+      let prec=null;pages.forEach((ls,i)=>{const k=typePage(ls.join(' '))||prec;prec=k;ls.forEach(t=>d.lignes.push({p:i+1,t,k}));if(k)d.parts[k]=(d.parts[k]||'')+ls.join('\n')+'\n'});
+      d.texte=pages.map(l=>l.join('\n')).join('\n');d.ok=d.texte.replace(/\s/g,'').length>=60;d.types=Object.keys(d.parts);
+      if(d.types.includes('dpe')){const t=d.parts.dpe,m=t.match(/\b(\d{4}[A-Z]\d{7}[A-Z])\b/);const L=t.match(/(?:classe|[ée]tiquette)\s*(?:[ée]nergie\s*)?:?\s*([A-G])\b/i);
+        if(m){d.numDpe=m[1];R.docDpe={num:m[1],lettre:L?L[1].toUpperCase():null};
+          try{const r=await j(ADEME+'lines?q='+encodeURIComponent(m[1])+'&q_fields=numero_dpe&size=1');const a=r.results&&r.results.find(x=>x.numero_dpe===m[1]);if(a){d.dpeApi=a;R.docDpe.lettre=a.etiquette_dpe;R.docDpe.api=a;if(!R.dpe)R.dpe=a}}catch(e){}}}
     }catch(e){d.erreur=true}
     R.docs.push(d)}
-  st.textContent='';renderDocs();if(R.fini){renderChapitres();majGate();enregistrer()}
+  st.textContent='';renderDocs();renderDocsAnalyse();if(R.fini){renderChapitres();majGate();enregistrer()}
 }
-function renderDocs(){const l=R.docs||[];$('#docs-liste').innerHTML=l.map(d=>`<li><b>${esc(d.nom)}</b> : ${d.erreur?'illisible':!d.ok?'document scanné, texte illisible dans la maquette':d.types.length?esc(d.types.map(k=>TYPES_DOC.find(x=>x[0]===k)[1]).join(', ')):'type non reconnu'}</li>`).join('')}
+function renderDocs(){const l=R.docs||[];$('#docs-liste').innerHTML=l.map(d=>`<li><b>${esc(d.nom)}</b> : ${d.erreur?'illisible':!d.ok?'texte illisible, même après lecture du scan':d.types.length?esc(d.types.map(k=>TYPES_DOC.find(x=>x[0]===k)[1]).join(', '))+(d.scan?' (scan lu par reconnaissance de caractères)':''):'type non reconnu'}</li>`).join('')}
+
+/* ---------- Analyse des documents du vendeur (spec « analyse des documents », 28/11/2026) ----------
+   Pour chaque document attendu : obligatoire ici ? présent ? valable ? bonne adresse ? puis seulement
+   les mauvaises surprises, lues ligne à ligne avec leur page. Liste fermée de lignes à repérer. */
+const DNIV={alerte:'Alerte',vigilance:'Point de vigilance',rien:'Rien à signaler',pasoblig:'Pas obligatoire ici',manquant:'Manquant',perime:'Périmé',adresse:'Adresse différente',illisible:'Illisible'};
+const DRANG={alerte:0,vigilance:1,manquant:2,perime:2,adresse:2,illisible:3,rien:4,pasoblig:5};
+const DCLS={alerte:'alerte',vigilance:'vigilance',manquant:'vigilance',perime:'vigilance',adresse:'vigilance',illisible:'indispo',rien:'sans',pasoblig:'indispo'};
+const SRC={erp:'F12239',plomb:'F1142',elec:'F10798',amiante:'F742',dpe:'F16096',audit:'F10798',gaz:'F10798',termites:'F3150',assain:'F31685',bruit:'F10798',merule:'F10798',carnet:'F10798'};
+const DOCS_ATTENDUS=['erp','plomb','elec','amiante','dpe','audit','gaz','termites','assain'],DOCS_AUTRES=['bruit','merule','carnet'];
+const TITRES={erp:'État des risques',plomb:'Constat plomb (CREP)',elec:'Diagnostic électricité',amiante:'Repérage amiante',dpe:'DPE',audit:'Audit énergétique',gaz:'Diagnostic gaz',termites:'Termites',assain:'Assainissement',bruit:'Diagnostic bruit',merule:'Mérule',carnet:'Carnet d’information du logement'};
+const dfr=d=>d.toLocaleDateString('fr-FR');
+const nrmD=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const lignesDe=k=>(R.docs||[]).flatMap(d=>(d.lignes||[]).filter(l=>l.k===k).map(l=>({...l,doc:d.nom})));
+// Une légende ou une définition de sigles n'est pas une surprise.
+const estLegende=t=>(t.match(/\b(EP|AC1|AC2|A1|A2|DGI|32c)\b/g)||[]).length>=2||/\b(EP|AC1|AC2|A1|A2|DGI|32c)\s*[:=]/.test(t)||/l[ée]gende|signifie|d[ée]finitions?\b/i.test(t);
+const oui=t=>/\boui\b|☒|\[x\]/i.test(t),non=t=>/\bnon\b/i.test(t);
+
+// 1. Obligatoire ici ? (§ 2 et § 4, ligne « Obligatoire si »)
+function obligation(k){
+  const an=R.an,ab=R.anBdnb,ad=R.anDpe,annee=new Date().getFullYear(),dp=R.dpe,rep=R.dpeRep;
+  const ecart=lim=>ab&&ad&&((ab<lim)!==(ad<lim));
+  const avant=(lim,txt,oblig,pas)=>{if(ecart(lim))return{o:null,pq:`La base des bâtiments dit ${ab}, le DPE dit ${ad} : ${txt}.`};if(!an)return{o:null,pq:oblig};return an<lim?{o:true,pq:`Maison construite avant ${lim===1997?'juillet 1997':lim} (${an}).`}:{o:false,pq:pas.replace('{an}',an)}};
+  const en=[dp&&dp.type_energie_principale_chauffage,dp&&dp.type_energie_n1,rep&&rep.type_energie_chauffage,R.ctx.annonce&&R.ctx.annonce.chauffage].filter(Boolean).join(' ');
+  const gaz=en?/gaz|gpl|propane|butane/i.test(en):null;
+  if(k==='erp'){const rr=R.rr;if(!rr)return{o:null,pq:'Obligatoire si la maison est dans une zone à risques ; les données publiques n’ont pas pu être lues.'};
+    const champ=R.ctx.mode==='commune'?'libelleStatutCommune':'libelleStatutAdresse';const n=[...Object.values(rr.risquesNaturels||{}),...Object.values(rr.risquesTechnologiques||{})].filter(v=>v.present&&!/non concern/i.test(v[champ]||'')).length;
+    return n?{o:true,pq:`La maison est dans une zone à risques (${n} risque${n>1?'s':''} signalé${n>1?'s':''} par Géorisques).`}:{o:false,pq:'Aucune zone à risques signalée à cette adresse.'}}
+  if(k==='plomb')return avant(1949,'on ne sait pas si la maison date d’avant 1949','Obligatoire si la maison a été construite avant 1949 ; son année est inconnue.','Maison construite après 1949 ({an}).');
+  if(k==='amiante')return avant(1997,'on ne sait pas si le permis date d’avant juillet 1997','Obligatoire si le permis de construire date d’avant juillet 1997 ; l’année est inconnue.','Maison construite après juillet 1997 ({an}).');
+  if(k==='elec'){if(!an)return{o:null,pq:'Obligatoire si l’installation électrique a plus de 15 ans.'};return an<=annee-15?{o:true,pq:`Maison construite en ${an} : installation de plus de 15 ans, sauf si elle a été refaite.`}:{o:false,pq:`Maison de moins de 15 ans (${an}).`}}
+  if(k==='gaz'){if(gaz===false)return{o:false,pq:'La maison n’a pas de gaz.'};if(gaz===null)return{o:null,pq:'Obligatoire si la maison a une installation de gaz de plus de 15 ans.'};if(!an)return{o:null,pq:'La maison a du gaz : obligatoire si l’installation a plus de 15 ans.'};return an<=annee-15?{o:true,pq:`La maison a du gaz, installation de plus de 15 ans (maison de ${an}).`}:{o:false,pq:`Installation de gaz de moins de 15 ans (maison de ${an}).`}}
+  if(k==='dpe'){const s=(dp&&dp.surface_habitable_logement)||(R.ctx.annonce&&R.ctx.annonce.surface);if(!s)return{o:null,pq:'Obligatoire si la surface est de 50 m² ou plus.'};return s>=50?{o:true,pq:`Surface de ${Math.round(s)} m² (50 m² ou plus).`}:{o:false,pq:`Surface de ${Math.round(s)} m², sous 50 m².`}}
+  if(k==='audit'){const d=(R.docs||[]).find(x=>x.dpeApi),L=(d&&d.dpeApi.etiquette_dpe)||(R.docDpe&&R.docDpe.lettre)||(dp&&dp.etiquette_dpe)||(R.ctx.annonce&&R.ctx.annonce.dpe)||null;
+    if(!L)return{o:null,pq:'Obligatoire si le DPE est classé E, F ou G.'};return/[EFG]/.test(L)?{o:true,pq:`DPE classé ${L}.`}:{o:false,pq:`DPE classé ${L} : l’audit n’est demandé que pour E, F ou G.`}}
+  if(k==='termites')return{o:null,pq:'Obligatoire si la commune est dans une zone à termites fixée par le préfet.'};
+  if(k==='assain')return{o:null,pq:'Obligatoire si la maison a une fosse (assainissement autonome), ou si la commune l’exige pour le tout-à-l’égout.'};
+  if(k==='carnet')return an&&an>=2023?{o:true,pq:`Maison construite en ${an} : permis déposé à partir de 2023.`}:{o:false,pq:'Permis antérieur à 2023.'};
+  return{o:null,pq:''};
+}
+
+// 3. Valable ? (§ 4, ligne « Valable »). Durée en mois ; null : pas de limite ou durée non trouvée dans les textes officiels lus.
+function duree(k,info){return k==='erp'||k==='termites'?6:k==='plomb'?(info.plombPos?12:null):k==='assain'?(info.collectif?120:36):null}
+const dureeTxt=m=>m>=12?(m/12)+' an'+(m>12?'s':''):m+' mois';
+function dateDoc(k){
+  const re=/(?:date (?:du |de (?:la |l.)?|d.)?(?:rapport|rep[ée]rage|visite|diagnostic|[ée]tablissement|constat|r[ée]alisation|contr[ôo]le|intervention|mission|l.[ée]tat)|[ée]tabli le|r[ée]alis[ée] le|fait le|effectu[ée] le)[^0-9]{0,30}(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/i;
+  for(const l of lignesDe(k)){const m=l.t.match(re);if(m){const d=new Date(+m[3],+m[2]-1,+m[1]);if(!isNaN(d)&&d.getFullYear()>1990)return{d,l}}}return null}
+function finDpe(etab,finApi){const d=new Date(etab);if(d>=new Date('2013-01-01')&&d<new Date('2018-01-01'))return new Date('2022-12-31');if(d>=new Date('2018-01-01')&&d<new Date('2021-07-01'))return new Date('2025-01-01');return finApi?new Date(finApi):new Date(d.getFullYear()+10,d.getMonth(),d.getDate())}
+
+// 4. Bonne adresse ? Adresse BAN et parcelle du cadastre.
+function adresseDoc(k){
+  const c=R.ctx;if(c.mode==='commune'||!c.street)return null;
+  const L=lignesDe(k),txt=' '+nrmD(L.map(l=>l.t).join(' ')).replace(/[^a-z0-9]+/g,' ')+' ';
+  const mots=nrmD(c.street).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>=4&&!/^(rue|avenue|boulevard|chemin|allee|impasse|place|route|quai|square|sentier|lieu|dit|saint|sainte|petite?|grande?|des|les)$/.test(w));
+  const p=R.so&&R.so.parcelle;if(p){const sec=String(p.section||'').replace(/^0+/,''),num=String(+p.numero||'');if(sec&&num&&new RegExp(`section\\s*:?\\s*0*${sec}\\b[^.]{0,40}?\\b0*${num}\\b`,'i').test(L.map(l=>l.t).join(' ')))return null}
+  if(!mots.length||mots.some(w=>txt.includes(' '+w+' ')))return null;
+  const l=L.find(x=>/\b\d{5}\b/.test(x.t)&&/\b(rue|av|avenue|bd|boulevard|chemin|all[ée]e|impasse|place|route|lieu)/i.test(x.t));
+  return l?{l}:null;
+}
+
+// Lecture de chaque document : liste fermée des surprises à repérer (§ 4).
+const RISQ=[[/inond/i,'une inondation'],[/s[ée]cheresse|argile|r[ée]hydratation/i,'une sécheresse (sol argileux qui bouge)'],[/mouvement|glissement|effondrement/i,'un mouvement de terrain'],[/temp[êe]te|gr[êe]le/i,'une tempête'],[/nappe/i,'une remontée de nappe']];
+const risqueDe=t=>(RISQ.find(([re])=>re.test(t))||[])[1]||null;
+const plur=(n,s)=>n>1?s+'s':s;
+const AN={
+erp(){const L=lignesDe('erp'),S=[];let sinistre=false;const rr=R.rr,champ='libelleStatutAdresse',rn=rr&&rr.risquesNaturels||{};
+  L.filter(l=>/indemnis/i.test(l.t)&&!estLegende(l.t)).forEach(l=>{const t=l.t;
+    if(oui(t)&&!non(t)){const an=(t.match(/\b(19[5-9]\d|20[0-4]\d)\b/)||[])[1],r=risqueDe(t);sinistre=true;S.push({niv:'alerte',ext:[l],sens:r&&an?`La maison a déjà subi ${r} en ${an}, et l’assurance a payé.`:`La maison a déjà subi une catastrophe naturelle${r?' ('+r+')':''}${an?' en '+an:''}, et l’assurance a payé.`})}
+    else if(oui(t)&&non(t))S.push({niv:'vigilance',ext:[l],sens:`Sinistres indemnisés : la case cochée ne se lit pas automatiquement. À lire vous-même : page ${l.p}.`})});
+  const ppr=L.find(l=>/plan de pr[ée]vention|\bPPR[NMI]?\b/i.test(l.t)&&/approuv/i.test(l.t)&&/inond|mouvement|PPRN|naturel/i.test(l.t)&&oui(l.t)&&!non(l.t));
+  if(ppr)S.push({niv:'vigilance',ext:[ppr],sens:'La maison est dans un plan de prévention : certains travaux sont interdits ou encadrés.'});
+  // Croisement 1 : chaque risque des API doit être dans le document.
+  const ex=k=>/existant/i.test((rn[k]||{})[champ]||''),api=[];
+  if(ex('inondation'))api.push(['inondation',/inond/i,'Géorisques place l’adresse en zone inondable']);
+  if(R.nappe||(R.so&&/d[ée]bordement|cave/i.test(R.so.nappe||'')))api.push(['remontée de nappe',/nappe/i,'le BRGM signale une remontée de nappe possible à l’adresse']);
+  if(ex('mouvementTerrain'))api.push(['mouvement de terrain',/mouvement de terrain/i,'Géorisques signale un risque de mouvement de terrain']);
+  if(R.rga>=2)api.push(['argiles',/argile|retrait.gonflement|s[ée]cheresse/i,`le BRGM classe l’exposition aux argiles ${R.rga>=3?'forte':'moyenne'}`]);
+  if(R.env&&R.env.rc===3)api.push(['radon',/radon/i,'le potentiel radon de la commune est significatif (catégorie 3 sur 3)']);
+  api.forEach(([nom,re,fait])=>{const ls=L.filter(l=>re.test(l.t));
+    if(!ls.length)S.push({niv:'vigilance',ext:[],absent:`Le document ne parle pas de ${nom}.`,sens:`Le document ne parle pas de ${nom}. Pourtant, ${fait}.`,q:nom});
+    else{const n=ls.find(l=>non(l.t)&&!oui(l.t));if(n)S.push({niv:'vigilance',ext:[n],sens:`Le document dit Non pour ${nom}. Pourtant, ${fait}.`,q:nom})}});
+  const qs=S.filter(s=>s.q).map(s=>s.q);
+  return{S,effet:sinistre?'Une maison déjà touchée peut l’être à nouveau.':ppr?'Certains travaux (extension, clôture, sous-sol) peuvent être refusés ou encadrés.':'Un risque oublié par le document reste un risque pour la maison.',
+    regarder:['Trace horizontale sur les murs','Enduits ou plinthes refaits en bas des murs','Salpêtre, odeur de moisi'],
+    demander:[...(sinistre?['Le rapport de l’assureur et la liste des travaux faits après le sinistre.']:[]),...qs.map(n=>`Pourquoi le document ne parle pas de ${n}.`)],
+    rien:'Aucun sinistre indemnisé, et tous les risques des données publiques y figurent.'}},
+plomb(info){const L=lignesDe('plomb'),S=[];
+  L.forEach(l=>{if(estLegende(l.t))return;const t=l.t,bon=/non[ -]?d[ée]grad|bon [ée]tat|[ée]tat d.usage|intact/i.test(t),deg=!bon&&/d[ée]grad|classe\s*3/i.test(t);if(!bon&&!deg)return;
+    const v=[...t.matchAll(/(?:^|[^\d])(\d{1,2}[,.]\d{1,2})(?![\d])/g)].map(m=>parseFloat(m[1].replace(',','.'))).filter(x=>x<40);if(!v.length||Math.max(...v)<1)return;
+    const el=t.split(/\d{1,2}[,.]\d/)[0].replace(/\s+/g,' ').replace(/[|;:,.\-\s]+$/,'').trim().slice(0,70)||'Un élément';info.plombPos=true;
+    S.push(deg?{niv:'alerte',ext:[l],sens:`La peinture de ${el.toLowerCase()} contient du plomb et elle s’abîme. La loi oblige à faire des travaux.`,el}:{niv:'vigilance',ext:[l],sens:`${el} contient du plomb, mais sa peinture est en bon état.`,el})});
+  const els=[...new Set(S.map(s=>s.el.toLowerCase()))].slice(0,3);
+  return{S,effet:'Les écailles et la poussière de plomb sont dangereuses, surtout pour les enfants.',regarder:[...els.map(e=>`Écailles au pied de ${e}`),'Ponçage ou peinture neuve par-dessus'],demander:els.map(e=>`Les travaux faits ou prévus sur ${e}, et leur facture.`),rien:'Aucune peinture au plomb au-dessus du seuil de 1 mg/cm².',note:'Classes de dégradation (0 à 3) : lecture à confirmer dans l’arrêté officiel.'}},
+elec(){const L=lignesDe('elec').filter(l=>!estLegende(l.t)),S=[],pris=new Set();
+  const regle=(re,niv,sens)=>{const ls=L.filter(l=>re.test(l.t)&&/absen|pas de|aucun|anomalie|non conforme|inexistant/i.test(l.t)&&!/aucune anomalie/i.test(l.t));if(ls.length){ls.forEach(l=>pris.add(l));S.push({niv,ext:ls.slice(0,3),sens})}};
+  regle(/diff[ée]rentiel|30\s*mA/i,'alerte','Il n’y a pas d’interrupteur de sécurité qui coupe le courant quand quelqu’un touche un fil : risque d’électrocution.');
+  regle(/prise de terre|mise [àa] la terre|conducteur de protection/i,'alerte','Certaines prises ne sont pas reliées à la terre.');
+  regle(/liaison [ée]quipotentielle|salle d.eau|baignoire|douche/i,'vigilance','La salle de bain n’est pas protégée comme il faut contre l’électrocution.');
+  const autres=L.filter(l=>!pris.has(l)&&/anomalie|non conforme/i.test(l.t)&&!/aucune anomalie|pas d.anomalie/i.test(l.t)&&l.t.length>30);
+  if(autres.length)S.push({niv:'vigilance',ext:autres.slice(0,3),sens:`Le diagnostic relève ${autres.length} ${plur(autres.length,'autre')} ${plur(autres.length,'défaut')}.`});
+  L.filter(l=>/non examin[ée]|non couvert|non visit[ée]|non v[ée]rifi[ée]/i.test(l.t)).slice(0,2).forEach(l=>S.push({niv:'vigilance',ext:[l],sens:`${l.t.replace(/[:.]+$/,'').slice(0,90)} : cette partie n’a pas été vérifiée.`}));
+  const en=[R.dpe&&R.dpe.type_energie_principale_chauffage,R.dpeRep&&R.dpeRep.type_energie_chauffage].filter(Boolean).join(' ');
+  return{S,effet:'Électrocution ou incendie.'+(/[ée]lectri/i.test(en)?' Toute la maison est chauffée à l’électricité : l’installation travaille beaucoup.':''),
+    regarder:['Interrupteur marqué « 30 mA » au tableau','Broche de terre sur les prises','Fils qui dépassent'],demander:['Un devis de mise en sécurité par un électricien.'],rien:'Le diagnostic ne relève aucune anomalie.',note:'Intitulés des domaines d’anomalies : à confirmer dans l’arrêté du 28/09/2017.'}},
+amiante(){const L=lignesDe('amiante').filter(l=>!estLegende(l.t)),S=[];const mat=t=>t.split(/\b(AC1|AC2|EP)\b|actions? correctives?|[ée]valuation p[ée]riodique|score/i)[0].replace(/[|;:,.\-\s]+$/,'').trim().slice(0,70)||'Un matériau';
+  const deg=L.filter(l=>/actions? correctives?|\bAC[12]\b|score\s*:?\s*[23]\b/i.test(l.t));deg.slice(0,4).forEach(l=>S.push({niv:'alerte',ext:[l],sens:`${mat(l.t)} contient de l’amiante abîmé : des travaux sont à prévoir.`,m:mat(l.t)}));
+  const bon=L.filter(l=>!deg.includes(l)&&/\bEP\b|[ée]valuation p[ée]riodique/i.test(l.t));bon.slice(0,3).forEach(l=>S.push({niv:'vigilance',ext:[l],sens:`${mat(l.t)} contient de l’amiante en bon état : il faut seulement le surveiller.`,m:mat(l.t)}));
+  const nv=L.filter(l=>/(locaux|parties?|pi[èe]ces?|zones?) non (visit|accessible|inspect)/i.test(l.t)&&!/n[ée]ant|aucun/i.test(l.t));nv.slice(0,2).forEach(l=>S.push({niv:'vigilance',ext:[l],sens:`${l.t.replace(/[:.]+$/,'').slice(0,90)} : cette partie n’a pas été visitée, on ne sait pas ce qu’elle contient.`,nv:true}));
+  const ms=[...new Set(S.filter(s=>s.m).map(s=>s.m.toLowerCase()))].slice(0,3);
+  return{S,effet:'Tant qu’on n’y touche pas, l’amiante en bon état ne libère pas de fibres. Refaire ces éléments coûtera plus cher : il faut une entreprise spécialisée.',
+    regarder:[...ms.map(m=>`${m.charAt(0).toUpperCase()+m.slice(1)} : cassé, décollé, fendu ?`),...(nv.length?['Demandez à voir les parties non visitées']:[])],demander:[...(nv.length?['L’accès aux parties non visitées et leur repérage.']:[]),...(deg.length?['Les travaux prévus sur l’amiante abîmé.']:[])],
+    rien:'Aucun matériau contenant de l’amiante n’a été repéré.',note:'Sigles EP, AC1, AC2 et scores 1 à 3 : lecture à confirmer dans l’arrêté officiel.'}},
+dpe(info){const d=(R.docs||[]).find(x=>x.types.includes('dpe')&&x.numDpe),S=[];
+  if(!d){const l=lignesDe('dpe')[0];return{S:[{niv:'vigilance',ext:l?[l]:[],sens:'Le numéro du DPE (13 caractères) n’a pas été trouvé. À lire vous-même : la première page du DPE.'}],effet:'',regarder:[],demander:[]}}
+  const nl=lignesDe('dpe').find(l=>l.t.includes(d.numDpe)),a=d.dpeApi;
+  if(!a)return{S:[{niv:'vigilance',ext:nl?[nl]:[],sens:`Le DPE n° ${d.numDpe} n’est pas dans la base de l’ADEME. S’il a été fait avant juillet 2021, il n’est plus valable depuis le 01/01/2025. À lire vous-même : sa date, page ${nl?nl.p:1}.`}],effet:'',regarder:[],demander:['La date du DPE, ou un DPE à jour.']};
+  info.dpeFin=finDpe(a.date_etablissement_dpe,a.date_fin_validite_dpe);
+  const L=a.etiquette_dpe,ext=nl?[nl]:[],sens=[];let niv='rien';
+  if(/[FG]/.test(L)){niv='alerte';sens.push(`La maison consomme beaucoup : note ${L}. ${L==='G'?'Elle ne peut plus être louée depuis 2025.':'Elle ne pourra plus être louée à partir de 2028.'}`)}
+  else if(L==='E'){niv='vigilance';sens.push('La maison consomme beaucoup : note E. Elle ne pourra plus être louée à partir de 2034.')}
+  // Croisement 2 : DPE et base des bâtiments.
+  const rep=R.dpeRep,contra=[];const qm=iso(a.qualite_isolation_menuiseries),qw=iso(a.qualite_isolation_murs);
+  if(rep&&/simple/i.test(rep.type_vitrage||'')&&/bonne/.test(qm||''))contra.push(`Deux sources se contredisent : le DPE dit que l’isolation des fenêtres est ${qm}, la base des bâtiments dit simple vitrage.`);
+  if(rep&&/non/i.test(rep.type_isolation_mur_exterieur||'')&&/bonne/.test(qw||''))contra.push(`Deux sources se contredisent : le DPE dit que l’isolation des murs est ${qw}, la base des bâtiments dit murs non isolés.`);
+  if(a.annee_construction&&R.anBdnb&&Math.abs(a.annee_construction-R.anBdnb)>5)contra.push(`Deux sources se contredisent : le DPE dit construit en ${a.annee_construction}, la base des bâtiments dit ${R.anBdnb}.`);
+  let perte=null;if(/[EFG]/.test(L)&&a.deperditions_enveloppe){const P=[['l’air (aération, fuites)',a.deperditions_renouvellement_air,'des fenêtres et des bouches d’aération'],['le toit',a.deperditions_planchers_hauts,'du plafond du dernier étage'],['les murs',a.deperditions_murs,'des murs de façade'],['les fenêtres et les portes',(a.deperditions_baies_vitrees||0)+(a.deperditions_portes||0),'des fenêtres et des portes'],['le sol',a.deperditions_planchers_bas,'du sol du rez-de-chaussée']].filter(p=>p[1]>0).sort((x,y)=>y[1]-x[1]);
+    if(P.length){perte=P[0];sens.push(`La chaleur part surtout par ${P[0][0]} : environ ${Math.round(P[0][1]/a.deperditions_enveloppe*100)} %.`)}}
+  if(/[EFG]/.test(L)&&a.cout_total_5_usages)sens.push(`Facture d’énergie estimée : environ ${eur(a.cout_total_5_usages)} par an.`);
+  if(niv!=='rien')S.push({niv,ext,sens:sens.join('\n')});
+  if(niv==='rien')contra.forEach(c=>S.push({niv:'vigilance',ext:[],absent:'Comparaison avec la base nationale des bâtiments (BDNB).',sens:c}));
+  return{S,effet:/[EFG]/.test(L)?'Une maison qui consomme beaucoup coûte cher à chauffer, et des travaux seront nécessaires pour la louer.':'Les deux sources ne décrivent pas la même maison : l’une des deux se trompe.',
+    regarder:perte?[`Courants d’air près ${perte[2]}`]:[],demander:['Les factures d’énergie des 12 derniers mois.',...(niv!=='rien'?contra.map(c=>'Pourquoi les sources diffèrent : '+c.replace(/^Deux sources se contredisent : /,'')):[])],rien:`Note ${L}, valable jusqu’au ${dfr(info.dpeFin)}.`,dpeTrois:true}},
+audit(){const L=lignesDe('audit'),S=[];
+  const tot=L.filter(l=>/total|co[uû]t|montant/i.test(l.t)).flatMap(l=>[...l.t.matchAll(/(\d{1,3}(?:[   .]\d{3})+|\d{4,6})(?:[,.]\d{1,2})?\s*(?:€|euros?)/gi)].map(m=>({v:+m[1].replace(/[   .]/g,''),l}))).filter(x=>x.v>=1000&&x.v<500000).sort((a,b)=>b.v-a.v)[0];
+  const cl=L.map(l=>l.t.match(/(?:classe|[ée]tiquette)[^A-G]{0,40}(?:vis[ée]e|atteinte|apr[èe]s travaux|finale?)[^A-G]{0,20}\b([A-G])\b/i)).find(Boolean);
+  const et=Math.max(0,...L.flatMap(l=>[...l.t.matchAll(/[ée]tape\s*(\d)/gi)].map(m=>+m[1])));
+  const dl=(R.docs||[]).find(x=>x.dpeApi),de=(dl&&dl.dpeApi.etiquette_dpe)||(R.dpe&&R.dpe.etiquette_dpe)||null;
+  if(tot)S.push({niv:'vigilance',ext:[tot.l],sens:`${de&&cl?`Pour passer de ${de} à ${cl[1]}, l`:'L'}’audit prévoit environ ${eur(tot.v)} de travaux${et?`, en ${et} ${plur(et,'étape')}`:''}.`});
+  else if(L.length)S.push({niv:'vigilance',ext:[],absent:'Le total des travaux n’a pas été trouvé.',sens:'Le coût total des travaux n’a pas pu être lu. À lire vous-même : la page du scénario de travaux.'});
+  // Croisement 5 : périmètre de monument historique (servitude AC1).
+  const ac1=(R.so&&R.so.sup||[]).filter(s=>/^ac1$/i.test(s.suptype||''));const tx=L.map(l=>l.t).join(' ');
+  const trav=[[/fen[êe]tres?|menuiseries?/i,'changer les fenêtres'],[/pompe [àa] chaleur/i,'poser une pompe à chaleur'],[/fa[çc]ade|isolation (thermique )?par l.ext[ée]rieur|\bITE\b/i,'isoler la façade']].filter(([re])=>re.test(tx)).map(x=>x[1]);
+  if(ac1.length&&trav.length){const nom=ac1[0].nomsuplitt||ac1[0].nomreg||'un monument historique';S.push({niv:'vigilance',ext:[],absent:'Croisement avec le Géoportail de l’urbanisme (servitude AC1).',sens:`Près de ${nom}, ${trav.join(', ')} demande l’accord de l’architecte des Bâtiments de France.`})}
+  return{S,effet:'Ces travaux seront à financer pour améliorer la note, et pour pouvoir louer la maison.',regarder:[],demander:['Si des devis ont déjà été faits.'],rien:'Aucun montant de travaux relevé.'}},
+gaz(){const L=lignesDe('gaz').filter(l=>!estLegende(l.t)),S=[];
+  const dgi=L.filter(l=>/\bDGI\b|danger grave et imm[ée]diat|alimentation (a [ée]t[ée] )?interrompue/i.test(l.t));if(dgi.length)S.push({niv:'alerte',ext:dgi.slice(0,3),sens:'Le diagnostiqueur a coupé le gaz : danger grave.'});
+  const c32=L.filter(l=>/\b32\s?c\b/i.test(l.t));if(c32.length)S.push({niv:'alerte',ext:c32.slice(0,2),sens:'La ventilation liée au gaz est en défaut : risque d’intoxication.'});
+  const a2=L.filter(l=>/\bA2\b/.test(l.t)&&!dgi.includes(l));if(a2.length)S.push({niv:'vigilance',ext:a2.slice(0,3),sens:`Un défaut du gaz est à réparer rapidement${a2.length>1?' ('+a2.length+' lignes)':''}.`});
+  return{S,effet:'Une fuite de gaz ou de monoxyde de carbone peut tuer.',regarder:['Traces noires autour de la chaudière','Grille d’aération bouchée'],demander:['Les réparations faites depuis le diagnostic.'],rien:'Aucun défaut grave relevé (les défauts A1, sans danger immédiat, ne sont pas affichés).',note:'Catégories A1, A2, DGI et 32c : lecture à confirmer dans l’arrêté officiel.'}},
+termites(){const L=lignesDe('termites'),S=[];
+  const ind=L.filter(l=>/pr[ée]sence d.indices|indices d.infestation|termites (vivants|actifs)/i.test(l.t)&&!/absence|pas (d.|été )?(indice|rep[ée]r)|aucun|n[ée]ant/i.test(l.t)&&!estLegende(l.t));
+  if(ind.length)S.push({niv:'alerte',ext:ind.slice(0,3),sens:'Des traces de termites ont été trouvées. Les éléments touchés sont sur les lignes ci-dessus.'});
+  const nv=L.filter(l=>/(parties?|locaux|pi[èe]ces?) (de l.immeuble )?non visit/i.test(l.t)&&!/n[ée]ant|aucun/i.test(l.t));nv.slice(0,2).forEach(l=>S.push({niv:'vigilance',ext:[l],sens:`${l.t.replace(/[:.]+$/,'').slice(0,90)} : cette partie n’a pas été vérifiée.`}));
+  return{S,effet:'Les termites mangent le bois : poutres, planchers, escaliers.',regarder:['Bois qui sonne creux ou s’enfonce sous le doigt','Petits tunnels de terre sur les murs'],demander:['Le traitement fait et sa facture.'],rien:'Aucune trace de termites trouvée.'}},
+assain(info){const L=lignesDe('assain'),tx=L.map(l=>l.t).join(' '),S=[];info.collectif=!/non collectif|\bSPANC\b|fosse|[ée]pandage|micro.?station/i.test(tx);
+  const nc=L.filter(l=>/non[ -]conform/i.test(l.t)&&!/absence de non|pas de non|aucune non/i.test(l.t)&&!estLegende(l.t));
+  if(nc.length){const dg=L.filter(l=>/danger pour la sant[ée]/i.test(l.t)&&!/absence de danger|pas de danger/i.test(l.t));
+    S.push({niv:'alerte',ext:[...nc.slice(0,2),...dg.slice(0,1)],sens:'L’installation n’est pas aux normes. Les travaux doivent être faits au plus tard 1 an après la vente.'+(dg.length?'\nElle présente un danger pour la santé.':'')})}
+  return{S,effet:'Les travaux de mise aux normes doivent être faits au plus tard 1 an après la vente, par le vendeur ou, à défaut, par l’acheteur.',regarder:['Odeur au jardin','Herbe plus verte au-dessus de l’épandage','Couvercle cassé'],demander:['Le devis de mise aux normes.','Qui fera les travaux.'],
+    rien:info.collectif?'La maison est reliée au tout-à-l’égout, et le contrôle est bon.':'La fosse est aux normes.'}},
+bruit(){const L=lignesDe('bruit'),S=[];const l=L.find(x=>/zone (de bruit|[A-D]\b)|plan d.exposition au bruit/i.test(x.t)&&!/hors zone|n.est pas (situ|dans)/i.test(x.t));
+  if(l){const a=(L.map(x=>x.t).join(' ').match(/a[ée]ro(?:port|drome) (?:de |d.)?([A-ZÉ][\wÀ-ÿ'\- ]{2,40}?)(?=[,.;:()]|\s{2}|$)/)||[])[1];S.push({niv:'vigilance',ext:[l],sens:`La maison est dans la zone de bruit de l’aéroport${a?' de '+a.trim():''}.`})}
+  return{S,effet:'Le bruit des avions s’entend dans la maison et au jardin.',regarder:['Visitez à l’heure des vols'],demander:[],rien:'La maison n’est pas dans une zone de bruit d’aéroport.'}},
+merule(){const L=lignesDe('merule'),S=[];const l=L.find(x=>/zone|arr[êe]t[ée]|pr[ée]sence|risque/i.test(x.t)&&/m[ée]rule/i.test(x.t)&&!/absence|hors zone|pas de/i.test(x.t));
+  if(l)S.push({niv:'vigilance',ext:[l],sens:'La commune est en zone à risque de mérule, un champignon qui mange le bois humide.'});
+  const hum=R.nappe||(R.so&&/d[ée]bordement|cave/i.test(R.so.nappe||'')),aer=/ouverture des fen|naturelle/i.test((R.dpe&&R.dpe.type_ventilation)||'');
+  return{S,effet:'La mérule détruit les planchers et les poutres.'+(hum?' La nappe d’eau est proche du sol ici : l’humidité l’aide à pousser.':'')+(aer?' La maison n’a pas de ventilation mécanique.':''),regarder:['Poussière rousse et filaments blancs','Odeur de champignon','Bois qui s’effrite'],demander:['Les traitements faits contre la mérule.'],rien:'Pas de risque de mérule signalé.'}},
+carnet(){return{S:[],rien:'Il liste les travaux faits ; ils servent à vérifier le DPE.'}}
+};
+
+function analyseDocument(k){
+  const docs=(R.docs||[]).filter(d=>d.types.includes(k)),o=obligation(k),t=TITRES[k],base={k,titre:t,src:SRC[k]};
+  if(!docs.length){if(DOCS_AUTRES.includes(k)&&o.o!==true)return null;
+    if(o.o===false)return{...base,niv:'pasoblig',raison:o.pq,src:null};
+    return{...base,niv:'manquant',raison:(o.o?o.pq+' Il est obligatoire. ':o.pq+' ')+'Demandez-le au vendeur'+(o.o?'.':' si c’est le cas ici.')}}
+  if(!docs.some(d=>d.ok))return{...base,niv:'illisible',raison:`Le texte de ${docs.map(d=>'« '+d.nom+' »').join(', ')} n’a pas pu être lu. Lisez-le vous-même.`,src:null};
+  const info={},A=AN[k](info);
+  const adr=adresseDoc(k);if(adr)return{...base,niv:'adresse',raison:`Le document ne porte pas l’adresse ${R.ctx.label}. Vérifiez auprès du vendeur qu’il concerne bien cette maison.`,ext:[adr.l],src:null};
+  const now=new Date();
+  if(k==='dpe'&&info.dpeFin&&info.dpeFin<now)return{...base,niv:'perime',raison:`Ce DPE n’est plus valable depuis le ${dfr(info.dpeFin)}. ${o.o?o.pq+' ':''}Demandez-en un nouveau au vendeur.`};
+  const m=duree(k,info),dd=dateDoc(k);let note=A.note||'';
+  if(m&&dd){const fin=new Date(dd.d);fin.setMonth(fin.getMonth()+m);if(fin<now)return{...base,niv:'perime',raison:`Daté du ${dfr(dd.d)}, il n’est plus valable depuis le ${dfr(fin)} (il est valable ${dureeTxt(m)}). ${o.o?o.pq+' ':''}Demandez-en un nouveau au vendeur.`,ext:[dd.l]}}
+  else if(m&&!dd)note=(note?note+' ':'')+`Date du document non trouvée : il doit avoir moins de ${dureeTxt(m)}.`;
+  const S=A.S.sort((a,b)=>DRANG[a.niv]-DRANG[b.niv]);
+  if(!S.length)return{...base,niv:'rien',raison:A.rien,note,src:null};
+  return{...base,niv:S[0].niv,S,effet:A.effet,regarder:A.regarder||[],demander:A.demander||[],note,dpeTrois:A.dpeTrois};
+}
+
+function renderDocsAnalyse(){
+  const el=$('#c-docs');if(!el||!R)return;if(!R.fini){el.className='attente';el.textContent=(R.docs||[]).length?'Documents lus : analyse en attente des données publiques…':'Analyse en cours…';return}
+  const C=[...DOCS_ATTENDUS,...DOCS_AUTRES].map(analyseDocument).filter(Boolean).map((c,i)=>({...c,o:i})).sort((a,b)=>DRANG[a.niv]-DRANG[b.niv]||a.o-b.o);R.docCartes=C;
+  const n=k=>C.filter(c=>c.niv===k).length,nd=(R.docs||[]).length;
+  const tete=`<table class="tab-chap tab-docs"><tbody>${C.map(c=>`<tr><td><a href="#doc-${c.k}">${esc(c.titre)}</a></td><td><span class="niv n-${DCLS[c.niv]}">${DNIV[c.niv]}</span></td></tr>`).join('')}</tbody></table>
+    <p class="docs-bilan">${nd?`${nd} document${nd>1?'s':''} lu${nd>1?'s':''} : `:'Aucun document ajouté : '}${n('alerte')} alerte${n('alerte')>1?'s':''}, ${n('vigilance')} point${n('vigilance')>1?'s':''} de vigilance, ${n('manquant')} manquant${n('manquant')>1?'s':''}${n('perime')?', '+n('perime')+' périmé'+(n('perime')>1?'s':''):''}${n('adresse')?', '+n('adresse')+' à une autre adresse':''}.</p>`;
+  const src=c=>c.src?`<p class="src-loi">Règle citée : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/${c.src}" target="_blank" rel="noopener">service-public.gouv.fr, page ${c.src}</a>${c.k==='dpe'?' ; données du DPE : observatoire de l’ADEME':''}</p>`:'';
+  const ext=ls=>ls.map(l=>`<p><span class="pg">p. ${l.p}</span>${esc(l.t)}</p>`).join('');
+  const carte=c=>{const cls=DCLS[c.niv];
+    if(!c.S)return`<article class="dchap c-${cls}" id="doc-${c.k}"><header><h3>${esc(c.titre)}</h3><span class="niv n-${cls}">${DNIV[c.niv]}</span></header><p>${c.niv==='rien'?'<b>Rien à signaler.</b> ':''}${esc(c.raison)}</p>${c.ext?`<div class="extrait">${ext(c.ext)}</div>`:''}${c.note?`<p class="note-doc">${esc(c.note)}</p>`:''}${['manquant','perime'].includes(c.niv)?src(c):''}</article>`;
+    const lignes=[...new Map(c.S.flatMap(s=>s.ext).map(l=>[l.p+'|'+l.t,l])).values()].slice(0,8),pages=[...new Set(lignes.map(l=>l.p))].sort((a,b)=>a-b),absents=c.S.filter(s=>s.absent).map(s=>s.absent);
+    let sens=c.S.flatMap(s=>s.sens.split('\n'));if(sens.length>3)sens=[...sens.slice(0,2),`Et ${sens.length-2} autre${sens.length>3?'s':''} point${sens.length>3?'s':''} du même type : voir les lignes du document ci-dessus.`];
+    return`<article class="dchap c-${cls}" id="doc-${c.k}"><header><h3>${esc(c.titre)}</h3><span class="niv n-${cls}">${DNIV[c.niv]}</span></header>
+      <h4>Ce qui est écrit dans le document${pages.length?` (page${pages.length>1?'s':''} ${pages.join(', ')})`:''}</h4><div class="extrait">${ext(lignes)}${absents.map(a=>`<p class="abs">${esc(a)}</p>`).join('')}</div>
+      <h4>Ce que ça veut dire</h4><ol>${sens.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+      ${c.effet?`<h4>Ce que ça peut faire à la maison</h4><p>${esc(c.effet)}</p>`:''}
+      ${c.regarder.length?`<h4>À regarder pendant la visite</h4><ul>${c.regarder.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+      ${c.demander.length?`<h4>À demander au vendeur</h4><ul>${c.demander.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+      ${c.note?`<p class="note-doc">${esc(c.note)}</p>`:''}${src(c)}</article>`};
+  el.className='';el.innerHTML=tete+C.map(carte).join('');
+}
+
 
 /* ---------- Compte (simulé pour la maquette : rien ne quitte le navigateur) ---------- */
 const ST={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
