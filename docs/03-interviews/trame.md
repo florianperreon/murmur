@@ -1,185 +1,66 @@
-# Trame d'interview, par cible
+# Trame d'interview
 
-À lire question par question. Chaque cible a son script ; l'ouverture et la clôture sont communes.
-Recrutement, seuils et règles : [hypotheses.md](../02-hypotheses/hypotheses.md#recruter-les-personnes-à-interviewer-h1-à-h5).
-Prise de notes : copier [_modele.md](_modele.md) dans `notes/` (dossier non publié).
+Les questions d'origine, issues de l'atelier du 27/11 (méthode donnée par
+Maxime : ne pas biaiser, partir large, resserrer), avec deux ajouts du 28/11
+signalés par « + ». La version détaillée par cible, qui ajoutait trop de
+questions, a été retirée le 28/11 à 11 h 30 ; elle reste dans l'historique.
 
-Sources : méthode d'interview donnée par Maxime (atelier du 27/11), hypothèses H1 à H12, point d'équipe du
-28/11 à 10 h 45 (demande d'une trame « à dérouler », par cible, avec les questions prêtes à poser).
+Recrutement et règles : [hypotheses.md](../02-hypotheses/hypotheses.md).
+Prise de notes : copier [_modele.md](_modele.md) dans `notes/` (non publié).
 
-## Mode d'emploi
+## Ouverture
 
-- Lire la question telle quelle, écouter, relancer, passer à la suivante.
-- **★** : les questions de la version terrain de 5 minutes.
-- Perdu ? Poser la question suivante de la liste, ou une relance : « C'est-à-dire ? » · « Pourquoi ? » · « Et ensuite ? » · « Combien ? » · « Racontez-moi la dernière fois. »
-- À deux : l'un pose les questions, l'autre note les phrases exactes.
-- Parler 20 % du temps. Ne pas défendre l'idée, ne pas la présenter avant la fin.
-- Ne jamais dire « mauvaises surprises », « défauts » ou « risques » avant que la personne le fasse.
-  Exception : le nom du site Géorisques, en A8 et B7, après sa réponse.
-- Ne jamais demander « vous utiliseriez ? » ni « vous paieriez ? » : tout le monde répond oui.
-- La colonne « Vérifie » donne l'hypothèse testée (H1 à H12). Pour le vendeur et l'assureur, qui n'ont pas
-  encore d'hypothèses numérotées, elle rappelle le point de l'énoncé du problème que la question éclaire.
+- Pour aborder quelqu'un : « Bonjour, on participe à un sprint créatif : on doit
+  construire une entreprise en un week-end, sur un sujet autour de l'immobilier.
+  Vous auriez quelques minutes pour répondre à mes questions ? »
+- Juste après, pour obtenir du vrai : « Soyez franc, dites-moi ce que vous pensez
+  vraiment. Vous me ferez gagner du temps et de l'argent. »
+- À ne jamais dire en ouverture : le projet, ni les mots « mauvaises surprises »,
+  « défauts », « risques ». Le signal recherché est que la personne en parle
+  d'elle-même, ou pas du tout.
 
-## Ouverture, pour tout le monde
+## Déroulé — acheteur
 
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| O1 | « Bonjour, on participe à un sprint créatif : on doit construire une entreprise en un week-end, sur un sujet autour de l'immobilier. Vous auriez quelques minutes pour répondre à mes questions ? » | Si non : remercier, ne pas insister. |  |  |
-| O2 | « Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent. » |  |  |  |
-| O3 | « Vous avez acheté un logement ou un local récemment, vous êtes en train d'acheter, ou vous vendez ? » | A acheté depuis 2023 : script A. Achat en cours : script B. Vend ou a vendu : script V. A acheté et vendu : script A, puis V à partir de V3. Rien de tout ça : « Vous connaissez quelqu'un dans ce cas ? », puis remercier. | Le script choisi. |  |
+| Étape | Questions | À noter |
+|---|---|---|
+| **1. Situer** (30 secondes) | « Vous avez un projet d'achat ou de vente en ce moment ? » « Maison ou appartement ? » | Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ? |
+| **2. La question ouverte** (le cœur de l'entretien) | « Qu'est-ce que vous regardez quand vous achetez un bien ? » « Quels points sont importants pour vous ? » | L'état technique du bien sort-il spontanément, oui ou non ? Surface et nombre de chambres ne comptent pas. Teste P1. |
+| **3. Tirer le fil** (si un contrôle est évoqué) | « C'est-à-dire ? Vous vérifiez quoi exactement ? » « Comment faites-vous pour l'identifier ? » « Quels documents avez-vous regardés ? À qui avez-vous fait confiance ? » | Si un proche compétent l'a aidé : « S'il n'avait pas été là, vous auriez fait comment ? » Teste P1 et P2. |
+| **+ Se rassurer** (ajout du 28/11) | « Sur quoi aviez-vous besoin d'être rassuré avant d'acheter ? » « Qu'est-ce qui vous aurait rassuré ? » | Tout noter, même ce qui paraît évident ou infondé à un expert. Teste P3 et H33. |
+| **4. Le vécu** (sans dire « mauvaise » expérience) | « Vous avez des expériences d'achat ou de vente à me raconter ? Comment ça s'est passé ? » « À quoi c'était dû ? Comment l'avez-vous découvert ? » « Comment l'avez-vous traité ? Quelle incidence sur votre vie ? » | |
+| **5. Mesurer** (trier l'important du reste) | « Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ? » « Sur 10, ça vous embête à combien ? » | 0 à 5 : pas important. 7 : neutre. 9 ou 10 : vrai problème. Teste P3. |
+| **6. Montrer la solution** (samedi après-midi seulement) | « Qu'est-ce qui ferait que vous ne l'utiliseriez pas ? » « Si un voisin avait ce problème, vous lui recommanderiez ? » | Ne jamais demander « vous l'achèteriez ? » : tout le monde répond oui. Viser un engagement réel, filmé. |
+| **+ Le prix** (ajout du 28/11, en toute fin) | « Pour cet achat, qu'avez-vous payé en plus du prix : notaire, agence, diagnostics, expert ? » « Un avis sur l'état du bien avant de faire une offre : vous auriez payé pour ça ? Combien ? » « Qui devrait le payer, selon vous : vous, le vendeur, l'agence, l'assureur ? » | Qui dit oui, à quel montant, qui dit non. Un oui poli ne compte pas : relancer par « combien ? ». Teste H32. |
+| **7. Garder le contact** (toujours finir par là) | « Souhaitez-vous être tenu informé de la suite du projet ? » « Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ? » | Mail et téléphone, avec le prénom et le profil, dans les notes non publiées. Un oui avec coordonnées est un signal d'intérêt à compter pour le jury. |
 
-## Script A — Acheteur qui a acheté
+## Variantes par cible
 
-A acheté un logement ou un local depuis 2023. 15 minutes, 5 minutes avec les ★.
+Même ouverture, ces questions à la place des étapes 2 à 4, puis la note sur 10,
+le prix et le contact. Ces variantes ont été proposées, pas travaillées en
+atelier.
 
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| | **Situer** | | | |
-| A1 ★ | « Vous avez acheté quand ? » |  | Mois et année. Avant 2023 : ne poser que les ★. |  |
-| A2 ★ | « C'était pour y vivre, pour le louer, ou un local pour travailler ? » | « Maison ou appartement ? Ancien ou neuf ? » | Le profil. Investisseur : ajouter A18. Local pro : ajouter A20. |  |
-| A3 | « Vous habitiez loin du bien quand vous l'avez acheté ? » |  | Si oui : ajouter A19. |  |
-| | **Avant l'offre** | | | |
-| A4 ★ | « Quand vous avez choisi ce bien, qu'est-ce que vous avez regardé ? » | « Et quoi d'autre ? », deux fois, sans rien suggérer. | L'état du bâtiment vient-il tout seul, oui ou non ? Surface, prix et quartier ne comptent pas. | H3 |
-| A5 ★ | « Avant de faire votre offre, qu'est-ce qui vous inquiétait ? » | « Pourquoi ? » | Ses mots exacts. | H3 |
-| A6 | « Qu'avez-vous vérifié, et comment ? » | « Quelqu'un vous a aidé ? » Si c'est un proche qui s'y connaît : « S'il n'avait pas été là, vous auriez fait comment ? » | Ce qui a été vérifié, par qui. | H3 |
-| A7 | « Avez-vous pensé à faire venir un expert ou un artisan avant d'acheter ? » | « Pourquoi oui, pourquoi non ? » Si oui : « Combien, et en combien de temps ? » | La raison du renoncement : prix, délai, pas pensé, autre. | H7 |
-| A8 | « Où avez-vous cherché des informations sur le bien ? » | Seulement après sa réponse : « Géorisques, ça vous dit quelque chose ? Vous l'avez utilisé ? Qu'en avez-vous tiré ? » | Les sources citées d'elle-même. Géorisques : connu, utilisé, ou ni l'un ni l'autre. | H5 |
-| A9 | « Les diagnostics, vous les avez reçus avant ou après votre offre ? » | « Qu'est-ce que vous en avez retenu ? » | Avant ou après. Compris ou non. | H4 |
-| A10 | « Dans cette vente, à qui faisiez-vous confiance ? » | « Pourquoi lui ? » | La personne citée et la raison. | H4 |
-| A11 | « Combien de temps entre la première visite et votre offre ? » |  | En jours. | H8 |
-| A12 | « Vous avez négocié le prix ? » | « Sur quel argument ? De combien ? » | L'argument : un défaut du bien, ou autre chose. Le montant. | H9 |
-| | **Après l'achat** | | | |
-| A13 ★ | « Depuis l'achat, avez-vous découvert quelque chose que vous auriez voulu savoir avant ? » | Si non : « Rien du tout, même petit ? », puis passer à A16. Si oui : A14. | Oui ou non, et quoi. | H1 |
-| A14 ★ | « Racontez-moi. Comment l'avez-vous découvert ? » | « Combien ça vous a coûté ? Qu'est-ce que ça a changé pour vous ? » | Le montant en euros. La conséquence : travaux, revente, conflit, déménagement. | H2 |
-| A15 | « À votre avis, pourquoi ça n'a pas été vu avant ? » | « Pourquoi ? », jusqu'à trois fois. | Qui aurait dû le voir, selon elle. | H4 |
-| | **Mesurer** | | | |
-| A16 ★ | « Dans tout cet achat, qu'est-ce qui vous a le plus embêté ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| A17 | « Avant d'acheter, combien avez-vous dépensé pour vous renseigner : expert, artisan, diagnostic en plus ? » |  | Le montant, même zéro. | Contexte |
-| | **En plus, selon le profil** | | | |
-| A18 | « Investisseur : combien de biens avez-vous étudiés avant d'en acheter un ? Comment les compariez-vous ? » |  | Le nombre de biens. L'outil ou la méthode. | H11 |
-| A19 | « Achat à distance : en achetant sans être sur place, qu'est-ce qui a été le plus difficile ? » |  | Ce qui vient en premier. | H10 |
-| A20 | « Local pro : après l'achat ou le bail, y a-t-il eu des mises aux normes à faire ? Vous le saviez avant ? » |  | Lesquelles, et découvertes quand. | H12 |
+**Propriétaire vendeur** (PV1, PV2)
 
-Puis la clôture.
+- « Qu'avez-vous préparé pour vendre ? »
+- « Que vous demandent les acheteurs pendant les visites ? »
+- « Quels travaux avez-vous faits, et par qui ? »
 
-## Script B — Acheteur en cours
+**Assureur, protection juridique** (PA1 à PA3)
 
-Cherche, visite, ou a une offre en cours. 10 minutes, 5 minutes avec les ★.
+- « Que savez-vous d'un bien au moment de l'assurer ? »
+- « Quels dossiers habitation vous coûtent le plus ? »
+- « Qu'est-ce qui vous embête le plus dans ces dossiers, sur 10 ? »
+- Ajout du 28/11 : « L'expertise avant de signer existe pour l'industrie ou les
+  objets d'art. Pourquoi pas pour une maison individuelle ? »
 
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| | **Situer** | | | |
-| B1 ★ | « Vous en êtes où : vous cherchez, vous visitez, ou vous avez déjà fait une offre ? » |  | L'étape. |  |
-| B2 ★ | « C'est pour y vivre, pour louer, ou un local pour travailler ? » | « Vous cherchez depuis combien de temps ? » | Le profil, la durée. |  |
-| | **Le dernier bien visité** | | | |
-| B3 ★ | « Sur le dernier bien que vous avez visité, qu'est-ce que vous avez regardé ? » | « Et quoi d'autre ? », deux fois, sans rien suggérer. | L'état du bâtiment vient-il tout seul, oui ou non ? | H3 |
-| B4 ★ | « Qu'est-ce qui vous inquiète sur ce bien ? » | « Pourquoi ? » | Ses mots exacts. | H3 |
-| B5 | « Qu'allez-vous vérifier avant de faire une offre ? Comment, et avec qui ? » | Si c'est un proche qui s'y connaît : « Sans lui, vous feriez comment ? » | Ce qui sera vérifié, par qui. | H3 |
-| B6 | « Avez-vous pensé à faire venir un expert ou un artisan ? » | « Pourquoi oui, pourquoi non ? » | La raison : prix, délai, pas pensé, autre. | H7 |
-| B7 | « Où cherchez-vous vos informations sur les biens ? » | Seulement après sa réponse : « Géorisques, ça vous dit quelque chose ? Vous l'avez utilisé ? » | Les sources citées d'elle-même. Géorisques : connu, utilisé, ou ni l'un ni l'autre. | H5 |
-| B8 | « Les diagnostics de ce bien, vous les avez déjà ? » | « Qu'en avez-vous retenu ? À qui faites-vous confiance dans cette vente ? » | Reçus ou non. Compris ou non. La personne de confiance. | H4 |
-| B9 | « Entre une visite et une offre, vous vous donnez combien de temps ? » |  | En jours. | H8 |
-| B10 | « Combien de biens avez-vous visités ? Comment les comparez-vous ? » |  | Le nombre. L'outil ou la méthode. | H11 |
-| | **Mesurer** | | | |
-| B11 ★ | « Dans cette recherche, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| B12 | « Jusqu'ici, avez-vous dépensé quelque chose pour vous renseigner sur un bien ? » | « Combien ? Pour quoi ? » | Le montant, même zéro. | Contexte |
+**Le prix, pour un professionnel** (agence, assureur) : « Vous le paieriez pour
+vos clients ? Vous le répercuteriez dans vos honoraires ? »
 
-Puis la clôture.
+## Posture
 
-## Script V — Propriétaire vendeur
-
-Vend en ce moment, ou a vendu récemment. 10 minutes, 5 minutes avec les ★.
-
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| | **Situer** | | | |
-| V1 ★ | « Vous vendez en ce moment, ou vous avez vendu récemment ? » | « Quel type de bien ? Depuis quand est-il en vente ? » | En cours ou vendu. Le type de bien. |  |
-| V2 | « Vous passez par une agence, ou vous vendez vous-même ? » |  | Agence ou direct. |  |
-| | **Préparer la vente** | | | |
-| V3 ★ | « Qu'avez-vous préparé pour mettre le bien en vente ? » | « Et quoi d'autre ? » | Seulement les diagnostics obligatoires, ou davantage. | N'a que les diagnostics |
-| V4 | « Dans les diagnostics, qu'est-ce que vous avez retenu ? Quelque chose vous a surpris ? » |  | Ce qu'il en a compris. | N'a que les diagnostics |
-| V5 | « Avant de mettre en vente, avez-vous fait vérifier quelque chose en plus de l'obligatoire ? » | « Pourquoi oui, pourquoi non ? » | La raison, mot pour mot. | Veut-il savoir ? |
-| V6 | « Quels travaux avez-vous faits dans ce bien ? Par une entreprise, ou vous-même ? » | « Vous avez gardé les factures et les assurances des entreprises ? » | Les travaux faits soi-même. Papiers disponibles ou non. Ne pas parler de responsabilité. | Sa responsabilité |
-| | **Face aux acheteurs** | | | |
-| V7 ★ | « Pendant les visites, quelles questions vous pose-t-on sur l'état du bien ? » | « Lesquelles vous mettent en difficulté ? » | Les questions qui reviennent, celles qui gênent. | Rassurer l'acheteur |
-| V8 ★ | « Le prix a-t-il été négocié ? » | « Sur quel argument ? De combien ? » | L'argument et le montant. | Prix négocié |
-| V9 | « Une offre ou une vente est-elle déjà tombée à l'eau ? » | « Qu'est-ce qui s'est passé ? » | La cause. | Vente qui capote |
-| V10 | « Après une vente, avez-vous déjà eu des nouvelles de l'acheteur à propos du bien ? » | « Racontez-moi. » | Le sujet, la suite donnée. Seulement pour ceux qui ont déjà vendu. | Recours après la vente |
-| | **Mesurer** | | | |
-| V11 ★ | « Dans cette vente, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| V12 | « En dehors de l'agence et des diagnostics, avez-vous dépensé quelque chose pour préparer la vente ? » | « Combien ? Pour quoi ? » | Le montant, même zéro. |  |
-
-Puis la clôture.
-
-## Script P — Assureur, protection juridique
-
-Un professionnel, sur rendez-vous ou par notre réseau. 15 minutes, 5 minutes avec les ★.
-
-Accroche à la place de O1 : « Bonjour, [prénom] m'a donné votre contact. On participe à un Startup Weekend, sur un sujet autour de l'immobilier et de l'assurance habitation. Vous auriez quinze minutes pour me parler de votre métier ? Rien à vendre. » Ne jamais évoquer une expertise en cours.
-
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| | **Situer** | | | |
-| P1 ★ | « Quel est votre rôle ? Sur quels contrats ou quels dossiers habitation travaillez-vous ? » |  | Le poste, le périmètre. |  |
-| | **Ce qu'on sait du bien** | | | |
-| P2 ★ | « Quand vous assurez un logement, que savez-vous du bien à ce moment-là ? » | « D'où vient l'information ? » | Ce qui est connu, et par quelle source. | Connaît mal le bien |
-| P3 | « À quel moment quelqu'un de chez vous voit-il le bien pour la première fois ? » |  | Avant ou après un sinistre. | Expertise après le sinistre |
-| | **Ce que ça coûte** | | | |
-| P4 ★ | « Quels dossiers habitation vous coûtent le plus cher ? » | « Racontez-moi le dernier. » | Le type de sinistre, le montant. | Sinistres plus lourds |
-| P5 | « Dans ce dossier, qu'est-ce qui aurait pu être su avant ? Par qui ? » | « Pourquoi ça ne l'a pas été ? » | Ce qui manquait, et à quel moment. | Connaît mal le bien |
-| P6 | « Quels litiges avec vos assurés reviennent le plus souvent ? » | Protection juridique : « Après un achat immobilier, quels litiges voyez-vous le plus ? » | Les deux ou trois premiers. | Litiges avec les assurés |
-| | **Ce qui existe déjà** | | | |
-| P7 | « Qu'avez-vous déjà essayé pour mieux connaître les biens avant de les assurer ? » | « Qu'est-ce que ça a donné ? » | Outils, prestataires et données déjà utilisés. | Alternatives existantes |
-| P11 | « L'expertise avant de signer un contrat existe pour l'industrie ou les objets d'art. Pourquoi pas pour une maison individuelle ? » | « Qu'est-ce qui l'empêche ? » | La raison donnée : coût, droit, habitude, autre. | PA1, PA3 |
-| P8 | « La dernière fois que vous avez acheté un outil ou une donnée pour ça, qui a décidé ? » | « Sur quel budget ? En combien de temps ? » | Qui paie (le client) et qui s'en sert (l'utilisateur). | Client et utilisateur |
-| | **Mesurer** | | | |
-| P9 ★ | « Dans ces dossiers, qu'est-ce qui vous embête le plus ? Sur 10, à combien ? » |  | Le sujet et la note. 9 ou 10 : vrai problème. 0 à 5 : pas important. |  |
-| P10 | « Qui d'autre devrais-je appeler, chez vous ou ailleurs ? » |  | Nom et fonction, dans les notes non publiées. |  |
-
-Puis la clôture.
-
-## Clôture, pour tout le monde
-
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| F1 | « Qu'est-ce que je ne vous ai pas demandé, et que j'aurais dû ? » |  | Ce qui sort ici est souvent le plus utile. |  |
-| F2 | « Qui d'autre devrais-je interroger ? » |  | Un prénom et un moyen de contact. |  |
-| F3 | « Souhaitez-vous être tenu au courant de la suite ? À quelle adresse ? » |  | Prénom, profil, mail, téléphone : dans les notes non publiées, jamais dans le dépôt. |  |
-
-Dans les 5 minutes qui suivent : remplir la fiche de notes et, pour chaque hypothèse, noter si l'interview
-la confirme, la contredit ou n'en dit rien.
-
-## Bloc X — présenter l'idée (optionnel, scripts A et B)
-
-À ne dérouler que si l'équipe l'a décidé. Il vient après la clôture, jamais avant. Aucune question de prix :
-l'hypothèse H6 a été retirée le 28/11, jugée trop tôt.
-
-| N° | Question, mot pour mot | Relance, ou si… | Noter | Vérifie |
-|---|---|---|---|---|
-| X1 | [La phrase du projet, à écrire une fois le segment choisi.] |  | Sa première réaction, mot pour mot. |  |
-| X2 | « Qu'est-ce qui ferait que vous ne l'utiliseriez pas ? » | « Et quoi d'autre ? » | Les freins. |  |
-
-## Quelle question teste quelle hypothèse
-
-| Hypothèse | Questions |
-|---|---|
-| **P1 — Pas de conscience au moment d'acheter** (prioritaire, acheteur) | A4, A5, A6, A13, A14 · B3, B4, B5 |
-| **P2 — Confiance dans les professionnels** (prioritaire, acheteur) | A9, A10, A15 · B8 |
-| **P3 — Le sujet compte pour l'acheteur** (prioritaire, acheteur) | A16 · B11, en partie |
-| **PV1 — Le vendeur ne connaît pas les risques de son bien** (prioritaire, vendeur) | V3, V4, V6 |
-| **PV2 — Le vendeur veut les connaître, pour se protéger** (prioritaire, vendeur) | V5, V8, V9, V10 |
-| **PA1 — L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat** (prioritaire, assureur) | P2, P3, P7, P11 |
-| **PA2 — Cette méconnaissance lui coûte cher** (prioritaire, assureur) | P4, P5, P6 |
-| **PA3 — L'assureur veut proposer cette analyse à son client au moment de l'achat** (prioritaire, assureur) | P8, P11 |
-| H1 — Problème fréquent | A13 |
-| H2 — Problème coûteux | A14 |
-| H3 — Inquiétude avant l'offre | A4 à A6, B3 à B5 |
-| H4 — Les pros ne suffisent pas | A9, A10, A15, B8 |
-| H5 — Sources gratuites non utilisées | A8, B7 |
-| H7 — Expert trop cher ou trop lent | A7, B6 |
-| H8 — Réponse en 48 h | A11, B9 |
-| H9 — Levier de négociation | A12 |
-| H10 — Acheteur à distance | A19 |
-| H11 — Investisseur locatif | A18, B10 |
-| H12 — Acheteur pro | A20 |
-| Vendeur, assureur | Scripts V et P : pas encore d'hypothèses numérotées dans `hypotheses.md` |
+- Parler 20 % du temps, écouter le reste.
+- Relancer par « pourquoi » et « comment », jusqu'à cinq fois.
+- Questions ouvertes d'abord, puis on resserre.
+- Regarder la personne, acquiescer, ne pas défendre l'idée.
+- Entretien court : aller droit aux étapes 2 et 5.
+- Enregistrer chaque entretien, puis tout centraliser.

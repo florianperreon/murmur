@@ -15,7 +15,7 @@ le résultat, on ne l'efface pas si elle tombe.
 
 Règles d'interview : faire raconter **ce qui s'est passé** lors du dernier achat,
 jamais demander « est-ce que vous utiliseriez / paieriez… ? » (les gens disent
-oui par politesse). Pas de question de prix pour l'instant (H6 retirée). Les
+oui par politesse). Depuis le 28/11 à 11 h 30, la question du prix revient en toute fin d'entretien, pour savoir qui paie (H32) ; H6 reste retirée. Les
 seuils sont des propositions, à fixer en équipe **avant** les interviews.
 
 ## Hypothèses prioritaires
@@ -25,16 +25,15 @@ pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**), trois pour
 l'assureur (**PA1 à PA3**, A pour assureur). Leur code et
 leur formulation ne bougent plus avant la fin des interviews. Le week-end reste
 centré sur les acheteurs ; les vendeurs joignables par le réseau de l'équipe
-sont interviewés quand même. À ne pas confondre avec les questions P1 à P11 du
-script assureur de la trame.
+sont interviewés quand même.
 
 ### Acheteur
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| P1 | **Pas de conscience au moment d'acheter.** Au moment d'acheter, les acheteurs n'ont pas conscience des mauvaises surprises possibles sur le bien, ni de leurs conséquences. | En parlent-ils d'eux-mêmes ? Ont-ils une idée de ce que ça peut coûter ? Si c'est un sujet pour eux : comment le traitent-ils. Si ce n'en est pas un : pourquoi, sans finir la phrase à leur place. | A4, A5, A6, A13, A14 · B3, B4, B5 | H3, lue à l'envers ; H1 et H2 pour les conséquences | à tester | |
-| P2 | **Confiance dans les professionnels.** Les acheteurs s'en remettent aux professionnels de la vente. | À quel professionnel exactement : agent immobilier, notaire, courtier, diagnostiqueur ? S'ils n'ont pas confiance : pourquoi, qu'est-ce qui cloche ? Après un problème, qu'est-ce que ça a changé ? | A9, A10, A15 · B8 | H4 | à tester | |
-| P3 | **Le sujet compte pour l'acheteur.** Une fois le sujet amené, l'acheteur le juge important et s'y intéresse. S'il s'en fiche, ce n'est pas lui le client. | L'importance qu'il lui donne, sur 10. Ceux qui ont déjà eu un problème sont-ils devenus plus vigilants ? | A16 · B11, en partie : aucune question ne porte encore directement sur l'importance du sujet | Formulation du 27/11 : « l'acheteur s'en fiche-t-il vraiment ? » | à tester | |
+| P1 | **Pas de conscience au moment d'acheter.** Au moment d'acheter, les acheteurs n'ont pas conscience des mauvaises surprises possibles sur le bien, ni de leurs conséquences. | En parlent-ils d'eux-mêmes ? Ont-ils une idée de ce que ça peut coûter ? Si c'est un sujet pour eux : comment le traitent-ils. Si ce n'en est pas un : pourquoi, sans finir la phrase à leur place. | Étapes 2 et 3 ; étape 4 pour les conséquences | H3, lue à l'envers ; H1 et H2 pour les conséquences | à tester | |
+| P2 | **Confiance dans les professionnels.** Les acheteurs s'en remettent aux professionnels de la vente. | À quel professionnel exactement : agent immobilier, notaire, courtier, diagnostiqueur ? S'ils n'ont pas confiance : pourquoi, qu'est-ce qui cloche ? Après un problème, qu'est-ce que ça a changé ? | Étape 3 : « À qui avez-vous fait confiance ? » | H4 | à tester | |
+| P3 | **Le sujet compte pour l'acheteur.** Une fois le sujet amené, l'acheteur le juge important et s'y intéresse. S'il s'en fiche, ce n'est pas lui le client. | L'importance qu'il lui donne, sur 10. Ceux qui ont déjà eu un problème sont-ils devenus plus vigilants ? | Étape 5, la note sur 10 ; ajout « Se rassurer » | Formulation du 27/11 : « l'acheteur s'en fiche-t-il vraiment ? » | à tester | |
 
 - **Les mots à garder** : « mauvaises surprises » pour P1, « conflit de valeur »
   pour P2. Le second vient d'une acheteuse entendue le 28/11 au matin, à propos
@@ -50,8 +49,8 @@ script assureur de la trame.
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| PV1 | **Le vendeur ne connaît pas les risques de son bien.** Le vendeur n'a pas connaissance des risques et des mauvaises surprises possibles sur le bien qu'il vend. | Ce qu'il sait de l'état de son bien au-delà des diagnostics obligatoires. Ce qu'il a fait vérifier en plus. Les travaux réalisés, et par qui. | V3, V4, V6 | Énoncé du problème vendeur : « il n'a que les diagnostics obligatoires » | à tester | |
-| PV2 | **Le vendeur veut les connaître, pour se protéger.** Le vendeur a envie de connaître les risques et les mauvaises surprises de son bien avant de vendre, pour se protéger. | Veut-il savoir, ou préfère-t-il ne pas savoir ? Accepte-t-il d'afficher un défaut, quitte à vendre moins cher, pour avoir moins d'ennuis ensuite ? | V5, V8, V9, V10 | Formulation du 27/11, en sens inverse : « les vendeurs ne veulent pas savoir » | à tester | |
+| PV1 | **Le vendeur ne connaît pas les risques de son bien.** Le vendeur n'a pas connaissance des risques et des mauvaises surprises possibles sur le bien qu'il vend. | Ce qu'il sait de l'état de son bien au-delà des diagnostics obligatoires. Ce qu'il a fait vérifier en plus. Les travaux réalisés, et par qui. | Variante vendeur : ce qu'il a préparé, les travaux | Énoncé du problème vendeur : « il n'a que les diagnostics obligatoires » | à tester | |
+| PV2 | **Le vendeur veut les connaître, pour se protéger.** Le vendeur a envie de connaître les risques et les mauvaises surprises de son bien avant de vendre, pour se protéger. | Veut-il savoir, ou préfère-t-il ne pas savoir ? Accepte-t-il d'afficher un défaut, quitte à vendre moins cher, pour avoir moins d'ennuis ensuite ? | Variante vendeur : les questions des acheteurs ; pas de question directe | Formulation du 27/11, en sens inverse : « les vendeurs ne veulent pas savoir » | à tester | |
 
 - **Pas de troisième hypothèse vendeur à ce stade** : la question a été posée en
   séance, sans réponse enregistrée.
@@ -66,9 +65,9 @@ script assureur de la trame.
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| PA1 | **L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat.** Au moment d'assurer un logement, l'assureur ne connaît pas son état ; il a intérêt à connaître les éventuelles mauvaises surprises en amont du contrat. | Ce qu'il sait du bien avant de l'assurer, et d'où vient l'information. À quel moment quelqu'un de chez lui voit le bien. S'il y a déjà réfléchi, si c'est possible, si ça l'intéresse. | P2, P3, P7, P11 | Énoncé du problème assureur : « il n'expertise qu'après le sinistre » | à tester | |
-| PA2 | **Cette méconnaissance lui coûte cher.** Les dossiers les plus lourds et une part des litiges avec ses assurés auraient pu être anticipés si l'état du bien avait été connu. | Les dossiers habitation qui coûtent le plus. Ce qui aurait pu être su avant, et par qui. Les litiges qui reviennent. | P4, P5, P6 | Chiffres de sinistralité de l'étude de marché, à croiser | à tester | |
-| PA3 | **L'assureur veut proposer cette analyse à son client au moment de l'achat.** Il la proposerait avec le contrat habitation ou la protection juridique. | Son rôle : payeur, distributeur, ou ni l'un ni l'autre. Qui décide chez lui, et sur quel budget. Ce qui l'en empêcherait. | P8, P11 | H13 (prescripteur aligné) | à tester | |
+| PA1 | **L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat.** Au moment d'assurer un logement, l'assureur ne connaît pas son état ; il a intérêt à connaître les éventuelles mauvaises surprises en amont du contrat. | Ce qu'il sait du bien avant de l'assurer, et d'où vient l'information. À quel moment quelqu'un de chez lui voit le bien. S'il y a déjà réfléchi, si c'est possible, si ça l'intéresse. | Variante assureur : ce qu'il sait du bien ; la question sur la maison individuelle | Énoncé du problème assureur : « il n'expertise qu'après le sinistre » | à tester | |
+| PA2 | **Cette méconnaissance lui coûte cher.** Les dossiers les plus lourds et une part des litiges avec ses assurés auraient pu être anticipés si l'état du bien avait été connu. | Les dossiers habitation qui coûtent le plus. Ce qui aurait pu être su avant, et par qui. Les litiges qui reviennent. | Variante assureur : les dossiers qui coûtent le plus, la note sur 10 | Chiffres de sinistralité de l'étude de marché, à croiser | à tester | |
+| PA3 | **L'assureur veut proposer cette analyse à son client au moment de l'achat.** Il la proposerait avec le contrat habitation ou la protection juridique. | Son rôle : payeur, distributeur, ou ni l'un ni l'autre. Qui décide chez lui, et sur quel budget. Ce qui l'en empêcherait. | Le prix, version professionnel | H13 (prescripteur aligné) | à tester | |
 
 - **Historique** : PA1 a été posée en séance le 28/11 vers 11 h 13 (« l'assureur
   a intérêt à savoir avant le contrat ») ; elle a été complétée par « il ne
@@ -99,6 +98,7 @@ H3 et H21 détaillent P1 ; H4 et H22 détaillent P2.
 | H21 | **Il ne sait pas quoi chercher.** Même inquiet, il ne sait pas quels points vérifier sur un bâtiment. | « Lors de la visite, qu'avez-vous regardé dans le bâtiment lui-même ? Comment saviez-vous quoi regarder ? » | La moitié ne cite aucun point technique précis | E10 | à tester | |
 | H4 | **Les pros ne suffisent pas.** Diagnostics, agent et notaire ne répondent pas à ses questions : documents reçus trop tard, incompréhensibles, ou source jugée pas neutre. À l'inverse, il peut leur faire une confiance aveugle : le message n'est pas le même. | « Quand avez-vous reçu les diagnostics ? Qu'en avez-vous compris ? À qui faisiez-vous confiance ? » | La moitié les a reçus après l'offre, ne les a pas compris, ou s'en méfie | E1 | à tester | |
 | H22 | **Il ne sait pas quelles questions poser.** Les pros répondent quand on les interroge, mais l'acheteur ne sait pas quoi leur demander. | « Quelles questions avez-vous posées à l'agent ou au vendeur sur le bâtiment ? » | La moitié n'a posé aucune question technique | E11 | à tester | |
+| H33 | **Besoin d'être rassuré, même sans fondement.** L'acheteur, surtout pour un premier achat, attend d'être rassuré sur des sujets qu'un expert juge évidents ou sans risque réel ; s'ils manquent, il ne se sent pas couvert. Détaille P3. | « Sur quoi aviez-vous besoin d'être rassuré avant d'acheter ? » | La moitié cite un sujet que notre expert juge secondaire | Mentor, 28/11 | à tester | |
 
 ### Moyenne — si le temps le permet
 
@@ -145,6 +145,7 @@ mandataires.
 |---|---|---|---|---|---|---|---|
 | H27 | Haute | **Ventes qui capotent.** Une part des compromis de l'agence est renégociée ou annulée à cause de l'état du bien, découvert après la visite (diagnostics, artisan, 2e visite). | « Sur vos 10 dernières ventes, combien ont été renégociées ou annulées après le compromis ? Pourquoi ? » | En moyenne, au moins 1 sur 10 à cause de l'état du bien | Site : « vente qui capote » | à tester | |
 | H28 | Haute | **Questions techniques sans réponse.** Les acheteurs posent à l'agent des questions sur le bâtiment auxquelles il ne sait pas répondre, ce qui ralentit ou fait perdre des ventes. | « Quelles questions sur le bâtiment vous pose-t-on ? Que faites-vous quand vous ne savez pas ? » | La majorité cite des questions récurrentes (humidité, fissures, toiture, copropriété) sans réponse | Site : « pas de compétence bâtiment » | à tester | |
+| H32 | Haute | **Le payeur est le professionnel, pas l'acheteur.** L'acheteur, qui paie déjà notaire et agence, rechigne à payer un rapport en plus ; l'agence le paierait pour se différencier et le répercuterait dans ses honoraires (marque blanche). | Aux acheteurs : « Un avis sur l'état du bien avant l'offre : vous auriez payé pour ça ? Combien ? Qui devrait le payer ? » Aux pros : « Vous le paieriez pour vos clients ? » | Davantage de professionnels que d'acheteurs se disent prêts à payer | Mentor, 28/11 | à tester | |
 | H14 | Haute | **Accès avant l'offre**, côté agence : l'agent accepte une 2e visite technique avant l'offre. | « Un acheteur vous a-t-il déjà demandé de revenir avec un artisan ou un expert avant l'offre ? L'avez-vous accepté ? » | La majorité des agents l'accepte | Étude, phase 2 | à tester | |
 | H29 | Moyenne | **Peur du rapport alarmant.** L'agent craint qu'un rapport indépendant fasse fuir les acheteurs ou baisser le prix, et préfère ne pas savoir. Si c'est vrai, l'agence est un frein, pas un canal. | « Si un rapport indépendant listait les défauts des biens que vous vendez, qu'est-ce que ça changerait pour vous ? » | La majorité y voit surtout un risque (risque pour nous) | E6, côté agent | à tester | |
 | H30 | Moyenne | **Argument de mandat.** Un rapport d'état fait à la mise en vente aide l'agence à rentrer des mandats ou à défendre son prix face au vendeur (comme Hello Watt ou Protec+, voir la synthèse de phase 2). | « Comment convainquez-vous un vendeur de signer chez vous ? Offrez-vous déjà un service pour ça ? » | 1 agent sur 3 offre déjà un service comme argument de mandat | Étude, phase 2 | à tester | |
@@ -167,7 +168,7 @@ est PV2 lue en sens inverse. L'assureur en a trois, PA1 à PA3 ; H13 recoupe PA3
 
 | # | Hypothèse | Pourquoi |
 |---|---|---|
-| H6 | Prêts à payer 50 à 200 € pour une analyse avant l'offre | Retirée le 28/11 : trop tôt, le prix se testera une fois l'offre définie. Le numéro n'est pas réattribué. |
+| H6 | Prêts à payer 50 à 200 € pour une analyse avant l'offre | Retirée le 28/11 : trop tôt, le prix se testera une fois l'offre définie. Le numéro n'est pas réattribué. La question de savoir qui paie est revenue le même jour sous H32. |
 
 ## Correspondance avec la liste de l'équipe
 
@@ -229,7 +230,7 @@ réponses.
 ### Comment les interroger
 
 - 15 à 20 minutes par téléphone ou en visio ; 5 minutes sur le terrain, avec
-  seulement les questions marquées ★ dans la [trame d'interview](../03-interviews/trame.md).
+  seulement les étapes 2 et 5 de la [trame d'interview](../03-interviews/trame.md).
 - À deux : l'un pose les questions, l'autre note les phrases exactes.
 - Faire raconter ce qui s'est passé, relancer par « et ensuite ? », « pourquoi ? »,
   « combien ? ». Ne pas présenter l'idée pendant l'interview.

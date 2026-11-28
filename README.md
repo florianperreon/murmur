@@ -35,6 +35,9 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11, 11 h | Interviews du week-end centrées sur les acheteurs ; les vendeurs joignables par le réseau sont interviewés quand même, sur deux hypothèses : PV1 le vendeur ne connaît pas les risques de son bien, PV2 il veut les connaître pour se protéger | Les acheteurs sont les plus faciles à joindre ; deux vendeurs sont disponibles dans le réseau de l'équipe |
 | 28/11, 11 h | Une hypothèse prioritaire côté assureur : PA1 l'assureur a intérêt à connaître les mauvaises surprises d'un bien avant le contrat | Avoir un point de départ si un assureur accepte un échange ; aucun n'est dans les contacts à ce stade |
 | 28/11 | Trois hypothèses prioritaires côté assureur : PA1 complétée (il ne connaît pas l'état du bien, et a intérêt à le savoir avant le contrat), PA2 cette méconnaissance lui coûte cher, PA3 il veut proposer l'analyse à son client au moment de l'achat | Couvrir les trois questions qui décident du rôle de l'assureur : sait-il, est-ce que ça lui coûte, en veut-il |
+| 28/11, 11 h 30 | Trame d'interview : retour aux questions d'origine, avec deux ajouts (se rassurer, le prix) | La version détaillée par cible ajoutait trop de questions ; l'équipe veut un déroulé court |
+| 28/11, 11 h 30 | La question du prix revient en fin d'entretien, pour savoir qui paie (H32) ; H6 reste retirée | Remarque d'un mentor : placer la monétisation au bon endroit, peut-être chez le professionnel plutôt que chez l'acheteur |
+| 28/11, 11 h 30 | Le rapport montre aussi les sujets « évidents » qui rassurent l'acheteur (H33) | Remarque d'un mentor : ne pas oublier la part affective d'un premier achat |
 
 ## Organisation du dépôt
 
@@ -44,7 +47,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | `auto-refresh.js` | Recharge les pages du site après chaque déploiement ; inclus dans toutes les pages HTML |
 | `docs/01-probleme/` | Brainstorming (photo et transcription), énoncés du problème par segment |
 | `docs/02-hypotheses/` | Hypothèses, comment les tester, recrutement des interviews |
-| `docs/03-interviews/` | Trame d'interview par cible (`trame.md`), modèle de fiche de notes ; les notes vont dans `notes/`, **non publié** |
+| `docs/03-interviews/` | Trame d'interview (`trame.md`), modèle de fiche de notes ; les notes vont dans `notes/`, **non publié** |
 | `docs/04-etude-marche/` | Brief, synthèses des phases 1 et 2, bibliographie, notes par axe (`notes/`) |
 | `docs/05-solution/` à `07-pitch/` | Étapes à venir |
 | `data/grilles/` | Tableaux produits par l'étude (concurrents, client / utilisateur, analogues, obligations, expertises, problèmes…) |
