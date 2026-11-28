@@ -68,7 +68,7 @@ open $port="8000": (_besoin "curl")
 
 #== Contrôler
 
-# Vérifie site/ : syntaxe JS, marqueurs de conflit, fichiers liés, clés secrètes, mentions de platform
+# Vérifie site/ : syntaxe JS, marqueurs de conflit, fichiers liés, clés secrètes, droits d'accès
 check dossier=justfile_directory(): (_besoin "python3" "node")
     #!/usr/bin/env bash
     set -uo pipefail
@@ -123,9 +123,11 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     if soucis: print("\n".join(soucis))
     sys.exit(bool(soucis))
     PY
+    [ -f site/DROITS.md ] || { souci=1; echo "site/DROITS.md manque : c'est la liste des droits d'accès, obligatoire."; }
+    grep -qsx '@DROITS.md' site/AGENTS.md || { souci=1; echo "site/AGENTS.md n'importe pas DROITS.md (ligne « @DROITS.md »)."; }
     [ "$souci" = 0 ] && echo "Tout est bon." || { echo "À corriger avant de publier." >&2; exit 1; }
 
-# Joue schema.sql deux fois dans un Postgres jetable, sans réseau
+# Joue schema.sql deux fois puis les contrôles de droits, dans un Postgres jetable sans réseau
 sql: (_besoin "docker")
     #!/usr/bin/env bash
     set -euo pipefail
@@ -140,7 +142,7 @@ sql: (_besoin "docker")
       [ "$essai" = 60 ] && { echo "Postgres n'a pas démarré." >&2; exit 1; }
       sleep 0.5
     done
-    for f in tests/bouchon-supabase schema schema; do
+    for f in tests/bouchon-supabase schema schema tests/droits; do
       echo "site/$f.sql"
       docker exec -i "$nom" psql -qU postgres -v ON_ERROR_STOP=1 -c 'set client_min_messages = warning' -f - < "site/$f.sql"
     done
