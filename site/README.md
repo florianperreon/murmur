@@ -13,6 +13,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
 | `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion et demandes |
 | `expert.html`, `expert.js`, `expert.css`, `expert-db.js` | Espace expert |
+| `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
