@@ -66,7 +66,8 @@ monter() { # [--schema] : note le schéma comme appliqué
   ecrire "$m/site/index.html" '<p>Accueil</p>'; ecrire "$m/site/compte.html" '<p>Compte</p>'
   ecrire "$m/site/config.js" 'export const config = {};'
   ecrire "$m/site/app.js" 'export const a = 1;'
-  ecrire "$m/site/schema.sql" 'select 1;'; ecrire "$m/site/tests/droits.sql" 'select 2;'; ecrire "$m/site/tests/bouchon-supabase.sql" 'select 3;'
+  ecrire "$m/site/schema.sql" 'select 1;'
+  local t; for t in "$SOURCE"/site/tests/*.sql; do ecrire "$m/site/tests/${t##*/}" 'select 2;'; done # ceux que lit just sql
   ecrire "$m/site/AGENTS.md" '@DROITS.md'; ecrire "$m/site/DROITS.md" 'Droits'; ecrire "$m/site/RELECTURE.md" 'Relecture'
   ecrire "$m/todo.md" 'à faire'
   commit "$m" "Départ"
