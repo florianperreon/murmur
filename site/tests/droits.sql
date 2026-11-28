@@ -17,7 +17,7 @@ begin
     perform set_config('request.jwt.claim.sub', uid, true);
     execute 'set local role '||role;
     if requete like 'V:%' then execute substr(requete,3) into r; else execute requete; get diagnostics n = row_count; r := n::text; end if;
-  exception when others then r := sqlstate || case when sqlerrm in ('limite_demandes','photos_hors_dossier','compte_requis','assigne_non_admin','limite_taches','deplacement_interdit','limite_commentaires','auteur_interdit') then ' '||sqlerrm else '' end; end;
+  exception when others then r := sqlstate || case when sqlerrm in ('limite_demandes','photos_hors_dossier','compte_requis','assigne_non_admin','limite_taches','deplacement_interdit','limite_commentaires','auteur_interdit','limite_analyses') then ' '||sqlerrm else '' end; end;
   reset role;
   insert into public.resultats values (r is not distinct from attendu);
   if r is distinct from attendu then raise warning 'ECHEC % [%] attendu=% obtenu=%', qui, left(titre, 110), attendu, r; end if;
@@ -429,6 +429,95 @@ select essai('à 500, un non-admin n''apprend rien','M','insert into public.task
 select essai('admin supprime','D','delete from public.tasks where title=''m''','497');
 select essai('admin, 498 d''un coup','D','insert into public.tasks(title,position) select ''n'',i from generate_series(1,498) i','P0001 limite_taches');
 select essai('compte supprimé, jeton encore valide','E','V:select public.is_admin() or exists(select 1 from public.tasks) or exists(select 1 from public.task_comments)','false');
+-- ANALYSES : chacun les siennes, expert et admin compris. E : compte supprimé, jeton encore valide.
+create function public.ana(adresse text, cols text default '', vals text default '') returns text language sql as
+$$ select format('insert into public.analyses(label,lat,lon,city_code,points%s) values (%L,47.9,2.1,''45173'',3%s)', cols, adresse, vals) $$;
+select essai(w||' enregistre',w,ana('1 Rue Fictive')||',(''2 Rue Fictive'',-90,180,null,0)','2') from (values ('A'),('B'),('M'),('D')) u(w);
+select essai('compte et heure fixés par la base',w,'V:select count(*)||'' ''||bool_and(user_id=auth.uid())||'' ''||bool_and(created_at=now() or created_at<now() and created_at>now()-interval ''1 hour'')||'' ''||count(city_code) from public.analyses','2 true true 1') from (values ('A'),('B'),('M'),('D')) u(w);
+select essai('rendu à l''enregistrement','A','V:'||ana('3 Rue Fictive')||' returning (user_id=auth.uid())||'' ''||(created_at=now())||'' ''||points','true true 3');
+-- Refus : visiteur, compte sans e-mail, à l'e-mail vide ou supprimé, jeton sans identité.
+update auth.users set email='' where id='99999999-0000-4000-8000-000000000009';
+select essai(w||' '||left(q,60),w,q,case when w='anon' then '42501' else a end) from (values ('anon'),('X'),('E'),('vide')) u(w), (values
+ (ana('9 Rue Fictive'),'42501 compte_requis'),(ana('1 Rue Fictive'),'42501 compte_requis'),(ana('9 Rue Fictive')||' returning id','42501 compte_requis'),(ana('9 Rue Fictive',',user_id',','||quote_literal(:'A')),'42501'),
+ ('select 1 from public.analyses','0'),('select count(*) from public.analyses having count(*)>0','0'),('delete from public.analyses','0'),('update public.analyses set points=0','42501'),('truncate public.analyses','42501'),
+ ('select public.stamp_analysis()','42501'),('select public.check_analysis()','42501'),('alter table public.analyses disable row level security','42501')) t(q,a);
+create function public.essai_vide() returns text language plpgsql as $$ begin
+  perform set_config('request.jwt.claim.sub','99999999-0000-4000-8000-000000000009',true); set local role authenticated;
+  begin execute ana('9 Rue Fictive'); return '1'; exception when others then return sqlstate||' '||sqlerrm; end; end $$;
+select essai('e-mail vide','post','V:select public.essai_vide()','42501 compte_requis');
+drop function public.essai_vide();
+select essai('métadonnées sans effet',w,'V:select set_config(''request.jwt.claims'',''{"email":"a@example.org","is_admin":true,"app_metadata":{"is_admin":true}}'',true) is not null and not exists(select 1 from public.analyses where user_id is distinct from auth.uid())','true') from (values ('X'),('vide'),('B'),('M'),('D')) u(w);
+-- Autre résident, expert, admin : rien des autres, rien à modifier, rien à imposer.
+select essai(w||' '||left(q,70),w,q,a) from (values ('B'),('M'),('D')) u(w), (values
+ ('select 1 from public.analyses','2'),(format('select 1 from public.analyses where user_id=%L',:'A'),'0'),('select 1 from public.analyses where label=''3 Rue Fictive''','0'),
+ ('select 1 from public.analyses a join public.profiles p on p.user_id<>a.user_id','0'),
+ (format('delete from public.analyses where user_id=%L',:'A'),'0'),('delete from public.analyses where label=''3 Rue Fictive''','0'),
+ ('insert into public.analyses(id,label,lat,lon,points) select id,label,lat,lon,points from public.analyses','42501')) t(q,a);
+select essai(w||' '||left(q,70),w,q,'42501') from (values ('A'),('B'),('M'),('D')) u(w), (values
+ ('update public.analyses set points=0'),('update public.analyses set label=label'),('update public.analyses set user_id=auth.uid()'),('update public.analyses set created_at=now()'),('update public.analyses set lat=0,lon=0'),('update public.analyses set city_code=null'),
+ ('insert into public.analyses(label,lat,lon,points) values(''x'',0,0,1) on conflict (id) do update set points=0'),('truncate public.analyses'),
+ (ana('x',',id',',gen_random_uuid()')),(ana('x',',created_at',',''2020-01-01''')),(ana('x',',user_id',',auth.uid()')),(ana('x',',user_id',','||quote_literal(:'B'))),(ana('x',',user_id',',null')),
+ ('select public.stamp_analysis()'),('select public.check_analysis()'),('alter table public.analyses disable row level security'),('drop index public.analyses_one_per_day')) t(q);
+select essai('droits de '||w||' sur '||c,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.analyses'',%L,p)',w,c),
+ case when w='anon' then null when c in ('label','lat','lon','city_code','points') then 'select,insert' else 'select' end) from (values ('anon'),('authenticated')) u(w), (values ('id'),('user_id'),('label'),('lat'),('lon'),('city_code'),('points'),('created_at')) k(c);
+select essai('droits de '||w||' sur la table','post',format('V:select string_agg(p,'','') from unnest(array[''insert'',''update'',''delete'',''truncate'',''references'',''trigger'']) p where has_table_privilege(%L,''public.analyses'',p)',w),r) from (values ('anon',null),('authenticated','delete')) u(w,r);
+select essai('RLS et politiques','post','V:select relrowsecurity||'' ''||(select string_agg(cmd||roles::text,'','' order by cmd) from pg_policies where tablename=''analyses'') from pg_class where oid=''public.analyses''::regclass','true DELETE{authenticated},INSERT{authenticated},SELECT{authenticated}');
+-- Par une fonction qui passe outre les droits et la RLS : toujours en son nom, à l'heure, et jamais sans compte.
+create function public.passe_outre(q text) returns void language plpgsql security definer as 'begin execute q; end';
+select essai(w||' par RPC',w,format('select public.passe_outre(%L)',ana('7 Rue Fictive',',user_id,created_at',','||quote_literal(:'B')||',''2020-01-01''')),a) from (values ('A','1'),('anon','42501 compte_requis'),('X','42501 compte_requis'),('E','42501 compte_requis'),('vide','42501 compte_requis')) t(w,a);
+drop function public.passe_outre(text);
+select essai('en son nom, à l''heure','A','V:select created_at>''2021-01-01'' from public.analyses where label=''7 Rue Fictive''','true');
+select essai('rien chez B','B','select 1 from public.analyses','2');
+select essai(w||' supprime tout : les siennes seulement',w,'delete from public.analyses','2'),
+ essai(w||' remet les siennes',w,ana('1 Rue Fictive')||',(''2 Rue Fictive'',-90,180,null,0)','2') from (values ('B'),('M'),('D')) u(w);
+select essai('les autres sont intactes','post','V:select count(*) from public.analyses','10');
+-- Sans le déclencheur, la politique refuse encore une ligne sans compte.
+alter table public.analyses disable trigger stamp_analysis;
+select essai('insertion sans compte','A',ana('x'),'42501');
+alter table public.analyses enable trigger stamp_analysis;
+-- Longueurs et valeurs.
+select essai('valeur '||n,'A',format('insert into public.analyses(label,lat,lon,city_code,points) values(%s)',v),a) from (values
+ ('adresse nulle','null,0,0,null,1','23502'),('adresse vide',''''',0,0,null,1','23514'),('adresse blanche',''' ''||chr(9)||chr(10),0,0,null,1','23514'),('adresse longue','repeat(''é'',201),0,0,null,1','23514'),
+ ('lat nulle','''x'',null,0,null,1','23502'),('lat haute','''x'',90.1,0,null,1','23514'),('lat basse','''x'',-90.1,0,null,1','23514'),('lat NaN','''x'',''NaN'',0,null,1','23514'),
+ ('lon nulle','''x'',0,null,null,1','23502'),('lon haute','''x'',0,180.1,null,1','23514'),('lon basse','''x'',0,-180.1,null,1','23514'),('lon NaN','''x'',0,''NaN'',null,1','23514'),('lon infinie','''x'',0,''-infinity'',null,1','23514'),
+ ('commune courte','''x'',0,0,''4517'',1','23514'),('commune longue','''x'',0,0,''451731'',1','23514'),('commune lettre','''x'',0,0,''2C004'',1','23514'),('commune suite','''x'',0,0,E''45173\n'',1','23514'),('commune vide','''x'',0,0,'''',1','23514'),
+ ('points nuls','''x'',0,0,null,null','23502'),('points 12','''x'',0,0,null,12','23514'),('points -1','''x'',0,0,null,-1','23514'),
+ ('Corse','''c'',0,0,''2A004'',11','1'),('adresse de 200','repeat(''é'',200),0,0,null,0','1')) t(n,v,a);
+-- Une ligne par adresse, par jour à Paris et par compte.
+select essai('même adresse, même jour','A',ana('1 Rue Fictive'),'23505');
+select essai('même adresse, autre casse','A',ana('1 RUE FICTIVE'),'23505');
+select essai('lot avec un doublon','A',ana('5 Rue Fictive')||',(''5 rue fictive'',0,0,null,1)','23505');
+select essai('autre compte, même adresse','B',ana('3 Rue Fictive'),'1');
+select essai('une seule ligne','A','select 1 from public.analyses where lower(label)=''1 rue fictive''','1');
+alter table public.analyses disable trigger user;
+update public.analyses set created_at=now()-interval '2 days' where user_id=:'A' and label='1 Rue Fictive';
+alter table public.analyses enable trigger user;
+select essai('même adresse, autre jour','A',ana('1 Rue Fictive'),'1');
+select essai('deux lignes','A','select 1 from public.analyses where label=''1 Rue Fictive''','2');
+alter table public.analyses disable trigger user;
+select essai('jour de Paris, '||h,'post',format('insert into public.analyses(user_id,label,lat,lon,points,created_at) values(%L,''minuit'',0,0,1,%L)',:'B',h),a) from (values
+ ('2026-01-01 22:59Z','1'),('2026-01-01 23:01Z','1'),('2026-01-02 22:59Z','23505'),('2026-07-01 22:01Z','1'),('2026-07-02 21:59Z','23505')) t(h,a);
+alter table public.analyses enable trigger user;
+delete from public.analyses where label='minuit';
+-- Suppression : les siennes, une par une.
+select essai('A supprime une analyse','A','delete from public.analyses where label=''3 Rue Fictive''','1');
+select essai('celle de B reste','B','select 1 from public.analyses where label=''3 Rue Fictive''','1');
+select essai('A la réenregistre','A',ana('3 Rue Fictive'),'1');
+-- 50 par compte.
+select essai('D, au-delà de 50 d''un coup','D','insert into public.analyses(label,lat,lon,points) select ''n''||i,0,0,1 from generate_series(1,49) i','P0001 limite_analyses');
+select essai('D, jusqu''à 50','D','insert into public.analyses(label,lat,lon,points) select ''n''||i,0,0,1 from generate_series(1,48) i','48');
+select essai('D, 51e','D',ana('51 Rue Fictive'),'P0001 limite_analyses');
+select essai('D, déjà enregistrée, compte plein','D',ana('1 Rue Fictive'),'23505');
+select essai('les autres ne sont pas concernés',w,ana('51 Rue Fictive'),'1') from (values ('A'),('M')) u(w);
+select essai('D en supprime une','D','delete from public.analyses where label=''n1''','1');
+select essai('D, de nouveau 50','D',ana('51 Rue Fictive'),'1');
+-- Compte supprimé : ses analyses partent, pas celles des autres.
+create table public.depart as select * from public.analyses where user_id<>:'B';
+select essai('suppression du compte B','post',format('delete from auth.users where id=%L',:'B'),'1');
+select essai('ses analyses partent','post',format('V:select count(*) filter (where user_id=%L)||'' ''||(count(*)=(select count(*) from public.depart)) from public.analyses',:'B'),'0 true');
+select essai('B, jeton encore valide','B',q,a) from (values ('select 1 from public.analyses','0'),(ana('x'),'42501 compte_requis')) t(q,a);
+drop table public.depart;
+drop function public.ana(text,text,text);
 -- ANCIENS NOMS : plus rien ne les porte, plus rien ne les lit.
 select essai('anciens objets','post',$q$V:select string_agg(distinct nom, ', ') from (
    select relname::text from pg_class where relnamespace='public'::regnamespace

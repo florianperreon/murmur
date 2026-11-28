@@ -38,10 +38,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
 | Voir le rapport d'une adresse (données publiques) | Oui | Oui | Oui | Oui | Fait |
-| Enregistrer une analyse (adresse, position, commune, date, nombre de points ; 50 par compte) | Non | Siennes | Siennes | Siennes | En cours |
-| Voir, rouvrir, supprimer une analyse enregistrée | Non | Siennes | Siennes | Siennes | En cours |
-| Voir les analyses des autres | Non | Non | Non | Non | En cours |
-| Faire lire ses documents PDF dans le navigateur (rien n'est envoyé ni gardé) | Oui | Oui | Oui | Oui | En cours |
+| Enregistrer une analyse (adresse, position, commune, date, nombre de points ; 50 par compte) | Non | Siennes | Siennes | Siennes | Fait |
+| Voir, rouvrir, supprimer une analyse enregistrée | Non | Siennes | Siennes | Siennes | Fait |
+| Voir les analyses des autres | Non | Non | Non | Non | Fait |
+| Faire lire ses documents PDF dans le navigateur (rien n'est envoyé ni gardé) | Oui | Oui | Oui | Oui | Fait |
 
 ### Compte
 
@@ -87,6 +87,8 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Savoir si son propre compte est admin | Non | Oui | Oui | Oui | Fait |
 | Voir la roadmap et ses cartes | Non | Non | Non | Toutes | Fait |
 | Créer une carte, dans Backlog seulement | Non | Non | Non | Toutes | Fait |
+| Choisir le modèle et l'effort de l'agent d'une carte | Non | Non | Non | Toutes | En cours |
+| Voir un e-mail dans `profiles` | Non | Le sien | Le sien | Le sien | En cours (tous : tableau de bord Supabase) |
 | Modifier le titre, la description, le responsable ; supprimer une carte | Non | Non | Non | Toutes | Fait |
 | Déplacer une carte (colonne ou ordre), dans et entre Backlog et Prêt | Non | Non | Non | Toutes | Fait |
 | Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
