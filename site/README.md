@@ -7,7 +7,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | Fichier | Rôle |
 |---|---|
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
-| `index.html`, `accueil.js`, `contexte.css` | Accueil et aperçu des risques à une adresse |
+| `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et aperçu des risques à une adresse |
 | `contexte.js` | Données publiques : adresses (IGN), risques (Géorisques) |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
