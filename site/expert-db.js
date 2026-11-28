@@ -37,7 +37,7 @@ const dossierDe = (d) => (d.user_id ? `${d.user_id}/${d.id}` : d.id);
 export const cheminsSurs = (d) => d.photos.filter((c) => c.startsWith(`${dossierDe(d)}/`) && /^[0-9a-z-]{1,40}\.jpg$/.test(c.slice(dossierDe(d).length + 1)));
 
 async function estMembre(sb) {
-  const { data, error } = await sb.from('membres').select('user_id').limit(1);
+  const { data, error } = await sb.from('members').select('user_id').limit(1);
   if (error) throw error;
   return data.length === 1;
 }
@@ -72,7 +72,7 @@ const reel = {
   },
 
   async demandes() {
-    const { data, error } = await (await supabase()).from('demandes').select('*').order('cree_le');
+    const { data, error } = await (await supabase()).from('requests').select('*').order('created_at');
     if (error) throw error;
     return data;
   },
@@ -86,7 +86,7 @@ const reel = {
   },
 
   async enregistrer(id, champs) {
-    const { data, error } = await (await supabase()).from('demandes').update(champs).eq('id', id).select('*');
+    const { data, error } = await (await supabase()).from('requests').update(champs).eq('id', id).select('*');
     if (error) throw error;
     if (!data.length) throw new Error('aucune ligne modifiée');
     return data[0];
@@ -103,14 +103,14 @@ const reel = {
       if (e) throw e;
       if (data.length !== fichiers.length) throw new Error('photos non supprimées');
     }
-    const { data, error: e2 } = await sb.from('demandes').delete().eq('id', demande.id).select('id');
+    const { data, error: e2 } = await sb.from('requests').delete().eq('id', demande.id).select('id');
     if (e2) throw e2;
     if (!data.length) throw new Error('demande non supprimée');
   },
 
   // Envois abandonnés, photos remplacées, comptes supprimés : rien ne les efface autrement.
   async photosSansDemande() {
-    const { data, error } = await (await supabase()).rpc('photos_sans_demande');
+    const { data, error } = await (await supabase()).rpc('orphan_photos');
     if (error) throw error;
     return data;
   },
@@ -124,7 +124,7 @@ const reel = {
   async compteurs() {
     const sb = await supabase();
     return Promise.all(EVENEMENTS.map(async (nom) => {
-      const { count, error } = await sb.from('evenements').select('id', { count: 'exact', head: true }).eq('nom', nom);
+      const { count, error } = await sb.from('events').select('id', { count: 'exact', head: true }).eq('name', nom);
       if (error) throw error;
       return count;
     }));
@@ -145,28 +145,28 @@ const DESSINS = {
 };
 
 const ilYA = (heures) => new Date(Date.now() - heures * 3600e3).toISOString();
-const vierge = { avis: null, vu: null, inconnu: null, qui_appeler: null, questions: null, publie_le: null };
+const vierge = { verdict: null, observed: null, unknown: null, who_to_call: null, questions: null, published_at: null };
 function fictive(n, d, vues) {
   const id = `00000000-0000-4000-8000-00000000000${n}`;
   const user_id = `00000000-0000-4000-9000-00000000000${n}`;
-  return { ...vierge, id, user_id, email: `acheteur${n}@example.org`, consentement: true, photos: vues.map((v) => `${user_id}/${id}/${v}.jpg`), ...d };
+  return { ...vierge, id, user_id, email: `acheteur${n}@example.org`, consent: true, photos: vues.map((v) => `${user_id}/${id}/${v}.jpg`), ...d };
 }
 let fictives = [
   fictive(1, {
-    cree_le: ilYA(30), statut: 'envoyée', type_bien: 'appartement', lieu: null, epoque: '1975-1999', moment: 'Avant la visite',
-    doutes: ['electricite'], description: null, avis: "rien d'urgent", publie_le: ilYA(26),
-    vu: 'Un tableau fermé, avec des disjoncteurs. Un fil passe hors du cadre.',
-    inconnu: 'L’état des circuits et de la prise de terre. Une photo ne suffit pas pour le dire.',
+    created_at: ilYA(30), status: 'envoyée', property_type: 'appartement', location: null, construction_period: '1975-1999', purchase_stage: 'Avant la visite',
+    concerns: ['electricite'], description: null, verdict: "rien d'urgent", published_at: ilYA(26),
+    observed: 'Un tableau fermé, avec des disjoncteurs. Un fil passe hors du cadre.',
+    unknown: 'L’état des circuits et de la prise de terre. Une photo ne suffit pas pour le dire.',
     questions: 'Le document obligatoire sur l’électricité, et la date de la dernière intervention.',
   }, ['ensemble', 'elec-tableau']),
   fictive(2, {
-    cree_le: ilYA(2), statut: 'nouvelle', type_bien: 'maison', lieu: 'Commune fictive', epoque: '1949-1974', moment: 'Offre en négociation',
-    doutes: ['fissures'], description: 'Exemple fictif. La fissure part de la fenêtre du salon. L’agent dit qu’elle est ancienne.',
+    created_at: ilYA(2), status: 'nouvelle', property_type: 'maison', location: 'Commune fictive', construction_period: '1949-1974', purchase_stage: 'Offre en négociation',
+    concerns: ['fissures'], description: 'Exemple fictif. La fissure part de la fenêtre du salon. L’agent dit qu’elle est ancienne.',
   }, ['ensemble', 'fissure-entiere', 'fissure-pres-2']),
   fictive(3, {
-    cree_le: ilYA(8), statut: 'en cours', type_bien: 'maison', lieu: null, epoque: 'Avant 1949', moment: 'Après la visite',
-    doutes: ['humidite', 'autre'], description: 'Exemple fictif. Odeur de moisi dans la cuisine.', avis: 'expert recommandé',
-    vu: 'Une tache qui monte du sol, au-dessus de la plinthe.',
+    created_at: ilYA(8), status: 'en cours', property_type: 'maison', location: null, construction_period: 'Avant 1949', purchase_stage: 'Après la visite',
+    concerns: ['humidite', 'autre'], description: 'Exemple fictif. Odeur de moisi dans la cuisine.', verdict: 'expert recommandé',
+    observed: 'Une tache qui monte du sol, au-dessus de la plinthe.',
   }, ['humidite-entiere', 'humidite-bas']),
 ];
 let abandonnees = ['00000000-0000-4000-9000-000000000009/00000000-0000-4000-8000-000000000009/ensemble.jpg'];
@@ -181,7 +181,7 @@ const demo = {
   async photos(d) { return d.photos.map((chemin) => ({ chemin, url: DESSINS[chemin.slice(chemin.lastIndexOf('/') + 1, -4).replace(/-\d+$/, '')] })); },
   async enregistrer(id, champs) {
     const d = fictives.find((f) => f.id === id);
-    Object.assign(d, champs, champs.publie_le && { publie_le: new Date().toISOString() });
+    Object.assign(d, champs, champs.published_at && { published_at: new Date().toISOString() });
     return { ...d };
   },
   async supprimer(demande) { fictives = fictives.filter((f) => f.id !== demande.id); },

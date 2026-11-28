@@ -154,7 +154,7 @@ const reel = {
     return () => { arrete = true; abonnement?.unsubscribe(); };
   },
 
-  mesDemandes: () => fonction('mes_demandes'),
+  mesDemandes: () => fonction('my_requests'),
 
   // Les photos d'abord : si une étape échoue, la demande reste visible et on peut recommencer.
   async supprimerDemande(demande) {
@@ -169,7 +169,7 @@ const reel = {
       if (e) throw depuisStorage(e);
       if (data.length !== fichiers.length) throw echec('serveur');
     }
-    if (await fonction('supprimer_demande', { ref: demande.id }) !== true) throw echec('serveur');
+    if (await fonction('delete_request', { ref: demande.id }) !== true) throw echec('serveur');
   },
 };
 const depuisStorage = (e) => {
@@ -192,8 +192,8 @@ const compteDemo = (email) => {
 // Mêmes références que les exemples fictifs de avis.html.
 const ilYA = (heures) => new Date(Date.now() - heures * 3600e3).toISOString();
 let fictives = [
-  { id: '00000000-0000-4000-8000-000000000004', cree_le: ilYA(2), type_bien: 'maison', lieu: 'Commune fictive', doutes: ['fissures'], photos: ['1', '2', '3'], avis: null, publie_le: null },
-  { id: '00000000-0000-4000-8000-000000000002', cree_le: ilYA(30), type_bien: 'maison', lieu: null, doutes: ['fissures', 'humidite'], photos: ['1', '2'], avis: 'expert recommandé', publie_le: ilYA(20) },
+  { id: '00000000-0000-4000-8000-000000000004', created_at: ilYA(2), property_type: 'maison', location: 'Commune fictive', concerns: ['fissures'], photos: ['1', '2', '3'], verdict: null, published_at: null },
+  { id: '00000000-0000-4000-8000-000000000002', created_at: ilYA(30), property_type: 'maison', location: null, concerns: ['fissures', 'humidite'], photos: ['1', '2'], verdict: 'expert recommandé', published_at: ilYA(20) },
 ];
 
 const demo = {
@@ -226,7 +226,7 @@ export const deconnecter = () => essayer(() => base.deconnecter());
 /** Appelle fn(utilisateur ou null) à chaque changement de compte, autres onglets compris. Rend l'arrêt. */
 export const surChangement = (fn) => base.surChangement(fn);
 
-/** Demandes du compte, la plus récente d'abord. `avis` est nul tant qu'il n'est pas publié. */
+/** Demandes du compte, la plus récente d'abord. `verdict` est nul tant que l'avis n'est pas publié. */
 export const mesDemandes = () => essayer(() => base.mesDemandes());
 
 /** Efface les photos puis la demande, définitivement. Peut être relancée après un échec. */

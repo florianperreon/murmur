@@ -11,7 +11,7 @@ const LEGENDES = {
   'autre-detail': 'Le détail qui inquiète, avec une pièce de 1 €',
 };
 const ETAPES = ['Vues de l’accueil', 'Clics pour commencer', 'Formulaires commencés', 'Comptes créés', 'Demandes envoyées'];
-const CHAMPS = ['avis', 'vu', 'inconnu', 'qui_appeler', 'questions'];
+const CHAMPS = ['verdict', 'observed', 'unknown', 'who_to_call', 'questions'];
 const ORDRE = ['nouvelle', 'en cours', 'envoyée'];
 
 const $ = (s) => document.querySelector(s);
@@ -28,9 +28,9 @@ const el = (nom, texte, classe) => {
 };
 const date = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const titre = (d) => `${majuscule(d.type_bien)} · ${d.doutes.map((x) => DOUTES[x] ?? x).join(', ')}`;
-const etat = (d) => (d.publie_le && d.statut !== 'envoyée' ? 'Publiée, acheteur à prévenir' : majuscule(d.statut));
-const classeEtat = (d) => `etat ${{ nouvelle: 'nouvelle', 'en cours': 'cours' }[d.statut] ?? ''}`;
+const titre = (d) => `${majuscule(d.property_type)} · ${d.concerns.map((x) => DOUTES[x] ?? x).join(', ')}`;
+const etat = (d) => (d.published_at && d.status !== 'envoyée' ? 'Publiée, acheteur à prévenir' : majuscule(d.status));
+const classeEtat = (d) => `etat ${{ nouvelle: 'nouvelle', 'en cours': 'cours' }[d.status] ?? ''}`;
 
 function montrer(nom) {
   for (const [n, v] of Object.entries(vues)) v.hidden = n !== nom;
@@ -42,8 +42,8 @@ function montrer(nom) {
 // ---------- Liste ----------
 
 // À traiter : la plus ancienne d'abord. Terminées : la plus récente d'abord.
-const trier = (a, b) => ORDRE.indexOf(a.statut) - ORDRE.indexOf(b.statut)
-  || a.cree_le.localeCompare(b.cree_le) * (a.statut === 'envoyée' ? -1 : 1);
+const trier = (a, b) => ORDRE.indexOf(a.status) - ORDRE.indexOf(b.status)
+  || a.created_at.localeCompare(b.created_at) * (a.status === 'envoyée' ? -1 : 1);
 
 function dessinerListe() {
   $('#demandes').replaceChildren(...[...demandes].sort(trier).map((d) => {
@@ -51,7 +51,7 @@ function dessinerListe() {
     const lien = el('a');
     lien.href = `#${d.id}`;
     const photos = d.photos.length;
-    const details = [pret ? null : 'Exemple fictif', d.moment, `${photos} photo${photos > 1 ? 's' : ''}`, date(d.cree_le)];
+    const details = [pret ? null : 'Exemple fictif', d.purchase_stage, `${photos} photo${photos > 1 ? 's' : ''}`, date(d.created_at)];
     lien.append(el('strong', titre(d)), el('span', etat(d), classeEtat(d)), el('small', details.filter(Boolean).join(' · ')));
     li.append(lien);
     return li;
@@ -134,8 +134,8 @@ function dessinerDetail(demande) {
   const champs = form.elements;
 
   parties.titre.textContent = titre(d);
-  parties.recue.textContent = `${pret ? '' : 'Exemple fictif. '}Reçue le ${date(d.cree_le)}. Référence ${d.id.slice(0, 8)}.`;
-  for (const [nom, valeur] of [['Construction', d.epoque], ['Lieu', d.lieu], ['Étape', d.moment], ['Description', d.description], ['E-mail', d.email]]) {
+  parties.recue.textContent = `${pret ? '' : 'Exemple fictif. '}Reçue le ${date(d.created_at)}. Référence ${d.id.slice(0, 8)}.`;
+  for (const [nom, valeur] of [['Construction', d.construction_period], ['Lieu', d.location], ['Étape', d.purchase_stage], ['Description', d.description], ['E-mail', d.email]]) {
     parties.infos.append(el('dt', nom), el('dd', valeur || 'Non précisé'));
   }
 
@@ -183,14 +183,14 @@ function dessinerDetail(demande) {
   function rafraichir() {
     parties.etat.textContent = etat(d);
     parties.etat.className = classeEtat(d);
-    parties.brouillon.hidden = Boolean(d.publie_le); // après publication, tout enregistrement est visible de l'acheteur
-    parties.publier.textContent = d.publie_le ? 'Publier la correction' : 'Publier';
-    parties.publie.hidden = !d.publie_le;
-    parties.envoyee.disabled = d.statut === 'envoyée';
-    parties.envoyee.textContent = d.statut === 'envoyée' ? 'Envoyée' : 'Marquer comme envoyée';
-    if (!d.publie_le) return;
+    parties.brouillon.hidden = Boolean(d.published_at); // après publication, tout enregistrement est visible de l'acheteur
+    parties.publier.textContent = d.published_at ? 'Publier la correction' : 'Publier';
+    parties.publie.hidden = !d.published_at;
+    parties.envoyee.disabled = d.status === 'envoyée';
+    parties.envoyee.textContent = d.status === 'envoyée' ? 'Envoyée' : 'Marquer comme envoyée';
+    if (!d.published_at) return;
     const url = `${new URL('avis.html', location.href).href}#${d.id}`;
-    parties['publie-le'].textContent = `Avis publié le ${date(d.publie_le)}.`;
+    parties['publie-le'].textContent = `Avis publié le ${date(d.published_at)}.`;
     parties.lien.value = url;
     const corps = `Bonjour,\n\nNotre expert a regardé vos photos. Votre premier avis est ici :\n${url}\n\n`
       + 'Il porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.\n\nL’équipe Baraque O Pourquoi ?';
@@ -217,18 +217,18 @@ function dessinerDetail(demande) {
     }
   }
 
-  const prendreEnMain = () => (d.statut === 'nouvelle' ? { statut: 'en cours' } : {});
+  const prendreEnMain = () => (d.status === 'nouvelle' ? { status: 'en cours' } : {});
 
   function manque(v) {
-    if (!v.avis) return ['avis', 'Choisissez un niveau.'];
-    if (!v.vu) return ['vu', 'Remplissez « Ce qui se voit ».'];
-    if (!v.inconnu) return ['inconnu', 'Remplissez « Ce qu’on ne sait pas ».'];
-    if (!v.qui_appeler && v.avis !== "rien d'urgent") return ['qui_appeler', 'Remplissez « Qui appeler ».'];
+    if (!v.verdict) return ['verdict', 'Choisissez un niveau.'];
+    if (!v.observed) return ['observed', 'Remplissez « Ce qui se voit ».'];
+    if (!v.unknown) return ['unknown', 'Remplissez « Ce qu’on ne sait pas ».'];
+    if (!v.who_to_call && v.verdict !== "rien d'urgent") return ['who_to_call', 'Remplissez « Qui appeler ».'];
     return null;
   }
 
   form.addEventListener('input', () => {
-    parties.message.textContent = d.publie_le && modifie() ? 'Modifications pas encore publiées.' : '';
+    parties.message.textContent = d.published_at && modifie() ? 'Modifications pas encore publiées.' : '';
     if (modifie()) saisies.set(d.id, lire()); else saisies.delete(d.id);
   });
   parties.brouillon.addEventListener('click', () => enregistrer({ ...lire(), ...prendreEnMain() }, 'Brouillon enregistré. L’acheteur ne le voit pas.'));
@@ -241,9 +241,9 @@ function dessinerDetail(demande) {
     if (souci) { (champs[souci[0]][0] ?? champs[souci[0]]).focus(); return; }
     if (!confirm('Publier cet avis ? L’acheteur pourra le lire avec son lien.')) return;
     // 'now' est lu par la base : c'est son heure qui compte, pas celle de ce poste.
-    enregistrer({ ...valeurs, ...prendreEnMain(), publie_le: 'now' }, 'Avis publié.');
+    enregistrer({ ...valeurs, ...prendreEnMain(), published_at: 'now' }, 'Avis publié.');
   });
-  parties.envoyee.addEventListener('click', () => enregistrer({ statut: 'envoyée' }, 'Demande marquée comme envoyée.'));
+  parties.envoyee.addEventListener('click', () => enregistrer({ status: 'envoyée' }, 'Demande marquée comme envoyée.'));
   parties.copier.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(parties.lien.value);

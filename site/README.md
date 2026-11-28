@@ -29,7 +29,8 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 
 1. Créer un projet sur supabase.com, région Paris (`eu-west-3`).
 2. `just schema` copie `schema.sql` : le coller dans SQL Editor, puis Run. Il peut
-   être relancé sans risque.
+   être relancé sans risque. Une base aux anciens noms français est renommée sur place,
+   lignes gardées : le faire en même temps que la mise en ligne du site.
 3. Authentication > Sign In / Providers : inscriptions ouvertes, connexion anonyme
    désactivée, « Confirm email » désactivé, mot de passe de 8 caractères au moins.
 4. Project Settings > API Keys : copier l'adresse du projet et la clé
@@ -38,7 +39,10 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 5. `just supabase` contrôle le tout, en lecture seule.
 6. Expert : il crée son compte sur le site, puis, dans SQL Editor, avec son adresse
    (jamais dans ce dépôt) :
-   `insert into public.membres (user_id) select id from auth.users where email = 'ADRESSE';`
+   `insert into public.members (user_id) select id from auth.users where email = 'ADRESSE';`
+7. Admin : il crée son compte sur le site, puis, dans Table Editor > `profiles`, mettre
+   `is_admin` à vrai sur sa ligne (`user_id` : Authentication > Users). Rien d'autre
+   ne le permet.
 
 ## Avant de diffuser le lien
 
