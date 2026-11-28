@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baraque O Pourquoi ? Faut-il un expert avant d’acheter ?</title>
   <meta name="description" content="Envoyez les photos du défaut qui vous inquiète. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.">
-  <meta name="theme-color" content="#f3f4f8">
+  <meta name="theme-color" content="#f2f4f3">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Baraque O Pourquoi ?">
@@ -13,78 +13,60 @@
   <meta property="og:description" content="Envoyez les photos du défaut qui vous inquiète. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a1f' d='M16 2 1.5 14.5H5V30h22V14.5h3.5z'/%3E%3Cpath fill='%230c1222' d='m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
   <link rel="stylesheet" href="contexte.css">
 </head>
 <body>
-  <header class="haut">
-    <a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a>
-    <nav class="haut-liens" aria-label="Compte et envoi"><a href="compte.html">Mon compte</a> <a class="bouton petit" href="diagnostic.html" data-commencer>Envoyer mes photos</a></nav>
-  </header>
+  <div class="page">
+    <header class="entete">
+      <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="toit" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path class="fente" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg> Baraque O Pourquoi&nbsp;?</a>
+      <nav class="liens" aria-label="Compte et envoi"><a class="vers-photos" href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
+    </header>
+    <div class="cordeau"></div>
+  </div>
 
   <main>
-    <section class="accroche">
-      <div>
-        <h1>Cette fissure, c’est grave&nbsp;?</h1>
-        <p class="chapeau">Prenez le défaut en photo pendant la visite. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.</p>
-        <p class="action">
-          <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
-          <span data-prix hidden></span>
-          <a class="vers-adresse" href="#sol">Pas encore de photo&nbsp;? Regardez le sol à l’adresse</a>
-        </p>
-      </div>
-      <figure class="mur">
-        <svg viewBox="0 0 440 420" role="img" aria-label="Une fissure sur un mur, photographiée avec une pièce de un euro pour donner l’échelle">
-          <rect width="440" height="420" rx="6" class="enduit"/>
-          <path class="joint" d="M0 92h440M0 184h440M0 276h440M0 368h440M110 0v92M330 0v92M220 92v92M110 184v92M330 184v92M220 276v92M110 368v52M330 368v52"/>
-          <path class="fissure" d="M262 0l-10 36 20 30-22 38 12 42-34 34 10 40-30 36 8 44-26 38 6 40-14 42 8-44-2-38 24-40-8-42 30-38-10-40 34-34-12-40 20-38-20-30z"/>
-          <g class="repere"><path d="M190 214h-38"/><circle cx="236" cy="213" r="46"/></g>
-          <g class="piece"><circle cx="304" cy="228" r="27"/><circle cx="304" cy="228" r="18"/><text x="304" y="236" text-anchor="middle">1€</text></g>
-          <g class="etiquette"><rect x="20" y="196" width="132" height="36" rx="4"/><text x="86" y="219" text-anchor="middle">à mesurer</text></g>
-        </svg>
-        <figcaption>Une pièce de 1&nbsp;€ à côté du défaut donne l’échelle.</figcaption>
-      </figure>
-    </section>
-
-    <section class="sol" id="sol" aria-labelledby="t-sol">
-      <div class="sol-intro">
-        <h2 id="t-sol">Le sol et les risques, à cette adresse</h2>
-        <p>Gratuit et immédiat&nbsp;: les faits publics autour du logement, avec leur source.</p>
-      </div>
-      <noscript><p class="bandeau">Cet aperçu a besoin de JavaScript.</p></noscript>
+    <section class="entree">
+      <h1>Ce qu’il faut savoir sur un bien, avant de faire une offre.</h1>
+      <p class="chapo">Sol, inondations, catastrophes passées&nbsp;: les données publiques autour d’une adresse, puis l’avis d’un expert du bâtiment sur les photos d’un défaut.</p>
+      <noscript><p class="bandeau">La recherche par adresse a besoin de JavaScript.</p></noscript>
       <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
-      <form id="form-adresse" class="form-adresse" novalidate>
-        <label for="adresse">Entrez l’adresse du logement</label>
-        <div class="saisie">
+      <form id="form-adresse" class="cherche" novalidate>
+        <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Numéro, rue, commune">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Une adresse, avec la commune">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
-          <button type="submit" class="secondaire">Voir les risques</button>
+          <button type="submit" class="bouton">Analyser</button>
         </div>
-        <p id="vie-privee" class="note">L’adresse est envoyée à la Géoplateforme (IGN) et sa position à Géorisques, deux services publics. Nous ne la conservons pas.</p>
+        <p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
         <p id="message-adresse" class="message" role="status"></p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN) et sa position à Géorisques, deux services publics. Nous ne la conservons pas.</p>
       </form>
-      <div id="resultat" class="resultat" aria-busy="false" hidden>
-        <h3 id="titre-resultat" tabindex="-1"></h3>
-        <p id="imprecis" class="note" hidden>Sans numéro de rue, les faits sont lus à un seul point de la rue ou de la commune. Ils peuvent différer devant le logement.</p>
-        <ul id="faits" class="faits"></ul>
-        <button type="button" id="reessayer" class="discret" hidden>Réessayer les sources sans réponse</button>
-        <div class="suite-photos">
-          <p><strong>Ces faits parlent du lieu, pas du logement.</strong> Une zone exposée ne prouve aucun défaut, une zone sans signalement n’en exclut aucun. Pour un défaut que vous voyez, il faut des photos.</p>
-          <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
-        </div>
+      <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a class="bouton sec" href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
+    </section>
+
+    <section id="resultat" class="resultat" aria-labelledby="titre-resultat" aria-busy="false" hidden>
+      <h2 id="titre-resultat" tabindex="-1"></h2>
+      <p id="imprecis" class="note" hidden>Sans numéro de rue, les faits sont lus à un seul point de la rue ou de la commune. Ils peuvent différer devant le logement.</p>
+      <ul id="faits" class="faits"></ul>
+      <button type="button" id="reessayer" class="lien" hidden>Réessayer les sources sans réponse</button>
+      <div class="suite-photos">
+        <p><strong>Ces faits parlent du lieu, pas du logement.</strong> Une zone exposée ne prouve aucun défaut, une zone sans signalement n’en exclut aucun. Pour un défaut que vous voyez, il faut des photos.</p>
+        <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
       </div>
     </section>
 
     <section class="etapes" aria-labelledby="t-etapes">
-      <h2 id="t-etapes">Comment ça se passe</h2>
+      <h2 id="t-etapes">Vous voyez un défaut&nbsp;? Montrez-le à un expert.</h2>
       <ol>
         <li><h3>Vous photographiez</h3><p>On vous dit quoi cadrer, selon le défaut&nbsp;: fissure, humidité, électricité ou toiture.</p></li>
         <li><h3>Un expert regarde</h3><p>Il lit vos photos avec l’époque de construction et le lieu du logement.</p></li>
         <li><h3>Vous savez quoi faire</h3><p>Vous lisez un premier avis dans votre compte&nbsp;: rien d’urgent, expert recommandé ou expert urgent.</p></li>
       </ol>
+      <p class="action"><a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a> <span data-prix hidden></span></p>
     </section>
 
     <section class="exemple" aria-labelledby="t-exemple">
@@ -111,11 +93,11 @@
     </section>
 
     <section class="chiffre">
-      <p><strong>52&nbsp;%</strong> des acquéreurs récents ont découvert après l’achat des travaux indispensables.</p>
+      <p><strong>52&nbsp;%</strong> <span>des acquéreurs récents ont découvert après l’achat des travaux indispensables.</span></p>
       <p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a>, acquéreurs installés depuis moins de cinq ans.</p>
     </section>
 
-    <section class="limites" aria-labelledby="t-limites">
+    <section class="limites" id="limites" aria-labelledby="t-limites">
       <h2 id="t-limites">Ce que cet avis n’est pas</h2>
       <ul>
         <li><strong>Une expertise sur place.</strong> Une photo ne montre ni l’intérieur d’un mur, ni les fondations.</li>
@@ -125,7 +107,7 @@
       </ul>
     </section>
 
-    <section class="questions" aria-labelledby="t-questions">
+    <section class="questions" id="questions" aria-labelledby="t-questions">
       <h2 id="t-questions">Questions fréquentes</h2>
       <div>
         <details><summary>Qui lit mes photos&nbsp;?</summary><p>Un expert du bâtiment. L’avis n’est pas produit par un logiciel.</p></details>
@@ -134,17 +116,13 @@
         <details><summary>Ai-je le droit de photographier&nbsp;?</summary><p>Demandez l’accord de l’occupant ou de l’agent avant de photographier. Évitez les visages et les papiers.</p></details>
         <details><summary>Où lire l’avis&nbsp;?</summary><p>Dans «&nbsp;Mon compte&nbsp;», ou par le lien de suivi affiché après l’envoi. Aucun e-mail ne part automatiquement&nbsp;: revenez voir.</p></details>
         <details><summary>Que veut dire «&nbsp;rien d’urgent&nbsp;»&nbsp;?</summary><p>Que rien, sur les photos reçues, n’appelle une réaction rapide. Le logement peut avoir d’autres défauts.</p></details>
-        <details><summary>Que deviennent mes photos et mon e&#8209;mail&nbsp;?</summary><p>Ils servent seulement à préparer l’avis et à vous répondre. La position GPS est retirée des photos avant l’envoi. Le détail est affiché dans le formulaire, avant d’envoyer.</p></details>
+        <details><summary>Que deviennent mes photos et mon e&#8209;mail&nbsp;?</summary><p id="donnees">Ils servent seulement à préparer l’avis et à vous répondre. La position GPS est retirée des photos avant l’envoi. Le détail est affiché dans le formulaire, avant d’envoyer.</p></details>
       </div>
-    </section>
-
-    <section class="fin">
-      <h2>Un doute sur un logement&nbsp;?</h2>
-      <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
     </section>
   </main>
 
   <footer>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="#donnees">Données personnelles</a></nav>
     <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p>
     <p>Projet du Startup Weekend 2026.</p>
   </footer>
