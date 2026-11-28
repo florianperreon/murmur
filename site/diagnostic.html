@@ -6,6 +6,7 @@
   <title>Envoyer mes photos · Baraque O Pourquoi ?</title>
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="avis.css">
 </head>
 <body class="parcours">
   <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><span id="avancement" aria-live="polite"></span></header>
@@ -16,17 +17,17 @@
     <form id="formulaire" novalidate>
       <section data-etape>
         <h1 tabindex="-1">Le logement</h1>
-        <fieldset><legend>C’est</legend><div class="choix">
+        <fieldset data-erreur="Dites si c’est une maison ou un appartement."><legend>C’est</legend><div class="choix">
           <label><input type="radio" name="type_bien" value="maison" required> Une maison</label>
           <label><input type="radio" name="type_bien" value="appartement"> Un appartement</label>
         </div></fieldset>
         <label class="champ">Adresse ou commune <small>facultatif, sert à connaître le sol et les risques</small>
           <input name="lieu" maxlength="200" autocomplete="off"></label>
-        <label class="champ">Époque de construction
+        <label class="champ" data-erreur="Choisissez une époque, même « Je ne sais pas ».">Époque de construction
           <select name="epoque" required>
             <option value="">Choisir</option><option>Avant 1949</option><option>1949-1974</option><option>1975-1999</option><option>2000 et après</option><option>Je ne sais pas</option>
           </select></label>
-        <label class="champ">Vous en êtes où&nbsp;?
+        <label class="champ" data-erreur="Dites où vous en êtes.">Vous en êtes où&nbsp;?
           <select name="moment" required>
             <option value="">Choisir</option><option>Avant la visite</option><option>Après la visite</option><option>Offre en négociation</option><option>Compromis signé</option><option>Je suis propriétaire</option><option>Je suis agent immobilier</option>
           </select></label>
@@ -34,7 +35,7 @@
 
       <section data-etape hidden>
         <h1 tabindex="-1">Ce qui vous inquiète</h1>
-        <fieldset><legend>Cochez tout ce qui s’applique</legend><div class="choix">
+        <fieldset data-erreur="Cochez au moins une case."><legend>Cochez tout ce qui s’applique</legend><div class="choix">
           <label><input type="checkbox" name="doutes" value="fissures"> Fissures</label>
           <label><input type="checkbox" name="doutes" value="humidite"> Humidité</label>
           <label><input type="checkbox" name="doutes" value="electricite"> Électricité</label>
@@ -47,35 +48,77 @@
 
       <section data-etape hidden>
         <h1 tabindex="-1">Les photos</h1>
-        <p>Une seule suffit pour envoyer, mais chaque vue précise l’avis. Ne montez sur rien et ne démontez rien. Évitez les visages et les papiers.</p>
+        <p>Une seule suffit pour envoyer, mais chaque vue précise l’avis.</p>
+        <p class="note">Ne montez sur rien et ne démontez rien. Évitez les visages et les papiers.</p>
+        <p id="reprise" class="alerte" hidden>Vos réponses ont été gardées. Les photos, elles, sont à reprendre.</p>
+        <figure id="piece" class="echelle">
+          <svg viewBox="0 0 320 150" role="img" aria-label="À gauche, à faire : la pièce de 1 euro à plat contre le mur, juste à côté de la fissure. À droite, à éviter : la pièce posée sur la fissure.">
+            <g><rect width="152" height="118" rx="6" class="enduit"/><path class="fissure" d="M84 0l-8 24 12 22-14 26 10 22-10 24 5 0 11-24-9-22 14-26-12-22 7-24z"/></g>
+            <g class="piece"><circle cx="46" cy="60" r="19"/><circle cx="46" cy="60" r="12.5"/><text x="46" y="67" text-anchor="middle">1€</text></g>
+            <g transform="translate(168)"><rect width="152" height="118" rx="6" class="enduit"/><path class="fissure" d="M84 0l-8 24 12 22-14 26 10 22-10 24 5 0 11-24-9-22 14-26-12-22 7-24z"/>
+              <g class="piece"><circle cx="80" cy="60" r="19"/><circle cx="80" cy="60" r="12.5"/><text x="80" y="67" text-anchor="middle">1€</text></g></g>
+            <path class="coche" d="M8 134l6 6 12-13"/><text class="legende" x="34" y="141">À côté, à plat</text>
+            <path class="croix" d="M177 128l13 13m0-13l-13 13"/><text class="legende" x="200" y="141">Pas dessus</text>
+          </svg>
+          <figcaption><strong>La pièce de 1&nbsp;€ donne l’échelle.</strong> Sa taille est connue&nbsp;: elle permet d’estimer la largeur du défaut. Tenez-la à plat contre le mur, juste à côté. Photographiez bien en face, la pièce et le défaut nets sur la même photo.</figcaption>
+        </figure>
         <div id="vues" class="vues"></div>
       </section>
 
       <section data-etape hidden>
         <h1 tabindex="-1">Où envoyer l’avis&nbsp;?</h1>
-        <label class="champ">Votre e-mail <input type="email" name="email" required maxlength="200" autocomplete="email"></label>
-        <label class="accord"><input type="checkbox" name="consentement" required> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label>
+        <label class="champ" data-erreur="Indiquez une adresse e-mail, par exemple nom@exemple.fr.">Votre e-mail <input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+        <label class="accord" data-erreur="Cochez cette case pour envoyer vos photos."><input type="checkbox" name="consentement" required> <span>J’ai l’accord de l’occupant ou de l’agent pour prendre ces photos, et j’accepte que l’équipe les utilise pour me répondre.</span></label>
         <details id="rgpd"><summary>Ce que deviennent vos données</summary>
           <p>Vos réponses, vos photos et votre e-mail servent seulement à préparer et envoyer l’avis. Seuls l’équipe du projet et notre hébergeur, Supabase, y ont accès. Elles sont supprimées au plus tard trois mois après l’envoi. La position GPS est retirée des photos avant l’envoi.</p>
+          <p>Avant l’envoi, vos réponses restent sur cet appareil, jusqu’à la fermeture de l’onglet.</p>
           <p>Pour les consulter ou les faire supprimer plus tôt&nbsp;: <span data-contact>adresse de contact à venir</span>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
         </details>
         <p class="note">L’avis porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.</p>
       </section>
 
-      <p id="erreur" class="erreur" role="alert"></p>
-      <div class="boutons">
-        <button type="button" id="retour" class="discret" hidden>Retour</button>
-        <button type="submit" id="suite" class="bouton">Continuer</button>
+      <div class="pied">
+        <p id="erreur" class="erreur" role="alert"></p>
+        <p id="compte" class="note" role="status"></p>
+        <div class="boutons">
+          <button type="button" id="retour" class="discret" hidden>Retour</button>
+          <button type="submit" id="suite" class="bouton">Continuer</button>
+        </div>
       </div>
     </form>
 
     <section id="merci" hidden>
       <h1 tabindex="-1">Photos bien reçues</h1>
-      <p>Vous recevrez l’avis à <strong id="merci-email"></strong>.</p>
+      <p data-reel>Un expert doit maintenant les lire.</p>
+      <div class="fiche suivi">
+        <h2>Votre lien de suivi</h2>
+        <p data-reel>Gardez-le&nbsp;: votre avis s’affichera à cette adresse. Toute personne qui a ce lien peut lire l’avis.</p>
+        <p data-demo>En démo, ce lien ouvre une page d’attente et des exemples fictifs.</p>
+        <input id="merci-lien" type="text" readonly aria-label="Lien de suivi">
+        <p class="action">
+          <button type="button" id="copier" class="bouton">Copier le lien</button>
+          <a id="ouvrir" href="avis.html">Ouvrir la page de suivi</a>
+        </p>
+        <p id="copie" class="note" role="status"></p>
+      </div>
+      <p data-reel>Vous recevrez aussi l’avis à <strong id="merci-email"></strong>.</p>
       <p class="note">Votre référence&nbsp;: <code id="merci-ref"></code></p>
-      <a class="bouton" href="./">Revenir à l’accueil</a>
+      <p><a href="./">Revenir à l’accueil</a></p>
     </section>
   </main>
+
+  <template id="modele-vue">
+    <div class="vue" role="group">
+      <div class="texte"><strong></strong><span class="aide"></span></div>
+      <img alt="" hidden>
+      <div class="prises">
+        <label class="prise prendre"><span>Prendre une photo</span><input type="file" accept="image/*" capture="environment"></label>
+        <label class="prise choisir"><span>Choisir une photo</span><input type="file" accept="image/*"></label>
+      </div>
+      <p class="erreur" role="alert"></p>
+      <button type="button" class="discret" hidden>Retirer</button>
+    </div>
+  </template>
 
   <!-- Pas d'auto-refresh.js ici : un rechargement effacerait les photos et la saisie en cours. -->
   <script type="module" src="diagnostic.js"></script>
