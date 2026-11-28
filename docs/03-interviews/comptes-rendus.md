@@ -12,6 +12,13 @@ que plusieurs entretiens ne concordent pas.
 | Entretien | Persona | Date | Durée |
 |---|---|---|---|
 | [Florian : Nicolas](#florian--nicolas) | Agent immobilier | 28/11 | 15 min, par téléphone |
+| [Florian : Philippe](#florian--philippe) | Acheteur expérimenté, investisseur locatif | 28/11 | 21 min, par téléphone |
+
+## Ce qui revient d'un entretien à l'autre
+
+- **Les découvertes se font en démontant.** Les deux personnes interrogées le disent : ce qui coûte cher apparaît quand on abat une cloison ou qu'on soulève un plancher. Ni un diagnostic, ni une visite, ni une photo ne le montrent. Notre promesse reste « alerter », pas « tout voir ».
+- **L'information ne circule pas du vendeur vers l'acheteur.** Pour l'agent, le vendeur ne sait pas ; pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.
+- **Personne ne paie aujourd'hui pour vérifier.** L'agent fait venir des artisans gratuitement ; l'acheteur expérimenté vérifie lui-même.
 
 ## Modèle
 
@@ -104,3 +111,87 @@ prochain entretien avec un agent.
 - Qui pourrait fournir l'historique des sinistres d'une adresse ?
 
 Suite : Florian le tient informé de ce que donne le week-end.
+
+## Florian : Philippe
+
+**Acheteur expérimenté, investisseur locatif** · samedi 28/11 · 21 minutes par
+téléphone · trame acheteur. Plusieurs achats, maisons et appartements, qu'il
+rénove en partie lui-même ; il a aussi vendu.
+
+Biais à garder en tête : il sait lire un bâtiment et monte lui-même sur un toit,
+ce n'est pas l'acheteur moyen ; c'est un contact personnel de Florian ; le
+projet lui a été présenté avant la dernière question, sur le prix.
+
+### À retenir
+
+1. **On n'a jamais toutes les informations.** Il réserve 10 à 30 % du budget
+   aux imprévus, à ce qui était caché. Confirme H1 et H2.
+2. **Les documents ne suffisent pas.** Les diagnostics se font sans démontage
+   et ne disent pas si le travail est bien fait. En copropriété, le procès-verbal
+   d'assemblée dit peu ; la convocation, elle, contient les devis et les
+   raisons des choix. Confirme H4.
+3. **Vendeur et agence n'ont pas intérêt à tout dire.** Côté vendeur, il juge
+   qu'il ne faut pas trop en dire ; l'agence veut vendre « sans trop mentir ».
+   Confirme H31, contredit PV2.
+4. **Son idée : une assurance d'achat.** Plutôt que payer un rapport, il
+   imagine un assureur qui fait inspecter le bien, puis couvre ce que
+   l'acheteur n'a pas vu. Selon lui, personne ne le propose. Appuie PA3.
+
+### Ce qu'il a dit
+
+- **Ce qu'il regarde en premier.** L'emplacement et l'orientation, puis ce que
+  le bien peut rapporter en location, puis son potentiel après travaux. L'état
+  du gros œuvre vient ensuite, de lui-même : il doit être correct.
+- **Comment il vérifie.** À l'œil et à l'expérience : humidité, raccordements,
+  fondations, année de construction, matériaux. Il fait le tour du terrain,
+  monte sur le toit, va voir la charpente et les gaines électriques.
+- **Maison ou appartement.** Une maison se laisse cerner. En copropriété, les
+  parties communes échappent à l'acheteur : personne ne monte voir le toit.
+- **Une fissure trouvée seul.** Lors d'un achat, il a découvert en montant sur
+  le toit une fissure importante dont le vendeur n'avait pas parlé. Difficile
+  ensuite de prouver ce qui avait été dit.
+- **Les surprises en chaîne.** Un lino qu'on soulève, un parquet abîmé dessous,
+  des lambourdes pourries, puis la dalle à reprendre.
+- **Ses ordres de grandeur.** En faisant confiance, une chance sur deux d'avoir
+  un problème ; en creusant un peu, nettement moins ; le zéro risque
+  demanderait de démonter, ou d'habiter le bien six mois. Ce sont ses
+  estimations, pas des chiffres.
+- **Le cas qu'il cite.** Une acheteuse qui n'avait vu qu'une légère trace
+  d'humidité a perdu sa mise : travaux, logement inoccupable, recours trop
+  tardif.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Contredit pour lui | Il sait quoi regarder et le fait. Il affirme en revanche que la plupart des acheteurs se font avoir : c'est son opinion. |
+| P2 — Confiance dans les professionnels | Nuance | Lui ne s'en remet à personne. Il juge que l'agence veut vendre « sans trop mentir » et ne dit pas tout. |
+| P3 — Le sujet compte pour l'acheteur | Confirme pour lui | Il y passe du temps et réserve 10 à 30 % du budget aux imprévus. Pas de note sur 10 demandée. |
+| H1 — Problème fréquent | Confirme | Selon lui, il y a toujours quelque chose de caché, dans l'ancien comme dans le neuf. |
+| H2 — Problème coûteux | Confirme | Sa marge de 10 à 30 %, et le cas d'une acheteuse qui a perdu sa mise après une trace d'humidité non creusée. |
+| H4 — Les pros ne suffisent pas | Confirme | Les diagnostics se font sans démontage et ne disent pas si le travail est bien fait. |
+| H25 — L'ami qui s'y connaît suffit | Confirme | Il joue ce rôle pour son entourage. |
+| H31 — Les vendeurs ne veulent pas savoir | Confirme | Côté vendeur, il juge qu'il ne faut pas trop en dire : c'est à l'acheteur de se renseigner. |
+| PV1 — Le vendeur ne connaît pas les risques de son bien | Nuance | Certains ignorent la gravité d'un défaut, d'autres le connaissent et se taisent. |
+| PV2 — Le vendeur veut savoir, pour se protéger | Contredit | Il ne voit pas d'intérêt pour un vendeur à en afficher davantage. |
+| H32 — Le payeur est le professionnel | Nuance | Il ne se voit pas payer un rapport ; il imagine que l'assureur fasse inspecter le bien. |
+| PA3 — L'assureur propose l'analyse à l'achat | Appuie, côté acheteur | Idée venue de lui : une assurance d'achat, avec visite du bien par l'assureur. À tester auprès d'un assureur. |
+
+Pour la solution : la convocation d'assemblée générale est une source plus
+riche que le procès-verbal, à demander en copropriété. Et l'idée d'une
+assurance d'achat rejoint la piste assureur.
+
+Point de droit à vérifier : il affirme qu'un vendeur n'est pas tenu de tout
+dire. C'est son avis, pas une règle établie ici.
+
+### Questions non posées
+
+La note sur 10 (étape 5), « Se rassurer », et le prix sous une forme neutre : la
+question a été posée après la présentation du projet, en plusieurs questions à
+la fois.
+
+### À creuser
+
+- Un acheteur sans expérience du bâtiment décrit-il les mêmes surprises ?
+- L'assurance d'achat : un assureur y voit-il un produit possible ?
+- Les convocations d'assemblée sont-elles faciles à obtenir avant une offre ?
