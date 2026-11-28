@@ -23,3 +23,33 @@ et l'avancement.
 - Une hypothèse invalidée reste dans `hypotheses.md`, avec son résultat.
 - Après chaque étape franchie ou décision prise, mettre à jour la checklist et
   le tableau des décisions du README.
+
+## Site du projet : `artefact/index.html`
+
+Le tableau de bord de l'équipe, publié par GitHub Pages
+(https://florianperreon.github.io/murmur/artefact/). Il doit toujours refléter
+l'état du dépôt.
+
+**À chaque modification du contenu** (`docs/`, `data/grilles/`, décisions du
+README), mettre à jour le site **dans le même commit** :
+
+1. Modifier l'onglet concerné (`<section class="tab" data-tab="…">`) :
+
+   | Ce qui change | Onglets |
+   |---|---|
+   | Décision, avancement, jury, équipe, naming | `decision`, `a-valider`, `jury`, `equipe`, `naming` |
+   | Problème, segments, impacts, brainstorming | `acteurs`, `impacts`, `mur` |
+   | Étude de marché, concurrents, données | `cibles`, `concurrents`, `habiscope`, `sinistres`, `veille` |
+   | Solution, business model, technique | `solution`, `business`, `moteur`, `sources` |
+   | Hypothèses, interviews, terrain | `terrain`, `interview`, `a-valider` |
+
+   Pas d'onglet adapté : en créer un dans le bon groupe (`data-group`) et
+   l'ajouter à la navigation.
+2. Mettre à jour la ligne de date de l'en-tête (« à jour au … »).
+3. Ne jamais y mettre ce qui est exclu du dépôt : données personnelles des
+   interviews, contenu des fichiers de `data/raw/`.
+4. Ouvrir la page dans un navigateur, ou au minimum vérifier que le HTML reste
+   valide, avant de pousser.
+
+Le `index.html` de la racine n'est qu'une page d'accueil qui renvoie vers
+`artefact/` : on ne le modifie pas.
