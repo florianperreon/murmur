@@ -401,13 +401,13 @@ async function energie(ctx){
 /* Prix : DVF via Cerema */
 async function prix(ctx){
   const an=new Date().getFullYear()-4;
-  const rech=async d=>{const bb=[ctx.lon-d*1.45,ctx.lat-d,ctx.lon+d*1.45,ctx.lat+d].map(v=>v.toFixed(5)).join(',');
+  const rech=async d=>{const dx=Math.min(d*1.45,.0099),dy=Math.min(d,.0099);const bb=[ctx.lon-dx,ctx.lat-dy,ctx.lon+dx,ctx.lat+dy].map(v=>v.toFixed(5)).join(',');
     const get=(c,y)=>j(`https://apidf-preprod.cerema.fr/dvf_opendata/geomutations/?in_bbox=${bb}&anneemut_min=${y}&anneemut_max=${y}&codtypbien=${c}&page_size=500`,40000).then(r=>r.features||[]).catch(()=>[]);
     const ys=[an,an+1,an+2,an+3];const res=await Promise.all(ys.flatMap(y=>[get(111,y).then(fs=>fs.map(f=>[f,'maison'])),get(121,y).then(fs=>fs.map(f=>[f,'appartement']))]));return res.flat()};
-  let d=ctx.mode==='commune'?.012:.0045,raw=await rech(d);
-  if(raw.length<15&&ctx.mode!=='commune'){d=.012;raw=await rech(d)}
+  let d=ctx.mode==='commune'?.0068:.0045,raw=await rech(d);
+  if(raw.length<15&&ctx.mode!=='commune'){d=.0068;raw=await rech(d)}
   const ventes=raw.map(([f,t])=>{const p=f.properties,v=+p.valeurfonc,s=+p.sbati;const c=centre(f.geometry);return{t,v,s,pm2:s>=12?v/s:null,date:p.datemut,an:+p.anneemut,lat:c&&c[1],lon:c&&c[0]}}).filter(x=>x.pm2&&x.pm2>400&&x.pm2<25000&&x.v>15000);
-  if(!ventes.length){vide('prix','Aucune vente de maison ou d’appartement enregistrée à proximité ces dernières années. L’Alsace, la Moselle et Mayotte ne sont pas couvertes par DVF.');voyant('prix','inconnu','Pas de vente récente à proximité.');return}
+  if(!ventes.length){vide('prix','Aucune vente de maison ou d’appartement trouvée à proximité ces dernières années, ou le service des ventes ne répond pas. L’Alsace, la Moselle et Mayotte ne sont pas couvertes par DVF.');voyant('prix','inconnu','Pas de vente récente à proximité.');return}
   ventes.forEach(x=>{if(x.lat)point(x.lat,x.lon,{radius:4,weight:0,fillColor:x.t==='maison'?'#1E4FD8':'#8FA0A8',fillOpacity:.75},`${x.t==='maison'?'Maison':'Appartement'} · ${eur(x.v)} · ${Math.round(x.s)} m² · ${eur(x.pm2)}/m² · ${new Date(x.date).toLocaleDateString('fr-FR')}`)});
   const ty=ctx.typeHint||guessType()||(ventes.filter(x=>x.t==='maison').length>=ventes.length/2?'maison':'appartement');
   const sub=ventes.filter(x=>x.t===ty),base=sub.length>=5?sub:ventes,lib=sub.length>=5?(ty==='maison'?'maisons':'appartements'):'logements';
@@ -415,7 +415,7 @@ async function prix(ctx){
   const medY=(arr,y)=>median(arr.filter(x=>x.an===y).map(x=>x.pm2));
   const mNow=medY(base,derA)||median(base.map(x=>x.pm2)),mOld=medY(base,preA);
   const evo=mNow&&mOld&&derA!==preA?(mNow/mOld-1)*100:null;
-  const rayon=d<.01?'500 m':'1,3 km';
+  const rayon=d<.005?'500 m':'800 m';
   let h=`<div class="chiffres" style="margin-bottom:14px">${chiffre('Prix médian, '+lib,eur(median(base.map(x=>x.pm2)))+'/m²',`${base.length} ventes à moins de ${rayon}`)}${chiffre('Fourchette courante',nf.format(Math.round(q(base.map(x=>x.pm2),.25)/10)*10)+' à '+nf.format(Math.round(q(base.map(x=>x.pm2),.75)/10)*10)+' €','la moitié des ventes')}${evo!=null?chiffre('Évolution '+preA+'-'+derA,(evo>0?'+':'')+evo.toFixed(1).replace('.',',')+' %','médiane annuelle, '+lib):''}${chiffre('Prix médian d’un bien',eur(median(base.map(x=>x.v))),lib+', toutes surfaces')}</div>`;
   h+=`<div class="fig"><svg id="g-prix" aria-label="Ventes par date et prix au mètre carré"></svg></div><div class="legende"><span><i class="pt" style="background:var(--cordeau)"></i>Maison</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement</span><span>Trait : médiane de l’année, ${lib}</span></div>`;
   const rec=[...base].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
