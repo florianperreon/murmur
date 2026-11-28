@@ -12,8 +12,11 @@ const LUS = '*'; // une colonne nommée qui manque à la base (version) ferait �
 const PERIODE = 10000;
 const DELAI = 15000;
 const MAX = 500;
-const LIMITES = { title: 120, description: 4000 }; // celles de schema.sql, en caractères
-const PROCHE = { title: 100, description: 3800 };  // à partir d'ici, on affiche le compte
+const MAX_COMMENTAIRES = 200; // par carte
+const PAGE = 1000;           // lignes rendues par lecture, limite de l'API
+const RECUL = 60000;         // un commentaire daté d'avant le dernier lu peut arriver après lui
+const LIMITES = { title: 120, description: 4000, commentaire: 4000 }; // celles de schema.sql, en caractères
+const PROCHE = { title: 100, description: 3800, commentaire: 3800 };  // à partir d'ici, on affiche le compte
 const PAS = 1024;    // entre deux cartes ajoutées à un bout
 const ECART = 1e-6;  // en dessous, on renumérote
 
@@ -22,6 +25,14 @@ const el = (nom, texte, classe = '') => Object.assign(document.createElement(nom
 const taille = (s) => [...s].length; // comme char_length : un emoji compte pour un
 const abreger = (s, n) => { const c = [...s]; return c.length > n ? `${c.slice(0, n).join('')}…` : s; };
 const date = (iso, o = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString('fr-FR', o);
+const memeJour = (d, e) => d.toDateString() === e.toDateString();
+function moment(iso) {
+  const [d, ici] = [new Date(iso), new Date()];
+  const heure = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  return { heure, jour: memeJour(d, ici) ? 'aujourd’hui' : `le ${date(iso, { day: 'numeric', month: 'long', ...(d.getFullYear() !== ici.getFullYear() && { year: 'numeric' }) })}` };
+}
+const quand = (iso) => `${moment(iso).jour} à ${moment(iso).heure}`;
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const erreur = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 
 // ---------- Base ----------
@@ -29,15 +40,23 @@ const erreur = (code, message, cause) => Object.assign(new Error(message, { caus
 const REFUS = {
   assigne_non_admin: 'Cette personne n’est plus admin : choisissez-en une autre.',
   deplacement_interdit: 'Seul le coordinateur déplace une carte En cours ou Terminé.',
+  limite_commentaires: `Cette carte a déjà ${MAX_COMMENTAIRES} commentaires, c’est le maximum.`,
   limite_taches: `La roadmap est pleine (${MAX} cartes). Supprimez-en avant d’en créer.`,
 };
 const ABSENTE = 'Cette carte n’existe plus : elle a été supprimée ailleurs.';
 const FIGEE = 'Déplacée par le coordinateur.';
 const PLUS_ADMIN = 'Votre compte n’est plus dans la liste des admins : il ne peut pas être responsable. Choisissez une autre personne, ou « Personne ».';
+const ENREGISTREE = 'Carte enregistrée.';
 const DEPASSE = 'Elle vient d’être changée ailleurs.';
 const PARTIE = 'Elle a été déplacée ou supprimée ailleurs.';
 
-async function demander(requete) {
+// Codes de la base propres aux commentaires.
+const REFUS_COMMENTAIRE = {
+  23503: ABSENTE, 42501: 'La base l’a refusé : votre compte n’est peut-être plus admin.',
+  23502: 'Il est vide.', 23514: `Il est vide, ou dépasse ${LIMITES.commentaire} caractères.`,
+};
+
+async function demander(requete, refus = {}) {
   const sb = await supabase();
   const { data, error, status } = await requete(sb).abortSignal(AbortSignal.timeout(DELAI));
   if (!error) return data;
@@ -49,6 +68,7 @@ async function demander(requete) {
   if (!status) throw erreur('reseau', 'La connexion a échoué. Vérifiez votre réseau, puis réessayez.', error);
   console.error(error);
   if (error.message in REFUS) throw erreur('refus', REFUS[error.message], error);
+  if (error.code in refus) throw erreur(error.code, refus[error.code], error);
   if (error.code === '23503') throw erreur('refus', REFUS.assigne_non_admin, error); // compte supprimé entre-temps
   if (['42501', '23514', 'P0001'].includes(error.code)) throw erreur('refus', 'La base a refusé cette modification.', error);
   throw erreur('serveur', 'Le service ne répond pas comme prévu. Réessayez plus tard.', error);
@@ -63,17 +83,25 @@ const reel = {
   // ou l'accès a été retiré.
   modifier: async (id, v, si) => (await demander((sb) => sb.from('tasks').update(v).match({ id, ...si }).select(LUS)))[0],
   supprimer: async (id) => (await demander((sb) => sb.from('tasks').delete().eq('id', id).select('id'))).length > 0,
+  // Du plus ancien au plus récent. La base n'en modifie ni n'en efface aucun : on ne relit que la suite.
+  commentaires: (depuis) => demander((sb) => {
+    const q = sb.from('task_comments').select(LUS);
+    return (depuis ? q.gte('created_at', depuis) : q).order('created_at').order('id').limit(PAGE);
+  }),
+  // L'auteur et l'heure viennent de la base.
+  commenter: async (id, body) => (await demander((sb) => sb.from('task_comments').insert({ task_id: id, body }).select(LUS), REFUS_COMMENTAIRE))[0],
 };
 
 // Mode démo : cartes fictives en mémoire, oubliées au rechargement.
 const fictives = new Map();
+const fictifs = []; // commentaires
 const demo = {
   estAdmin: async () => true,
   admins: async () => [{ user_id: moi.id, email: moi.email }, { user_id: 'fictif', email: 'camille@example.org' }],
   taches: async () => structuredClone([...fictives.values()]),
   async creer(v) {
     const maintenant = new Date().toISOString();
-    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
+    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, blocked: false, blocked_at: null, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
     if (t.status === 'done') t.completed_at = maintenant;
     fictives.set(t.id, t);
     return structuredClone(t);
@@ -87,6 +115,13 @@ const demo = {
     return structuredClone(t);
   },
   supprimer: async (id) => fictives.delete(id),
+  commentaires: async (depuis) => structuredClone(fictifs.filter((c) => !depuis || c.created_at >= depuis)),
+  async commenter(id, body) {
+    if (!fictives.has(id)) throw erreur('23503', ABSENTE);
+    const c = { id: crypto.randomUUID(), task_id: id, author_id: moi.id, author_email: moi.email, author_agent: null, body, created_at: new Date().toISOString() };
+    fictifs.push(c);
+    return structuredClone(c);
+  },
 };
 const base = pret ? reel : demo;
 
@@ -105,9 +140,15 @@ let enregistre = false;
 let fermeture = false;   // la carte ouverte se ferme parce qu'on l'a voulu
 let menuDe = null;       // carte du menu « Déplacer »
 let glisse = null;       // carte tenue à la souris
-let garde = null;        // saisie mise de côté quand la session expire : { compte, brouillons }
+let garde = null;        // saisie mise de côté quand la session expire : { compte, brouillons, ebauches, incertains }
+let commentaires = new Map(); // carte -> commentaires connus, triés
+let fil = 'attente';     // lecture des commentaires : attente, lue, panne, vieux
+let ebauches = new Map(); // carte -> commentaire écrit mais pas envoyé
+let envois = new Set();  // cartes dont un commentaire part
+let incertains = new Map(); // carte -> commentaire dont la réponse s'est perdue : peut-être écrit
 
 const trier = (a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
+const bloquee = (t) => t.blocked === true && t.status === 'in_progress';
 const cartes = (colonne) => [...taches.values()].filter((t) => t.status === colonne).sort(trier);
 
 function montrer(nom) {
@@ -136,6 +177,12 @@ if (!pret) {
     ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2' }],
     ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', version: '0.1.0', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
   ].forEach(([status, title, plus], i) => demo.creer({ status, title, position: (i + 1) * PAS, created_by: null, ...plus }));
+  const ilYA = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();
+  const id = crypto.randomUUID();
+  demo.creer({ id, status: 'in_progress', title: 'Exemple fictif : envoyer l’avis en PDF', agent: 'w4', position: 20 * PAS, created_by: null, blocked: true, blocked_at: ilYA(25) });
+  [['Exemple fictif : faut-il garder les photos dans le PDF ?\nOption A : toutes. Option B : les trois utiles à l’avis (recommandée).', 25, { author_agent: 'w4' }],
+    ['Exemple fictif : à mon avis B, le fichier reste léger.', 8, { author_id: 'fictif', author_email: 'camille@example.org' }],
+  ].forEach(([body, age, auteur], i) => fictifs.push({ id: `fictif-${i}`, task_id: id, author_id: null, author_email: null, author_agent: null, body, created_at: ilYA(age), ...auteur }));
 }
 // Plusieurs gestes peuvent échouer d'un coup : aucun n'est tu.
 const completer = (message) => alerter([$('#erreur').textContent, message].filter(Boolean).join(' '));
@@ -147,14 +194,23 @@ const completer = (message) => alerter([$('#erreur').textContent, message].filte
 function vider(garder = false) {
   if (garder && moi && vue === 'tableau') {
     // Une saisie mise de côté et pas encore rendue reste en attente.
-    const brouillons = [...(fiche && modifies().length ? [{ ...fiche, valeurs: lireFiche() }] : []), ...(garde?.brouillons ?? [])];
-    garde = brouillons.length ? { compte: moi.id, brouillons } : null;
+    const brouillons = [...(fiche && (modifies().length || ebauches.has(fiche.id)) ? [{ ...fiche, valeurs: lireFiche() }] : []), ...(garde?.brouillons ?? [])];
+    // Un envoi en cours a pu aboutir : on regardera avant de le refaire.
+    const peutEtre = new Map([...incertains, ...[...envois].map((id) => [id, ebauches.get(id)?.trim()])]);
+    garde = { compte: moi.id, brouillons, ebauches, incertains: peutEtre };
+    allegerGarde();
   } else if (!garder) garde = null;
   tour++;
   moi = fiche = menuDe = glisse = personnes = null;
   charge = enregistre = false;
   serveur = new Map();
   taches = new Map();
+  commentaires = new Map();
+  ebauches = new Map();
+  envois = new Set();
+  incertains = new Map();
+  fil = 'attente';
+  dernier = lectureFil = null;
   $('#email').textContent = $('#fraicheur').textContent = $('#t-confirmer').textContent = $('#d-confirmer').textContent = '';
   dire();
   alerter();
@@ -164,6 +220,10 @@ function vider(garder = false) {
   if ($('#fiche').open) $('#fiche').close();
   viderFiche();
   dessiner();
+}
+
+function allegerGarde() {
+  if (garde && !garde.brouillons.length && !garde.ebauches.size) garde = null;
 }
 
 function demanderConnexion(raison = '', garder = false) {
@@ -211,6 +271,11 @@ async function entrer() {
     return montrer('panne');
   }
   $('#email').textContent = moi.email;
+  if (garde) {
+    ({ ebauches, incertains } = garde);
+    garde.ebauches = new Map();
+    allegerGarde();
+  }
   montrer('tableau');
   dessiner();
   chargerPersonnes();
@@ -225,7 +290,7 @@ function reprendre() {
   if (!brouillon || !charge || fiche) return;
   ouvrirFiche(brouillon.id, brouillon);
   garde.brouillons.shift();
-  if (!garde.brouillons.length) garde = null;
+  allegerGarde();
 }
 
 async function demarrer() {
@@ -268,6 +333,8 @@ async function charger() {
     dessiner();
     synchroniser();
     reprendre();
+    rendreEbauches();
+    chargerCommentaires();
     return true;
   } catch (e) {
     if (e.code === 'session') { if (n === tour || !moi) demanderConnexion(e.message, true); return false; }
@@ -426,11 +493,29 @@ function dessinerCarte(t) {
   h3.append(lien);
   const qui = el('p', t.assignee_id ? 'Responsable : ' : '', 'qui');
   if (t.assignee_id) qui.append(el('strong', nomDe(t.assignee_id)));
+  if (bloquee(t)) {
+    li.classList.add('bloquee');
+    li.append(question(t));
+  }
   const infos = [marque(t), t.completed_at && `Terminée le ${date(t.completed_at)}`].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
   tete.append(h3, ...(li.draggable ? [boutonDeplacer(lien)] : []));
-  li.append(tete, ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...(t.assignee_id ? [qui] : []), ...(infos ? [el('p', infos, 'qui')] : []));
+  li.append(tete, ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...(t.assignee_id ? [qui] : []), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
   return li;
+}
+const depuis = (t) => (t.blocked_at ? `depuis ${memeJour(new Date(t.blocked_at), new Date()) ? moment(t.blocked_at).heure : quand(t.blocked_at)}` : '');
+function question(t) {
+  const p = el('p', '', 'question');
+  p.append(el('strong', 'Question'), ` ${depuis(t)}`);
+  return p;
+}
+// Ce que la carte dit de sa discussion.
+function echanges(t) {
+  const [nb, neufs] = [fils(t.id).length, nouveaux(t.id)];
+  const p = el('p', nb ? pluriel(nb, 'commentaire') : '', 'qui');
+  if (neufs) p.append(', ', el('strong', `${neufs} ${neufs > 1 ? 'nouveaux' : 'nouveau'}`));
+  if (ebauches.has(t.id)) p.append(...(nb ? [' · '] : []), el('strong', 'Commentaire non envoyé'));
+  return p.childNodes.length && p.textContent ? [p] : [];
 }
 function boutonDeplacer(lien) {
   const bouton = Object.assign(el('button', 'Déplacer', 'discret deplacer'), { type: 'button' });
@@ -444,11 +529,13 @@ function boutonDeplacer(lien) {
 function dessiner() {
   if (glisse || menuDe) return;
   const focus = document.activeElement;
+  lus = lireLus();
   for (const id of noeuds.keys()) if (!taches.has(id)) { noeuds.get(id).li.remove(); noeuds.delete(id); }
   for (const [colonne, z] of zones) {
-    const liste = cartes(colonne);
+    const liste = cartes(colonne).sort((a, b) => bloquee(b) - bloquee(a)); // à l'écran seulement
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, t.assignee_id && nomDe(t.assignee_id), marque(t), t.completed_at, MOBILES.includes(t.status)]);
+      const signature = JSON.stringify([t.title, t.description, t.assignee_id && nomDe(t.assignee_id), marque(t), t.completed_at, MOBILES.includes(t.status),
+        bloquee(t) && depuis(t), fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
         const li = dessinerCarte(t);
@@ -620,7 +707,7 @@ function remplir(c, valeur) {
   if (c in LIMITES) jauger(c);
 }
 // Ce qui serait écrit dans la base.
-const aEcrire = (c) => (c === 'title' ? champs().title.value.trim() : champs()[c].value || null);
+const aEcrire = (c) => (c === 'title' || c === 'commentaire' ? champs()[c].value.trim() : champs()[c].value || null);
 // Pas de longueur maximale sur les champs : rien n'est coupé à la frappe ni au collage.
 const long = (c) => taille(aEcrire(c) ?? '');
 const compte = (c) => `${long(c)} caractères sur ${LIMITES[c]}${long(c) > LIMITES[c] ? ` : enlevez-en ${long(c) - LIMITES[c]}.` : '.'}`;
@@ -647,6 +734,7 @@ champs().title.addEventListener('paste', (e) => {
 function dessinerFixe(t) {
   $('[data-rendu]').hidden = !t.report;
   $('[data-rendu-texte]').textContent = t.report ?? '';
+  $('[data-question]').textContent = bloquee(t) ? `Question en attente d’une réponse ${depuis(t)}`.trim() : '';
   const jour = { day: 'numeric', month: 'long', year: 'numeric' };
   $('[data-agent]').textContent = marque(t) || '';
   $('[data-dates]').textContent = !t.id ? '' : [`créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
@@ -657,7 +745,7 @@ function viderFiche() {
   for (const c of Object.keys(LIMITES)) jauger(c);
   champs().status.replaceChildren();
   champs().assignee_id.replaceChildren();
-  for (const s of ['[data-agent]', '#fige', '[data-rendu-texte]', '[data-dates]', '[data-conflit]', '[data-erreur]']) $(s).textContent = '';
+  for (const s of ['[data-agent]', '#fige', '[data-rendu-texte]', '[data-dates]', '[data-conflit]', '[data-erreur]', '[data-question]', '[data-etat-fil]', '[data-fil]', '[data-suivi]', '[data-erreur-commentaire]']) $(s).textContent = '';
 }
 
 // `id` nul : nouvelle carte, dans Backlog.
@@ -670,7 +758,7 @@ function ouvrirFiche(id, reprise) {
   // `annonce` : la valeur d'un autre, affichée comme bientôt remplacée ; `suivis` : champs mis à jour sous le curseur.
   fiche = { id, cle: reprise?.cle ?? {}, carte: t, origine: {}, recu: {}, annonce: {}, suivis: new Set() };
   $('#t-fiche').textContent = id ? 'Carte' : 'Nouvelle carte';
-  for (const s of ['[data-colonne]', '[data-supprimer]', '[data-fermer]']) $(s).hidden = !id;
+  for (const s of ['[data-colonne]', '[data-supprimer]', '[data-fermer]', '[data-discussion]']) $(s).hidden = !id;
   $('[data-annuler]').hidden = Boolean(id);
   for (const c of Object.keys(CHAMPS)) {
     remplir(c, versChamp(t, c));
@@ -689,6 +777,7 @@ function ouvrirFiche(id, reprise) {
   $('#fiche').showModal();
   champs().title.focus();
   champs().title.setSelectionRange(0, 0);
+  if (id) ouvrirFil();
   verifierMoi();
   if (reprise) synchroniser();
   chargerPersonnes();
@@ -712,6 +801,7 @@ function synchroniser() {
   if (!t) {
     occuper(false);
     formFiche.querySelector('[type=submit]').disabled = $('[data-supprimer]').disabled = true;
+    occuperEnvoi();
     $('[data-conflit]').textContent = `${ABSENTE} Votre texte reste ici : copiez-le avant de fermer.`;
     return {};
   }
@@ -755,7 +845,7 @@ formFiche.addEventListener('submit', async (e) => {
     $('[data-erreur]').textContent = 'Donnez un titre à la carte.';
     return champs().title.focus();
   }
-  for (const c of Object.keys(LIMITES)) if (long(c) > LIMITES[c]) {
+  for (const c of Object.keys(CHAMPS)) if (long(c) > LIMITES[c]) {
     $('[data-erreur]').textContent = `${CHAMPS[c]} : ${compte(c)}`;
     return champs()[c].focus();
   }
@@ -788,7 +878,7 @@ formFiche.addEventListener('submit', async (e) => {
       if (n !== tour) return;
       occuper(false);
       fermerFiche(true);
-      return dire('Carte enregistrée.');
+      return dire(ENREGISTREE);
     } catch (err) {
       if (n !== tour) return;
       if (err.code === 'depasse' && reste) continue;
@@ -801,7 +891,7 @@ formFiche.addEventListener('submit', async (e) => {
 
 // Ctrl+Entrée ou Cmd+Entrée, depuis un champ. Sur un bouton, Entrée garde son effet.
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
-$('.gestes kbd').textContent = MAC ? 'Cmd+Entrée' : 'Ctrl+Entrée';
+$('.gestes kbd').textContent = $('.envoi kbd').textContent = MAC ? 'Cmd+Entrée' : 'Ctrl+Entrée';
 formFiche.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || !(e.target.name in CHAMPS)) return;
   e.preventDefault(); // l'envoi du navigateur en ferait un second
@@ -851,14 +941,18 @@ async function creer() {
 function oublier(auteur, cle, saisie) {
   if (garde?.compte === auteur) {
     garde.brouillons = garde.brouillons.filter((b) => b.cle !== cle);
-    if (!garde.brouillons.length) garde = null;
+    allegerGarde();
   }
   if (fiche?.cle === cle && JSON.stringify(lireFiche()) === saisie) fermerFiche(true);
 }
 
+// Un commentaire écrit sur une carte supprimée n'a plus où attendre.
+const perdue = () => Boolean(fiche?.id) && ebauches.has(fiche.id) && !serveur.has(fiche.id);
+
 async function fermerFiche(sansDemander = false) {
   if (!fiche || enregistre) return;
-  if (!sansDemander && modifies().length && !await confirmer(...(fiche.id ? ['Fermer sans enregistrer ?', 'Vos modifications de cette carte seront perdues.', 'Continuer', 'Fermer'] : ['Abandonner cette carte ?', 'Votre texte sera perdu.', 'Continuer', 'Abandonner']))) return;
+  if (!sansDemander && perdue() && !await confirmer('Fermer cette carte ?', 'Elle a été supprimée ailleurs. Votre commentaire sera perdu.', 'Continuer', 'Fermer')) return;
+  if (!sansDemander && fiche && !perdue() && modifies().length && !await confirmer(...(fiche.id ? ['Fermer sans enregistrer ?', 'Vos modifications de cette carte seront perdues.', 'Continuer', 'Fermer'] : ['Abandonner cette carte ?', 'Votre texte sera perdu.', 'Continuer', 'Abandonner']))) return;
   if (!fiche) return; // session perdue pendant la question
   fermeture = true;
   $('#fiche').close();
@@ -867,10 +961,13 @@ $('#fiche').addEventListener('close', () => {
   // Deux retours de suite sur Android ferment sans passer par `cancel` : la saisie revient.
   const voulue = fermeture;
   fermeture = false;
-  if (fiche && !voulue && (enregistre || modifies().length)) return $('#fiche').showModal();
+  if (fiche && !voulue && (enregistre || modifies().length || perdue())) return $('#fiche').showModal();
   const id = fiche?.id;
   fiche = null;
   viderFiche();
+  if (id && !serveur.has(id)) ebauches.delete(id);
+  if (id && ebauches.has(id) && !envois.has(id)) dire(`${$('#message').textContent === ENREGISTREE ? `${ENREGISTREE} ` : ''}Commentaire non envoyé, gardé dans la carte.`);
+  dessiner();
   // Le navigateur rend le focus ; sauf si la carte a été redessinée. Jamais repris à un autre champ.
   if (id && document.activeElement === document.body) noeuds.get(id)?.li.querySelector('a').focus({ preventScroll: true });
   reprendre();
@@ -894,7 +991,8 @@ function confirmer(titre, texte, non, oui) {
 $('[data-supprimer]').addEventListener('click', async () => {
   const n = tour;
   const { id } = fiche;
-  if (!await confirmer('Supprimer cette carte ?', `« ${taches.get(id)?.title ?? ''} » sera effacée. Vous ne pourrez pas la récupérer.`, 'Garder', 'Supprimer')) return;
+  const nb = fils(id).length;
+  if (!await confirmer('Supprimer cette carte ?', `« ${taches.get(id)?.title ?? ''} » sera effacée${nb ? ` avec ${nb > 1 ? `ses ${nb} commentaires` : 'son commentaire'}` : ''}${ebauches.has(id) ? '. Votre commentaire non envoyé sera perdu' : ''}. Vous ne pourrez pas la récupérer.`, 'Garder', 'Supprimer')) return;
   if (n !== tour || fiche?.id !== id) return;
   $('[data-erreur]').textContent = '';
   occuper(true);
@@ -903,6 +1001,7 @@ $('[data-supprimer]').addEventListener('click', async () => {
     await ecrire(async () => { faite = await base.supprimer(id); serveur.delete(id); });
     if (n !== tour) return;
     occuper(false);
+    ebauches.delete(id);
     fermerFiche(true);
     dire(faite ? 'Carte supprimée.' : 'Cette carte était déjà supprimée.');
     $('[data-vue=tableau] h1').focus();
@@ -912,6 +1011,213 @@ $('[data-supprimer]').addEventListener('click', async () => {
     $('[data-erreur]').textContent = `La carte n’a pas été supprimée. ${e.message}`;
   }
 });
+
+// ---------- Discussion ----------
+
+let dernier = null;    // date du dernier commentaire lu
+let lectureFil = null; // lecture en cours
+const fils = (id) => commentaires.get(id) ?? [];
+const parDate = (a, b) => (a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : a.id < b.id ? -1 : 1);
+const auteurDe = (c) => (c.author_agent ? `Agent ${c.author_agent}` : c.author_id && c.author_id === moi.id ? 'Vous' : c.author_email || 'Compte sans e-mail');
+
+// Dernier commentaire vu par carte, pour ce compte dans ce navigateur. Sans stockage : rien n'est dit nouveau.
+let lus = null;
+const cleLus = () => `roadmap-lus-${moi.id}`;
+function lireLus() {
+  try { return moi && (JSON.parse(localStorage.getItem(cleLus())) ?? {}); } catch { return null; }
+}
+const nouveaux = (id) => (lus ? fils(id).filter((c) => !(c.created_at <= lus[id]) && c.author_id !== moi.id).length : 0);
+function marquerLus(id) {
+  const vu = fils(id).at(-1)?.created_at;
+  const avant = lireLus();
+  if (!vu || !avant || avant[id] === vu) return;
+  const gardes = Object.entries(avant).filter(([x]) => serveur.has(x));
+  try { localStorage.setItem(cleLus(), JSON.stringify({ ...Object.fromEntries(gardes), [id]: vu })); } catch { /* stockage plein ou interdit */ }
+}
+
+// `neuve` : la lecture doit commencer après cet appel.
+async function chargerCommentaires(neuve = false) {
+  const n = tour;
+  if (neuve && lectureFil) await lectureFil;
+  if (n !== tour) return false;
+  const p = lectureFil ??= lireCommentaires();
+  const resultat = await p;
+  if (lectureFil === p) lectureFil = null;
+  return resultat;
+}
+async function lireCommentaires() {
+  const n = tour;
+  const recus = new Map();
+  let debut = dernier && new Date(Date.parse(dernier) - RECUL).toISOString();
+  try {
+    for (;;) {
+      const page = await base.commentaires(debut);
+      if (n !== tour) return false;
+      const suite = page.filter((c) => !recus.has(c.id) && !connu(c));
+      for (const c of suite) recus.set(c.id, c);
+      if (!suite.length) break;
+      debut = page.at(-1).created_at;
+    }
+    for (const c of recus.values()) if (!dernier || c.created_at > dernier) dernier = c.created_at;
+    fil = 'lue';
+    integrer([...recus.values()]);
+    return true;
+  } catch (e) {
+    if (e.code === 'session') { if (n === tour || !moi) demanderConnexion(e.message, true); return false; }
+    if (n !== tour) return false;
+    fil = ['lue', 'vieux'].includes(fil) ? 'vieux' : 'panne';
+    dessinerFil();
+    return false;
+  }
+}
+const connu = (c) => fils(c.task_id).some((x) => x.id === c.id);
+
+function integrer(recus) {
+  const neufs = recus.filter((c) => !connu(c));
+  for (const c of neufs) commentaires.set(c.task_id, [...fils(c.task_id), c].sort(parDate));
+  // Un envoi dont la réponse s'était perdue : il est bien arrivé.
+  for (const c of neufs) if (c.author_id === moi.id && incertains.get(c.task_id) === c.body) arrive(c.task_id, c.body);
+  dessinerFil(neufs);
+  dessiner();
+}
+function arrive(id, body) {
+  incertains.delete(id);
+  if (ebauches.get(id)?.trim() === body) oublierEbauche(id);
+}
+function oublierEbauche(id) {
+  ebauches.delete(id);
+  if (fiche?.id !== id) return;
+  champs().commentaire.value = '';
+  jauger('commentaire');
+  $('[data-erreur-commentaire]').textContent = '';
+}
+// Carte supprimée ailleurs, fiche fermée : le texte écrit est rendu une dernière fois.
+function rendreEbauches() {
+  for (const [id, texte] of ebauches) {
+    if (serveur.has(id) || fiche?.id === id || envois.has(id) || garde?.brouillons.some((b) => b.id === id)) continue;
+    ebauches.delete(id);
+    completer(`Une carte a été supprimée ailleurs. Votre commentaire non envoyé : « ${abreger(texte.trim(), 600)} »`);
+  }
+}
+
+function dessinerCommentaire(c) {
+  const li = el('li');
+  li.dataset.id = c.id;
+  const note = el('p', '', 'note');
+  note.append(el('strong', auteurDe(c)), ' · ', Object.assign(el('time', quand(c.created_at)), { dateTime: c.created_at }));
+  li.append(note, el('p', c.body, 'texte'));
+  return li;
+}
+
+function ouvrirFil() {
+  const champ = champs().commentaire;
+  champ.value = ebauches.get(fiche.id) ?? '';
+  jauger('commentaire');
+  occuperEnvoi();
+  dessinerFil();
+  $('[data-fil]').scrollTop = $('[data-fil]').scrollHeight;
+}
+
+// Seuls les commentaires qui manquent sont ajoutés. Le champ où l'on écrit ne bouge pas à l'écran ; le fil
+// suit s'il était en bas.
+function dessinerFil(neufs = []) {
+  if (!fiche?.id) return;
+  const [liste, boite] = [$('[data-fil]'), $('#fiche')];
+  const actif = document.activeElement;
+  const ancre = boite.contains(actif) && actif !== boite && !liste.contains(actif) ? actif : null;
+  const avant = ancre?.getBoundingClientRect().top;
+  const enBas = liste.scrollHeight - liste.scrollTop - liste.clientHeight < 8;
+  fils(fiche.id).forEach((c, i) => {
+    if (liste.children[i]?.dataset.id !== c.id) liste.insertBefore(dessinerCommentaire(c), liste.children[i] ?? null);
+  });
+  for (const t of liste.querySelectorAll('time')) if (t.textContent !== quand(t.dateTime)) t.textContent = quand(t.dateTime); // minuit est passé
+  if (enBas) liste.scrollTop = liste.scrollHeight;
+  liste.tabIndex = liste.scrollHeight > liste.clientHeight ? 0 : -1;
+  $('[data-etat-fil]').textContent = { attente: 'Chargement des commentaires…', lue: fils(fiche.id).length ? '' : 'Aucun commentaire.', panne: 'Les commentaires n’ont pas pu être chargés.', vieux: 'Actualisation impossible, derniers commentaires connus.' }[fil];
+  const autres = neufs.filter((c) => c.task_id === fiche.id && c.author_id !== moi.id);
+  if (autres.length) $('[data-suivi]').textContent = autres.length > 1 ? `${autres.length} nouveaux commentaires.` : `Nouveau commentaire : ${auteurDe(autres[0])}.`;
+  if (ancre) boite.scrollTop += ancre.getBoundingClientRect().top - avant;
+  marquerLus(fiche.id);
+}
+
+function occuperEnvoi() {
+  if (!fiche?.id) return;
+  const part = envois.has(fiche.id);
+  $('[data-envoyer]').disabled = part || !serveur.has(fiche.id);
+  $('[data-envoyer]').textContent = part ? 'Envoi…' : 'Envoyer';
+  champs().commentaire.readOnly = part;
+}
+
+async function envoyer() {
+  if (!fiche?.id || $('[data-envoyer]').disabled) return;
+  const { id, carte } = fiche;
+  const champ = champs().commentaire;
+  const body = champ.value.trim();
+  const [n, auteur] = [tour, moi.id];
+  const refus = !body ? 'Écrivez un commentaire.' : long('commentaire') > LIMITES.commentaire ? `Commentaire : ${compte('commentaire')}` : fils(id).length >= MAX_COMMENTAIRES ? REFUS.limite_commentaires : '';
+  $('[data-suivi]').textContent = '';
+  $('[data-erreur-commentaire]').textContent = refus;
+  if (refus) return champ.focus();
+  const [enCours, ecrites] = [envois, ebauches];
+  enCours.add(id);
+  occuperEnvoi();
+  let echec;
+  try {
+    // Peut-être déjà écrit à l'essai précédent : on regarde d'abord.
+    if (incertains.get(id) !== body || (await chargerCommentaires(true) && incertains.has(id))) {
+      incertains.delete(id);
+      const c = await base.commenter(id, body);
+      if (n !== tour) { oublierEnvoi(auteur, id, body, ecrites); return; }
+      integrer(c ? [c] : []);
+      oublierEbauche(id);
+    } else if (n === tour && incertains.has(id)) throw erreur('relecture', 'La connexion a échoué. Vérifiez votre réseau, puis réessayez.');
+  } catch (e) {
+    echec = e;
+    if (e.code === 'session' && (n === tour || !moi)) demanderConnexion(e.message, true);
+    if (n === tour && e.code === 'reseau') {
+      incertains.set(id, body);
+      await chargerCommentaires(true);
+      if (n === tour && !incertains.has(id)) echec = null;
+    }
+  } finally {
+    enCours.delete(id);
+  }
+  if (n !== tour) return;
+  const ouverte = fiche?.id === id;
+  const raison = echec && `Le commentaire n’a pas été envoyé. ${echec.message}`;
+  if (ouverte) {
+    const perdu = !$('#fiche').contains(document.activeElement) || document.activeElement === $('#fiche');
+    occuperEnvoi();
+    $('[data-suivi]').textContent = echec ? '' : 'Commentaire envoyé.';
+    $('[data-erreur-commentaire]').textContent = echec ? `${raison} Votre texte est toujours là.` : '';
+    if (!echec) $('[data-fil]').scrollTop = $('[data-fil]').scrollHeight;
+    if (perdu) champ.focus({ preventScroll: true });
+  } else if (echec) completer(`« ${carte.title} » : ${raison} Votre texte est gardé dans la carte.`);
+  else dire('Commentaire envoyé.');
+  dessiner();
+  if (['42501', '23503'].includes(echec?.code)) charger();
+}
+// Session perdue pendant l'envoi, mais commentaire écrit : son texte n'est pas à rendre.
+function oublierEnvoi(auteur, id, body, ecrites) {
+  if (ecrites.get(id)?.trim() !== body) return;
+  ecrites.delete(id);
+  allegerGarde();
+  if (moi?.id !== auteur) return;
+  if (fiche?.id === id && champs().commentaire.value.trim() === body) oublierEbauche(id);
+  dessiner();
+}
+
+champs().commentaire.addEventListener('input', () => {
+  const texte = champs().commentaire.value;
+  if (!fiche?.id) return;
+  if (texte.trim()) ebauches.set(fiche.id, texte); else ebauches.delete(fiche.id);
+});
+champs().commentaire.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing) return;
+  e.preventDefault();
+  if (!e.repeat) envoyer();
+});
+$('[data-envoyer]').addEventListener('click', envoyer);
 
 // ---------- Gestes de la page ----------
 
@@ -926,7 +1232,7 @@ for (const b of document.querySelectorAll('[data-reessayer]')) b.addEventListene
 $('#actualiser').addEventListener('click', async () => { if (await charger()) dire('Cartes à jour.'); });
 $('#souci button').addEventListener('click', () => alerter());
 
-const saisieEnCours = () => Boolean(garde) || (fiche !== null && modifies().length > 0);
+const saisieEnCours = () => Boolean(garde) || ebauches.size > 0 || (fiche !== null && modifies().length > 0);
 let depart = false; // rechargement voulu, saisie déjà confirmée
 addEventListener('beforeunload', (e) => { if (!depart && (saisieEnCours() || attente)) e.preventDefault(); });
 
