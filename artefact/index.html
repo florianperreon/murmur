@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baraque O Pourquoi ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout : grille bento. Un grand bloc décision sombre, des tuiles chiffres,
+   puis deux colonnes (carte des cibles / plan de samedi), fiches acteurs, pied en trois tuiles. */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --surface2:#f3f4f8; --ink:#0c1222; --muted:#636b7e; --line:#e4e7ef;
+  --accent:#ff5a1f; --accent-ink:#ffffff; --accent-soft:#fff0e8;
+  --slab:#0c1222; --slab-ink:#f5f6fa; --slab-muted:#9aa3b8; --slab-tile:rgba(255,255,255,.07);
+  --good:#0f9d58; --good-soft:#e3f6ec; --warn:#a86f00; --warn-soft:#fdf2d3; --bad:#c2382c; --bad-soft:#fbe6e3;
+  --shadow:0 1px 2px rgba(12,18,34,.05),0 14px 34px -18px rgba(12,18,34,.18);
+  --display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#090d16; --surface:#131a28; --surface2:#1b2434; --ink:#eef1f7; --muted:#97a1b6; --line:#253044;
+    --accent:#ff7a45; --accent-ink:#1a0d05; --accent-soft:#33200f;
+    --slab:#182135; --slab-ink:#f5f6fa; --slab-muted:#a3adc2; --slab-tile:rgba(255,255,255,.06);
+    --good:#4fd093; --good-soft:#12301f; --warn:#e7b84a; --warn-soft:#352b0e; --bad:#f58477; --bad-soft:#3a1a16;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#090d16; --surface:#131a28; --surface2:#1b2434; --ink:#eef1f7; --muted:#97a1b6; --line:#253044;
+  --accent:#ff7a45; --accent-ink:#1a0d05; --accent-soft:#33200f;
+  --slab:#182135; --slab-ink:#f5f6fa; --slab-muted:#a3adc2; --slab-tile:rgba(255,255,255,.06);
+  --good:#4fd093; --good-soft:#12301f; --warn:#e7b84a; --warn-soft:#352b0e; --bad:#f58477; --bad-soft:#3a1a16;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:19px;font-weight:700}
+.wrap > h2{margin-top:10px}
+h3{font-size:15.5px;font-weight:700}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:0 6px}
+header.top .t{font-weight:700;font-size:14px}
+header.top .d{color:var(--muted);font-size:13px}
+
+.slab{position:relative;overflow:hidden;background:var(--slab);color:var(--slab-ink);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:26px;box-shadow:var(--shadow)}
+.slab::before{content:"";position:absolute;right:-140px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.38;pointer-events:none}
+.slab > *{position:relative}
+.slab .eyebrow{align-self:flex-start;font-size:12.5px;font-weight:700;background:var(--accent);color:var(--accent-ink);padding:6px 14px;border-radius:99px}
+.slab h1{font-size:clamp(30px,5vw,56px);font-weight:800;line-height:1.04;letter-spacing:-.04em;max-width:18ch}
+.slab h1 em{font-style:normal;color:var(--accent)}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chain div{background:var(--slab-tile);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 18px}
+.chain b{display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.chain span{font-size:15.5px;font-weight:500;line-height:1.4;display:block}
+.chain.seg h3{font-size:21px;font-weight:800;margin-bottom:4px}
+.chain.seg p{font-size:14.5px;font-weight:500;line-height:1.4;margin-top:10px}
+.chain.seg p i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--slab-muted)}
+.slab h1{max-width:none}
+
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fig{background:var(--surface);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.fig .v{font-family:var(--display);font-weight:800;font-size:52px;line-height:1;letter-spacing:-.05em}
+.fig .v small{font-size:17px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.fig .l{color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.4}
+.fig.hot{background:var(--accent);color:var(--accent-ink)}
+.fig.hot .l{color:var(--accent-ink);opacity:.9}
+
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.card{background:var(--surface);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:var(--shadow)}
+.card > .sub{color:var(--muted);font-size:13.5px;margin-top:-10px}
+
+.plot{overflow-x:auto;background:var(--surface2);border-radius:18px;padding:8px}
+.plot svg{display:block;width:100%;min-width:480px;height:auto}
+.plot text{font-family:var(--body);fill:var(--ink)}
+.plot .q{fill:var(--muted);font-size:11.5px;font-weight:700}
+.plot .ax{fill:var(--muted);font-size:11.5px;font-weight:500}
+
+.rank{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--surface2)}
+.row .n{font-family:var(--display);font-weight:800;font-size:20px;color:var(--muted);line-height:1.2}
+.row .who{font-weight:700}
+.row .why{color:var(--muted);font-size:13.5px}
+.row .ct{font-size:13.5px;margin-top:3px}
+.row.go{background:var(--accent-soft)}
+.row.go .n{color:var(--accent)}
+.pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;white-space:nowrap}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.b{background:var(--bad-soft);color:var(--bad)}
+
+.who3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.who3 div{background:var(--surface2);border-radius:16px;padding:14px}
+.who3 b{display:block;font-size:14.5px;margin-bottom:3px}
+.who3 span{font-size:13.5px;color:var(--muted)}
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:6px}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+ol.q li::before{content:counter(q);width:26px;height:26px;border-radius:50%;background:var(--surface2);color:var(--muted);font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.q li.key{font-weight:700}
+ol.q li.key::before{background:var(--accent);color:var(--accent-ink)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tl div{background:var(--surface2);border-radius:16px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.4}
+.tl b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+
+.actors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.actor{background:var(--surface);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.actor h3{display:flex;gap:9px;align-items:baseline}
+.actor h3::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
+.actor.go h3::before{background:var(--accent)}
+.actor.later h3::before{background:var(--warn)}
+.actor dl{margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.actor dt{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:1px}
+.actor dd{margin:0;line-height:1.4}
+
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start}
+.words{display:flex;flex-direction:column;gap:9px;font-size:14px}
+.words .ok{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;color:var(--good);line-height:1.1}
+.words s{color:var(--bad);text-decoration-thickness:2px;font-weight:600}
+.words small{color:var(--muted);font-size:13px}
+ul.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px}
+ul.chk li{padding-left:28px;position:relative}
+ul.chk li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border:2px solid var(--line);border-radius:6px}
+ul.chk li.key{font-weight:600}
+ul.chk li.key::before{border-color:var(--accent);background:var(--accent-soft)}
+.team{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--muted)}
+.team b{font-size:14.5px;color:var(--ink)}
+footer{color:var(--muted);font-size:12.5px;padding:0 6px}
+
+
+.big{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.04em;line-height:1.05}
+.big em{font-style:normal;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.tag.off{background:var(--surface2);color:var(--muted);font-weight:600;text-decoration:line-through}
+ul.plain{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px}
+ul.plain li{padding-left:16px;position:relative}
+ul.plain li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ul.plain small{color:var(--muted);font-size:13px}
+.opener{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.say{background:var(--slab);color:var(--slab-ink);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
+.say .lab{font-size:12.5px;font-weight:700;color:var(--accent)}
+.say q{font-size:19px;font-weight:600;line-height:1.4;letter-spacing:-.01em;quotes:"« " " »"}
+.never{background:var(--bad-soft);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.never .lab{font-size:12.5px;font-weight:700;color:var(--bad)}
+.never p{font-size:14.5px}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--surface);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.step .hd{display:flex;gap:12px;align-items:center}
+.step .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:800;font-size:15px;display:grid;place-items:center}
+.step.core .k{background:var(--accent);color:var(--accent-ink)}
+.step.pm .k{background:var(--surface2);color:var(--muted)}
+.step .goal{font-size:12.5px;color:var(--muted);font-weight:600}
+.step ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px;font-weight:500;line-height:1.4}
+.step .note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:14px;padding:10px 12px;line-height:1.4}
+.step.core .note{background:var(--accent-soft);color:var(--ink)}
+.scale{display:grid;grid-template-columns:5fr 2fr 3fr;gap:4px;font-size:12px;font-weight:700;text-align:center}
+.scale span{padding:7px 4px;border-radius:10px}
+.scale .lo{background:var(--surface2);color:var(--muted)}
+.scale .mid{background:var(--warn-soft);color:var(--warn)}
+.scale .hi{background:var(--good-soft);color:var(--good)}
+.hyp{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.hyp li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.hyp b{font-size:12px;background:var(--surface2);color:var(--muted);border-radius:8px;padding:3px 0;text-align:center}
+.hyp li.key b{background:var(--accent);color:var(--accent-ink)}
+
+.heatwrap{overflow-x:auto}
+table.heat{border-collapse:separate;border-spacing:5px;width:100%;min-width:820px;font-size:12.5px}
+table.heat th{font-size:12px;font-weight:700;color:var(--muted);text-align:left;padding:4px 8px;vertical-align:bottom;line-height:1.25}
+table.heat tbody th{color:var(--ink);font-size:14px;white-space:nowrap;vertical-align:middle;padding-right:14px}
+table.heat tbody th small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+table.heat td{border-radius:12px;padding:9px 10px;height:58px;vertical-align:middle;line-height:1.3;font-weight:600;width:12.5%}
+td.h0{background:var(--surface2);color:var(--muted);font-weight:500}
+td.h1{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+td.h2{background:color-mix(in srgb,var(--accent) 42%,var(--surface))}
+td.h3{background:var(--accent);color:var(--accent-ink)}
+tr.sel th{color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:16px;border-radius:6px;vertical-align:middle;margin-right:5px}
+.legend .l0{background:var(--surface2)}.legend .l1{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}.legend .l2{background:color-mix(in srgb,var(--accent) 42%,var(--surface))}.legend .l3{background:var(--accent)}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.notes{display:flex;flex-wrap:wrap;gap:7px}
+.pn{font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:4px 4px 12px 4px;background:#8ec9f2;color:#0c2233;line-height:1.25;max-width:100%}
+.pn.r{background:#f58a9b;color:#3a0c16}
+.pn.x{text-decoration:line-through;opacity:.6}
+.pn.c{outline:2.5px solid var(--ink);outline-offset:1px}
+.pn small{font-weight:600;opacity:.8}
+.photo{border-radius:18px;max-width:100%;display:block}
+@media (max-width:900px){.wall{grid-template-columns:1fr}}
+.byp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.byp > div{background:var(--surface2);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.byp .empty{color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.byp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.byp{grid-template-columns:1fr}}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--surface2);border-radius:16px;padding:14px}
+.kpi .v{font-weight:800;font-size:26px;letter-spacing:-.04em;line-height:1.05}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+.kpi.hot{background:var(--accent);color:var(--accent-ink)}.kpi.hot .l{color:var(--accent-ink);opacity:.9}
+table.map{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+table.map th{font-size:12px;color:var(--muted);text-align:left;padding:2px 12px;font-weight:700}
+table.map td{padding:11px 12px;background:var(--surface2);vertical-align:top;line-height:1.4}
+table.map td:first-child{border-radius:14px 0 0 14px;font-weight:700;white-space:nowrap}
+table.map td:last-child{border-radius:0 14px 14px 0;background:var(--accent-soft);font-weight:600}
+.mock{background:var(--surface2);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.mock .hd{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.mock .adr{font-weight:700}.mock .adr small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.mock .score{flex:none;width:64px;height:64px;border-radius:50%;background:var(--warn-soft);color:var(--warn);display:grid;place-items:center;font-weight:800;font-size:22px}
+.mock .it{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:start;background:var(--surface);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.mock .it i{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.mock .it b{display:block}.mock .it span{color:var(--muted)}
+.mock .it em{font-style:normal;font-weight:700;white-space:nowrap;font-size:13px}
+.i-r{background:var(--bad)}.i-o{background:var(--warn)}.i-g{background:var(--good)}
+.mock .foot{font-size:12.5px;color:var(--muted)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps4 div{background:var(--surface2);border-radius:16px;padding:14px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.steps4 b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px}
+.steps4 .k{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:12.5px;margin-bottom:8px}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sw{border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.sw h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+.sw h3 small{font-size:11.5px;font-weight:700;opacity:.75}
+.sw ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
+.sw.s{background:var(--good-soft)}.sw.s h3{color:var(--good)}
+.sw.w{background:var(--bad-soft)}.sw.w h3{color:var(--bad)}
+.sw.o{background:var(--accent-soft)}.sw.o h3{color:var(--accent)}
+.sw.t{background:var(--warn-soft)}.sw.t h3{color:var(--warn)}
+.src{font-size:13px;display:flex;flex-direction:column;gap:5px}
+.src a{color:var(--accent);font-weight:600;text-decoration:none}.src a:hover{text-decoration:underline}
+.src span{color:var(--muted)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.steps4{grid-template-columns:repeat(2,1fr)}.swot{grid-template-columns:1fr}}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}.steps4{grid-template-columns:1fr}}
+
+.srcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.srcgrid div{background:var(--surface2);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.35}
+.srcgrid b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.srcgrid .own{background:var(--accent-soft)}
+.srcgrid .own b{color:var(--accent)}
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .st{display:grid;grid-template-columns:34px 1fr 1fr;gap:12px;align-items:stretch}
+.flow .k{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:800;display:grid;place-items:center;align-self:center}
+.flow .c{background:var(--surface2);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.4}
+.flow .c b{display:block;font-size:14.5px;margin-bottom:2px}
+.flow .c.us{background:var(--accent-soft)}
+.flow .hdr{font-size:12px;font-weight:700;color:var(--muted);padding:0 14px}
+.flow .core .k{background:var(--accent);color:var(--accent-ink)}
+.flow .core .c.us{outline:2px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--surface2)}
+@media (max-width:900px){.srcgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.flow .st{grid-template-columns:34px 1fr}.flow .st .c.us{grid-column:2}.flow .hdrrow{display:none}.srcgrid{grid-template-columns:1fr}}
+
+table.lnk{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13.5px;min-width:520px}
+table.lnk td{background:var(--surface2);padding:9px 12px;vertical-align:top;line-height:1.4}
+table.lnk td:first-child{border-radius:12px 0 0 12px;width:210px;font-weight:700}
+table.lnk td:last-child{border-radius:0 12px 12px 0}
+table.lnk a{color:var(--accent);text-decoration:none}table.lnk a:hover{text-decoration:underline}
+table.lnk small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.les{font-size:13.5px;color:var(--muted);margin-top:-6px}
+
+table.cmp{width:100%;min-width:980px;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+table.cmp th{text-align:left;font-size:12px;color:var(--muted);padding:2px 12px}
+table.cmp td{background:var(--surface2);padding:11px 12px;vertical-align:top;line-height:1.4}
+table.cmp td:first-child{border-radius:14px 0 0 14px;font-weight:700;font-size:14px;width:150px}
+table.cmp td:last-child{border-radius:0 14px 14px 0;width:190px}
+table.cmp td:nth-child(5){width:27%}
+table.cmp a{color:var(--accent);text-decoration:none}
+table.cmp small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+table.cmp b.y,table.cmp b.n{display:block;font-size:12px;margin-bottom:2px}
+table.cmp b.y{color:var(--bad)}table.cmp b.n{color:var(--good)}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ladder div{background:var(--surface2);border-radius:16px;padding:14px;font-size:13px;line-height:1.35}
+.ladder b{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+.ladder small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.ladder .gap{background:var(--accent-soft);outline:2px dashed var(--accent)}
+.ladder .gap b{color:var(--accent)}
+@media (max-width:900px){.ladder{grid-template-columns:repeat(2,1fr)}}
+.c2{background:var(--surface2);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.c2 b{font-size:17px;letter-spacing:-.02em}
+.c2 span{font-size:14.5px;font-weight:500;line-height:1.4}
+.c2 small{font-size:13px;color:var(--muted);line-height:1.4}
+
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cr{background:var(--surface);border-radius:24px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.cr .no{font-weight:800;font-size:46px;line-height:.9;letter-spacing:-.05em;color:var(--accent)}
+.cr h3{font-size:19px;line-height:1.15}
+.cr dl{margin:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.cr dt{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.cr dd{margin:0;line-height:1.4}
+.cr ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.cr.dark{background:var(--slab);color:var(--slab-ink)}
+.cr.dark dt{color:var(--slab-muted)}
+.run{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:r}
+.run div{background:var(--surface2);border-radius:16px;padding:14px;font-size:13px;color:var(--muted);line-height:1.4;counter-increment:r}
+.run b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px}
+.run em{font-style:normal;display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 8px;margin-top:8px}
+@media (max-width:1100px){.crit{grid-template-columns:repeat(3,1fr)}.run{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:620px){.crit,.run{grid-template-columns:1fr}}
+
+table.ds{width:100%;min-width:940px;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+table.ds th{text-align:left;font-size:12px;color:var(--muted);padding:2px 12px}
+table.ds td{background:var(--surface2);padding:11px 12px;vertical-align:top;line-height:1.4}
+table.ds td:first-child{border-radius:14px 0 0 14px;font-weight:700;font-size:14px;width:170px}
+table.ds td:last-child{border-radius:0 14px 14px 0}
+table.ds td:nth-child(2){width:30%}
+table.ds a{color:var(--accent);text-decoration:none}
+table.ds small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.bd{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;margin:0 3px 3px 0;white-space:nowrap}
+.bd.g{background:var(--good-soft);color:var(--good)}.bd.w{background:var(--warn-soft);color:var(--warn)}.bd.b{background:var(--bad-soft);color:var(--bad)}.bd.n{background:var(--surface);color:var(--muted)}
+.reco{display:flex;flex-direction:column;gap:8px}
+.rc{display:grid;grid-template-columns:44px 1.1fr 1fr 1.3fr;gap:14px;background:var(--surface2);border-radius:16px;padding:14px 16px;align-items:start;font-size:13.5px;line-height:1.4}
+.rc .no{font-weight:800;font-size:26px;letter-spacing:-.04em;color:var(--muted);line-height:1}
+.rc.top{background:var(--accent-soft)}.rc.top .no{color:var(--accent)}
+.rc b.q{display:block;font-size:15.5px;letter-spacing:-.01em;margin-bottom:2px}
+.rc i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba div{border-radius:16px;padding:14px;font-size:14px;line-height:1.45}
+.ba .bef{background:var(--bad-soft)}.ba .aft{background:var(--good-soft)}
+.ba b{display:block;font-size:11.5px;margin-bottom:4px}
+.ba .bef b{color:var(--bad)}.ba .aft b{color:var(--good)}
+@media (max-width:900px){.rc{grid-template-columns:36px 1fr}.rc > div{grid-column:2}.ba{grid-template-columns:1fr}}
+.score{display:flex;flex-direction:column;gap:6px}
+.score div{display:grid;grid-template-columns:190px 92px 1fr;gap:12px;align-items:center;background:var(--surface2);border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.4}
+.score b{font-size:14px}
+.score .pill{text-align:center}
+@media (max-width:900px){.score div{grid-template-columns:1fr;gap:4px}.score .pill{justify-self:start}}
+@media (min-width:901px){.chain.c4{grid-template-columns:repeat(4,1fr)}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shots figure{margin:0;background:var(--surface2);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.shots figcaption{font-size:13px;line-height:1.4;color:var(--muted);padding:0 4px 2px}
+.shots figcaption b{color:var(--ink)}
+.shots.one{grid-template-columns:1fr;max-width:620px}
+table.tc{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+table.tc th{text-align:left;font-size:12px;color:var(--muted);padding:2px 12px}
+table.tc td{background:var(--surface2);padding:11px 12px;vertical-align:top;line-height:1.4}
+table.tc td:first-child{border-radius:14px 0 0 14px;font-weight:700;width:22%}
+table.tc td:last-child{border-radius:0 14px 14px 0;width:26%}
+@media (max-width:900px){.shots{grid-template-columns:1fr}}
+.offers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.offers>div{background:var(--surface2);border-radius:18px;padding:16px;font-size:13.5px;line-height:1.4;display:flex;flex-direction:column;gap:6px}
+.offers .p{font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1}
+.offers .p small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+.offers b.n{font-size:15px}
+.offers i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted)}
+.offers .hot{background:var(--accent-soft);outline:2px solid var(--accent)}
+.offers .hot .p{color:var(--accent)}
+@media (max-width:900px){.offers{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.offers{grid-template-columns:1fr}}
+@media (min-width:901px){.steps4.s3{grid-template-columns:repeat(3,1fr)}}
+table.dv{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13.5px}
+table.dv th{text-align:left;font-size:12px;color:var(--muted);padding:2px 12px}
+table.dv td{background:var(--surface2);padding:10px 12px;vertical-align:top;line-height:1.4}
+table.dv td:first-child{border-radius:14px 0 0 14px;font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap;width:150px}
+table.dv td:last-child{border-radius:0 14px 14px 0;width:190px;font-size:12.5px}
+table.dv a,.cases a,.plain a.s{color:var(--accent);text-decoration:none}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cases>div{background:var(--surface2);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.4}
+.cases b.m{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;margin-bottom:4px}
+.cases i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+@media (max-width:900px){.cases{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cases{grid-template-columns:1fr}}
+@media (max-width:900px){.opener,.guide{grid-template-columns:1fr}}
+
+.navwrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{padding:10px 18px;border-radius:99px;font-weight:700;font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap;background:var(--surface);box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
+.tabs a small{font-size:11px;font-weight:700;background:var(--surface2);color:var(--muted);border-radius:99px;padding:1px 7px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="true"]{background:var(--ink);color:var(--surface)}
+.tabs a[aria-current="true"] small{background:var(--accent);color:var(--accent-ink)}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;padding:0 6px;border-bottom:1px solid var(--line)}
+.subtabs a{padding:8px 12px;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.subtabs a:hover{color:var(--ink)}
+.subtabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.js .subtabs a{display:none}
+.js .subtabs a.in{display:block}
+.tabs a:focus-visible,.subtabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab{display:flex;flex-direction:column;gap:18px;padding-top:6px}
+.js .tab{display:none}
+.js .tab.on{display:flex}
+.tab > .ttl{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+.tab > .ttl h2{font-size:28px;font-weight:800;letter-spacing:-.035em}
+.tab > .ttl p{color:var(--muted);font-size:14.5px;max-width:70ch}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.path div{background:var(--surface2);border-radius:16px;padding:14px}
+.path b{display:block;font-size:12px;color:var(--accent);margin-bottom:3px}
+.path span{font-weight:600;font-size:14.5px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person{background:var(--surface);border-radius:24px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.person .ini{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:17px;display:grid;place-items:center;margin-bottom:6px}
+.person.lead .ini{background:var(--accent);color:var(--accent-ink)}
+.person p{color:var(--muted);font-size:13.5px}
+.person .does{color:var(--ink);font-weight:600;font-size:13.5px}
+ul.chk.cols2{display:block;columns:2;column-gap:32px}
+.cols2 li{break-inside:avoid;margin-bottom:9px}
+@media (max-width:900px){.people{grid-template-columns:repeat(2,1fr)}ul.chk.cols2{columns:1}}
+@media (max-width:520px){.path,.people{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .actors{grid-template-columns:repeat(2,1fr)}
+  .figs{grid-template-columns:repeat(2,1fr)}
+  .slab{padding:28px}
+}
+@media (max-width:520px){
+  .chain,.who3,.tl{grid-template-columns:1fr}
+  .actors,.figs{grid-template-columns:1fr}
+  .slab{padding:22px;border-radius:22px}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
+  <span class="d">Vendredi 27 novembre au soir · à jour au samedi 28</span>
+</header>
+
+<div class="navwrap">
+<nav class="tabs" aria-label="Rubriques"><a href="#decision" data-group="projet">Projet<small>5</small></a><a href="#acteurs" data-group="probleme">Problème<small>3</small></a><a href="#cibles" data-group="marche">Marché<small>5</small></a><a href="#solution" data-group="solution">Solution<small>4</small></a><a href="#terrain" data-group="terrain">Terrain<small>2</small></a></nav>
+<nav class="subtabs" aria-label="Pages de la rubrique"><a href="#decision" data-group="projet">Décision</a><a href="#jury" data-group="projet">Jury</a><a href="#equipe" data-group="projet">Équipe</a><a href="#a-valider" data-group="projet">À valider</a><a href="#naming" data-group="projet">Naming</a><a href="#acteurs" data-group="probleme">Qui subit quoi</a><a href="#impacts" data-group="probleme">Zones de chaleur</a><a href="#mur" data-group="probleme">Mur de post-it</a><a href="#cibles" data-group="marche">Cibles</a><a href="#concurrents" data-group="marche">Concurrents</a><a href="#habiscope" data-group="marche">Habiscope à l'essai</a><a href="#veille" data-group="marche">Données et veille</a><a href="#sinistres" data-group="marche">Sinistralité</a><a href="#solution" data-group="solution">Modèle carVertical</a><a href="#business" data-group="solution">Business model</a><a href="#moteur" data-group="solution">Sous le capot</a><a href="#sources" data-group="solution">Sources de données</a><a href="#terrain" data-group="terrain">Plan du samedi</a><a href="#interview" data-group="terrain">Trame d'interview</a></nav>
+</div>
+
+<section class="tab" data-tab="decision">
+<section class="slab">
+  <span class="eyebrow">3 segments à attaquer</span>
+  <h1><em>Acheteur</em>, <em>assureur</em>, <em>vendeur</em>.</h1>
+  <div class="chain seg">
+    <div><b>6 votes · le volume</b><h3>Acheteur</h3>
+      <p><i>A du mal à</i>évaluer les mauvaises surprises d'un bien entre la visite et l'offre</p>
+      <p><i>Parce que</i>il fait confiance aux diagnostics et aux pros de la vente</p>
+      <p><i>Ce qui entraîne</i>prix payé trop cher, travaux imprévus, précarité</p></div>
+    <div><b>2 votes · les gros contrats</b><h3>Assureur, protection juridique</h3>
+      <p><i>A du mal à</i>connaître l'état d'un bien au moment de l'assurer</p>
+      <p><i>Parce que</i>il n'expertise qu'après le sinistre</p>
+      <p><i>Ce qui entraîne</i>sinistres plus lourds, litiges avec les assurés</p></div>
+    <div><b>2 votes · l'autre côté de la vente</b><h3>Propriétaire vendeur</h3>
+      <p><i>A du mal à</i>rassurer son acheteur et mesurer sa propre responsabilité</p>
+      <p><i>Parce que</i>il n'a que les diagnostics obligatoires</p>
+      <p><i>Ce qui entraîne</i>prix négocié, vente qui capote, recours après la vente</p></div>
+  </div>
+</section>
+<section class="figs">
+  <div class="fig hot"><div class="v num">0</div><div class="l">contrôle technique obligatoire pour un bien à 300 000 €</div></div>
+  <div class="fig"><div class="v num">70 <small>k€ min.</small></div><div class="l">coût assureur d'un sinistre sécheresse, souvent 150 k€</div></div>
+  <div class="fig"><div class="v num">200 <small>k€</small></div><div class="l">reprise en sous-œuvre, à la charge de l'acheteur non assuré</div></div>
+  <div class="fig"><div class="v num">10 <small>ans</small></div><div class="l">responsabilité du vendeur sur les travaux faits lui-même</div></div>
+</section>
+<div class="grid2">
+  <section class="card">
+    <h2>Le mot à employer</h2>
+    <div class="words">
+      <span class="ok">« Mauvaises surprises »</span>
+      <span><s>Vices cachés</s> <small>notion juridique à trois critères</small></span>
+      <span><s>Malfaçons</s> <small>non-respect des règles de l'art ou d'un DTU</small></span>
+      <span><s>Risques</s> <small>trop large : endettement, taux, marché</small></span>
+      <span style="margin-top:6px"><b>Promesse :</b> alerter, pas diagnostiquer. Des hypothèses à faire vérifier, sur photos et données publiques.</span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Trajectoire pour le jury</h2>
+    <div class="path">
+      <div><b>1. Entrée</b><span>L'acheteur paie un rapport avant son offre</span></div>
+      <div><b>2. Confiance</b><span>Le vendeur paie pour rassurer et se protéger</span></div>
+      <div><b>3. Échelle</b><span>L'assureur le déploie sur son portefeuille</span></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">Tout se lit sur photo et sur données publiques, et la maison individuelle est le cas le plus simple : presque tous les documents sont accessibles. Analogie notée au mur : « le carVertical de la maison ».</p>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="jury">
+<div class="ttl"><h2>Ce que le jury évalue dimanche</h2><p>Les cinq critères affichés par l'organisation, avec ce que Maxime en a dit vendredi soir et ce que nous devons pouvoir montrer.</p></div>
+
+<section class="slab" style="padding:28px;gap:16px">
+  <span class="eyebrow">Format imposé</span>
+  <div class="chain">
+    <div><b>Dépôt des slides</b><span style="font-size:26px;font-weight:800;letter-spacing:-.03em">Dimanche 16h30</span><span>Pétantes, sans délai</span></div>
+    <div><b>Support</b><span style="font-size:26px;font-weight:800;letter-spacing:-.03em">Google Slides</span><span>Quel que soit l'outil de création. Des conseils de conversion sont dans le Notion de l'événement.</span></div>
+    <div><b>Passage</b><span style="font-size:26px;font-weight:800;letter-spacing:-.03em">5 min + 5 min</span><span>Cinq minutes de pitch, puis cinq minutes de questions du jury</span></div>
+  </div>
+</section>
+
+<div class="crit">
+  <article class="cr dark"><span class="no">1</span><h3>Problème validé</h3><dl>
+    <div><dt>Ce qui est attendu</dt><dd>Un problème vérifié sur le terrain, pas supposé. Maxime préfère cinq personnes filmées qui s'engagent à des statistiques trouvées en ligne.</dd></div>
+    <div><dt>À montrer</dt><dd><ul><li>Nombre d'interviews menées</li><li>Note moyenne sur 10 de la gêne ressentie</li><li>Deux ou trois extraits vidéo</li><li>Ce qui sort spontanément, ou pas</li></ul></dd></div>
+  </dl></article>
+  <article class="cr"><span class="no">2</span><h3>MVP</h3><dl>
+    <div><dt>Ce qui est attendu</dt><dd>Un prototype qui fonctionne et se teste. « Avoir mis les mains dans le cambouis », puis être retourné le montrer aux gens.</dd></div>
+    <div><dt>À montrer</dt><dd><ul><li>Le rapport d'un bien réel, en direct</li><li>Lien d'annonce ou adresse en entrée</li><li>Les retours des tests utilisateurs</li><li>Ce qui a changé après ces tests</li></ul></dd></div>
+  </dl></article>
+  <article class="cr"><span class="no">3</span><h3>Business model</h3><dl>
+    <div><dt>Ce qui est attendu</dt><dd>Comment on gagne de l'argent. Pour Maxime : demain on crée la boîte, donc on va chercher des gens qui paient.</dd></div>
+    <div><dt>À montrer</dt><dd><ul><li>Qui paie en premier, et combien</li><li>Des précommandes ou engagements réels</li><li>La place libre entre 5 € et 290 €</li><li>La suite : vendeurs, puis assureurs</li></ul></dd></div>
+  </dl></article>
+  <article class="cr"><span class="no">4</span><h3>Qualité du pitch</h3><dl>
+    <div><dt>Ce qui est attendu</dt><dd>Impressionner et embarquer la salle, et surtout le jury. Le pitch et les slides comptent tous les deux.</dd></div>
+    <div><dt>À montrer</dt><dd><ul><li>Une histoire vraie pour ouvrir</li><li>« Le carVertical de la maison » : selon Maxime, ça parle tout de suite</li><li>Une démonstration, pas une description</li><li>Un pitch rodé au pitch blanc</li></ul></dd></div>
+  </dl></article>
+  <article class="cr dark"><span class="no">5</span><h3>Impact</h3><dl>
+    <div><dt>Ce qui est attendu</dt><dd>Ce que le projet change, au-delà du chiffre d'affaires.</dd></div>
+    <div><dt>À montrer</dt><dd><ul><li>Des familles qui évitent la ruine : 70 à 200 k€ par mauvaise surprise</li><li>Des maisons rasées après sécheresse</li><li>Le premier contrôle avant achat accessible à tous</li><li>Moins de litiges après la vente</li></ul></dd></div>
+  </dl></article>
+</div>
+
+<section class="card">
+  <h2>Cinq minutes, six temps, cinq critères</h2>
+  <p class="sub">Proposition de travail minutée pour tenir les cinq minutes. À ajuster après la conférence pitch.</p>
+  <div class="run">
+    <div><b>L'histoire · 30 s</b>Une famille qui a perdu sa maison, racontée en vingt secondes<em>Impact</em></div>
+    <div><b>Le problème · 1 min</b>Un bien à 300 000 € sans contrôle technique. Ce que disent nos interviews<em>Problème validé</em></div>
+    <div><b>La promesse · 30 s</b>La fiche d'immatriculation de la maison, comme carVertical pour une voiture<em>Qualité du pitch</em></div>
+    <div><b>La démo · 1 min 30</b>Une vraie annonce, notre rapport, ce que l'expert a vu<em>MVP</em></div>
+    <div><b>L'argent · 1 min</b>Qui paie, combien, et les trois étages : acheteur, vendeur, assureur<em>Business model</em></div>
+    <div><b>La demande · 30 s</b>Ce qu'on a prouvé en 48 heures, ce qu'il nous faut pour la suite<em>Qualité du pitch</em></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Les cinq minutes de questions : s'y préparer</h2>
+  <p class="sub">Les questions que le jury a le plus de chances de poser, d'après les points faibles du dossier. Une réponse courte à préparer pour chacune.</p>
+  <div class="grid2" style="gap:12px">
+    <ul class="plain">
+      <li><b>« Ça existe déjà, non ? »</b> Oui pour la donnée et pour la lecture de photos. Pas pour l'avis d'un expert d'assurance à distance, à petit prix.</li>
+      <li><b>« Qui paie vraiment ? »</b> Un seul payeur à nommer, avec le prix testé en interview.</li>
+      <li><b>« Les gens ignorent le problème : comment les atteindre ? »</b> Là où ils sont déjà : annonces, courtiers, et l'argument de la négociation.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>« Et si votre rapport rate un défaut ? »</b> Il alerte, il ne diagnostique pas. Chaque point est une hypothèse à faire vérifier.</li>
+      <li><b>« Qu'avez-vous réellement validé en 48 heures ? »</b> Des chiffres : interviews, notes sur 10, tests, engagements.</li>
+      <li><b>« Pourquoi vous ? »</b> Quinze ans d'expertise de sinistres dans l'équipe, et un prototype déjà testé sur des biens réels.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Les rendez-vous qui préparent le pitch</h2>
+    <div class="tl" style="grid-template-columns:1fr 1fr">
+      <div><b>Samedi 13h30</b>Conférence pitch : y envoyer celui qui pitchera</div>
+      <div><b>Samedi 13h30</b>Conférence user tests, en parallèle : y envoyer le responsable des tests</div>
+      <div><b>Dimanche 13h45</b>Pitchs blancs</div>
+      <div><b>Dimanche 16h30</b>Dépôt des slides en Google Slides, puis pitch final devant le jury</div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">La grille de notation détaillée est annoncée dans le Notion de l'événement. Personne ne l'avait retrouvée vendredi soir : la demander à l'organisation.</p>
+  </section>
+  <section class="card">
+    <h2>Nos points faibles face à la grille</h2>
+    <ul class="plain">
+      <li><b>Problème validé :</b> si les acheteurs interrogés ne citent jamais l'état du bien, il faudra le présenter comme la preuve qu'ils ignorent le danger, pas comme une absence de problème.</li>
+      <li><b>Business model :</b> trois segments, c'est trois modèles. Le jury voudra un payeur clair.</li>
+      <li><b>MVP :</b> Habiscope lit déjà les photos pour 4,90 €. La démonstration doit montrer ce que seul un expert a vu.</li>
+    </ul>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="solution">
+<div class="ttl"><h2>Devenir le carVertical de la maison</h2><p>La piste évoquée par Maxime en fin d'atelier, à creuser samedi après-midi une fois les interviews faites : « la fiche d'immatriculation de la maison », qui n'existe pas en France. Un rapport d'historique payé avant l'achat, comme pour une voiture d'occasion. Ce qu'est carVertical, ce que donnerait la transposition, et ce qui ne se transpose pas.</p></div>
+
+<section class="card" style="outline:2px solid var(--accent)">
+  <h2>Exigence produit : deux portes d'entrée</h2>
+  <p class="sub">Notre solution doit accepter au choix le lien d'une annonce ou une adresse. Les deux mènent au même rapport.</p>
+  <div class="grid2" style="gap:12px">
+    <div class="c2"><b>Le lien d'une annonce</b><span>L'acheteur colle l'adresse web de l'annonce. On récupère le texte, le prix et les photos, puis on retrouve l'adresse du bien.</span><small>Le cas le plus fréquent : l'acheteur a repéré un bien en ligne. Difficulté : beaucoup d'annonces ne donnent pas l'adresse exacte.</small></div>
+    <div class="c2"><b>Une adresse</b><span>L'acheteur saisit l'adresse du bien. On interroge directement les bases publiques, et il ajoute ses propres photos de visite.</span><small>Le cas après une visite, ou pour un bien vendu hors annonce. Sert aussi au vendeur et à l'assureur, qui connaissent l'adresse.</small></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">Comme carVertical, qui accepte la plaque ou le numéro de série. Dans les deux cas, l'utilisateur peut compléter avec ses photos et les documents du vendeur.</p>
+</section>
+
+<section class="card">
+  <h2>carVertical en bref</h2>
+  <p class="sub">On saisit la plaque d'immatriculation ou le numéro de série (VIN) d'une voiture d'occasion et on reçoit son historique : kilométrage trafiqué, dommages, vol, prix de marché.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v num">2017</div><div class="l">Création à Vilnius, Lituanie. Quatre cofondateurs, dont Rokas Medonis, PDG.</div></div>
+    <div class="kpi hot"><div class="v num">75,8 M€</div><div class="l">Chiffre d'affaires 2025, contre 53,9 M€ en 2024</div></div>
+    <div class="kpi"><div class="v num">+40 %</div><div class="l">Croissance du chiffre d'affaires sur un an</div></div>
+    <div class="kpi"><div class="v num">1 000+</div><div class="l">Sources de données : registres, police, assureurs, garages, annonces</div></div>
+    <div class="kpi"><div class="v num">37</div><div class="l">Marchés, 150 salariés et plus, 2 millions d'utilisateurs par an</div></div>
+    <div class="kpi"><div class="v num">≈ 32 €</div><div class="l">Le rapport à l'unité en France, environ 20 € par pack de trois</div></div>
+  </div>
+  <div class="tl">
+    <div><b>Fin 2017</b>80 000 € mis par les fondateurs, premier prototype</div>
+    <div><b>Janvier 2018</b>Levée d'environ 20 M$ par émission de jetons (ICO), sur une promesse blockchain</div>
+    <div><b>2019</b>Lancement du registre mondial d'historique</div>
+    <div><b>2023 à 2025</b>Le B2B accélère : +47 %, +101 %, puis +83 %</div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">Non publié : le résultat net et la part du B2B dans le chiffre d'affaires. Le prix unitaire a été relevé par un site tiers en août 2026, à vérifier sur leur page Prix.</p>
+</section>
+
+<section class="card">
+  <h2>Son modèle économique</h2>
+  <div class="path">
+    <div><b>Particuliers</b><span>Paiement à l'unité, sans abonnement. Packs dégressifs, parce qu'un acheteur compare plusieurs voitures.</span></div>
+    <div><b>Professionnels</b><span>11 000 partenaires : concessionnaires, assureurs, sociétés de leasing. Tarifs au volume, abonnement, API intégrée à leurs outils.</span></div>
+    <div><b>Acquisition</b><span>Codes promo, influenceurs auto, et ses propres statistiques publiées comme études : une voiture sur trois vérifiée en France a un historique de dommages.</span></div>
+  </div>
+  <h3>Ce qui a fait marcher le modèle</h3>
+  <ul class="plain">
+    <li><b>Un identifiant que tout le monde a sous les yeux</b> : la plaque, visible sur l'annonce, ou le numéro de série (VIN). Pas besoin de l'accord du vendeur.</li>
+    <li><b>Une peur précise et chiffrée</b> : en France, un compteur trafiqué cache 63 000 km en moyenne, un dommage enregistré vaut environ 3 400 €</li>
+    <li><b>Un prix dérisoire face à l'enjeu</b> : 20 à 32 € pour sécuriser un achat de plusieurs milliers d'euros</li>
+    <li><b>Les particuliers d'abord, les pros ensuite</b> : le B2B est aujourd'hui ce qui croît le plus vite</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>La même chose pour une maison</h2>
+  <div class="heatwrap"><table class="map">
+    <thead><tr><th></th><th>carVertical</th><th>Baraque O Pourquoi ?</th></tr></thead>
+    <tbody>
+      <tr><td>On saisit</td><td>La plaque d'immatriculation ou le numéro de série (VIN)</td><td>Le lien d'une annonce ou une adresse, au choix, plus les photos</td></tr>
+      <tr><td>La peur</td><td>Compteur trafiqué, accident caché</td><td>Fissures, sol argileux, travaux faits sans assurance : les mauvaises surprises</td></tr>
+      <tr><td>Les données</td><td>Registres, police, assureurs, garages</td><td>Géorisques, ventes passées (DVF), DPE, base des bâtiments, cadastre, urbanisme, arrêtés de catastrophe naturelle</td></tr>
+      <tr><td>En plus</td><td>Photos d'anciennes annonces</td><td>Lecture experte des photos : fissures, menuiseries, toiture, à la manière des expertises d'assurance à distance</td></tr>
+      <tr><td>Le rapport</td><td>Historique, score, prix de marché</td><td>Points de vigilance, hypothèses à faire vérifier, coût probable des travaux, questions à poser, marge de négociation</td></tr>
+      <tr><td>Qui paie d'abord</td><td>L'acheteur d'occasion</td><td>L'acheteur de maison ancienne, entre la visite et l'offre</td></tr>
+      <tr><td>Qui paie ensuite</td><td>Concessionnaires, assureurs, leasing</td><td>Vendeurs, assureurs et protection juridique, puis banques et courtiers</td></tr>
+      <tr><td>Le prix</td><td>20 à 32 € le rapport</td><td>À tester en interview. L'enjeu est un bien à 300 000 €, pas une voiture.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Le parcours</h2>
+    <div class="steps4" style="grid-template-columns:1fr 1fr">
+      <div><span class="k">1</span><b>Donner le lien ou l'adresse</b>Lien d'une annonce ou adresse du bien, plus les photos de la visite</div>
+      <div><span class="k">2</span><b>Croiser les données</b>Sol, risques, ventes passées, énergie, urbanisme</div>
+      <div><span class="k">3</span><b>Lire les photos</b>Ce qu'un expert repère et que l'acheteur ne voit pas</div>
+      <div><span class="k">4</span><b>Recevoir le rapport</b>Quoi vérifier, combien ça peut coûter, quoi négocier</div>
+    </div>
+    <h3>Ordre de grandeur du marché</h3>
+    <ul class="plain">
+      <li><b>951 000 ventes de logements anciens</b> en France sur douze mois, à fin août 2026</li>
+      <li>Hypothèse de travail : 5 % des ventes avec un rapport à 49 € donnent environ <b>2,3 M€ par an</b>, avant les packs et le B2B</li>
+      <li>Les 5 % et les 49 € sont des hypothèses, pas des données</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>À quoi ressemblerait un rapport</h2>
+    <div class="mock">
+      <div class="hd"><div class="adr">Maison de 1974, 110 m²<small>Exemple fictif, pour illustrer</small></div><div class="score">62</div></div>
+      <div class="it"><i class="i-r"></i><div><b>Sol argileux, exposition forte</b><span>Fissure en escalier visible sur le pignon : à faire vérifier avant l'offre</span></div><em>20 à 70 k€</em></div>
+      <div class="it"><i class="i-o"></i><div><b>Extension non retrouvée au cadastre</b><span>Demander le permis et l'assurance des travaux</span></div><em>À clarifier</em></div>
+      <div class="it"><i class="i-o"></i><div><b>Menuiseries hors d'équerre côté jardin</b><span>Peut signaler un mouvement du bâti</span></div><em>À vérifier</em></div>
+      <div class="it"><i class="i-g"></i><div><b>Pas d'arrêté de catastrophe naturelle récent</b><span>Rien à signaler sur la commune</span></div><em>OK</em></div>
+      <div class="foot">Ce rapport alerte, il ne diagnostique pas. Marge de négociation suggérée et cinq questions à poser au vendeur.</div>
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Ce qui ne se transpose pas</h2>
+  <ul class="plain">
+    <li><b>L'adresse joue le rôle de la plaque, mais sans registre derrière.</b> Une plaque renvoie à un véhicule unique et à son historique. Une adresse renvoie à des données publiques à la parcelle ou à la commune, rarement au bâtiment. Et beaucoup d'annonces ne donnent pas l'adresse exacte.</li>
+    <li><b>Agréger la donnée publique ne vaut presque rien.</b> Plusieurs services le font déjà gratuitement : Clairbien, Score Adresse, QuartierScore, risques-adresse.fr, Domky.</li>
+    <li><b>L'historique d'une maison n'est dans aucun registre.</b> Sinistres et travaux sont chez les assureurs et les propriétaires. C'est ce qui rend le segment assureur stratégique.</li>
+    <li><b>On achète une maison une ou deux fois dans sa vie.</b> Peu de récurrence côté particulier : il faut des packs par visite, puis des pros.</li>
+    <li><b>Notre différence tient en une chose :</b> la lecture des photos par un expert et sa traduction en conséquences et en euros. C'est le savoir de l'expert. Attention : Habiscope lit déjà les photos pour chiffrer une rénovation, à 4,90 €. Notre écart doit être la pathologie du bâtiment (structure, sol, fissures) et un expert qui engage son avis. Voir Marché, page Concurrents.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Matrice SWOT</h2>
+  <div class="swot">
+    <div class="sw s"><h3>Forces <small>interne, positif</small></h3><ul>
+      <li>Quinze ans d'expertise bâtiment et assurance dans l'équipe : rare et crédible</li>
+      <li>Une méthode déjà éprouvée : l'expertise à distance sur photo</li>
+      <li>Équipe complète : métier, tech, design, commerce</li>
+      <li>Accès direct aux trois cibles par nos réseaux</li>
+      <li>Un mot simple pour le dire : éviter les mauvaises surprises</li>
+    </ul></div>
+    <div class="sw w"><h3>Faiblesses <small>interne, négatif</small></h3><ul>
+      <li>Aucune donnée propriétaire au départ</li>
+      <li>L'acheteur ne sait pas qu'il a un problème : il faut aller le chercher</li>
+      <li>Achat rare, donc peu de récurrence côté particulier</li>
+      <li>L'expertise repose sur une personne : à industrialiser</li>
+      <li>Trois segments visés en même temps</li>
+    </ul></div>
+    <div class="sw o"><h3>Opportunités <small>externe, positif</small></h3><ul>
+      <li>Aucun contrôle technique obligatoire pour un logement</li>
+      <li>Près d'un million de ventes dans l'ancien chaque année</li>
+      <li>Le modèle est prouvé dans l'automobile : 75,8 M€ de chiffre d'affaires</li>
+      <li>L'analyse d'image par IA rend la lecture de photos industrialisable</li>
+      <li>Assureurs et banques comme distributeurs, vendeurs avec un label « bien vérifié »</li>
+      <li>Des données publiques françaises riches et ouvertes</li>
+    </ul></div>
+    <div class="sw t"><h3>Menaces <small>externe, négatif</small></h3><ul>
+      <li>Des rapports gratuits existent déjà sur les données publiques</li>
+      <li>Habiscope analyse déjà annonce et photos pour 4,90 €</li>
+      <li>Le groupe Adenes (IZYMO, ELEX) tient l'expertise avant achat côté assureurs</li>
+      <li>Une IA généraliste gratuite, déjà citée au mur comme alternative</li>
+      <li>Un portail d'annonces ou un réseau de diagnostiqueurs peut l'intégrer</li>
+      <li>Responsabilité si le rapport passe à côté d'un défaut</li>
+      <li>Les pros de la vente n'ont pas intérêt à la transparence</li>
+      <li>Les diagnostics obligatoires sont perçus comme suffisants</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Sources</h2>
+  <div class="src">
+    <span><a href="https://www.carvertical.com/en/blog/carvertical-revenue-growth">carVertical, résultats 2025</a> · chiffre d'affaires, croissance B2B, sources de données</span>
+    <span><a href="https://journalauto.com/services/rapports-dhistorique-carvertical-poursuit-son-ascension/">Journal de l'Automobile</a> · bilan 2025, France</span>
+    <span><a href="https://www.carvertical.com/about-us">carVertical, À propos</a> · fondateurs, marchés, effectifs</span>
+    <span><a href="https://www.startuplithuania.com/?p=2423">Startup Lithuania</a> et <a href="https://cointelegraph.com/news/volkswagen-to-partner-blockchain-based-startup-for-developing-automotive-applications">Cointelegraph</a> · levée par ICO en 2018</span>
+    <span><a href="https://carverif.fr/blogs/conseils-achat-vente/carvertical-prix-combien-coute-un-rapport">Car Verif</a> · relevé des prix en France (site concurrent)</span>
+    <span><a href="https://www.carvertical.com/fr/business">carVertical, offre pro</a> · partenaires, API</span>
+    <span><a href="https://www.actu-juridique.fr/breves/notaires/note-de-conjoncture-immobiliere-des-notaires-de-france-un-marche-fragilise-par-les-incertitudes/">Notaires de France, octobre 2026</a> · volume de ventes dans l'ancien</span>
+    <span><a href="https://www.data.gouv.fr/reuses/clairbien">data.gouv.fr</a> · services gratuits réutilisant les données publiques</span>
+    <span><a href="https://inman.com/2015/05/05/housefax-slashes-price-of-property-reports-amid-competition">Inman</a> et <a href="https://geekestateblog.com/carfax-homes-opportunity">GeekEstate</a> · les « Carfax de la maison » américains</span>
+    <span><a href="https://www.mysweetimmo.com/2019/05/27/achetez-les-yeux-fermes-avec-check-my-house/">MySweetImmo</a>, <a href="https://www.lejournaldesentreprises.com/article/preakis-acheter-un-bien-immobilier-en-toute-securite-13682">Journal des Entreprises</a>, <a href="https://www.maddyness.com/?p=1323838">Maddyness</a> · inspection avant achat en France</span>
+    <span><a href="https://investissement-locatif-avis.fr/castorus-avis/">Castorus</a> et <a href="https://service-public.fr/particuliers/vosdroits/R34630?lang=en">Patrim</a></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>À quoi ressemble un rapport carVertical</h2>
+  <p class="sub">Lu sur leur rapport d'exemple public (Volkswagen Passat, généré le 26/02/2026). La transposition à la maison est une proposition.</p>
+  <div class="grid2">
+    <div>
+      <h3>La mécanique du rapport</h3>
+      <ul class="plain">
+        <li><b>Un résumé en 8 tuiles</b>, vertes ou jaunes. <small>Ici 3 alertes : kilométrage, dommage, titre « Salvage ». 5 points sans problème.</small></li>
+        <li><b>Chaque section commence par la question posée</b>, en langage courant. <small>« Nous avons vérifié si le kilométrage semble cohérent ou s'il a pu être manipulé. »</small></li>
+        <li><b>Puis un bandeau verdict</b>, puis le détail de ce qui a été vérifié. <small>Même quand il n'y a rien : « aucune trace de vol », 7 pays contrôlés.</small></li>
+        <li><b>Une courbe comparée à la normale.</b> <small>75 026 km relevés contre 153 150 km typiques pour le modèle, période d'arrêt surlignée.</small></li>
+        <li><b>Un schéma de la voiture</b> avec les zones touchées, <b>et un coût</b>. <small>22 501 à 25 000 € de réparation, soit 48 % de la valeur à cette date.</small></li>
+        <li><b>Une frise chronologique</b> de 8 enregistrements. <small>Immatriculation, dommages, mises en vente, contrôle technique, assurance, par pays.</small></li>
+        <li><b>La preuve de sérieux en chiffres.</b> <small>« Plus de 1000 sources de données dans 48 pays ».</small></li>
+        <li><b>Des avertissements honnêtes</b> sous chaque section sensible. <small>Une entrée « dommage » peut être une simple expertise.</small></li>
+      </ul>
+    </div>
+    <div>
+      <h3>La même chose pour une maison</h3>
+      <table class="map"><tbody>
+        <tr><td>Résumé en tuiles</td><td>Structure, toiture, humidité, énergie, urbanisme, environnement, prix, papiers</td></tr>
+        <tr><td>Kilométrage</td><td>L'âge réel de chaque élément : toiture, chaudière, électricité, face à leur durée de vie normale</td></tr>
+        <tr><td>Dommage + schéma</td><td>Un schéma de maison avec les zones à risque, et une fourchette de coût en % du prix</td></tr>
+        <tr><td>Titre, juridique</td><td>Permis, servitudes, extensions déclarées ou non</td></tr>
+        <tr><td>Valeur marchande</td><td>Ventes voisines, écart au marché</td></tr>
+        <tr><td>Émissions</td><td>DPE et coût de la rénovation</td></tr>
+        <tr><td>Chronologie</td><td>Construction, ventes, permis, diagnostics, catastrophes naturelles</td></tr>
+        <tr><td>Vol, usage commercial</td><td>Pas d'équivalent direct</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="shots" style="margin-top:16px">
+    <figure><a href="cv1.jpg" target="_blank" rel="noopener"><img src="cv1.jpg" alt="Résumé du rapport carVertical" loading="lazy"></a><figcaption><b>Le résumé.</b> Tout le rapport tient en 8 tuiles lisibles en cinq secondes.</figcaption></figure>
+    <figure><a href="cv2.jpg" target="_blank" rel="noopener"><img src="cv2.jpg" alt="Section kilométrage du rapport carVertical" loading="lazy"></a><figcaption><b>Kilométrage.</b> La courbe réelle face à la courbe typique : l'anomalie saute aux yeux.</figcaption></figure>
+    <figure><a href="cv3.jpg" target="_blank" rel="noopener"><img src="cv3.jpg" alt="Section dommage du rapport carVertical" loading="lazy"></a><figcaption><b>Dommage.</b> Zones touchées sur un schéma, coût estimé, part de la valeur du véhicule.</figcaption></figure>
+    <figure><a href="cv4.jpg" target="_blank" rel="noopener"><img src="cv4.jpg" alt="Chronologie du rapport carVertical" loading="lazy"></a><figcaption><b>Chronologie.</b> La vie du véhicule en une frise datée, pays par pays.</figcaption></figure>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:12px">Source : <a href="https://www.carvertical.com/fr/sample-report" target="_blank" rel="noopener" style="color:var(--accent)">carvertical.com/fr/sample-report</a>. Captures prises le 28/11/2026.</p>
+</section>
+<section class="slab">
+  <div class="eyebrow">À retenir pour le prototype</div>
+  <h2>Trois idées à reprendre telles quelles.</h2>
+  <div class="chain">
+    <div><b>Question, verdict, détail</b><span>Chaque bloc dit ce qu'on a cherché avant de dire ce qu'on a trouvé.</span></div>
+    <div><b>Le schéma et le coût</b><span>Une maison dessinée, des zones colorées, un montant. C'est ce qu'Habiscope n'a pas.</span></div>
+    <div><b>Montrer aussi le « rien trouvé »</b><span>Un contrôle sans alerte rassure et justifie le prix du rapport.</span></div>
+  </div>
+</section>
+
+</section>
+
+<section class="tab" data-tab="business">
+<div class="ttl"><h2>Business model</h2><p>Qui utilise, qui paie, combien, et dans quel ordre. Tout ce qui suit est une proposition : les prix et les taux sont des hypothèses à tester, pas des données.</p></div>
+
+<section class="slab">
+  <div class="eyebrow">La proposition en une phrase</div>
+  <h2>L'acheteur ouvre la porte, le vendeur et l'assureur font le chiffre.</h2>
+  <p>On ne vend pas la donnée, elle est gratuite ailleurs. On vend un <b>jugement</b> : ce qui est grave, combien ça coûte, quoi demander. L'acheteur paie à l'unité et prouve que le rapport a de la valeur. Le vendeur et l'assureur achètent ensuite le même rapport, pour d'autres raisons, avec plus de volume.</p>
+</section>
+
+<section class="card">
+  <h2>Qui utilise, qui paie</h2>
+  <div class="heatwrap"><table class="tc"><thead><tr><th>Qui</th><th>Utilise</th><th>Paie</th><th>Pourquoi il paierait</th><th>Prix proposé</th><th>Quand</th></tr></thead><tbody>
+  <tr><td>Acheteur de maison ancienne</td><td><span class="pill g">Oui</span></td><td><span class="pill g">Oui</span></td><td>Il joue 300 000 € et ne sait pas lire une maison. Il paie entre la visite et l'offre.</td><td>49 € le rapport, 149 € avec avis d'expert</td><td>Tout de suite</td></tr><tr><td>Propriétaire vendeur</td><td><span class="pill g">Oui</span></td><td><span class="pill g">Oui</span></td><td>Rassurer, éviter la renégociation de dernière minute et le litige après la vente.</td><td>99 € le dossier vendeur vérifié</td><td>Dès que le rapport acheteur existe</td></tr><tr><td>Assureur, protection juridique</td><td><span class="pill w">Ses équipes</span></td><td><span class="pill g">Oui, en volume</span></td><td>Connaître le bien avant de l'assurer, réduire les litiges. Peut aussi l'offrir à ses assurés.</td><td>Au dossier ou à l'abonnement, sur devis</td><td>Plus tard : cycle long, gros contrat</td></tr><tr><td>Agence, courtier, notaire</td><td><span class="pill w">Pour leurs clients</span></td><td><span class="pill w">Parfois</span></td><td>Se différencier, sécuriser la vente. Surtout un canal pour toucher acheteurs et vendeurs.</td><td>Packs en marque blanche, ou commission</td><td>En canal, pas en client</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Quatre offres</h2>
+  <p class="sub">Le prix du rapport se cale au-dessus de carVertical (20 à 32 €) : l'enjeu est une maison, pas une voiture. L'avis d'expert se place dans le trou entre 4,90 € et 290 €.</p>
+  <div class="offers">
+    <div><i>POUR ATTIRER</i><div class="p">0 €</div><b class="n">L'aperçu</b>Lien ou adresse, trois alertes visibles, le reste flouté. Sert à faire venir et à récolter des contacts.</div>
+    <div class="hot"><i>LE CŒUR</i><div class="p">49 €</div><b class="n">Le rapport complet</b>Points de vigilance classés, coût probable, questions à poser, marge de négociation. Pack de 3 biens à 99 €.</div>
+    <div><i>LA DIFFÉRENCE</i><div class="p">149 €</div><b class="n">Rapport + avis d'expert</b>Un expert du bâtiment relit le rapport et les photos, et répond sous 24 h. C'est ce que personne ne propose à ce prix.</div>
+    <div><i>CÔTÉ VENDEUR</i><div class="p">99 €</div><b class="n">Le dossier vendeur vérifié</b>Le même rapport, complété par ses factures et diagnostics, à joindre à l'annonce.</div>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Ce que ça coûte de produire</h2>
+    <table class="map"><tbody>
+      <tr><td>Rapport à 49 €</td><td>Données publiques gratuites, IA et paiement : quelques euros. <b>Marge très élevée</b>, tout l'enjeu est le coût pour trouver le client.</td></tr>
+      <tr><td>Avis d'expert à 149 €</td><td>30 minutes d'expert, que l'IA a préparées. Si l'expert coûte 50 à 60 €, il reste environ 60 %.</td></tr>
+      <tr><td>Le vrai coût</td><td>Faire venir un acheteur au bon moment. D'où l'aperçu gratuit et les prescripteurs.</td></tr>
+    </tbody></table>
+    <p style="font-size:13px;color:var(--muted)">Le coût de l'expert est à faire chiffrer par l'expert.</p>
+  </section>
+  <section class="card">
+    <h2>Ordres de grandeur</h2>
+    <ul class="plain">
+      <li><b>951 000 ventes de logements anciens</b> sur douze mois, à fin août 2026</li>
+      <li>5 % avec un rapport à 49 € : <b>2,3 M€</b></li>
+      <li>Un acheteur sur cinq ajoute l'avis d'expert : <b>+1,0 M€</b></li>
+      <li>2 % des vendeurs avec un dossier à 99 € : <b>1,9 M€</b></li>
+      <li>Assureurs : un seul contrat pilote peut peser autant, mais pas la première année</li>
+    </ul>
+    <p style="font-size:13px;color:var(--muted)">Les taux de 5 %, 20 % et 2 % sont des hypothèses pour donner une échelle au jury.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Dans quel ordre</h2>
+  <div class="steps4 s3">
+    <div><span class="k">1</span><b>Acheteurs, à l'unité</b>Preuve que quelqu'un paie. Canal : aperçu gratuit, bouche-à-oreille, groupes d'acheteurs.</div>
+    <div><span class="k">2</span><b>Vendeurs et prescripteurs</b>Le rapport devient un argument de vente. Agences et courtiers le distribuent.</div>
+    <div><span class="k">3</span><b>Assureurs et protection juridique</b>Volume et revenu récurrent, une fois les premiers milliers de rapports produits.</div>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Les objections du jury</h2>
+    <ul class="plain">
+      <li><b>« On n'achète une maison qu'une fois. »</b> <small>Un acheteur visite plusieurs biens : pack de 3. Le récurrent vient du vendeur, des agences et des assureurs.</small></li>
+      <li><b>« Habiscope le fait pour 4,90 €. »</b> <small>Il donne les données et rate le bâti (voir Habiscope à l'essai). On vend l'avis d'un expert.</small></li>
+      <li><b>« Un vendeur qui paie son propre rapport, c'est crédible ? »</b> <small>Même format, même expert indépendant que côté acheteur. Sinon le dossier ne vaut rien.</small></li>
+      <li><b>« Et si le rapport se trompe ? »</b> <small>Formulé en points à vérifier, périmètre écrit, assurance professionnelle de l'expert.</small></li>
+      <li><b>« Pourquoi un assureur paierait ? »</b> <small>À valider en interview : aucun n'a encore dit oui.</small></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>À valider aujourd'hui</h2>
+    <ul class="plain">
+      <li><b>Le prix, sans le souffler.</b> <small>« À partir de combien ce serait trop cher ? Et à quel prix ce serait suspect ? »</small></li>
+      <li><b>Qui a déjà payé pour être rassuré.</b> <small>Expert, artisan venu en visite, architecte : combien ?</small></li>
+      <li><b>Le vendeur paierait-il avant de publier ?</b> <small>Ou seulement si l'agence l'offre.</small></li>
+      <li><b>Un engagement réel.</b> <small>Compter les mails et téléphones laissés à la fin de l'interview, et les « je le réserve à 49 € ».</small></li>
+      <li><b>Le coût et la disponibilité de l'expert.</b> <small>Combien d'avis l'expert peut-il rendre par jour ?</small></li>
+    </ul>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="moteur">
+<div class="ttl"><h2>Sous le capot</h2><p>D'où viennent les données de carVertical, comment un rapport est fabriqué, et comment le nôtre devrait fonctionner.</p></div>
+
+<section class="card">
+  <h2>Les données de carVertical</h2>
+  <p class="sub">Plus de 1 000 sources dans plus de 45 pays, plus d'un milliard d'enregistrements. carVertical ne nomme pas ses bases et ne dit pas comment il y accède. Il cite des familles de sources ; le détail de chaque tuile est déduit de ce que montrent ses rapports.</p>
+  <div class="srcgrid">
+    <div><b>Registres d'État</b>Immatriculations, changements de propriétaire, pays traversés</div>
+    <div><b>Contrôle technique</b>Relevés de compteur datés, résultat du dernier contrôle</div>
+    <div><b>Police</b>Bases nationales de véhicules volés</div>
+    <div><b>Assureurs</b>Bases de sinistres : date, type de dommage, coût estimé</div>
+    <div><b>Garages</b>Ateliers de réparation et carnets d'entretien</div>
+    <div><b>Institutions financières</b>Gage, leasing, restrictions sur le véhicule</div>
+    <div><b>Petites annonces</b>Anciennes photos, prix demandés, kilométrage affiché</div>
+    <div><b>Flottes connectées</b>Données remontées par les véhicules eux-mêmes</div>
+    <div><b>Constructeurs et agences</b>Rappels de sécurité, notes de crash-test, équipements d'origine</div>
+    <div><b>Organisations à but non lucratif</b>Citées sans détail</div>
+    <div><b>Fournisseurs tiers</b>Revendeurs de données, cités sans détail</div>
+    <div class="own"><b>Rien en propre</b>carVertical dit ne posséder ni créer aucune donnée : il compile</div>
+  </div>
+  <h3>Ce que contient un rapport</h3>
+  <div class="chips"><span>Dommages</span><span>Photos d'archive</span><span>Kilométrage</span><span>Vol</span><span>Changements de propriétaire</span><span>Statut financier et légal</span><span>Valeur de marché</span><span>Chronologie</span><span>Sécurité et rappels</span><span>Émissions et taxes</span><span>Catastrophes naturelles</span><span>Programme d'entretien</span><span>Équipements</span><span>Score global, depuis 2025</span></div>
+  <ul class="plain">
+    <li><b>Tout est automatique.</b> Aucun humain ne rédige le rapport, livré en moins d'une minute.</li>
+    <li><b>Une IA lit les photos d'archive</b> et signale un dommage même sans trace officielle.</li>
+    <li><b>Des modèles statistiques ajoutent ce que la donnée brute ne dit pas</b> : kilométrage attendu pour ce modèle et cet âge, fourchette de prix.</li>
+    <li><b>Limite assumée :</b> ce qui n'a jamais été déclaré n'apparaît pas.</li>
+    <li><b>Effort humain :</b> près de 200 salariés, dont jusqu'à 15 % sur la donnée, en quatre équipes (acquisition, ingénierie, machine learning, analyse).</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>La chaîne, étape par étape</h2>
+  <div class="flow">
+    <div class="st hdrrow"><span></span><div class="hdr">carVertical</div><div class="hdr">Baraque O Pourquoi ?</div></div>
+    <div class="st"><span class="k">1</span><div class="c"><b>Identifier</b>Plaque ou VIN, 17 caractères, un véhicule unique</div><div class="c us"><b>Localiser</b>Deux entrées possibles : le lien d'une annonce ou une adresse. Convertis en parcelle cadastrale et en bâtiment</div></div>
+    <div class="st"><span class="k">2</span><div class="c"><b>Interroger</b>Les fournisseurs de données sont appelés à la commande</div><div class="c us"><b>Interroger</b>Les bases publiques à l'adresse : risques, ventes, énergie, bâti, urbanisme</div></div>
+    <div class="st"><span class="k">3</span><div class="c"><b>Nettoyer</b>Fautes de saisie, traduction, unités converties</div><div class="c us"><b>Recueillir</b>Photos de l'annonce et de la visite, diagnostics, documents du vendeur</div></div>
+    <div class="st core"><span class="k">4</span><div class="c"><b>Lire les images</b>IA de détection de dommages sur les photos d'archive</div><div class="c us"><b>Lire comme un expert</b>IA guidée par la grille de l'expert : fissures, menuiseries, humidité, toiture, bois</div></div>
+    <div class="st core"><span class="k">5</span><div class="c"><b>Modéliser</b>Kilométrage attendu, prix de marché, score</div><div class="c us"><b>Croiser</b>Règles métier : fissure en escalier + argile forte + maison en L = alerte, avec coût probable</div></div>
+    <div class="st"><span class="k">6</span><div class="c"><b>Publier</b>Rapport par sections, en moins d'une minute</div><div class="c us"><b>Publier</b>Points de vigilance, hypothèses, coûts, questions à poser, marge de négociation</div></div>
+    <div class="st core"><span class="k">7</span><div class="c"><b>Rien</b>Aucune donnée créée, tout vient de tiers</div><div class="c us"><b>Capitaliser</b>Chaque rapport, photo et issue enrichit une base à l'adresse que personne d'autre n'a</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Nos données, couche par couche</h2>
+  <div class="srcgrid">
+    <div><b>Géorisques</b>Argiles, inondation, cavités, mouvements de terrain, séisme, radon, sols pollués, sites industriels</div>
+    <div><b>Arrêtés de catastrophe naturelle</b>Historique par commune : sécheresses, inondations reconnues</div>
+    <div><b>Ventes passées (DVF)</b>Prix et dates des ventes du bien et du voisinage</div>
+    <div><b>DPE (ADEME)</b>Historique des diagnostics énergétiques à l'adresse</div>
+    <div><b>Base des bâtiments (BDNB)</b>Année de construction, matériaux, forme du bâti</div>
+    <div><b>Cadastre et vues aériennes</b>Emprise déclarée contre emprise réelle : extensions, piscines, abris</div>
+    <div><b>Urbanisme</b>Zonage du plan local, permis de construire déposés</div>
+    <div><b>Annonces</b>Historique de prix, anciennes photos du même bien</div>
+    <div class="own"><b>Photos de l'acheteur</b>Annonce et visite : notre matière première</div>
+    <div class="own"><b>Documents du vendeur</b>Diagnostics, factures, attestations d'assurance des travaux, PV de copropriété</div>
+    <div class="own"><b>Grille d'expertise</b>Quinze ans de règles de l'expert, mises en forme</div>
+    <div class="own"><b>Demain : sinistres</b>Les assureurs détiennent l'historique que personne ne publie</div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">En gris, les données publiques : gratuites, et déjà agrégées par d'autres. En orange, ce qui nous appartiendrait. L'accès technique à chaque base reste à vérifier.</p>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Trois différences à assumer</h2>
+    <ul class="plain">
+      <li><b>Notre matière première vient de l'acheteur.</b> carVertical interroge des registres. Nous n'avons pas de registre de l'état des maisons : ce sont les photos qui parlent.</li>
+      <li><b>Un expert dans la boucle, au début.</b> carVertical est automatique à 100 %. Nos premiers rapports devraient être relus par l'expert : c'est ce qui les rend crédibles et ce qui entraîne le modèle.</li>
+      <li><b>Nous devons créer de la donnée.</b> carVertical ne possède rien et dépend de ses fournisseurs. Notre avantage durable serait l'inverse : une base d'expertises à l'adresse.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Le prototype d'ici dimanche</h2>
+    <div class="steps4" style="grid-template-columns:1fr 1fr">
+      <div><span class="k">1</span><b>Un formulaire</b>Un seul champ qui accepte le lien d'une annonce ou une adresse, puis le dépôt de photos</div>
+      <div><span class="k">2</span><b>Deux ou trois bases</b>Risques, ventes passées, DPE : le minimum pour situer le bien</div>
+      <div><span class="k">3</span><b>La grille de l'expert</b>Dix à quinze règles écrites, données à une IA qui lit les photos</div>
+      <div><span class="k">4</span><b>Un rapport relu</b>Généré automatiquement, validé par l'expert, testé sur les biens des interviewés</div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">La démonstration la plus forte pour le jury : le rapport d'un bien réel, celui d'une personne interviewée samedi.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Sources</h2>
+  <div class="src">
+    <span><a href="https://www.carvertical.com/fr/blog/sources-des-donnees-de-carvertical">carVertical, sources des données</a> · familles de sources, étapes de traitement, équipes</span>
+    <span><a href="https://www.carvertical.com/fr/help/a-propos-du-service/dou-proviennent-les-donnees">carVertical, d'où viennent les données</a> et <a href="https://www.carvertical.com/fr/help/a-propos-du-service/possedez-vous-ou-creez-vous-les-donnees-contenues-dans">possédez-vous les données</a></span>
+    <span><a href="https://www.carvertical.com/gb/features">carVertical, fonctionnalités</a> · sections du rapport, IA sur les photos</span>
+    <span><a href="https://www.carvertical.com/ch/fr/help/a-propos-du-service/les-rapports-carvertical-sont-ils-crees-par-vos-employes">carVertical, rapports automatisés</a></span>
+    <span><a href="https://www.data.gouv.fr/reuses/climascore-risques-climat-2050-et-prix-a-ladresse">data.gouv.fr</a> · exemples de bases publiques mobilisables à l'adresse</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Contraintes techniques et contournements</h2>
+  <p class="sub">Ce qui bloque dès qu'on part d'un lien d'annonce ou d'une adresse, et comment faire avec. Proposition de travail ; la colonne « dimanche » vise la démo.</p>
+  <div class="grid2">
+    <div class="shots one"><figure><a href="lbc.jpg" target="_blank" rel="noopener"><img src="lbc.jpg" alt="Message Habiscope : Leboncoin bloque la lecture automatique" loading="lazy"></a><figcaption><b>Le cas Habiscope.</b> Le lien Leboncoin seul ne suffit pas : l'outil propose une extension, le copier-coller du texte ou l'envoi de captures.</figcaption></figure></div>
+    <ul class="plain">
+      <li><b>La règle :</b> ne jamais forcer un site qui bloque. <small>Passer par ce que l'utilisateur voit déjà sur son écran.</small></li>
+      <li><b>Toujours prévoir trois entrées</b> : lien, texte ou captures, adresse. <small>C'est exactement ce que fait Habiscope.</small></li>
+      <li><b>L'adresse reste l'entrée la plus fiable.</b> <small>Et la seule utile côté vendeur et assureur.</small></li>
+    </ul>
+  </div>
+  <div class="heatwrap" style="margin-top:14px"><table class="tc"><thead><tr><th>Contrainte</th><th>Ce que ça bloque</th><th>Contournement</th><th>Pour dimanche</th></tr></thead><tbody>
+  <tr><td>Leboncoin bloque la lecture automatique</td><td>Une annonce collée par son lien ne peut pas être lue par un serveur. Vrai aussi sur d'autres portails.</td><td><b>Extension de navigateur</b> qui lit la page ouverte par l'utilisateur ; <b>coller le texte</b> ; <b>envoyer des captures</b> ; ou saisir l'adresse.</td><td>Coller le texte ou des captures, plus l'adresse</td></tr><tr><td>L'annonce ne donne pas l'adresse</td><td>Sans adresse, aucune donnée publique n'est accessible.</td><td>Recouper surface, classe et consommation avec la base DPE de l'ADEME (ce que fait Habiscope), puis faire confirmer.</td><td>Demander l'adresse</td></tr><tr><td>L'adresse pointe la mauvaise parcelle</td><td>Vu dans le test : 1 550 m² au lieu de 336, puis tout un onglet faux.</td><td>Montrer la parcelle sur une carte et faire valider par l'utilisateur avant tout calcul.</td><td>Un écran « est-ce bien cette maison ? »</td></tr><tr><td>Quotas des API publiques</td><td>Débits limités, parfois un plafond mensuel (voir Sources de données).</td><td>Mettre en cache par adresse ; télécharger les fichiers complets (ventes, DPE) plutôt qu'appeler à chaque fois.</td><td>Aucun souci à l'échelle d'une démo</td></tr><tr><td>Données en retard ou absentes</td><td>Ventes publiées avec plusieurs mois de décalage, permis mis à jour chaque mois, pas de DPE si aucun n'a été fait.</td><td>Afficher la date de chaque donnée. Écrire « non trouvé », jamais « aucun problème ».</td><td>Une ligne « ce qu'on n'a pas pu vérifier »</td></tr><tr><td>Les photos ne montrent que ce qu'on veut</td><td>Une IA ne détecte pas ce qui est hors champ, et sur-interprète le reste.</td><td>Lister les pièces absentes ; demander des photos ciblées (toiture, tableau électrique, bas de murs).</td><td>Liste des photos manquantes</td></tr><tr><td>Les données qui comptent sont fermées</td><td>Sinistres, diagnostics complets, factures de travaux.</td><td>Les faire déposer par le vendeur ; à terme, partenariat assureur.</td><td>Dépôt du dossier de diagnostics en PDF</td></tr><tr><td>Données personnelles</td><td>Une adresse renvoie à un propriétaire.</td><td>Rapport à la demande, non public, sans nom ; point à valider avec un juriste.</td><td>Aucun rapport en accès libre</td></tr><tr><td>Une erreur engage</td><td>Une fausse alerte peut faire rater une vente, un oubli coûter cher.</td><td>Formuler en « à vérifier » ; faire valider par l'expert ; dire ce que le rapport ne couvre pas.</td><td>Relecture de l'expert sur la démo</td></tr>
+  </tbody></table></div>
+</section>
+
+</section>
+
+<section class="tab" data-tab="sources">
+<div class="ttl"><h2>Sources de données</h2><p>Ce que nous pouvons brancher, ce que chaque source contient, à quelles conditions, et ce qu'il faut en montrer à l'acheteur.</p></div>
+
+<div class="figs">
+  <div class="fig hot"><div class="v num">7</div><div class="l">sources publiques forment le socle : gratuites et ouvertes</div></div>
+  <div class="fig"><div class="v num">0 €</div><div class="l">de données pour un prototype, et pour les premiers milliers de rapports</div></div>
+  <div class="fig"><div class="v num">10 000</div><div class="l">appels par mois : le quota le plus serré, celui de la base des bâtiments</div></div>
+  <div class="fig"><div class="v num">1</div><div class="l">donnée clé reste fermée : les sinistres passés, détenus par les assureurs</div></div>
+</div>
+
+<section class="card">
+  <h2>Le socle : à brancher en premier</h2>
+  <p class="sub">Sept sources de l'État, toutes gratuites. Avec elles, le prototype couvre le sol, les risques, les prix, l'énergie, le bâti et l'urbanisme.</p>
+  <div class="heatwrap"><table class="ds"><thead><tr><th>Source</th><th>Ce qu'on y trouve</th><th>Précision</th><th>Accès</th><th>Limites à connaître</th></tr></thead><tbody><tr><td><a href="https://www.data.gouv.fr/dataservices/api-geoplateforme-geocodage">Géocodage</a><small>IGN, Géoplateforme</small></td><td>Transforme une adresse en coordonnées, et l'inverse. Sait aussi partir d'une parcelle cadastrale.</td><td>Adresse, parcelle</td><td><span class="bd g">Gratuit</span><span class="bd g">Sans clé</span><span class="bd n">50 requêtes par seconde</span></td><td>Point de départ obligatoire de toute la chaîne.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/api-georisques">Géorisques</a><small>BRGM, État</small></td><td>Sol argileux qui gonfle et se rétracte, inondation, cavités, mouvements de terrain, séisme, radon, sols pollués, sites industriels, plans de prévention, arrêtés de catastrophe naturelle. Fournit aussi un rapport PDF à l'adresse.</td><td>Adresse ou coordonnées pour la plupart. Commune pour le radon et les arrêtés</td><td><span class="bd g">Gratuit</span><span class="bd g">Sans clé</span><span class="bd n">1 000 requêtes par minute</span></td><td>Pas de documentation technique automatisée. Disponibilité non garantie.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/api-donnees-foncieres">DVF+</a><small>Cerema, d'après le fisc</small></td><td>Les ventes immobilières réelles : prix, date, bien concerné, localisation.</td><td>Parcelle, géolocalisé</td><td><span class="bd g">Gratuit</span><span class="bd g">Accès libre</span><span class="bd w">Quotas non documentés</span></td><td>Service encore en version bêta. Alsace, Moselle et Mayotte absentes des données d'origine.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/api-dpe-logements">DPE</a><small>ADEME</small></td><td>Tous les diagnostics énergétiques déposés : date, étiquettes énergie et climat, année de construction, surface, murs, fenêtres, chauffage.</td><td>Adresse du logement</td><td><span class="bd g">Gratuit</span><span class="bd g">Sans clé</span><span class="bd n">10 appels par seconde</span></td><td>Deux bases distinctes, avant et depuis juillet 2021. Données saisies par les diagnostiqueurs, non corrigées.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/api-bdnb-open">BDNB</a><small>CSTB</small></td><td>La carte d'identité de chaque bâtiment : année, matériaux, forme, énergie. Croise une vingtaine de bases publiques.</td><td>Bâtiment</td><td><span class="bd g">Gratuit</span><span class="bd w">10 000 appels par mois</span></td><td>Le quota le plus serré du socle. Versions Open Plus et Expert sur demande, tarif non public.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/672cf6658e2b8878bf0a5e6c">Cadastre</a><small>IGN, API Carto</small></td><td>Contour et référence de la parcelle, emprise des bâtiments déclarés.</td><td>Parcelle</td><td><span class="bd g">Gratuit</span><span class="bd g">Accès libre</span><span class="bd w">Quotas non vérifiés</span></td><td>Le cadastre est parfois incomplet ou en retard sur le bâti réel.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/672cf67520c9ae9747b4015c">Urbanisme</a><small>IGN, Géoportail de l'urbanisme</small></td><td>Zone du plan local d'urbanisme, servitudes, prescriptions qui touchent le terrain.</td><td>Parcelle ou point</td><td><span class="bd g">Gratuit</span><span class="bd g">Accès libre</span><span class="bd w">Quotas non vérifiés</span></td><td>Toutes les communes n'ont pas versé leur document.</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Les compléments</h2>
+  <p class="sub">Utiles, mais moins directs : fichiers à charger, images à interpréter, ou services tiers dont la solidité n'est pas connue.</p>
+  <div class="heatwrap"><table class="ds"><thead><tr><th>Source</th><th>Ce qu'on y trouve</th><th>Précision</th><th>Accès</th><th>Limites à connaître</th></tr></thead><tbody><tr><td><a href="https://www.data.gouv.fr/datasets/689c42fa521ccf80ce954f83/">Permis de construire</a><small>Sitadel, ministère</small></td><td>Permis de construire, déclarations préalables, permis de démolir délivrés depuis 2013.</td><td>Adresse et référence cadastrale</td><td><span class="bd g">Gratuit</span><span class="bd w">Fichiers à télécharger</span></td><td>Pas d'interface en direct : fichiers mensuels à charger soi-même. Rien avant 2013.</td></tr><tr><td><a href="https://www.data.gouv.fr/datasets/bd-ortho-r-historique">Vues aériennes anciennes</a><small>IGN, Remonter le temps</small></td><td>Photos aériennes des années 1950 à 1995, et éditions récentes année par année.</td><td>Image</td><td><span class="bd g">Gratuit</span><span class="bd g">Flux cartographique</span></td><td>Seule la période 1950 à 1965 couvre tout le pays. À comparer à l'œil ou par analyse d'image.</td></tr><tr><td><a href="https://www.data.gouv.fr/datasets/registre-national-dimmatriculation-des-coproprietes">Registre des copropriétés</a><small>Anah</small></td><td>Les copropriétés immatriculées et leurs caractéristiques. Mis à jour chaque jour.</td><td>Immeuble</td><td><span class="bd g">Gratuit</span><span class="bd w">Fichier à télécharger</span></td><td>Utile pour les appartements seulement. Pas d'historique avant 2022.</td></tr><tr><td><a href="https://wiki.openstreetmap.org/wiki/FR:Panoramax">Photos de rue libres</a><small>Panoramax, IGN et OpenStreetMap</small></td><td>Photos prises depuis la rue, visages et plaques floutés.</td><td>Image</td><td><span class="bd g">Gratuit</span><span class="bd g">Licence ouverte</span></td><td>Couverture très inégale selon les rues. Accès technique non testé.</td></tr><tr><td><a href="https://www.data.gouv.fr/organizations/referentiel-national-des-batiments/dataservices">Référentiel des bâtiments</a><small>RNB, État</small></td><td>Un identifiant unique par bâtiment.</td><td>Bâtiment</td><td><span class="bd g">Gratuit</span><span class="bd w">Conditions non vérifiées</span></td><td>C'est ce qui se rapproche le plus d'une plaque d'immatriculation de la maison. À creuser.</td></tr><tr><td><a href="https://www.data.gouv.fr/dataservices/6a9c13a69e73372e183e2413">Aucadastre</a><small>service tiers</small></td><td>Annonce tout ce que les registres publics disent d'une adresse, en un seul appel.</td><td>Adresse</td><td><span class="bd g">Gratuit</span><span class="bd g">Sans clé ni quota annoncé</span></td><td>Service privé récent, référencé en septembre 2026. Fiabilité et pérennité inconnues : pratique pour un prototype, risqué pour un produit.</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/api-et-serveur-mcp-climascore">ClimaScore</a><small>service tiers</small></td><td>Risques actuels et climat à l'horizon 2050 pour une adresse.</td><td>Adresse</td><td><span class="bd g">Gratuit</span><span class="bd n">300 appels par jour</span></td><td>Service privé. Recoupe en partie Géorisques.</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Payant, fermé ou incertain</h2>
+  <div class="heatwrap"><table class="ds"><thead><tr><th>Source</th><th>Ce qu'on y trouve</th><th>Précision</th><th>Accès</th><th>Limites à connaître</th></tr></thead><tbody><tr><td>Sinistres passés du logement<small>assureurs</small></td><td>Dégâts des eaux, incendies, sécheresse déclarés sur le bien.</td><td>Logement</td><td><span class="bd b">Fermé</span></td><td>Aucun accès public. C'est l'historique qui manque à tout le monde, et la raison d'un partenariat assureur.</td></tr><tr><td>Fichiers fonciers<small><a href="https://www.data.gouv.fr/dataservices/api-donnees-foncieres">Cerema</a></small></td><td>Détail des locaux, des propriétaires et du bâti d'après le fisc.</td><td>Local</td><td><span class="bd b">Réservé au secteur public</span></td><td>Inaccessible à une startup, sauf via une collectivité partenaire.</td></tr><tr><td>Photos de rue Google<small><a href="https://developers.google.com/maps/documentation/streetview/usage-limits?hl=fr">Street View</a></small></td><td>Façade vue de la rue, avec historique.</td><td>Image</td><td><span class="bd w">Payant</span><span class="bd w">Clé et facturation</span></td><td>Facturé à l'image. Images limitées à 640 par 640 pixels.</td></tr><tr><td>Annonces immobilières<small>portails</small></td><td>Texte, prix, photos, historique.</td><td>Annonce</td><td><span class="bd b">Pas d'accès ouvert connu</span></td><td>L'utilisateur apporte le lien et les photos. Les conditions d'utilisation de chaque portail sont à vérifier avant toute collecte automatique.</td></tr><tr><td>Risques, version commerciale<small><a href="https://www.data.gouv.fr/reuses/lapi-risques-de-sogefi-pour-trouver-tous-les-risques-de-la-commune-a-la-parcelle">Sogefi</a></small></td><td>Les risques de la commune à la parcelle, prêts à l'emploi.</td><td>Parcelle</td><td><span class="bd w">Payant</span><span class="bd n">Essai de 30 jours</span></td><td>Tarif sur demande. Inutile tant que Géorisques suffit.</td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Quoi mettre en avant, dans quel ordre</h2>
+  <p class="sub">Classé par intérêt pour un acheteur de maison ancienne. Les trois premiers sont ceux qui coûtent le plus cher et que les rapports gratuits traitent le moins bien.</p>
+  <div class="reco"><div class="rc top"><span class="no">1</span><div><b class="q">Le sol sous cette maison bouge-t-il ?</b></div><div><i>Sources</i>Géorisques : sol argileux, mouvements de terrain, arrêtés sécheresse de la commune. BDNB : année et forme du bâti.</div><div><i>Comment le montrer</i>Un feu tricolore, une phrase, et le coût possible : 70 à 200 k€ si les fondations sont à reprendre. Juste à côté, la photo de la fissure repérée. C'est le croisement qui frappe, pas la carte.</div></div><div class="rc top"><span class="no">2</span><div><b class="q">Qu'est-ce qui a été construit ici sans laisser de trace ?</b></div><div><i>Sources</i>Cadastre, permis depuis 2013, vues aériennes d'hier et d'aujourd'hui.</div><div><i>Comment le montrer</i>Deux vues aériennes côte à côte, avant et après, avec l'extension entourée. Puis la question à poser : « avez-vous le permis et l'assurance de ces travaux ? »</div></div><div class="rc top"><span class="no">3</span><div><b class="q">Ce terrain a-t-il déjà été touché ?</b></div><div><i>Sources</i>Géorisques : inondation, cavités, plans de prévention, catastrophes naturelles reconnues.</div><div><i>Comment le montrer</i>Une frise datée des événements reconnus sur la commune. Dire clairement quand la donnée vaut pour la commune entière et non pour la maison.</div></div><div class="rc"><span class="no">4</span><div><b class="q">Combien ce bien s'est-il vraiment vendu ?</b></div><div><i>Sources</i>DVF+ : ventes du bien et des voisins.</div><div><i>Comment le montrer</i>La ligne du temps des ventes du bien. Trois ventes en six ans est un signal en soi. Le prix payé donne la marge de négociation.</div></div><div class="rc"><span class="no">5</span><div><b class="q">Combien coûtera-t-il à chauffer, et pourra-t-on le louer ?</b></div><div><i>Sources</i>DPE successifs à l'adresse.</div><div><i>Comment le montrer</i>L'étiquette, la facture annuelle estimée, et l'écart entre deux diagnostics successifs quand il y en a un.</div></div><div class="rc"><span class="no">6</span><div><b class="q">Que cache l'âge de cette maison ?</b></div><div><i>Sources</i>BDNB : année, matériaux, forme.</div><div><i>Comment le montrer</i>« Une maison de 1974, c'est en général… » suivi de trois points à vérifier propres à l'époque. C'est ici que les règles de l'expert transforment une donnée banale en avis.</div></div><div class="rc"><span class="no">7</span><div><b class="q">Que peut-on faire ici, et que peut-il se construire à côté ?</b></div><div><i>Sources</i>Urbanisme : zonage, servitudes.</div><div><i>Comment le montrer</i>Deux phrases : ce que vous avez le droit de faire, ce que le voisin a le droit de faire.</div></div><div class="rc"><span class="no">8</span><div><b class="q">Et le reste ?</b></div><div><i>Sources</i>Radon, sols pollués, sites industriels, copropriété, photos de rue.</div><div><i>Comment le montrer</i>Replié par défaut, affiché seulement quand un signal ressort. Tout montrer noie les trois alertes qui comptent.</div></div></div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Rendre la donnée lisible : sept règles</h2>
+    <ul class="plain">
+      <li><b>Une question par bloc, dans les mots de l'acheteur.</b> Jamais le nom de la base en titre.</li>
+      <li><b>Toujours la même structure :</b> un feu tricolore, une phrase de verdict, ce que ça peut coûter, la question à poser au vendeur.</li>
+      <li><b>Traduire un niveau en conséquence.</b> « Aléa fort » ne dit rien. « Les murs peuvent se fissurer après un été sec » se comprend.</li>
+      <li><b>Cinq points au maximum à l'ouverture.</b> Le reste est replié.</li>
+      <li><b>Croiser plutôt qu'empiler.</b> Notre valeur est dans « sol argileux + fissure en escalier + maison en L », pas dans chaque donnée seule.</li>
+      <li><b>Dire ce que la donnée ne dit pas.</b> Commune ou maison, date de mise à jour, hypothèse ou certitude.</li>
+      <li><b>Citer la source en petit.</b> « Source : État, Géorisques » rassure sans alourdir.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Le même fait, avant et après</h2>
+    <div class="ba">
+      <div class="bef"><b>Ce que disent les rapports de données</b>Exposition au retrait-gonflement des argiles : aléa fort. 4 arrêtés de catastrophe naturelle sécheresse recensés sur la commune.</div>
+      <div class="aft"><b>Ce que nous devons dire</b>Le sol sous cette maison gonfle l'hiver et se rétracte l'été. La commune a été reconnue sinistrée quatre fois pour cette raison. La fissure visible sur le pignon peut en venir. À faire vérifier avant l'offre : la reprise des fondations se chiffre en dizaines de milliers d'euros.</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Exemple fictif. Les chiffres réels viendront des bases pour chaque adresse.</p>
+    <h3>Pour le prototype de dimanche</h3>
+    <ul class="plain">
+      <li>Géocodage, puis Géorisques, DVF+ et DPE : quatre branchements suffisent pour une démonstration.</li>
+      <li>Ajouter la base des bâtiments si le temps le permet, en surveillant le quota.</li>
+      <li>Garder les vues aériennes pour l'effet avant et après, même en capture d'écran.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Ce que je n'ai pas vérifié</h2>
+  <ul class="plain">
+    <li>Je n'ai appelé aucune de ces interfaces : les conditions viennent de leurs fiches officielles, consultées le 28 novembre 2026.</li>
+    <li>Quotas du cadastre, de l'urbanisme, de DVF+ et du référentiel des bâtiments : non documentés ou non consultés.</li>
+    <li>D'autres bases ouvertes existent sans doute (loyers, bruit, relief détaillé, sondages du sous-sol) : je ne les ai pas contrôlées, elles ne figurent donc pas ici.</li>
+    <li>La précision réelle à l'adresse de chaque donnée de risque est à tester sur dix adresses connues de l'expert.</li>
+  </ul>
+</section>
+</section>
+
+<section class="tab" data-tab="habiscope">
+<div class="ttl"><h2>Habiscope à l'essai</h2><p>Test réel sur la maison des parents de Florian, à partir du lien Leboncoin, sans payer. Les faits viennent des 9 écrans Habiscope ; les avis et le classement sont une lecture critique, pas une vérité.</p></div>
+
+<div class="figs">
+  <div class="fig hot"><div class="v">4<small>/10</small></div><div class="l">Note donnée au bien. Verdict : « à négocier », suspendre toute offre ferme.</div></div>
+  <div class="fig"><div class="v">9</div><div class="l">onglets : Synthèse, Bien &amp; photos, Localisation, Marché, Rentabilité, Potentiel, Quartier, Documents, Visite.</div></div>
+  <div class="fig"><div class="v">0 <small>€</small></div><div class="l">Tout a été obtenu gratuitement, à partir du seul lien de l'annonce.</div></div>
+  <div class="fig"><div class="v">1–4 <small>k€</small></div><div class="l">de travaux annoncés pour une maison de 1945, isolation jugée insuffisante par le DPE.</div></div>
+</div>
+
+<section class="slab">
+  <div class="eyebrow">Verdict</div>
+  <h2>Excellent sur les données, presque muet sur la maison.</h2>
+  <p>Habiscope sait tout ce qui entoure le bien : prix, marché, urbanisme, permis, risques, quartier. Sur le bâti lui-même, il dit « bon état, aucune fissure apparente » et chiffre un coup de peinture. Sa meilleure trouvaille (un permis de démolir) est livrée comme un verdict alors que c'est une question à poser. <b>La couche données est donc déjà gratuite sur le marché : notre valeur ne peut pas être là.</b></p>
+</section>
+
+<section class="card">
+  <h2>Les infos, de la plus utile à la moins utile</h2>
+  <p class="sub">Classées pour un acheteur qui veut éviter une mauvaise surprise, pas pour un investisseur.</p>
+  <div class="reco"><div class="rc top"><div class="no">1</div><div><b class="q">Permis de démolir sur l'adresse</b><span class="sub" style="margin:0">Sitadel · onglets Synthèse, Quartier, Visite</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Permis autorisé en juin 2026, terrain 336 m², demandeur particulier. Verdict : « suspendre toute offre ferme ».</div><div><i>MON AVIS</i><b>La vraie trouvaille.</b> Aucun acheteur ne va chercher ça seul. Mais le signal est livré brut, sans interprétation : un permis de démolir peut viser un simple garage ou appentis. Tes parents ont la réponse en dix secondes.</div></div><div class="rc top"><div class="no">2</div><div><b class="q">Parcelle incohérente</b><span class="sub" style="margin:0">Cadastre IGN contre annonce</span></div><div><i>CE QU'HABISCOPE MONTRE</i>L'annonce dit 336 m². Le cadastre renvoie une parcelle de 1 550 m². Le permis en vise une autre, de 336 m².</div><div><i>MON AVIS</i>Bien vu et bien signalé. Sauf que l'outil continue ensuite de calculer sur la mauvaise parcelle (voir Potentiel). Il détecte l'erreur sans la corriger.</div></div><div class="rc top"><div class="no">3</div><div><b class="q">Questions, documents, check-list de visite</b><span class="sub" style="margin:0">Onglets Synthèse et Visite</span></div><div><i>CE QU'HABISCOPE MONTRE</i>8 questions au vendeur, 8 documents à demander, check-list de 51 points à cocher en visite, puis « avis après visite » recalculé par l'IA.</div><div><i>MON AVIS</i><b>Le plus actionnable.</b> C'est ce qu'un acheteur utilise vraiment. Mélange de points propres au bien et de points génériques (fissures, toiture, assainissement). À copier sans complexe.</div></div><div class="rc"><div class="no">4</div><div><b class="q">DPE officiel contre annonce</b><span class="sub" style="margin:0">ADEME · DPE de mars 2026</span></div><div><i>CE QU'HABISCOPE MONTRE</i>D, 248 kWh, construction 1945, isolation murs et toiture insuffisante, chaudière gaz 2001–2015, ventilation par ouverture des fenêtres. Rénovation vers B : 19 700 à 67 400 €.</div><div><i>MON AVIS</i>Solide, c'est de la donnée officielle. Mais le chiffre de rénovation est enterré : l'en-tête affiche « travaux 1–4 k€ ».</div></div><div class="rc"><div class="no">5</div><div><b class="q">Prix face au marché</b><span class="sub" style="margin:0">DVF · 162 ventes à 500 m</span></div><div><i>CE QU'HABISCOPE MONTRE</i>2 992 €/m² demandés contre 4 339 de médiane, soit −31 %. Prix juste estimé 400 000 à 460 000 €. Offre conseillée 330 000 €.</div><div><i>MON AVIS</i>Données propres. Conclusion incohérente : conseiller 330 000 € sur un bien estimé 400 000 à 460 000 €, uniquement à cause du permis non élucidé. Et un écart de −31 % devrait lui-même être une alerte.</div></div><div class="rc"><div class="no">6</div><div><b class="q">Ce que les photos ne montrent pas</b><span class="sub" style="margin:0">Analyse IA de 12 photos</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Pièces sans photo : entrée, dégagements, salle de bains, WC, arrière-cuisine, quatrième chambre. Poêle à bois à vérifier, électricité partiellement visible.</div><div><i>MON AVIS</i><b>L'absence de photo est le bon réflexe.</b> Le reste est creux : « bon état, aucune fissure apparente » sur presque tout. Travaux chiffrés : 1 400 à 3 600 € de peinture pour une maison de 1945.</div></div><div class="rc"><div class="no">7</div><div><b class="q">Risques autour</b><span class="sub" style="margin:0">Géorisques, BRGM</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Seveso seuil bas à 690 m, 8 installations classées à 1 km, 5 anciens sites industriels à moins de 500 m, argiles : exposition faible, hors zone inondable.</div><div><i>MON AVIS</i>Les données à l'adresse sont bonnes. Elles sont noyées plus bas par une liste communale de 25 risques (avancée dunaire, rupture de barrage, engins de guerre) sans aucun niveau.</div></div><div class="rc"><div class="no">8</div><div><b class="q">Ce qui va changer autour</b><span class="sub" style="margin:0">Sitadel · 500 m</span></div><div><i>CE QU'HABISCOPE MONTRE</i>24 autorisations, 96 logements créés, 11 démolitions, détail par adresse et demandeur.</div><div><i>MON AVIS</i>Original et utile pour sentir la densification du quartier. Peu de concurrents le font.</div></div><div class="rc"><div class="no">9</div><div><b class="q">Urbanisme</b><span class="sub" style="margin:0">Géoportail de l'urbanisme</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Zone UMc, prescriptions, aucune servitude. Règlement de zone : « section introuvable ».</div><div><i>MON AVIS</i>Liste brute, pas traduite. La partie qui aurait de la valeur (ce qu'on a le droit de faire) a échoué.</div></div><div class="rc"><div class="no">10</div><div><b class="q">Rentabilité locative</b><span class="sub" style="margin:0">Simulateur</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Rendement 4,88 % brut, cash-flow −1 180 €/mois, quatre régimes fiscaux, sensibilité, dossier bancaire PDF.</div><div><i>MON AVIS</i>Bien fait, mais hors sujet pour une résidence principale, et pourtant affiché dans l'en-tête en mode « Résidence ». Trahit la vraie cible : l'investisseur.</div></div><div class="rc"><div class="no">11</div><div><b class="q">Quartier, fibre, loyers</b><span class="sub" style="margin:0">OpenStreetMap, INSEE, ARCEP</span></div><div><i>CE QU'HABISCOPE MONTRE</i>Commerces, écoles, transports, débits, loyers de la commune.</div><div><i>MON AVIS</i>Deux sources qui se contredisent côte à côte : 0 médecin selon l'une, 15 selon l'autre. Fibre « à confirmer », DSL 8 Mbit/s en plein Nantes. Remplissage.</div></div><div class="rc"><div class="no">12</div><div><b class="q">Potentiel, Documents</b><span class="sub" style="margin:0">BD TOPO, dépôt de PDF</span></div><div><i>CE QU'HABISCOPE MONTRE</i>« Emprise bâtie 0 m², 1 550 m² de terrain libre : division parcellaire à étudier ». Onglet Documents réservé à la copropriété.</div><div><i>MON AVIS</i><b>Faux.</b> Il y a une maison sur le terrain : l'outil raisonne sur la mauvaise parcelle et en tire une « opportunité ». Documents inutile pour une maison, alors que lire le dossier de diagnostics serait précieux.</div></div></div>
+</section>
+
+<section class="card">
+  <h2>Les écrans</h2>
+  <p class="sub">Extraits des captures de Florian. Adresse, photo et références officielles masquées.</p>
+  <div class="shots">
+    <figure><a href="hab1.jpg" target="_blank" rel="noopener"><img src="hab1.jpg" alt="Écran Synthèse Habiscope" loading="lazy"></a><figcaption><b>Synthèse.</b> Note 4/10 et verdict « suspendre toute offre ferme », à côté d'un prix juste estimé au-dessus du prix demandé.</figcaption></figure>
+    <figure><a href="hab3.jpg" target="_blank" rel="noopener"><img src="hab3.jpg" alt="Écran Potentiel Habiscope" loading="lazy"></a><figcaption><b>Potentiel.</b> « Emprise bâtie 0 m² » et une opportunité de division : l'outil raisonne sur la mauvaise parcelle.</figcaption></figure>
+    <figure><a href="hab2.jpg" target="_blank" rel="noopener"><img src="hab2.jpg" alt="Points d'attention Habiscope" loading="lazy"></a><figcaption><b>Points d'attention.</b> Classés par gravité, chacun avec sa source. Aucun ne concerne la structure du bâti.</figcaption></figure>
+    <figure><a href="hab4.jpg" target="_blank" rel="noopener"><img src="hab4.jpg" alt="Check-list de visite Habiscope" loading="lazy"></a><figcaption><b>Check-list de visite.</b> Ce que les photos montrent, et surtout les pièces qu'elles ne montrent pas.</figcaption></figure>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Bulletin de notes</h2>
+  <div class="score"><div><b>Largeur des données</b><span class="pill g">Très complet</span><span>Une dizaine de sources publiques croisées en deux minutes. Rien à redire.</span></div><div><b>Traçabilité</b><span class="pill g">Très bon</span><span>Numéros de DPE, de permis, de parcelle. Tout est vérifiable.</span></div><div><b>Passage à l'action</b><span class="pill g">Bon</span><span>Questions, documents, check-list, offre à rédiger.</span></div><div><b>Hiérarchie</b><span class="pill w">Moyen</span><span>La synthèse classe bien. Les huit autres onglets déversent tout au même niveau.</span></div><div><b>Cohérence interne</b><span class="pill b">Faible</span><span>1945 ou « vers 1930 » ; 336 ou 1 550 m² ; 0 ou 15 médecins ; « aucun risque inondation » et 14 arrêtés inondation.</span></div><div><b>État du bâti</b><span class="pill b">Très faible</span><span>Rien sur la structure, la toiture, l'électricité, l'assainissement, l'humidité. C'est notre sujet.</span></div><div><b>Interprétation</b><span class="pill b">Absente</span><span>Un signal Sitadel devient un verdict et une note de 4/10, sans que personne n'ait vérifié ce qu'il recouvre.</span></div><div><b>Engagement</b><span class="pill b">Aucun</span><span>Pas d'expert, pas de responsabilité. La note ne dit pas comment elle est calculée.</span></div></div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Ce qu'il manque</h2>
+    <ul class="plain">
+      <li><b>Les pathologies liées à l'époque.</b> <small>Une maison de 1945 a des faiblesses typiques (maçonnerie, planchers, toiture, réseaux). Aucune mention.</small></li>
+      <li><b>Plomb et amiante.</b> <small>Bâti d'avant 1949 et d'avant 1997 : les deux diagnostics sont concernés. Pas un mot.</small></li>
+      <li><b>Toiture, charpente, électricité, assainissement.</b> <small>Renvoyés à la check-list de visite, donc à l'acheteur.</small></li>
+      <li><b>La lecture du dossier de diagnostics.</b> <small>L'outil demande le document mais ne propose de le lire que pour une copropriété.</small></li>
+      <li><b>Extensions et conformité.</b> <small>Véranda et combles : une question est posée, aucun contrôle cadastre contre vue aérienne.</small></li>
+      <li><b>Le coût d'une mauvaise surprise.</b> <small>Aucun ordre de grandeur de ce que coûterait le pire scénario.</small></li>
+      <li><b>Un humain qui s'engage.</b> <small>Personne ne signe le rapport.</small></li>
+      <li><b>Le vendeur.</b> <small>Aucun moyen pour lui de répondre ou de corriger, alors qu'il détient les réponses.</small></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Ce qu'il faut revoir</h2>
+    <ul class="plain">
+      <li><b>Qualifier avant d'alarmer.</b> <small>Un permis de démolir non expliqué devrait donner « à éclaircir », pas 4/10.</small></li>
+      <li><b>Résoudre la parcelle avant de calculer.</b> <small>Sinon tout l'onglet Potentiel est faux.</small></li>
+      <li><b>Un seul chiffre de travaux, honnête.</b> <small>1–4 k€ en en-tête et 19 700–67 400 € plus bas : l'acheteur retient le premier.</small></li>
+      <li><b>Adapter au mode choisi.</b> <small>En « Résidence », retirer rendement et cash-flow.</small></li>
+      <li><b>Masquer ce qui ne s'applique pas.</b> <small>Copropriété voisine, documents de copropriété, charges de copropriété pour une maison.</small></li>
+      <li><b>Trancher entre deux sources.</b> <small>Ou n'en afficher qu'une.</small></li>
+      <li><b>Expliquer la note.</b> <small>4/10 sans barème ne vaut rien devant un vendeur.</small></li>
+    </ul>
+  </section>
+</div>
+
+<section class="slab">
+  <div class="eyebrow">Pour Baraque O Pourquoi ?</div>
+  <h2>Quatre leçons, un test à faire aujourd'hui.</h2>
+  <div class="chain c4">
+    <div><b>Ne pas refaire la donnée</b><span>Elle est gratuite ailleurs. La brancher, pas la vendre.</span></div>
+    <div><b>Vendre le jugement</b><span>Dire ce qui est grave, ce qui est banal, et combien ça coûte.</span></div>
+    <div><b>Parler du bâti</b><span>Époque, structure, toiture, réseaux : le trou béant d'Habiscope.</span></div>
+    <div><b>Faire parler le vendeur</b><span>Il lève une fausse alerte en dix secondes. C'est notre troisième segment.</span></div>
+  </div>
+  <p style="margin-top:14px"><b>Le test :</b> demander aux parents ce que recouvre le permis de démolir, puis montrer la même annonce à l'expert et noter ce qu'il voit en cinq minutes que l'outil n'a pas vu. Si le permis est anodin, c'est l'anecdote du pitch : « l'outil le plus avancé du marché a conseillé de suspendre l'offre ; le vendeur avait la réponse ».</p>
+</section>
+</section>
+
+<section class="tab" data-tab="veille">
+<div class="ttl"><h2>Données et veille</h2><p>Ce que disent les études, la justice, la presse et les autres pays sur les mauvaises surprises après un achat. Recherche du 28/11/2026, France et étranger. Chaque chiffre renvoie à sa source ; la lecture du potentiel est une interprétation.</p></div>
+
+<div class="figs">
+  <div class="fig hot"><div class="v">68 <small>%</small></div><div class="l">des acheteurs récents ont eu au moins une mauvaise surprise après l'achat.</div></div>
+  <div class="fig"><div class="v">47 <small>%</small></div><div class="l">auraient voulu l'avis d'un professionnel du bâtiment avant d'acheter.</div></div>
+  <div class="fig"><div class="v">12 <small>M</small></div><div class="l">de maisons exposées au retrait-gonflement des argiles, six sur dix.</div></div>
+  <div class="fig"><div class="v">88 <small>%</small></div><div class="l">des acheteurs américains font inspecter. En France, aucun chiffre équivalent trouvé.</div></div>
+</div>
+
+<section class="slab">
+  <div class="eyebrow">Ce que ça dit du potentiel</div>
+  <h2>Le besoin est mesuré, l'habitude n'existe pas encore.</h2>
+  <div class="chain">
+    <div><b>La demande est là</b><span>Deux acheteurs sur trois ont une mauvaise surprise, un sur deux regrette de ne pas avoir eu un avis de pro.</span></div>
+    <div><b>Le risque grossit</b><span>Sécheresses, argiles, mérule : les coûts montent et l'assurance couvre de moins en moins bien.</span></div>
+    <div><b>Le marché est à créer</b><span>Ailleurs l'inspection est un réflexe. Ici l'offre part en moins d'une semaine, le plus souvent sans expert.</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Les acheteurs</h2>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>68 %</td><td>des acquéreurs de moins de cinq ans disent avoir eu une ou plusieurs mauvaises surprises une fois installés</td><td><a href="https://www.meilleurtaux.com/credit-immobilier/actualites/2022-octobre/47-francais-auraient-aime-avoir-avis-professionnel-batiment-avant-achat-maison.html" target="_blank" rel="noopener">Baromètre Qualitel-Ipsos 2022</a></td></tr><tr><td>47 %</td><td>auraient aimé l'avis d'un professionnel du bâtiment avant d'acheter</td><td><a href="https://www.meilleurtaux.com/credit-immobilier/actualites/2022-octobre/47-francais-auraient-aime-avoir-avis-professionnel-batiment-avant-achat-maison.html" target="_blank" rel="noopener">Baromètre Qualitel-Ipsos 2022</a></td></tr><tr><td>89 %</td><td>ont fait leur offre en moins d'une semaine ; 84 % après une ou deux visites</td><td><a href="https://www.meilleurtaux.com/credit-immobilier/actualites/2022-octobre/47-francais-auraient-aime-avoir-avis-professionnel-batiment-avant-achat-maison.html" target="_blank" rel="noopener">Baromètre Qualitel-Ipsos 2022</a></td></tr><tr><td>951 000</td><td>ventes de logements anciens sur douze mois, à fin août 2026</td><td><a href="https://www.actu-juridique.fr/breves/notaires/note-de-conjoncture-immobiliere-des-notaires-de-france-un-marche-fragilise-par-les-incertitudes/" target="_blank" rel="noopener">Notaires de France, oct. 2026</a></td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Structure et sol</h2>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>12 millions</td><td>de maisons exposées au retrait-gonflement des argiles, soit 61,5 % des maisons ; 55 % du territoire depuis la carte de janvier 2026</td><td><a href="https://www.assemblee-nationale.fr/dyn/17/textes/l17b3113_proposition-resolution.pdf" target="_blank" rel="noopener">Assemblée nationale, proposition de résolution</a></td></tr><tr><td>240 000</td><td>sinistres argiles entre 2018 et 2022, soit 58 % de tous ceux déclarés depuis 1989</td><td><a href="https://www.assemblee-nationale.fr/dyn/17/textes/l17b3113_proposition-resolution.pdf" target="_blank" rel="noopener">Assemblée nationale</a></td></tr><tr><td>16 500 €</td><td>coût moyen d'un sinistre argiles sur une maison</td><td><a href="https://www.ecologie.gouv.fr/sites/default/files/documents/retrait-gonflement-argile-comment-proteger-sa-maison_web.pdf" target="_blank" rel="noopener">Ministère de l'Écologie</a></td></tr><tr><td>× 4</td><td>coût annuel des sinistres : 375 M€ par an (1995-2015), environ 1,5 Md€ (2018-2022)</td><td><a href="https://www.futura-sciences.com/planete/actualites/geologie-plus-moitie-territoire-francais-expose-risque-retrait-gonflement-argiles-131518/" target="_blank" rel="noopener">Caisse centrale de réassurance, via Futura</a></td></tr><tr><td>43 Md€</td><td>de sinistres argiles attendus entre 2020 et 2050 ; surprime catastrophes naturelles passée de 12 à 20 % en 2025</td><td><a href="https://www.toutsurmesfinances.com/actualites/?p=2818" target="_blank" rel="noopener">France Assureurs, via Tout sur mes finances</a></td></tr><tr><td>0,3 → 30,5 %</td><td>part de la valeur du patrimoine immobilier fortement exposée aux argiles, aujourd'hui et en 2100 dans le pire scénario</td><td><a href="https://www.toutsurmesfinances.com/actualites/?p=2818" target="_blank" rel="noopener">Insee, document de travail, nov. 2026</a></td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Humidité, mérule, travaux non assurés, diagnostics</h2>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>2 000 +</td><td>communes où des biens sont exposés à la mérule, surtout Nord et Ouest</td><td><a href="https://www.connexionfrance.com/practical/house-ruined-by-wood-rotting-fungus-french-insurance-will-not-pay/655204" target="_blank" rel="noopener">The Connexion</a></td></tr><tr><td>20 000 €</td><td>ordre de grandeur d'un traitement, hors reconstruction ; un cas à 45 000 € à Brest ; non couvert par l'assurance habitation</td><td><a href="https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE2953.pdf" target="_blank" rel="noopener">Questions à l'Assemblée</a></td></tr><tr><td>≈ 10</td><td>arrêtés préfectoraux mérule seulement en 2019, cinq ans après la loi : l'information officielle sous-estime le risque</td><td><a href="https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE35495.pdf" target="_blank" rel="noopener">Question à l'Assemblée</a></td></tr><tr><td>10 ans</td><td>le vendeur qui a fait de gros travaux sans assurance dommages-ouvrage reste personnellement responsable envers l'acheteur</td><td><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/assurance-de-dommages-ouvrage-quelle-est-la-reglementation-applicable" target="_blank" rel="noopener">DGCCRF</a></td></tr><tr><td>B à E</td><td>classes données à une même maison par différents diagnostiqueurs (34 diagnostics, 7 maisons)</td><td><a href="https://www.quechoisir.org/enquete-diagnostic-energetique-un-flot-d-erreurs-tres-penalisantes-n103048/" target="_blank" rel="noopener">UFC-Que Choisir</a></td></tr><tr><td>72 %</td><td>des diagnostiqueurs contrôlés présentaient une anomalie</td><td><a href="https://www.lexisveille.fr/la-profession-de-diagnostiqueurs-immobiliers-sous-surveillance" target="_blank" rel="noopener">DGCCRF, via LexisVeille</a></td></tr><tr><td>350 000</td><td>diagnostics par mois contre 120 000 en 2018 ; recours limités pour contester un DPE</td><td><a href="https://www.dalloz-actualite.fr/document/c-comptes-communique-de-presse-3-juin-2025" target="_blank" rel="noopener">Cour des comptes, juin 2025</a></td></tr></tbody></table></div>
+</section>
+
+<section class="card">
+  <h2>Litiges et cas récents</h2>
+  <p class="sub">Aucune statistique publique ne compte les litiges pour vices après une vente. Le seul chiffre officiel est large : 333 000 contentieux liés à l'habitat traités par les tribunaux en 2017, tous motifs confondus.</p>
+  <div class="cases">
+    <div><i>MONTPELLIER, SEPT. 2025</i><b class="m">35 000 €</b>Des vendeurs condamnés pour un défaut tu lors de la vente. <a href="https://econostrum.info/vendent-maison-justice-condamne-35-000/" target="_blank" rel="noopener">Econostrum</a></div>
+    <div><i>ALSACE</i><b class="m">149 425 €</b>Réclamés à un vendeur qui avait rénové lui-même sa maison du XIXe siècle. <a href="https://www.journaldeleconomie.fr/il-renove-sa-maison-seul-puis-la-vente-seffondre-et-la-justice-lui-reclame-149-425-e/" target="_blank" rel="noopener">Journal de l'économie</a></div>
+    <div><i>COUR DE CASSATION, JANV. 2026</i><b class="m">1 M€</b>Vente annulée en appel pour nuisance sonore cachée ; la Cour n'a confirmé qu'une partie. <a href="https://www.journaldunet.com/management/1552361-hf1-annulation-vente-bruit/" target="_blank" rel="noopener">Journal du Net</a></div>
+    <div><i>BREST</i><b class="m">45 000 €</b>De travaux pour une retraitée touchée par la mérule, sans prise en charge par l'assurance. <a href="https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE2953.pdf" target="_blank" rel="noopener">Question à l'Assemblée</a></div>
+  </div>
+  <ul class="plain" style="margin-top:14px">
+    <li><b>Le recours est long et incertain.</b> <small>Deux ans pour agir après la découverte, expertise judiciaire fréquente, et il faut prouver que le vendeur savait pour écarter la clause qui l'exonère.</small></li>
+    <li><b>Les tribunaux en jugent toute l'année.</b> <small>Fissures, toiture, assainissement non raccordé : des décisions de 2026 à Foix, Albi, Montauban, Chambéry.</small></li>
+    <li><b>Source :</b> <small><a href="https://www.justice.gouv.fr/documentation/etudes-et-statistiques/contentieux-lies-au-logement" target="_blank" rel="noopener">Infostat Justice n° 167</a> · <a href="https://kohenavocats.fr/?p=2143850" target="_blank" rel="noopener">synthèse d'un cabinet d'avocats</a> · <a href="https://www.letribunaldunet.fr/faits-divers/vente-immobiliere-maison-renovee-soi-meme-vices-caches-149425-euros.html" target="_blank" rel="noopener">Le Tribunal du Net</a></small></li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Ailleurs : l'inspection avant achat</h2>
+  <p class="sub">La piste de l'expert sur le Canada et les États-Unis. Les règles changent d'un État ou d'une province à l'autre : à faire vérifier avant de les citer au jury.</p>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>États-Unis</td><td>L'inspection avant achat est la norme : 88 % des acheteurs, environ 377 $. 86 % des inspections trouvent quelque chose, 46 % servent à négocier, 14 000 $ d'économie moyenne. La plupart des États imposent au vendeur une déclaration écrite de l'état du bien ; une poignée restent en « acheteur, méfie-toi ».</td><td><a href="https://rubyhome.com/blog/home-inspection-stats" target="_blank" rel="noopener">RubyHome</a> · <a href="https://www.texasrealestate.com/members/posts/how-many-buyers-skip-the-inspection" target="_blank" rel="noopener">Porch, via Texas Realtors</a> · <a href="https://www.homes.com/blog/sellers-disclosure" target="_blank" rel="noopener">Homes.com</a></td></tr><tr><td>États-Unis, marché tendu</td><td>25 % des acheteurs renonçaient à la clause d'inspection en avril 2021, 30 % au pic de juin 2022. 77 % des nouveaux propriétaires ont une réparation imprévue la première année ; 5 719 $ en moyenne selon une autre enquête.</td><td><a href="https://www.nar.realtor/newsroom/in-the-news/homebuyers-are-waiving-inspections-will-the-fed-rate-cut-change-that-marketplace" target="_blank" rel="noopener">NAR</a> · <a href="https://www.nar.realtor/news/real-estate-news/new-owners-face-unexpected-costs-within-year" target="_blank" rel="noopener">Hippo, via NAR</a> · <a href="https://www.parealtors.org/blog/92-of-homeowners-experience-a-home-related-issue-in-year-one/" target="_blank" rel="noopener">American Home Shield</a></td></tr><tr><td>Québec</td><td>Le métier d'inspecteur n'était pas encadré. Certificat délivré par la Régie du bâtiment depuis le 1er octobre 2024, obligatoire pour tous les inspecteurs au 1er octobre 2027. Un projet de règlement de 2022 visait aussi à obliger l'acheteur à faire inspecter.</td><td><a href="https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/" target="_blank" rel="noopener">Régie du bâtiment du Québec</a> · <a href="https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2022-02-24-communique-inspection-des-batiments-pour-une-meilleure-protection-du-public/" target="_blank" rel="noopener">communiqué 2022</a></td></tr><tr><td>Canada hors Québec</td><td>Principe « acheteur, méfie-toi » : pas d'obligation générale de tout déclarer, mais interdiction de cacher un défaut grave connu. La déclaration du vendeur est courante sans être imposée par la loi. Inspection : 400 à 700 $.</td><td><a href="https://rates.ca/resources/what-should-you-legally-disclose-buyers-when-selling-your-home" target="_blank" rel="noopener">Rates.ca</a> · <a href="https://www.realtyexecutives.com/blog/?p=1843" target="_blank" rel="noopener">Realty Executives</a> · <a href="https://www.viewhomes.ca/blog/home-inspection-statistics/" target="_blank" rel="noopener">ViewHomes</a></td></tr><tr><td>Royaume-Uni</td><td>Près d'un tiers des acheteurs n'ont commandé aucune expertise ; 5 750 £ de réparations en moyenne pour eux, et un cinquième n'aurait pas acheté en connaissant l'état réel. Expertise : 468 £ (niveau 2) à 890 £ (niveau 3).</td><td><a href="https://todaysconveyancer.co.uk/?p=8654" target="_blank" rel="noopener">RICS, via Today's Conveyancer</a> · <a href="https://prelive-www.whatmortgage.co.uk/news/why-home-condition-surveys-are-a-smart-move-for-homebuyers" target="_blank" rel="noopener">What Mortgage</a></td></tr><tr><td>Suisse</td><td>40 % des acheteurs ne découvrent les défauts qu'une fois installés, selon la presse spécialisée.</td><td><a href="https://www.immobilier.ch/en/news/tout-comprendre-sur-les-vices-caches-21783" target="_blank" rel="noopener">immobilier.ch</a></td></tr></tbody></table></div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Qui s'empare du sujet en France</h2>
+    <div class="heatwrap"><table class="dv"><tbody><tr><td>Juil. 2026</td><td>Question écrite sur les acquéreurs confrontés à des vices, désordres dissimulés ou diagnostics inexacts : recours jugés trop lents et peu efficaces.</td><td><a href="https://questions.assemblee-nationale.fr/q17/17-17145QE.htm" target="_blank" rel="noopener">Question n° 17145</a></td></tr><tr><td>Oct. 2026</td><td>Question écrite sur l'acheteur qui découvre des constructions ou surfaces non déclarées et doit régulariser à ses frais.</td><td><a href="https://questions.assemblee-nationale.fr/q17/17-18829QE.htm" target="_blank" rel="noopener">Question n° 18829</a></td></tr><tr><td>Janv. 2026</td><td>Nouvelle carte nationale des argiles ; elle s'applique aux ventes de terrains à bâtir depuis juillet 2026.</td><td><a href="https://selectra.info/energie/actualites/marche/secheresse-fissures-maison-argile-assurance-catastrophe-naturelle" target="_blank" rel="noopener">Selectra</a></td></tr><tr><td>2025-2026</td><td>Le gouvernement travaille à un diagnostic mérule, sur le modèle du diagnostic termites.</td><td><a href="https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE16017.pdf" target="_blank" rel="noopener">Réponse à la question n° 16017</a></td></tr><tr><td>2025</td><td>Loi du 30 juin 2025 contre la fraude : QR code sur chaque DPE, puis géolocalisation de la visite.</td><td><a href="https://services.totalenergies.fr/fr/particuliers/conseils/renover-logement/fraude-dpe" target="_blank" rel="noopener">TotalEnergies</a></td></tr><tr><td>2023</td><td>Carnet d'information du logement obligatoire, mais limité à l'énergie. Le « carnet numérique » complet prévu avant lui a été abandonné en 2019.</td><td><a href="https://selectra.info/demenagement/guides/diagnostics/carnet-numerique-logement" target="_blank" rel="noopener">Selectra</a></td></tr></tbody></table></div>
+  </section>
+  <section class="card">
+    <h2>Acteurs et signaux faibles</h2>
+    <ul class="plain">
+      <li><b>Les assureurs sur les argiles.</b> <small>Guides et prévention chez MAIF et Groupama : le sujet est chez eux, côté sinistres.</small></li>
+      <li><b>Ok Sherlock</b>, depuis 2020. <small>Des architectes en visite avant l'achat. <a href="https://www.maddyness.com/?p=1323838" target="_blank" rel="noopener">Maddyness</a></small></li>
+      <li><b>ELEX.</b> <small>Un cabinet d'expertise publie en 2026 un modèle de rapport « expertise avant achat ». <a href="https://www.elex.fr/wp-content/uploads/2026/04/EXPERTISE-AVANT-ACHAT-IMMO-RAPPORT-TYPE-SPECIEMEN.pdf" target="_blank" rel="noopener">exemple</a></small></li>
+      <li><b>Check &amp; Visit</b>, Rennes. <small>12,5 M€ levés pour l'inspection de biens, mais côté professionnels et états des lieux. <a href="https://www.lejournaldesentreprises.com/article/check-visit-finalise-une-levee-de-fonds-de-125-millions-deuros-2061719" target="_blank" rel="noopener">Le Journal des entreprises</a></small></li>
+      <li><b>État du Lieu</b>, juin 2026. <small>Encore un rapport gratuit de données publiques par adresse. <a href="https://lespepitestech.com/node/33621" target="_blank" rel="noopener">Les Pépites Tech</a></small></li>
+      <li><b>Un acheteur sur le forum Que Choisir</b>, juin 2026. <small>Il regrette son achat et constate qu'il existe très peu de données sur le parcours des acheteurs. <a href="https://forum.quechoisir.org/post1351506.html" target="_blank" rel="noopener">forum</a></small></li>
+    </ul>
+  </section>
+</div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Les trous dans les données</h2>
+    <ul class="plain">
+      <li><b>Combien de ventes finissent en litige ?</b> <small>Aucun chiffre public. À demander à un assureur de protection juridique : c'est une question d'interview.</small></li>
+      <li><b>Combien coûte en moyenne une mauvaise surprise ?</b> <small>Le baromètre Qualitel parle de travaux imprévus sans montant repris dans la presse. Le rapport complet est à lire.</small></li>
+      <li><b>Combien de Français font venir un expert avant d'acheter ?</b> <small>Pas trouvé. L'expert a peut-être un ordre de grandeur.</small></li>
+      <li><b>Nantes et Loire-Atlantique.</b> <small>Pas de zoom local dans cette recherche.</small></li>
+      <li><b>Le baromètre date de 2022</b> <small>et repose sur du déclaratif : à citer comme tel.</small></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Quoi surveiller ensuite</h2>
+    <ul class="plain">
+      <li><b>Les notes de conjoncture des notaires</b> <small>pour le volume de ventes.</small></li>
+      <li><b>La Caisse centrale de réassurance et France Assureurs</b> <small>pour le coût des sécheresses.</small></li>
+      <li><b>Le baromètre Qualitel</b>, <small>une édition par an.</small></li>
+      <li><b>Les questions écrites « Logement » à l'Assemblée</b> <small>: deux sur notre sujet en quatre mois.</small></li>
+      <li><b>Le futur diagnostic mérule</b> <small>et toute extension du dossier de diagnostics à la structure.</small></li>
+      <li><b>Le Québec au 1er octobre 2027</b> <small>: premier voisin francophone à encadrer l'inspection.</small></li>
+    </ul>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="sinistres">
+<div class="ttl"><h2>Sinistralité</h2><p>Ce que les sinistres coûtent, qui paie, et qui reste sans rien. Chiffres 2025 publiés en 2026 par les assureurs, le réassureur public et l'État. Recherche du 28/11/2026.</p></div>
+
+<div class="figs">
+  <div class="fig hot"><div class="v">≈ 1 <small>Md€</small></div><div class="l">de dommages assurés pour la seule sécheresse 2025, une année pourtant « ordinaire ».</div></div>
+  <div class="fig"><div class="v">1 <small>sur 2</small></div><div class="l">dossier sécheresse classé sans suite par l'expert de l'assureur.</div></div>
+  <div class="fig"><div class="v">4,2 <small>M</small></div><div class="l">de sinistres habitation indemnisés en 2025, pour 7,9 Md€.</div></div>
+  <div class="fig"><div class="v">43 <small>Md€</small></div><div class="l">de sinistres argiles attendus entre 2020 et 2050, le triple des trente années précédentes.</div></div>
+</div>
+
+<section class="card">
+  <h2>Sécheresse 2025 et retrait-gonflement des argiles</h2>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>770 M€ à 1 Md€</td><td>de dommages assurés pour la sécheresse 2025, soit près de la moitié de toutes les catastrophes naturelles de l'année</td><td><a href="https://www.banquedesterritoires.fr/catastrophes-naturelles-la-secheresse-lorigine-de-la-moitie-des-degats-assures-en-2025" target="_blank" rel="noopener">Caisse centrale de réassurance, juin 2026</a></td></tr><tr><td>459 communes</td><td>reconnues en catastrophe naturelle pour le retrait-gonflement des argiles en 2025 ; dommages indemnisables estimés à 850 M€</td><td><a href="https://www.ecologie.gouv.fr/sites/default/files/documents/09072026_bilanimpactschangementclimatique.pdf" target="_blank" rel="noopener">Bilan du gouvernement, juil. 2026</a></td></tr><tr><td>53,1 %</td><td>part de la sécheresse dans la sinistralité catastrophes naturelles sur dix ans, contre 41,2 % depuis 1983</td><td><a href="https://www.banquedesterritoires.fr/catastrophes-naturelles-la-secheresse-lorigine-de-la-moitie-des-degats-assures-en-2025" target="_blank" rel="noopener">Caisse centrale de réassurance</a></td></tr><tr><td>≈ 2 Md€ par an</td><td>niveau désormais habituel des dommages assurés au titre des catastrophes naturelles</td><td><a href="https://www.linfodurable.fr/catastrophes-naturelles-la-moitie-des-degats-assures-causes-par-la-secheresse-en-2025-57298" target="_blank" rel="noopener">Caisse centrale de réassurance, via L'Info durable</a></td></tr><tr><td>2 épisodes</td><td>en 2025, sans atteindre 2022 ; été 2025 au 3e rang des plus chauds depuis 1900</td><td><a href="https://www.linfodurable.fr/catastrophes-naturelles-la-moitie-des-degats-assures-causes-par-la-secheresse-en-2025-57298" target="_blank" rel="noopener">Météo-France, via L'Info durable</a></td></tr><tr><td>3 à 3,5 Md€</td><td>le record : la sécheresse de 2022. En 2003, plus de 4 Md€ de catastrophes naturelles dont plus de la moitié pour la sécheresse</td><td><a href="https://www.futura-sciences.com/maison/actualites/habitation-fissures-votre-maison-apres-secheresse-ces-signes-doivent-vraiment-vous-alerter-137839/" target="_blank" rel="noopener">Géorisques, via Futura</a> · <a href="https://www.banquedesterritoires.fr/catastrophes-naturelles-la-secheresse-lorigine-de-la-moitie-des-degats-assures-en-2025" target="_blank" rel="noopener">CCR</a></td></tr><tr><td>Été 2026</td><td>présenté comme le plus sec depuis 1900 : le nombre de maisons fissurées pourrait grimper au retour des pluies. Pas encore de chiffrage.</td><td><a href="https://www.jechange.fr/assurance/habitation/news/fissures-secheresse-64-pourcent-maisons-sol-argileux-12-7-millions-insee" target="_blank" rel="noopener">JeChange</a></td></tr></tbody></table></div>
+</section>
+
+<section class="slab">
+  <div class="eyebrow">Le point aveugle</div>
+  <h2>La moitié des sinistrés sécheresse ne touchent rien.</h2>
+  <div class="chain">
+    <div><b>Premier filtre : la commune</b><span>En moyenne, seule une commune sur deux qui demande la reconnaissance de catastrophe naturelle l'obtient.</span></div>
+    <div><b>Second filtre : l'expert</b><span>Dans les communes reconnues, environ la moitié des dossiers d'indemnisation sont classés sans suite.</span></div>
+    <div><b>Troisième cas : la fissure d'avant</b><span>Si le défaut existait avant l'achat, l'assureur ne paie pas et l'acheteur se retourne contre le vendeur.</span></div>
+  </div>
+  <p style="margin-top:14px;font-size:13.5px">Sources : <a href="https://www.senat.fr/rap/r23-603/r23-603_mono.html" target="_blank" rel="noopener">rapport du Sénat, mai 2024</a> pour les deux filtres ; <a href="https://www.doctrine.fr/d/TJ/Versailles/2025/TJPC19F83382F01E967912C" target="_blank" rel="noopener">jugement de Versailles, 2025</a> pour un refus d'indemnisation lié à l'antériorité du défaut. Le troisième point repose sur ce seul exemple : à faire confirmer par l'expert.</p>
+</section>
+
+<section class="card">
+  <h2>Assurance habitation : le bilan 2025</h2>
+  <div class="heatwrap"><table class="dv"><tbody><tr><td>4,2 millions</td><td>de sinistres habitation indemnisés en 2025, pour 7,9 Md€. Moins nombreux qu'en 2024 (−9,1 %) mais plus chers (+7,4 %)</td><td><a href="https://www.moneyvox.fr/assurance/actualites/109988/hausse-des-primes-cout-des-sinistres-de-nouvelles-statistiques-sur-assurance-habitation" target="_blank" rel="noopener">France Assureurs, via MoneyVox</a></td></tr><tr><td>1 901 €</td><td>coût moyen d'un sinistre habitation en 2025</td><td><a href="https://www.jechange.fr/assurance/habitation/news/degat-des-eaux-toutes-les-19-secondes-1-6-million-sinistres-2025" target="_blank" rel="noopener">France Assureurs, via JeChange</a></td></tr><tr><td>39 %</td><td>des sinistres sont des dégâts des eaux : environ 1,65 million par an, 1 263 € en moyenne, un quart des indemnités</td><td><a href="https://www.jechange.fr/assurance/habitation/news/degat-des-eaux-toutes-les-19-secondes-1-6-million-sinistres-2025" target="_blank" rel="noopener">France Assureurs, via JeChange</a></td></tr><tr><td>14 000 € +</td><td>coût moyen d'un incendie, le sinistre le plus cher ; 28,7 % des indemnités</td><td><a href="https://www.moneyvox.fr/assurance/actualites/109988/hausse-des-primes-cout-des-sinistres-de-nouvelles-statistiques-sur-assurance-habitation" target="_blank" rel="noopener">MoneyVox</a> · <a href="https://www.meilleurtaux.com/comparateur-assurance/assurance-habitation/actualites/2026-septembre/assurance-habitation-primes-et-sinistres-bilan-2025.html" target="_blank" rel="noopener">Meilleurtaux</a></td></tr><tr><td>3 343 €</td><td>coût moyen d'un sinistre tempête, grêle ou neige, en hausse de 39,9 % sur un an</td><td><a href="https://www.jechange.fr/assurance/habitation/news/assurance-habitation-un-logement-sur-11-sinistre-2025-4-2-millions" target="_blank" rel="noopener">France Assureurs, via JeChange</a></td></tr><tr><td>796 €</td><td>coût moyen d'un dégât électrique, 2e sinistre le plus fréquent</td><td><a href="https://www.jechange.fr/assurance/habitation/news/deuxieme-sinistre-habitation-degats-electriques-450000-par-an" target="_blank" rel="noopener">France Assureurs, via JeChange</a></td></tr><tr><td>15 Md€</td><td>de cotisations habitation en 2025, +8,4 % ; prime moyenne 323 € ; 52,8 % des cotisations reversées en indemnités</td><td><a href="https://www.meilleurtaux.com/comparateur-assurance/assurance-habitation/actualites/2026-septembre/assurance-habitation-primes-et-sinistres-bilan-2025.html" target="_blank" rel="noopener">France Assureurs, via Meilleurtaux</a></td></tr><tr><td>5,2 Md€</td><td>coût des sinistres climatiques en 2025, dont 2,2 Md€ de grêle sur deux tiers des communes</td><td><a href="https://www.europe1.fr/node/917227" target="_blank" rel="noopener">France Assureurs, via Europe 1</a></td></tr></tbody></table></div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Ce que ça change pour nous</h2>
+    <ul class="plain">
+      <li><b>L'argument assureur existe en chiffres.</b> <small>La sécheresse pèse plus de la moitié des catastrophes naturelles sur dix ans, et la facture triple d'ici 2050.</small></li>
+      <li><b>L'argument acheteur aussi.</b> <small>Une maison sur sol argileux achetée fissurée : ni l'assurance ni la catastrophe naturelle ne paieront à coup sûr.</small></li>
+      <li><b>L'eau est le sinistre de tous les jours.</b> <small>Toiture, plomberie, étanchéité : le rapport doit regarder d'abord ce qui fuit.</small></li>
+      <li><b>Le coût moyen cache les gros dossiers.</b> <small>1 901 € en moyenne, mais 16 500 € pour un sinistre argiles et plus de 14 000 € pour un incendie.</small></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>À creuser</h2>
+    <ul class="plain">
+      <li><b>Le rapport de la Caisse centrale de réassurance</b> de juin 2026. <small>Bilan complet des catastrophes naturelles 2025, à lire dans le texte.</small></li>
+      <li><b>« L'assurance habitation en 2025 »</b>, France Assureurs, juillet 2026. <small>Fréquences et coûts par garantie ; je n'ai lu que des reprises de presse.</small></li>
+      <li><b>L'Observatoire de la qualité de la construction.</b> <small>Classement annuel des désordres en maison individuelle, tiré des expertises dommages-ouvrage. <a href="https://qualiteconstruction.com/wp-content/uploads/2026/06/Rapport-Observatoire-Qualite-Construction-2026-AQC.pdf" target="_blank" rel="noopener">édition 2026</a></small></li>
+      <li><b>Le coût 2024 des sinistres climatiques.</b> <small>Les sources divergent : 5 Md€ annoncés à l'époque, 3,9 Md€ repris en 2026. Ne pas citer la comparaison.</small></li>
+      <li><b>La sinistralité côté protection juridique.</b> <small>Toujours aucun chiffre public : question d'interview.</small></li>
+    </ul>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="concurrents">
+<div class="ttl"><h2>Concurrents</h2><p>Qui existe, depuis quand, avec quelle taille, quel argent et quel modèle. Beaucoup de ces acteurs ne publient rien : les cases le disent.</p></div>
+
+<div class="grid3">
+  <section class="card" style="background:var(--accent);color:var(--accent-ink)">
+    <h2>Le plus proche : Habiscope</h2>
+    <p>On colle le lien d'une annonce. En une à deux minutes : adresse retrouvée, ventes de l'immeuble, photos analysées pièce par pièce, travaux chiffrés. <b>4,90 € l'analyse.</b></p>
+    <p style="font-size:13.5px">Ce que nous pensions être notre différence existe déjà, à prix cassé. À tester ce week-end sur une maison fissurée.</p>
+  </section>
+  <section class="card">
+    <h2>Le plus gros : Adenes</h2>
+    <p>IZYMO et ELEX réunissent plus de mille experts et font déjà de l'expertise avant achat. Leur métier principal est l'expertise de sinistres pour les assureurs, et la MAIF distribue leur offre.</p>
+    <p style="font-size:13.5px;color:var(--muted)">Le segment assureur n'est pas vide : il a un fournisseur installé. L'expert connaît sans doute ce groupe.</p>
+  </section>
+  <section class="card">
+    <h2>La leçon américaine : Porch</h2>
+    <p>Le « Carfax de la maison » de 2014 offrait son rapport. Douze ans plus tard, c'est un assureur habitation de 419 M$ de chiffre d'affaires.</p>
+    <p style="font-size:13.5px;color:var(--muted)">La donnée sur les maisons ne s'est pas vendue aux acheteurs. Elle a servi à mieux assurer.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>L'échelle des prix</h2>
+  <p class="sub">Ce qu'un acheteur peut déjà s'offrir, du gratuit à l'expert sur place. Notre place possible est le trou entre 5 € et 290 €.</p>
+  <div class="ladder">
+    <div><b>0 €</b>Rapports de données publiques<small>Clairbien, risques-adresse.fr, Domky</small></div>
+    <div><b>4,90 €</b>Annonce et photos lues par une IA<small>Habiscope</small></div>
+    <div class="gap"><b>? €</b>Avis d'expert à distance, assisté par IA, en 24 heures<small>La place à prendre</small></div>
+    <div><b>120 €</b>Un architecte pendant la visite<small>Ok Sherlock</small></div>
+    <div><b>290 €</b>Avis à distance d'un expert en bâtiment<small>tarif d'un cabinet</small></div>
+    <div><b>690 €</b>Expertise avant achat sur place<small>tarif d'un cabinet, 600 à 900 € ailleurs</small></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Les fiches</h2>
+  <div class="heatwrap"><table class="cmp"><thead><tr><th>Acteur</th><th>Création</th><th>Taille</th><th>Argent</th><th>Modèle et prix</th><th>Lit les photos ?</th></tr></thead><tbody><tr><td><a href="https://habiscope.com">Habiscope</a></td><td>Non publiée. Site daté 2026, édité par un particulier</td><td>Non publiée</td><td>Non publié</td><td>Aperçu gratuit, puis <b>4,90 € l'analyse</b>. Pack de 10 à 19 €, pack de 30 à 39 €. Pro : 49 € par mois pour 50 analyses en marque blanche</td><td><b class='y'>Oui</b> pièce par pièce : état, humidité, électricité, travaux chiffrés poste par poste</td></tr><tr><td><a href="https://clairbien.fr/">Clairbien</a></td><td>Non publiée. Édité par Tallium SAS, Nancy</td><td>Non publiée</td><td>Non publié. 2 120 rapports générés affichés</td><td>Gratuit, PDF inclus, sans compte. Une offre Pro existe, sans détail</td><td><b class='n'>Non</b> 17 sources publiques, un verdict par thème</td></tr><tr><td><a href="https://checkmy-house.fr">Check my House</a></td><td>2019, Mougins, par un entrepreneur du bâtiment</td><td>Plus de 65 experts, toute la France</td><td>Non publié</td><td>Cabinet d'expertise, sur devis. Visite de 2 à 4 heures, paiement en 1 à 4 fois. Vend aussi aux vendeurs</td><td><b class='n'>Non</b> déplacement sur place</td></tr><tr><td><a href="https://www.maif.fr/habitation/expert-avant-achat-immo">IZYMO</a> et <a href="https://www.elex.fr">ELEX</a><small>groupe Adenes</small></td><td>ELEX revendique plus de 30 ans</td><td>Près de 600 experts chez IZYMO, plus de 700 chez ELEX</td><td>Adenes : 200 à 380 M€ de chiffre d'affaires selon les articles de 2026</td><td>Expertise sur place, sur devis. Vendue aux particuliers et distribuée par la MAIF avec remise. Cœur de métier : l'expertise de sinistres pour les assureurs</td><td><b class='n'>Non</b> déplacement sur place</td></tr><tr><td><a href="https://oksherlock.fr">Ok Sherlock</a></td><td>2020, Paris, par deux architectes</td><td>Non publiée</td><td>Non publié</td><td>Place de marché : un architecte accompagne la visite, <b>à partir de 120 €</b>, rapport sous 48 heures. Trois tarifs selon la surface</td><td><b class='n'>Non</b> visite accompagnée</td></tr><tr><td><a href="https://www.castorus.com/">Castorus</a></td><td>Non publiée</td><td>Non publiée</td><td>Non publié</td><td>Extension gratuite, mode Premium payant, offre Pro de veille par secteur</td><td><b class='n'>Non</b> prix seulement</td></tr><tr><td><a href="https://www.realestatenews.com/2024/02/07/carfax-for-homes-startup-secures-funding">RealReports</a><small>États-Unis</small></td><td>2022, New York</td><td>Environ 9 salariés</td><td>3,5 M$ levés au total. Chiffre d'affaires estimé sous 5 M$</td><td>Abonnement pour agents immobiliers, 9 à 49 $ par mois en 2024, et distribution gratuite par leurs réseaux. Plus de 60 fournisseurs de données</td><td><b class='n'>Non</b> données et IA conversationnelle</td></tr><tr><td><a href="https://inman.com/2019/01/24/national-housecheck-buys-housefax">Housefax</a><small>États-Unis</small></td><td>2002, lancement national en 2013</td><td>Non publiée</td><td>Non publié. Racheté en 2019 par un groupe d'inspection</td><td>Rapport à 59 $, puis premier gratuit et 10 $ les suivants dès 2015. Abonnement pour les pros</td><td><b class='n'>Non</b> permis, sinistres, incendies</td></tr><tr><td><a href="https://www.businesswire.com/news/home/20260211650821/en/Porch-Group-Reports-Fourth-Quarter-2025-Results">Porch</a><small>États-Unis</small></td><td>2013</td><td>Environ 730 salariés</td><td><b>418,9 M$ de chiffre d'affaires en 2025</b>, coté au Nasdaq</td><td>Parti du rapport gratuit sur l'historique des travaux. Aujourd'hui assureur habitation : 64 % du chiffre vient de l'assurance</td><td><b class='n'>Non</b></td></tr><tr><td><a href="https://www.carvertical.com/fr">carVertical</a><small>automobile, pour mémoire</small></td><td>2017, Vilnius</td><td>Près de 200 salariés</td><td>75,8 M€ en 2025</td><td>Rapport à l'unité, environ 32 €, packs, puis offre pro</td><td><b class='y'>Oui</b> dommages sur photos d'archive</td></tr></tbody></table></div>
+  <p style="font-size:13.5px;color:var(--muted)">« Non publié » veut dire que je n'ai rien trouvé de public, pas que le chiffre est nul. Préakis (2008), HomeTrackR (2014), Revaluate (2014, 2 salariés), ImmoTrust et BienVérifier n'ont aucune donnée exploitable. Ok Sherlock : le site semble peu entretenu depuis 2022, activité à confirmer.</p>
+</section>
+
+<section class="card">
+  <h2>Ce que ça change pour nous</h2>
+  <ul class="plain">
+    <li><b>« Une IA lit vos photos » n'est plus un argument.</b> Habiscope le fait pour 4,90 €, côté rénovation et rentabilité.</li>
+    <li><b>Ce qui reste libre :</b> la pathologie du bâtiment (structure, sol, fissures, travaux non assurés) et un expert identifié qui relit et engage son avis. Aucun acteur vu ne propose les deux à moins de 290 €.</li>
+    <li><b>Le positionnement qui en découle :</b> l'avis d'un expert d'assurance sur votre future maison, à distance, pour une fraction du prix d'une expertise.</li>
+    <li><b>Côté assureurs :</b> vendre un outil de prévention avant souscription, pas une expertise, pour ne pas affronter Adenes de face.</li>
+    <li><b>À faire samedi :</b> passer la même annonce dans Habiscope et dans notre prototype, et montrer au jury ce que seul l'expert a vu.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Tous les acteurs et leurs liens</h2>
+  <h3>1. Rapports à partir d'une adresse ou d'une annonce, en France</h3><div class="heatwrap"><table class="lnk"><tbody><tr><td><a href="https://habiscope.com">Habiscope</a><small>site</small></td><td>À partir du lien d'une annonce : retrouve l'adresse, croise les données publiques, une IA rend une note sur 10, un prix juste et une offre conseillée</td></tr><tr><td><a href="https://immotrust.tech">ImmoTrust</a><small>site</small></td><td>À partir du lien d'une annonce : rapport sur la cohérence du prix et les risques du bien</td></tr><tr><td><a href="https://clairbien.fr/">Clairbien</a><small>site</small></td><td>Gratuit, sans compte. Une douzaine de sources officielles, un verdict par thème avant l'offre</td></tr><tr><td><a href="https://bienverifier.fr">BienVérifier</a><small>site</small></td><td>Une adresse suffit : ventes du quartier, DPE, risques, loyer légal, chantiers à proximité</td></tr><tr><td><a href="https://risques-adresse.fr">risques-adresse.fr</a><small>site</small></td><td>Gratuit. Les 18 risques officiels à l'adresse, avec alerte quand une donnée change</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/score-adresse">Score Adresse</a><small>fiche data.gouv</small></td><td>Gratuit. Sept bases officielles croisées, un score sur 100</td></tr><tr><td><a href="https://www.data.gouv.fr/organizations/quartierscore-3/information">QuartierScore</a><small>fiche data.gouv</small></td><td>Prix, DPE et risques en rapport par adresse, pour les acquéreurs</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/domky">Domky</a><small>fiche data.gouv</small></td><td>Gratuit. Estimation, historique des DPE, toiture, coût mensuel, risques</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/nexttoyourplace">NextToYourPlace</a><small>fiche data.gouv</small></td><td>Une dizaine de dimensions pour révéler ce que l'annonce ne dit pas</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/fonciris">Fonciris</a><small>fiche data.gouv</small></td><td>Plateforme d'aide à la décision avant achat, rapports structurés</td></tr><tr><td><a href="https://www.data.gouv.fr/reuses/climascore-risques-climat-2050-et-prix-a-ladresse">ClimaScore</a><small>fiche data.gouv</small></td><td>Deux étiquettes de A à G : risques aujourd'hui et climat 2050</td></tr></tbody></table></div><p class="les"><b>Leçon :</b> le rapport de données est une commodité, souvent gratuite. Habiscope et ImmoTrust partent déjà du lien de l'annonce : ce sont les plus proches de nous, à tester ce week-end.</p><h3>2. Inspection physique avant achat, en France</h3><div class="heatwrap"><table class="lnk"><tbody><tr><td><a href="https://checkmy-house.fr">Check my House</a><small>site</small></td><td>Se présente comme leader de l'inspection immobilière. Analyse en 195 points par des pros du bâtiment, pour acheteurs et vendeurs</td></tr><tr><td><a href="https://www.maif.fr/habitation/expert-avant-achat-immo">IZYMO, via la MAIF</a><small>page MAIF</small></td><td>Un expert examine le bien et chiffre les travaux avant l'offre. Remise pour les sociétaires</td></tr><tr><td><a href="https://oksherlock.fr">Ok Sherlock</a><small>site</small></td><td>Mise en relation avec un architecte pour visiter avant d'acheter, plus une analyse de quartier</td></tr><tr><td><a href="https://www.elex.fr">ELEX</a><small>site</small></td><td>Cabinet d'expertise : rapport d'expertise avant achat immobilier</td></tr><tr><td><a href="https://www.lejournaldesentreprises.com/article/preakis-acheter-un-bien-immobilier-en-toute-securite-13682">Préakis</a><small>article</small></td><td>Inspection pré-achat lancée en 2008 sur le modèle canadien</td></tr></tbody></table></div><p class="les"><b>Leçon :</b> c'est le vrai contrôle technique, avec déplacement. Et un assureur le distribue déjà : la MAIF propose l'expertise IZYMO à ses sociétaires avant l'offre d'achat.</p><h3>3. Les « Carfax de la maison » américains</h3><div class="heatwrap"><table class="lnk"><tbody><tr><td><a href="https://www.realestatenews.com/2024/02/07/carfax-for-homes-startup-secures-funding">RealReports</a><small>article</small></td><td>2 M$ levés en 2024. Plus de 60 fournisseurs de données, une IA conseillère, vendu aux agents et offert par leurs réseaux</td></tr><tr><td><a href="https://inman.com/2015/05/05/housefax-slashes-price-of-property-reports-amid-competition">Housefax</a><small>article</small></td><td>Fondé en 2002. Permis, incendies, inondations, sinistres d'assurance</td></tr><tr><td><a href="https://techcrunch.com/2014/03/25/porch-makes-detailed-reports-about-a-homes-past-improvement-projects-available-to-realtor-com-users">Porch Home Report</a><small>article</small></td><td>Historique des travaux d'une maison, gratuit, diffusé sur un grand portail d'annonces</td></tr><tr><td><a href="https://crunchbase.com/organization/hometrackr">HomeTrackR</a><small>fiche</small></td><td>Rapport gratuit : permis, inspections, hypothèques, dommages</td></tr><tr><td><a href="https://gust.com/companies/revaluate">Revaluate</a><small>fiche</small></td><td>Rapport d'historique tourné vers la qualité de vie du logement</td></tr></tbody></table></div><p class="les"><b>Leçon :</b> Housefax est passé de 59 $ au quasi-gratuit en 2015. RealReports ne vend plus aux acheteurs mais aux agents immobiliers. Le rapport de données seul ne se vend pas longtemps au particulier.</p><h3>4. IA sur photos, et outils de prix</h3><div class="heatwrap"><table class="lnk"><tbody><tr><td><a href="https://www.jenova.ai/fr/a/property-inspection-analyst">Jenova, analyste d'inspection</a><small>site</small></td><td>Assistant IA qui examine des photos d'un bien, classe les défauts par gravité</td></tr><tr><td><a href="https://www.castorus.com/">Castorus</a><small>site</small></td><td>Historique de prix d'une annonce, pour négocier</td></tr><tr><td><a href="https://www.economie.gouv.fr/particuliers/estimer-son-bien-avec-patrim">Patrim</a><small>page officielle</small></td><td>Service de l'État : ventes passées pour estimer un bien</td></tr><tr><td><a href="https://www.carvertical.com/fr">carVertical</a><small>site</small></td><td>La référence dans l'automobile</td></tr></tbody></table></div><p class="les"><b>Leçon :</b> la lecture de photos par IA est accessible à tous. Castorus et Patrim ne traitent que du prix.</p>
+  
+</section>
+
+<section class="card">
+  <h2>Sources</h2>
+  <div class="src">
+    <span><a href="https://habiscope.com">Habiscope</a>, <a href="https://clairbien.fr/">Clairbien</a>, <a href="https://checkmy-house.fr">Check my House</a>, <a href="https://oksherlock.fr">Ok Sherlock</a>, <a href="https://www.elex.fr">ELEX</a>, <a href="https://www.castorus.com/">Castorus</a> · sites officiels consultés le 28 novembre 2026</span>
+    <span><a href="https://www.maif.fr/habitation/expert-avant-achat-immo">MAIF</a> · offre IZYMO, groupe Adenes</span>
+    <span><a href="https://www.cfnews.net/Breves/Adenes-assure-son-entree-sur-le-marche-neerlandais-416149">CFNews</a> · chiffre d'affaires d'Adenes</span>
+    <span><a href="https://pitchbook.com/profiles/company/522991-09">PitchBook</a>, <a href="https://www.cbinsights.com/company/bhr/financials">CB Insights</a>, <a href="https://www.onlinemarketplaces.com/articles/data-proptech-realreports-raises-2m-in-seed-funding/">Online Marketplaces</a> · RealReports</span>
+    <span><a href="https://inman.com/2019/01/24/national-housecheck-buys-housefax">Inman</a> · rachat de Housefax</span>
+    <span><a href="https://www.fool.com/earnings/call-transcripts/2026/02/11/porch-group-prch-q4-2025-earnings-call-transcript/">Résultats 2025 de Porch Group</a></span>
+    <span><a href="https://www.construires.fr/expertise-batiment/prix-expert-batiment/">Construires</a> · tarifs d'un cabinet d'expertise en bâtiment</span>
+  </div>
+</section>
+</section>
+
+<section class="tab" data-tab="cibles">
+<div class="ttl"><h2>Où est l'argent</h2><p>Les trois segments retenus par l'équipe, replacés sur le potentiel de chiffre d'affaires et la chance de payer d'ici dimanche. Positions estimées, à revoir après les interviews.</p></div>
+<div class="grid2">
+  <section class="card">
+    <h2>La carte</h2>
+    <div class="legend"><span><i class="l3" style="width:14px;height:14px;border-radius:50%"></i>Segment retenu</span><span><i style="width:14px;height:14px;border-radius:50%;background:var(--warn)"></i>En réserve</span><span><i style="width:14px;height:14px;border-radius:50%;background:var(--muted)"></i>Écarté ce week-end</span></div>
+    <div class="plot">
+      <svg viewBox="0 0 560 380" role="img" aria-label="Carte des cibles : potentiel en euros contre chance de payer ce week-end">
+        <rect x="300" y="20" width="240" height="160" rx="12" fill="var(--accent-soft)"/>
+        <rect x="60" y="20" width="480" height="320" rx="12" fill="none" stroke="var(--line)"/>
+        <line x1="300" y1="20" x2="300" y2="340" stroke="var(--line)" stroke-dasharray="4 4"/>
+        <line x1="60" y1="180" x2="540" y2="180" stroke="var(--line)" stroke-dasharray="4 4"/>
+        <text class="q" x="530" y="36" text-anchor="end" style="fill:var(--accent)">Peuvent payer d'ici dimanche</text>
+        <text class="q" x="70" y="170">Cycle long : viser une citation</text>
+        <text class="q" x="530" y="330" text-anchor="end">À laisser ce week-end</text>
+
+        <circle cx="108" cy="42" r="10" fill="var(--accent)"/><text x="124" y="46" font-size="13.5" font-weight="600">Assureurs, protection juridique</text>
+        <circle cx="132" cy="74" r="7" fill="var(--warn)"/><text x="145" y="78" font-size="13">Banques, courtiers</text>
+
+        <circle cx="420" cy="104" r="13" fill="var(--accent)"/><text x="402" y="109" text-anchor="end" font-size="14.5" font-weight="600">Acheteurs maison ancienne</text>
+        <circle cx="492" cy="150" r="7" fill="var(--warn)"/><text x="480" y="154" text-anchor="end" font-size="13">Investisseurs locatifs</text>
+
+        <circle cx="204" cy="212" r="6" fill="var(--muted)"/><text x="216" y="216" font-size="13">Agences, mandataires</text>
+        <circle cx="194" cy="246" r="10" fill="var(--accent)"/><text x="210" y="250" font-size="13.5" font-weight="600">Vendeurs</text>
+        <circle cx="98" cy="280" r="6" fill="var(--muted)"/><text x="110" y="284" font-size="13">Notaires</text>
+        <circle cx="108" cy="312" r="6" fill="var(--muted)"/><text x="120" y="316" font-size="13">Syndics, mairies</text>
+
+        <text class="ax" x="300" y="364" text-anchor="middle">Chance de payer ce week-end →</text>
+        <text class="ax" transform="translate(40 180) rotate(-90)" text-anchor="middle">Potentiel € →</text>
+      </svg>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Le classement</h2>
+    <div class="rank">
+      <div class="row go"><span class="n">1</span><div><div class="who">Assureurs habitation et protection juridique</div><div class="why">Un contrat couvre des milliers de biens</div><div class="ct">Appeler : anciens contacts de l'expert</div></div><span class="pill g">retenu</span></div>
+      <div class="row"><span class="n">2</span><div><div class="who">Banques et courtiers en crédit</div><div class="why">Présents sur presque chaque achat : le canal de distribution</div><div class="ct">Appeler : courtiers du réseau de Florian</div></div><span class="pill w">en réserve</span></div>
+      <div class="row go"><span class="n">3</span><div><div class="who">Acheteurs de maison ancienne</div><div class="why">Plus gros volume, paie à l'unité, décide en quelques jours</div><div class="ct">Appeler : proches ayant acheté depuis moins de 2 ans, groupes Facebook immo Nantes, visiteurs d'agences</div></div><span class="pill g">retenu</span></div>
+      <div class="row"><span class="n">4</span><div><div class="who">Investisseurs locatifs</div><div class="why">Panier plus élevé, achats répétés, abonnement possible</div><div class="ct">Appeler : clients et prospects de Florian en locatif ancien</div></div><span class="pill w">en réserve</span></div>
+      <div class="row go"><span class="n">5</span><div><div class="who">Propriétaires vendeurs</div><div class="why">Paie pour rassurer, vendre plus vite et se protéger d'un recours</div><div class="ct">Appeler : vendeurs de nos réseaux, annonces de particuliers</div></div><span class="pill g">retenu</span></div>
+      <div class="row"><span class="n">6</span><div><div class="who">Agences, notaires, syndics, mairies</div><div class="why">Intérêt contraire, prescripteurs ou budgets faibles. Écartés pour ce week-end.</div></div><span class="pill b">plus tard</span></div>
+    </div>
+  
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="terrain">
+<div class="ttl"><h2>Terrain samedi</h2><p>Ce que l'équipe a décidé en fin d'atelier pour la matinée.</p></div>
+<div class="grid2">
+  <section class="card">
+    <h2>Objectif</h2>
+    <div class="big"><em>10 interviews</em> avant midi</div>
+    <h3>Cibles votées</h3>
+    <div class="tags"><span class="tag">Acheteurs</span><span class="tag">Assureurs, protection juridique</span><span class="tag">Propriétaires vendeurs</span></div>
+    <h3>Écartées ce week-end</h3>
+    <div class="tags"><span class="tag off">Agences</span><span class="tag off">Syndics</span><span class="tag off">Mairies</span></div>
+  </section>
+  <section class="card">
+    <h2>Où les trouver dès 9 h</h2>
+    <ul class="plain">
+      <li>À la sortie des agences immobilières <small>ceux qui entrent ou sortent achètent ou vendent</small></li>
+      <li>Magasins de bricolage, IKEA <small>ceux qui viennent d'acheter. Lieu privé : une personne, en demandant l'autorisation</small></li>
+      <li>Appels et messages à nos réseaux</li>
+      <li>Groupes Facebook de primo-accédants</li>
+      <li>Les autres participants et mentors au Palace</li>
+      <li>Dans la rue <small>plus dur, mais tous les profils</small></li>
+    </ul>
+  </section>
+</div>
+<section class="card">
+  <h2>Contacts par personne de l'équipe</h2>
+  <div class="byp">
+    <div><h3>Florian</h3><ul class="plain">
+      <li>Son père, qui vend une maison en ce moment <small>vendeur. Lui faire raconter la fissure non déclarée</small></li>
+      <li>Loubna, plusieurs achats : résidence principale et locatif <small>acheteuse</small></li>
+      <li>Mickael Parrot, ami en litige sur une garantie décennale <small>acheteur</small></li>
+      <li>David G <small>profil à préciser</small></li>
+      <li>Son voisin Nico <small>à confirmer</small></li>
+    </ul></div>
+    <div><h3>L'expert</h3><ul class="plain">
+      <li>Un proche qu'il a aidé à acheter <small>acheteur. Question : « si je n'avais pas été là ? »</small></li>
+      <li>Son réseau assurance et protection juridique <small>assureurs, hors expertises en cours</small></li>
+    </ul></div>
+    <div><h3>Jérémy</h3><ul class="plain">
+      <li>Son beau-père, qui a vendu puis acheté <small>vendeur et acheteur</small></li>
+    </ul></div>
+    <div><h3>Jean-Yves</h3><ul class="plain">
+      <li>Un propriétaire dont la vente a capoté après un audit <small>vendeur</small></li>
+    </ul></div>
+    <div><h3>Mark</h3><ul class="plain">
+      <li>Ses parents, qui ont acheté leur maison <small>acheteurs, à confirmer</small></li>
+    </ul></div>
+    <div><h3>Tom</h3><p class="empty">Aucun contact noté pour l'instant</p></div>
+    <div><h3>Via Maxime, facilitateur</h3><ul class="plain">
+      <li>Un contact à appeler de sa part <small>coordonnées dans les notes de l'équipe, pas dans ce repo public</small></li>
+    </ul></div>
+  </div>
+</section>
+<section class="card">
+  <h2>Le week-end</h2>
+  <div class="tl">
+    <div><b>Sam. matin</b>Interviews, atelier IA, aide au prototype</div>
+    <div><b>Sam. 13h30</b>Conf pitch et conf user tests, en parallèle : une personne dans chacune</div>
+    <div><b>Sam. et dim.</b>Prototype, tests utilisateurs, itérations</div>
+    <div><b>Dim. 13h45</b>Pitchs blancs. Dépôt des slides à 16h30</div>
+  </div>
+  <p style="color:var(--muted);font-size:13.5px">Le jury note cinq choses : problème validé, MVP, business model, qualité du pitch, impact. Détail dans Projet, page Jury.</p>
+</section>
+</section>
+
+<section class="tab" data-tab="interview">
+<div class="ttl"><h2>Trame d'interview</h2><p>La méthode donnée par Maxime : ne pas biaiser, partir large, resserrer.</p></div>
+<section class="opener">
+  <div class="say">
+    <span class="lab">Pour aborder quelqu'un</span>
+    <q>Bonjour, on participe à un sprint créatif : on doit construire une entreprise en un week-end, sur un sujet autour de l'immobilier. Vous auriez quelques minutes pour répondre à mes questions ?</q>
+    <span class="lab">Juste après, pour obtenir du vrai</span>
+    <q>Soyez franc, dites-moi ce que vous pensez vraiment. Vous me ferez gagner du temps et de l'argent.</q>
+  </div>
+  <div class="never">
+    <span class="lab">À ne jamais dire en ouverture</span>
+    <p><b>Le projet, ni les mots « mauvaises surprises », « défauts », « risques ».</b></p>
+    <p>Si on les prononce, la personne répondra qu'elle y fait attention. Le signal recherché est qu'elle en parle d'elle-même, ou pas du tout.</p>
+  </div>
+</section>
+<section class="guide">
+  <article class="step">
+    <div class="hd"><span class="k">1</span><div><h3>Situer</h3><div class="goal">30 secondes</div></div></div>
+    <ul><li>Vous avez un projet d'achat ou de vente en ce moment ?</li><li>Maison ou appartement ?</li></ul>
+    <div class="note">Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ?</div>
+  </article>
+  <article class="step core">
+    <div class="hd"><span class="k">2</span><div><h3>La question ouverte</h3><div class="goal">Le cœur de l'entretien</div></div></div>
+    <ul><li>Qu'est-ce que vous regardez quand vous achetez un bien ?</li><li>Quels points sont importants pour vous ?</li></ul>
+    <div class="note"><b>À noter à chaque fois :</b> l'état technique du bien sort-il spontanément, oui ou non ? Surface et nombre de chambres ne comptent pas.</div>
+  </article>
+  <article class="step">
+    <div class="hd"><span class="k">3</span><div><h3>Tirer le fil</h3><div class="goal">Si un contrôle est évoqué</div></div></div>
+    <ul><li>C'est-à-dire ? Vous vérifiez quoi exactement ?</li><li>Comment faites-vous pour l'identifier ?</li><li>Quels documents avez-vous regardés ? À qui avez-vous fait confiance ?</li></ul>
+    <div class="note">Si un proche compétent l'a aidé : « S'il n'avait pas été là, vous auriez fait comment ? »</div>
+  </article>
+  <article class="step">
+    <div class="hd"><span class="k">4</span><div><h3>Le vécu</h3><div class="goal">Sans dire « mauvaise » expérience</div></div></div>
+    <ul><li>Vous avez des expériences d'achat ou de vente à me raconter ? Comment ça s'est passé ?</li><li>À quoi c'était dû ? Comment l'avez-vous découvert ?</li><li>Comment l'avez-vous traité ? Quelle incidence sur votre vie ?</li></ul>
+  </article>
+  <article class="step">
+    <div class="hd"><span class="k">5</span><div><h3>Mesurer</h3><div class="goal">Trier l'important du reste</div></div></div>
+    <ul><li>Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ?</li><li>Sur 10, ça vous embête à combien ?</li></ul>
+    <div class="scale"><span class="lo">0 à 5 : pas important</span><span class="mid">7 : neutre</span><span class="hi">9 ou 10 : vrai problème</span></div>
+  </article>
+  <article class="step pm">
+    <div class="hd"><span class="k">6</span><div><h3>Montrer la solution</h3><div class="goal">Samedi après-midi seulement</div></div></div>
+    <ul><li>Qu'est-ce qui ferait que vous ne l'utiliseriez pas ?</li><li>Si un voisin avait ce problème, vous lui recommanderiez ?</li></ul>
+    <div class="note">Ne jamais demander « vous l'achèteriez ? » : tout le monde répond oui. Viser un engagement réel, filmé.</div>
+  </article>
+  <article class="step" style="grid-column:1/-1">
+    <div class="hd"><span class="k">7</span><div><h3>Garder le contact</h3><div class="goal">Toujours finir par là</div></div></div>
+    <ul><li>Souhaitez-vous être tenu informé de la suite du projet ?</li><li>Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ?</li></ul>
+    <div class="note"><b>Noter mail + téléphone</b>, avec le prénom et le profil (acheteur, vendeur, assureur). Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</div>
+  </article>
+</section>
+<div class="grid3">
+  <section class="card">
+    <h2>Posture</h2>
+    <ul class="plain">
+      <li><b>Parler 20 % du temps</b>, écouter le reste</li>
+      <li>Relancer par « pourquoi » et « comment », jusqu'à cinq fois</li>
+      <li>Questions ouvertes d'abord, puis on resserre</li>
+      <li>Regarder la personne, acquiescer, ne pas défendre l'idée</li>
+      <li>Entretien court : aller droit aux étapes 2 et 5</li>
+      <li>Enregistrer chaque entretien, puis tout centraliser</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Ce qu'on cherche à vérifier</h2>
+    <ul class="hyp">
+      <li class="key"><b>H1</b><span>L'acheteur fait confiance aux documents et aux pros, il n'a pas la connaissance</span></li>
+      <li class="key"><b>H2</b><span>L'acheteur s'en fiche-t-il vraiment ? Si oui, ce n'est pas lui le client</span></li>
+      <li><b>H3</b><span>Ceux qui savent ne savent ni comment faire ni à qui s'adresser. Ils veulent rapide et pas cher</span></li>
+      <li><b>H4</b><span>Les données publiques existent mais personne n'en comprend les conséquences</span></li>
+      <li><b>H5</b><span>Les dégâts sont réels, et ils n'en avaient pas conscience au moment d'acheter</span></li>
+      <li><b>H6</b><span>Les vendeurs ne veulent pas savoir</span></li>
+      <li><b>H7</b><span>Ceux qui ont un proche compétent paieraient-ils quand même ?</span></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Variantes par cible</h2>
+    <h3>Propriétaire vendeur</h3>
+    <ul class="plain">
+      <li>Qu'avez-vous préparé pour vendre ?</li>
+      <li>Que vous demandent les acheteurs pendant les visites ?</li>
+      <li>Quels travaux avez-vous faits, et par qui ?</li>
+    </ul>
+    <h3>Assureur, protection juridique</h3>
+    <ul class="plain">
+      <li>Que savez-vous d'un bien au moment de l'assurer ?</li>
+      <li>Quels dossiers habitation vous coûtent le plus ?</li>
+      <li>Qu'est-ce qui vous embête le plus dans ces dossiers, sur 10 ?</li>
+    </ul>
+    <p style="font-size:13px;color:var(--muted)">Ces deux variantes sont proposées, elles n'ont pas été travaillées en atelier.</p>
+  </section>
+</div>
+
+
+</section>
+
+<section class="tab" data-tab="acteurs">
+<div class="ttl"><h2>Qui subit quoi, et que fait-il aujourd'hui</h2><p>Point orange : cible prioritaire. Point jaune : gros contrat, cycle long.</p></div>
+<section class="actors">
+  <article class="actor go"><h3>Acheteur, primo-accédant</h3><dl><div><dt>Subit</dt><dd>Travaux imprévus, crédit sans épargne, bien décoté, années de procédure, tensions dans le couple</dd></div><div><dt>Aujourd'hui</dt><dd>Fait confiance à l'agent, au notaire et aux diagnostics. Le plus souvent : rien, il ignore le problème.</dd></div></dl></article>
+  <article class="actor go"><h3>Investisseur locatif</h3><dl><div><dt>Subit</dt><dd>Rentabilité détruite par les travaux, locataires qui partent</dd></div><div><dt>Aujourd'hui</dt><dd>Décide vite, parfois à distance, sur photos et diagnostics partiels</dd></div></dl></article>
+  <article class="actor later"><h3>Assureur, protection juridique</h3><dl><div><dt>Subit</dt><dd>70 à 150 k€ par sinistre sécheresse, litiges avec les assurés</dd></div><div><dt>Aujourd'hui</dt><dd>Expertise après le sinistre, à distance sur photo, jamais avant l'achat</dd></div></dl></article>
+  <article class="actor later"><h3>Banque, prêteur</h3><dl><div><dt>Subit</dt><dd>Garantie qui perd sa valeur, emprunteur en difficulté</dd></div><div><dt>Aujourd'hui</dt><dd>Finance sur dossier, expertise seulement sur les gros montants</dd></div></dl></article>
+  <article class="actor"><h3>Vendeur, auto-rénovateur</h3><dl><div><dt>Subit</dt><dd>Dix ans de responsabilité sans assurance, recours après la vente, prix renégocié</dd></div><div><dt>Aujourd'hui</dt><dd>Fournit les diagnostics obligatoires et rien de plus</dd></div></dl></article>
+  <article class="actor"><h3>Agence, mandataire</h3><dl><div><dt>Subit</dt><dd>Vente qui capote, réputation locale, devoir de conseil engagé</dd></div><div><dt>Aujourd'hui</dt><dd>Pas de compétence bâtiment, intérêt à vendre vite</dd></div></dl></article>
+  <article class="actor"><h3>Notaire, diagnostiqueur</h3><dl><div><dt>Subit</dt><dd>Conflit à la signature. Des rapports pris pour un contrôle technique qu'ils ne sont pas.</dd></div><div><dt>Aujourd'hui</dt><dd>Contrôle administratif d'un côté, quelques points « sous réserve » de l'autre</dd></div></dl></article>
+  <article class="actor"><h3>Syndic, mairie, locataire</h3><dl><div><dt>Subit</dt><dd>Immeuble sans historique, quartier dévalorisé, logement dégradé</dd></div><div><dt>Aujourd'hui</dt><dd>Données publiques illisibles, réparations empilées sans traçabilité</dd></div></dl></article>
+</section>
+</section>
+
+<section class="tab" data-tab="impacts">
+<div class="ttl"><h2>Zones de chaleur</h2><p>Qui subit quoi, et avec quelle intensité. Plus la case est foncée, plus la conséquence est lourde pour cette cible. Les trois cibles votées sont en orange.</p></div>
+<section class="card">
+  <div class="heatwrap"><table class="heat"><thead><tr><th></th><th scope="col">Argent perdu</th><th scope="col">Travaux imprévus</th><th scope="col">Perte de valeur</th><th scope="col">Juridique</th><th scope="col">Temps</th><th scope="col">Humain</th><th scope="col">Réputation</th></tr></thead><tbody><tr class="sel"><th scope="row">Acheteur<small>primo-accédant ou non</small></th><td class="h3">Perte financière, crédit sans épargne</td><td class="h3">Travaux et frais non prévus</td><td class="h3">Maison décotée, perte de la maison</td><td class="h3">Procédure de plusieurs années</td><td class="h2">Mois de démarches</td><td class="h3">Précarité, logement inhabitable, stress, couple</td><td class="h0">·</td></tr><tr class=""><th scope="row">Investisseur locatif</th><td class="h3">Rentabilité détruite</td><td class="h3">Travaux non budgétés</td><td class="h2">Revente décotée</td><td class="h2">Litiges, locataires</td><td class="h2">Vacance, gestion</td><td class="h1">Stress</td><td class="h0">·</td></tr><tr class="sel"><th scope="row">Propriétaire vendeur<small>dont auto-rénovateur</small></th><td class="h2">Prix négocié à la baisse</td><td class="h1">Remise en état</td><td class="h2">Bien dévalorisé</td><td class="h3">Recours après la vente, responsable 10 ans</td><td class="h2">Vente qui capote</td><td class="h1">Stress</td><td class="h0">·</td></tr><tr class="sel"><th scope="row">Assureur, protection juridique</th><td class="h3">Sinistres plus importants, 70 à 150 k€</td><td class="h0">·</td><td class="h0">·</td><td class="h3">Litiges avec les assurés</td><td class="h2">Expertises, dossiers longs</td><td class="h0">·</td><td class="h1">Image</td></tr><tr class=""><th scope="row">Banque, prêteur</th><td class="h1">Couverte par hypothèque, caution, assurance</td><td class="h0">·</td><td class="h1">Garantie qui baisse</td><td class="h1">Recouvrement</td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td></tr><tr class=""><th scope="row">Agence, mandataire</th><td class="h1">Commission perdue</td><td class="h0">·</td><td class="h0">·</td><td class="h2">Devoir de conseil engagé</td><td class="h2">Vente qui capote</td><td class="h0">·</td><td class="h3">Réputation locale</td></tr><tr class=""><th scope="row">Notaire</th><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td class="h2">Authenticité de l'acte</td><td class="h1">Conflit à la signature</td><td class="h0">·</td><td class="h1">Image</td></tr><tr class=""><th scope="row">Syndic</th><td class="h1">Charges contestées</td><td class="h2">Études à refaire, rénovation plus chère</td><td class="h0">·</td><td class="h1">Parties communes</td><td class="h2">Pas d'historique</td><td class="h0">·</td><td class="h1">Image</td></tr><tr class=""><th scope="row">Locataire</th><td class="h1">Déménagement</td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td class="h2">Départ forcé</td><td class="h2">Logement dégradé</td><td class="h0">·</td></tr><tr class=""><th scope="row">Mairie</th><td class="h0">·</td><td class="h0">·</td><td class="h2">Quartier ou commune dévalorisés</td><td class="h0">·</td><td class="h0">·</td><td class="h2">Habitants sinistrés</td><td class="h1">Attractivité</td></tr></tbody></table></div>
+  <div class="legend"><span><i class="l0"></i>Pas concerné</span><span><i class="l1"></i>Faible</span><span><i class="l2"></i>Moyen</span><span><i class="l3"></i>Fort</span></div>
+</section>
+<div class="grid3">
+  <section class="card"><h2>Ce que la carte montre</h2><ul class="plain"><li><b>L'acheteur est rouge presque partout.</b> C'est le seul touché sur l'argent, le bien, le juridique et l'humain à la fois.</li><li><b>L'assureur est rouge sur deux colonnes seulement</b>, mais ce sont celles qui se chiffrent en dizaines de milliers d'euros par dossier.</li></ul></section>
+  <section class="card"><h2>Les angles d'attaque</h2><ul class="plain"><li><b>Vendeur :</b> sa zone chaude est juridique. Lui vendre de la protection contre un recours, pas de la transparence.</li><li><b>Agence :</b> sa zone chaude est la réputation. Un argument de différenciation, plus tard.</li></ul></section>
+  <section class="card"><h2>Comment lire les niveaux</h2><ul class="plain"><li>Acheteur, vendeur, assureur : niveaux tirés des post-it et de l'atelier.</li><li>Banque : niveau bas, comme l'a défendu Florian en séance. Elle est couverte quoi qu'il arrive.</li><li>Autres lignes : estimations à confirmer en interview.</li></ul></section>
+</div>
+</section>
+
+<section class="tab" data-tab="a-valider">
+<div class="ttl"><h2>À valider avant le pitch</h2><p>Les deux premiers points décident de tout le reste.</p></div>
+<section class="card">
+  <ul class="chk cols2">
+      <li class="key">Slides déposées en Google Slides dimanche avant 16h30. Qui les monte, et à partir de quand ?</li>
+      <li>Depuis un lien d'annonce, sait-on retrouver l'adresse exacte du bien ? À tester sur dix annonces réelles.</li>
+      <li class="key">Lequel des trois segments paie en premier ? À trancher avec les interviews de samedi.</li>
+      <li class="key">L'acheteur a-t-il conscience du problème avant d'acheter ? Tout en dépend.</li>
+      <li class="key">Ignorant, ou trop confiant envers les pros ? Le message change.</li>
+      <li>Prix accepté par un acheteur et par un investisseur</li>
+      <li>Chiffres de l'expert à sourcer par écrit</li>
+      <li>Qui pitche, qui porte les user tests, avant samedi 13h30</li>
+      <li>L'idée que l'expert garde « pour la fin »</li>
+          </ul>
+</section>
+<section class="card">
+  <h2>Concurrents à regarder</h2>
+  <div class="tags"><span class="tag">Castorus</span><span class="tag">Patrim</span><span class="tag">Les experts avant achat, très chers</span><span class="tag">L'ami qui s'y connaît</span><span class="tag">Une IA généraliste</span></div>
+  <p style="font-size:13.5px;color:var(--muted)">Castorus et Patrim ne traitent que du prix, pas de l'état du bien. Le détail est dans Marché, page Concurrents.</p>
+</section>
+</section>
+
+<section class="tab" data-tab="naming">
+<div class="ttl"><h2>Naming</h2><p>« Baraque O Pourquoi ? » est un nom temporaire. Voici les pistes pour un nom définitif qui passe les frontières. Ce sont des propositions de travail : rien n'est tranché.</p></div>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Le cahier des charges</h2>
+    <ul class="plain">
+      <li><b>Se prononce pareil</b> en français, en anglais et en espagnol</li>
+      <li><b>Sans accent ni jeu de mots franco-français.</b> Le nom actuel ne se traduit pas.</li>
+      <li><b>Court :</b> deux ou trois syllabes, facile à épeler au téléphone</li>
+      <li><b>Tient pour les trois segments :</b> acheteur, vendeur, assureur</li>
+      <li><b>Dit ce que le produit révèle :</b> l'état réel et l'historique d'une maison avant l'achat</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Cinq directions explorées</h2>
+    <ul class="plain">
+      <li><b>Les murs parlent</b> <small>la mémoire de la maison : Murmur, Lares</small></li>
+      <li><b>La preuve</b> <small>la vérité sur le bien : Veridom, Casavera, Domoscan</small></li>
+      <li><b>Le carnet</b> <small>le document qui suit le bien : Homelog, Domipass</small></li>
+      <li><b>Le sol</b> <small>fondations, structure, sécheresse : Terrafirma</small></li>
+      <li><b>L'ADN « baraque »</b> <small>le clin d'œil au nom d'origine : Baraka</small></li>
+    </ul>
+  </section>
+</div>
+
+<div class="grid3">
+  <section class="card">
+    <div class="big"><em>Murmur</em></div>
+    <p>Les murs parlent : « mur » et murmure, et le même mot existe en anglais.</p>
+    <p style="font-size:13.5px;color:var(--muted)"><b>À choisir si</b> le pitch raconte une histoire et vise d'abord l'acheteur particulier.</p>
+  </section>
+  <section class="card">
+    <div class="big"><em>Veridom</em></div>
+    <p><i>Veri</i> et <i>domus</i> : la vérité sur la maison. Sérieux, lisible dans toutes les langues latines.</p>
+    <p style="font-size:13.5px;color:var(--muted)"><b>À choisir si</b> les assureurs et les pros pèsent lourd dans le modèle.</p>
+  </section>
+  <section class="card">
+    <div class="big"><em>Terrafirma</em></div>
+    <p>La terre ferme : le sol, les fondations, la sécheresse.</p>
+    <p style="font-size:13.5px;color:var(--muted)"><b>À choisir si</b> le sol et la structure restent le cœur du produit.</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Les neuf pistes</h2>
+  <p class="sub">Pour chaque nom : l'idée, puis son point faible.</p>
+  <div class="rank">
+    <div class="row go"><span class="n">1</span><div><div class="who">Murmur</div><div class="why">Les murs parlent : « mur » + murmure, même mot en anglais</div><div class="ct">Point faible : mot courant, le .com est sûrement pris</div></div><span class="pill g">favori</span></div>
+    <div class="row go"><span class="n">2</span><div><div class="who">Veridom</div><div class="why"><i>Veri</i> + <i>domus</i> : la vérité sur la maison</div><div class="ct">Point faible : un peu froid pour le grand public</div></div><span class="pill g">favori</span></div>
+    <div class="row go"><span class="n">3</span><div><div class="who">Terrafirma</div><div class="why">La terre ferme : sol, fondations, sécheresse</div><div class="ct">Point faible : long, et centré sur le sol</div></div><span class="pill g">favori</span></div>
+    <div class="row"><span class="n">4</span><div><div class="who">Lares</div><div class="why">Les esprits gardiens du foyer chez les Romains</div><div class="ct">Point faible : demande une explication</div></div></div>
+    <div class="row"><span class="n">5</span><div><div class="who">Casavera</div><div class="why">« La vraie maison », lisible dans toutes les langues latines</div><div class="ct">Point faible : sonne agence immobilière</div></div></div>
+    <div class="row"><span class="n">6</span><div><div class="who">Homelog</div><div class="why">Le carnet de bord du bien</div><div class="ct">Point faible : descriptif, peu distinctif</div></div></div>
+    <div class="row"><span class="n">7</span><div><div class="who">Domipass</div><div class="why">Le passeport de la maison</div><div class="ct">Point faible : évoque un badge d'accès</div></div></div>
+    <div class="row"><span class="n">8</span><div><div class="who">Domoscan</div><div class="why">La radiographie du bien</div><div class="ct">Point faible : proche de « domotique »</div></div></div>
+    <div class="row"><span class="n">9</span><div><div class="who">Baraka</div><div class="why">Garde l'ADN « baraque » : acheter sans compter sur la chance</div><div class="ct">Point faible : nom très répandu</div></div></div>
+  </div>
+</section>
+
+<div class="grid2">
+  <section class="card">
+    <h2>Questions à trancher en équipe</h2>
+    <ol class="q">
+      <li class="key"><span>Le nom doit-il d'abord séduire l'acheteur particulier, ou rassurer les assureurs et les pros ?</span></li>
+      <li><span>Quel ton : décalé comme « Baraque O Pourquoi ? », ou sobre et rassurant ?</span></li>
+      <li><span>Descriptif (on comprend en deux secondes) ou évocateur (on retient, on explique ensuite) ?</span></li>
+      <li><span>Le produit est-il un rapport ponctuel avant achat, un score, ou un carnet qui suit le bien toute sa vie ?</span></li>
+      <li><span>Le .com est-il obligatoire ? Maisons seulement, ou aussi appartements et copropriétés ? Garde-t-on le clin d'œil « baraque » ?</span></li>
+    </ol>
+  </section>
+  <section class="card">
+    <h2>Écartés</h2>
+    <div class="words">
+      <span><s>HomeVertical</s> <small>calque de carVertical</small></span>
+      <span><s>Homefax</s> <small>calque de Carfax, et Housefax existe déjà aux États-Unis</small></span>
+      <span style="margin-top:6px">Trop proches de marques existantes, et ils enferment le projet dans la copie. « Le carVertical de la maison » reste une analogie de pitch, pas un nom.</span>
+    </div>
+    <h3>Pas encore vérifié</h3>
+    <ul class="plain">
+      <li>Disponibilité des noms de domaine</li>
+      <li>Marques déjà déposées, en France et en Europe</li>
+      <li>Sociétés existantes portant ces noms</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted)">À faire sur les deux ou trois finalistes, une fois les questions tranchées.</p>
+  </section>
+</div>
+</section>
+
+<section class="tab" data-tab="equipe">
+<div class="ttl"><h2>L'équipe</h2><p>Six personnes, quatre compétences couvertes : métier, tech, design, commerce.</p></div>
+<div class="people">
+  <article class="person lead"><span class="ini">R</span><h3>L'expert</h3><p>Technicien du bâtiment, 15 ans d'expertise d'assurance, référent sur les sinistres de plus d'un million d'euros. Défend aujourd'hui les assurés. Recode depuis 4 ans pour automatiser son savoir métier.</p><p class="does">Porteur du problème. Technique, juridique, réseau assureurs.</p></article>
+  <article class="person"><span class="ini">F</span><h3>Florian</h3><p>Tech, IA, plusieurs créations d'entreprise, gestion de patrimoine</p><p class="does">Business, immobilier locatif, réseau investisseurs. Centralise les enregistrements.</p></article>
+  <article class="person"><span class="ini">J</span><h3>Jérémy</h3><p>Ingénieur, CTO de startups, trois sociétés cofondées</p><p class="does">Prototype, produit, tests utilisateurs.</p></article>
+  <article class="person"><span class="ini">JY</span><h3>Jean-Yves, dit GY</h3><p>Graphiste indépendant depuis 23 ans : web, applications, 3D, e-learning. Venait avec une idée voisine, le jumeau numérique des bâtiments anciens.</p><p class="does">Design, maquettes, slides.</p></article>
+  <article class="person"><span class="ini">M</span><h3>Mark</h3><p>Étudiant en M1, a lancé des soirées événementielles et mixé. Ses parents ont acheté.</p><p class="does">Marketing, réseaux sociaux, vente.</p></article>
+  <article class="person"><span class="ini">T</span><h3>Tom</h3><p>20 ans, étudiant à Audencia en licence 3 après une prépa. A rejoint le projet parce qu'il partait d'un problème, pas d'une solution.</p><p class="does">Interviews, commerce, regard jeune acheteur.</p></article>
+</div>
+<section class="card">
+  <h2>Autour de l'équipe</h2>
+  <ul class="plain">
+    <li><b>Maxime</b> : mentor du projet pour tout le week-end. A animé le Startup Weekend pendant cinq ans. Les interviews utilisateurs sont son métier.</li>
+    <li><b>Virginie</b> : ancienne startup manager au Village by CA pendant six ans, présentée à l'équipe vendredi soir. Son rôle auprès du groupe reste à confirmer.</li>
+    <li><b>Yanis et Simon</b> : atelier IA samedi matin, puis passage dans les groupes pour aider aux prototypes.</li>
+  </ul>
+</section>
+</section>
+
+<section class="tab" data-tab="mur">
+<div class="ttl"><h2>Mur de post-it</h2><p>Le mur de l'atelier, retranscrit. Encadré : entouré sur le mur. Barré : mot écarté.</p></div>
+<section class="card"><img class="photo" src="mur.jpg" alt="Photo du mur de post-it de l'atelier"></section>
+<div class="wall">
+  <section class="card"><h2>Positionnement</h2><div class="notes"><span class="pn ">Le carVertical de la maison</span><span class="pn ">Éviter les mauvaises surprises</span><span class="pn x">Vices cachés</span><span class="pn x">Malfaçon</span></div>
+    <h3>Idées de solution mises de côté</h3><div class="notes"><span class="pn r">Mieux visualiser les risques</span><span class="pn r">Enquête de voisinage</span><span class="pn r">Mettre en valeur un bien qui va bien</span></div></section>
+  <section class="card"><h2>Acheteurs <span class="pill g">6 votes</span></h2><div class="notes"><span class="pn r">Acheteurs</span><span class="pn r">Particulier / pro (non connaisseur)</span><span class="pn ">Acheteur particulier</span><span class="pn ">Primo-accédant, mais pas que</span><span class="pn ">Achat à distance</span></div>
+    <h3>Impacts</h3><div class="notes"><span class="pn r c">Difficultés financières</span><span class="pn r c">Précarité (inhabitable)</span><span class="pn r">Perte financière</span><span class="pn r">Perte de valeur</span><span class="pn r">Frais supplémentaires</span><span class="pn r">Manque d'information</span><span class="pn ">Perte de maison</span><span class="pn ">Travaux, dépenses non prévues</span><span class="pn ">Gros montants : crédit, pas d'épargne</span><span class="pn ">Maison décotée</span><span class="pn ">Risques financiers</span><span class="pn ">Précarité</span><span class="pn ">Procédure juridique</span><span class="pn ">Impact humain : stress, relations</span><span class="pn ">Négociation</span></div></section>
+  <section class="card"><h2>Ce que font les acheteurs</h2><div class="notes"><span class="pn c">Ignorance</span><span class="pn r">Ne font rien</span><span class="pn ">Pas les connaissances, pas conscience</span><span class="pn ">Font confiance aux « pros » : notaire, agent, vendeur</span><span class="pn ">Appellent un ami qui connaît</span><span class="pn r">Demandent à l'IA</span><span class="pn ">IA</span><span class="pn ">Délégation</span><span class="pn r">Expertise avant achat</span><span class="pn r">Paient des experts <small>(très cher)</small></span><span class="pn ">Recherchent des infos</span></div>
+    <h3>Questions ouvertes</h3><div class="notes"><span class="pn ">Est-ce qu'ils s'en foutent ?</span><span class="pn ">Envie de vérifier ces infos ?</span><span class="pn ">Ne savent pas faire, ni où chercher</span></div></section>
+  <section class="card"><h2>Propriétaire vendeur <span class="pill w">2 votes</span></h2><div class="notes"><span class="pn r">Proprio vendeur : rassurer son acheteur</span><span class="pn ">Recours après la vente</span><span class="pn ">Vendeur particulier, auto-rénovateur : responsable 10 ans</span><span class="pn ">Est-ce qu'ils s'en foutent ?</span></div></section>
+  <section class="card"><h2>Assureur, protection juridique <span class="pill w">2 votes</span></h2><div class="notes"><span class="pn ">Assureur</span><span class="pn r">Assureurs PJ</span><span class="pn ">Sinistres plus importants</span><span class="pn ">Litiges avec les assurés</span></div></section>
+  <section class="card"><h2>Pistes évoquées au départ</h2><ul class="plain"><li>Copropriété sans historique : un jumeau numérique des bâtiments anciens pour réduire le coût des travaux</li><li>Les ennuis matériels et sociaux : voisinage, bruit</li><li>Juridique, urbanisme, expertise des terrains</li><li>L'historique des désaccords autour d'un bien</li></ul></section>
+  <section class="card"><h2>Ce que le mur ajoute</h2><ul class="plain"><li>L'analogie « carVertical de la maison », absente de l'enregistrement</li><li>Les trois post-it entourés : difficultés financières, précarité, ignorance</li><li>Le décompte des votes par cible</li><li>« Paie des experts : très cher », l'alternative actuelle et son défaut</li></ul></section>
+</div>
+</section>
+
+<footer>Source : enregistrement de l'atelier du vendredi soir, animé par Maxime. Les chiffres ont été donnés à l'oral par l'expert. Le classement, la carte des cibles et les questions vendeur et assureur sont des propositions de travail.</footer>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var tops=[].slice.call(document.querySelectorAll('.tabs a'));
+  var subs=[].slice.call(document.querySelectorAll('.subtabs a'));
+  var names=tabs.map(function(t){return t.getAttribute('data-tab')});
+  function show(n){
+    if(names.indexOf(n)<0) n=names[0];
+    var g=null;
+    subs.forEach(function(a){if(a.getAttribute('href')==='#'+n) g=a.getAttribute('data-group')});
+    tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('data-tab')===n)});
+    tops.forEach(function(a){
+      if(a.getAttribute('data-group')===g) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+    subs.forEach(function(a){
+      a.classList.toggle('in',a.getAttribute('data-group')===g);
+      if(a.getAttribute('href')==='#'+n) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function go(e){
+    e.preventDefault();
+    var n=this.getAttribute('href').slice(1);
+    try{location.hash='#'+n}catch(err){}
+    show(n);window.scrollTo(0,0);
+  }
+  tops.concat(subs).forEach(function(a){a.addEventListener('click',go)});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
