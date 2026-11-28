@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Premier avis · Baraque O Pourquoi ?</title>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,800">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="avis.css">
+</head>
+<body class="parcours">
+  <header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><span class="sur-papier">Premier avis sur photos</span></header>
+  <p id="demo" class="bandeau" hidden>Mode démo&nbsp;: les avis affichés sont des exemples fictifs.</p>
+  <nav id="exemples" class="exemples" aria-label="Exemples fictifs" hidden>
+    <p class="note">Voir un exemple</p>
+    <ul>
+      <li><a href="#00000000-0000-4000-8000-000000000001">Rien d’urgent</a></li>
+      <li><a href="#00000000-0000-4000-8000-000000000002">Expert recommandé</a></li>
+      <li><a href="#00000000-0000-4000-8000-000000000003">Expert urgent</a></li>
+      <li><a href="#00000000-0000-4000-8000-000000000004">En attente</a></li>
+    </ul>
+  </nav>
+  <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+
+  <main>
+    <section data-etat="chargement" hidden><h1 tabindex="-1">Recherche de votre avis…</h1></section>
+
+    <section data-etat="lien" hidden>
+      <h1 tabindex="-1">Ce lien est incomplet</h1>
+      <p>Ouvrez le lien de suivi affiché après l’envoi de vos photos. Il doit être copié en entier, jusqu’au dernier caractère.</p>
+      <p class="action"><a class="bouton" href="diagnostic.html">Envoyer mes photos</a></p>
+    </section>
+
+    <section data-etat="inconnue" hidden>
+      <h1 tabindex="-1">Aucune demande à cette référence</h1>
+      <p>Vérifiez que le lien est copié en entier. Les demandes sont effacées au plus tard trois mois après l’envoi&nbsp;: la vôtre a pu l’être.</p>
+      <p class="action"><a class="bouton" href="diagnostic.html">Envoyer mes photos</a></p>
+    </section>
+
+    <section data-etat="attente" hidden>
+      <h1 tabindex="-1">Vos photos attendent leur relecture</h1>
+      <p>Elles sont bien arrivées. Un expert doit encore les lire avant que l’avis s’affiche ici.</p>
+      <p>Gardez ce lien et revenez sur cette page.</p>
+      <p class="note" data-sujet></p>
+      <p class="action"><button type="button" class="bouton" data-relire>Vérifier à nouveau</button></p>
+    </section>
+
+    <section data-etat="erreur" hidden>
+      <h1 tabindex="-1">L’avis n’a pas pu être chargé</h1>
+      <p>Vérifiez votre connexion, puis réessayez. Votre demande n’est pas perdue.</p>
+      <p class="action"><button type="button" class="bouton" data-relire>Réessayer</button></p>
+    </section>
+
+    <section data-etat="publie" id="avis" hidden>
+      <article class="fiche">
+        <p id="fictif" class="exemple-fictif" hidden>Exemple fictif</p>
+        <div id="bloc-niveau" class="niveau-avis">
+          <p class="note">Premier avis<span data-sujet></span></p>
+          <h1 tabindex="-1"><span id="niveau"></span></h1>
+          <p id="sens" class="sens"></p>
+        </div>
+        <dl>
+          <div><dt>Ce qui se voit</dt><dd data-champ="vu"></dd></div>
+          <div><dt>Ce qu’on ne sait pas</dt><dd data-champ="inconnu"></dd></div>
+          <div><dt>Qui appeler</dt><dd data-champ="qui_appeler"></dd></div>
+          <div><dt>À demander au vendeur</dt><dd data-champ="questions"></dd></div>
+        </dl>
+        <div class="limites">
+          <h2>Les limites de cet avis</h2>
+          <p>Il est indicatif et porte sur les seules photos reçues. Une photo ne montre ni l’intérieur des murs, ni les endroits non photographiés, ni l’évolution d’un défaut. Cet avis ne remplace ni une expertise sur place, ni les diagnostics obligatoires.</p>
+          <p class="note">Publié le <time id="date"></time>. Référence&nbsp;: <code id="reference"></code></p>
+        </div>
+      </article>
+      <p class="action"><button type="button" id="imprimer" class="bouton">Imprimer / PDF</button></p>
+    </section>
+  </main>
+
+  <script type="module" src="avis.js"></script>
+  <script src="../auto-refresh.js" defer></script>
+</body>
+</html>

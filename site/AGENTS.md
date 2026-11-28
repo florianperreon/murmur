@@ -22,7 +22,14 @@ Ces branches restent locales : seul `main` est poussé.
 4. `git push origin HEAD:main`. Si le push est refusé parce que `main` a avancé, reprendre à l'étape 2.
 
 Jamais de `--force`. En cas de conflit dans un fichier d'un autre, s'arrêter et
-prévenir le coordinateur au lieu de trancher. `main` est extrait dans `murmur/` :
-c'est le coordinateur qui met ce dossier à jour.
+prévenir le coordinateur au lieu de trancher.
+
+Si le push est refusé par les autorisations : ne pas insister. Fusionner le
+`main` local dans sa branche (`git merge main`), relancer les tests, et prévenir
+le coordinateur.
+
+**Une seule adresse.** Le site se regarde toujours depuis le dépôt principal,
+`murmur/site/`, jamais depuis un worktree. `main` est extrait dans `murmur/` : le
+coordinateur l'actualise et le teste après chaque livraison.
 
 Les tests remplacent `config.js` et n'envoient rien au vrai Supabase.
