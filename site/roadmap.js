@@ -765,7 +765,8 @@ $('#fiche').addEventListener('close', () => {
   const id = fiche?.id;
   fiche = null;
   viderFiche();
-  if (id) noeuds.get(id)?.li.querySelector('a').focus({ preventScroll: true });
+  // Le navigateur rend le focus ; sauf si la carte a été redessinée. Jamais repris à un autre champ.
+  if (id && document.activeElement === document.body) noeuds.get(id)?.li.querySelector('a').focus({ preventScroll: true });
 });
 $('[data-fermer]').addEventListener('click', () => fermerFiche());
 $('#fiche').addEventListener('cancel', (e) => { e.preventDefault(); fermerFiche(); });
