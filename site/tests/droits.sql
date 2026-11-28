@@ -152,7 +152,11 @@ select essai('coordinateur crée','post',format('insert into public.tasks(id,tit
 select essai('coordinateur, carte sans auteur','post','V:select created_by is null and status=''backlog'' and completed_at is null from public.tasks','true');
 select essai('coordinateur termine','post','update public.tasks set status=''done'',agent=''w2'',report=''r''','1');
 select essai('coordinateur, date de fin','post','V:select completed_at is not null from public.tasks','true');
-select essai('coordinateur, agent '||a,'post',format('update public.tasks set agent=%L',a),r) from (values ('expert','23514'),('pirate','23514'),('','23514'),('w3','1'),('w1','1'),('w2','1')) t(a,r);
+select essai('coordinateur, agent '||a,'post',format('update public.tasks set agent=%L',a),r) from (values ('expert','23514'),('pirate','23514'),('','23514'),
+ ('w0','23514'),('w10','23514'),('w11','23514'),('W1','23514'),('w','23514'),('4','23514'),(' w4','23514'),('w4 ','23514'),(E'w4\n','23514'),('w4,w5','23514'),('w4''','23514'),('w²','23514'),('un texte libre','23514'),
+ (null,'1'),('w9','1'),('w8','1'),('w7','1'),('w6','1'),('w5','1'),('w4','1'),('w3','1'),('w1','1'),('w2','1')) t(a,r);
+select essai('coordinateur crée, agent '||a,'post',format('insert into public.tasks(title,position,agent) values(''x'',1,%L)',a),r) from (values ('w0','23514'),('w10','23514'),('W1','23514'),('','23514'),('un texte libre','23514'),('w4','1'),('w9','1')) t(a,r);
+delete from public.tasks where title='x';
 select essai('coordinateur, compte rendu trop long','post','update public.tasks set report=repeat(''x'',4001)','23514');
 select essai('coordinateur, affecte un non-admin','post',format('update public.tasks set assignee_id=%L',:'M'),'23514 assigne_non_admin');
 -- Refus : visiteur, résident, expert non admin, admin déchu, compte aux métadonnées d'admin, jeton sans identité.
@@ -164,6 +168,7 @@ select essai('visiteur '||q,'anon',q,'42501') from (values
  ('select 1 from public.tasks'),('insert into public.tasks(title,position) values(''x'',1)'),('update public.tasks set title=''x'''),('delete from public.tasks'),('truncate public.tasks'),
  ('select 1 from public.profiles'),('update public.profiles set is_admin=true'),('delete from public.profiles'),(format('insert into public.profiles values(%L,true)',:'A')),('truncate public.profiles'),
  ('select public.is_admin()'),('select 1 from public.list_admins()'),('select public.create_profile()'),('select public.stamp_task()'),('select public.check_task()'),('select public.guard_task_move()'),
+ ('update public.tasks set agent=''w4'''),('insert into public.tasks(title,position,agent) values(''x'',1,''w4'')'),
  ('select version from public.tasks'),('insert into public.tasks(title,position,version) values(''x'',1,''1.2.3'')'),('update public.tasks set version=''1.2.3''')) t(q);
 select essai('non-admin '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values
  ('select 1 from public.tasks','0'),('select count(*) from public.tasks having count(*)>0','0'),
@@ -174,7 +179,7 @@ select essai('non-admin '||q,w,q,a) from (values ('A'),('B'),('M'),('F'),('X'),(
  (format('insert into public.tasks(title,position,assignee_id) values(''x'',1,%L)',:'M'),'42501'),
  ('insert into public.tasks(title,position) select ''x'',i from generate_series(1,600) i','42501'),
  ('update public.tasks set title=''x''','0'),('update public.tasks set status=''ready'',position=0','0'),('update public.tasks set assignee_id=auth.uid()','0'),
- ('update public.tasks set agent=''w3''','42501'),('update public.tasks set report=''x''','42501'),
+ ('update public.tasks set agent=''w3''','42501'),('update public.tasks set agent=''w4''','42501'),('update public.tasks set agent=null','42501'),('insert into public.tasks(title,position,agent) values(''x'',1,''w4'')','42501'),('update public.tasks set report=''x''','42501'),
  ('select version from public.tasks','0'),('insert into public.tasks(title,position,version) values(''x'',1,''1.2.3'')','42501'),('update public.tasks set version=''1.2.3''','42501'),('update public.tasks set version=null','42501'),
  ('delete from public.tasks','0'),('truncate public.tasks','42501'),
  ('V:select public.is_admin()','false'),('select 1 from public.list_admins()','0'),
@@ -220,7 +225,7 @@ select essai('admin '||q,'D',q,a) from (values
  ('delete from public.tasks where position=3','1')) t(q,a);
 select essai('admin '||c||' imposé à la création','D',format('insert into public.tasks(title,position,%s) values(''x'',1,%s)',c,v),'42501'),
        essai('admin '||c||' modifié','D',format('update public.tasks set %s=%s',c,v),'42501') from (values
- ('id','gen_random_uuid()'),('agent','''w1'''),('report','''x'''),('version','''1.2.3'''),('created_by',quote_literal(:'E')),('created_at','now()'),('updated_at','now()'),('completed_at','now()')) t(c,v);
+ ('id','gen_random_uuid()'),('agent','''w1'''),('agent','''w4'''),('agent','null'),('report','''x'''),('version','''1.2.3'''),('created_by',quote_literal(:'E')),('created_at','now()'),('updated_at','now()'),('completed_at','now()')) t(c,v);
 select essai('E voit la carte de D','E','select 1 from public.tasks where title=''neuve 2''','1');
 select essai('E modifie la carte du coordinateur','E','update public.tasks set title=''carte E'' where title=''carte''','1');
 -- DÉPLACEMENTS : une carte par colonne, et une cinquième pour les écritures groupées.
