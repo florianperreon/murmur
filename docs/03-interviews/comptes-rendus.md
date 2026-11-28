@@ -131,7 +131,7 @@ projet lui a été présenté avant la dernière question, sur le prix.
    d'assemblée dit peu ; la convocation, elle, contient les devis et les
    raisons des choix. Confirme H4.
 3. **Vendeur et agence n'ont pas intérêt à tout dire.** Côté vendeur, il juge
-   qu'il ne faut pas trop en dire ; l'agence veut vendre « sans trop mentir ».
+   qu'il ne faut pas trop en dire ; l'agence veut vendre et n'insiste pas sur les défauts.
    Confirme H31, contredit PV2.
 4. **Son idée : une assurance d'achat.** Plutôt que payer un rapport, il
    imagine un assureur qui fait inspecter le bien, puis couvre ce que
@@ -165,7 +165,7 @@ projet lui a été présenté avant la dernière question, sur le prix.
 | Hypothèse | Verdict | Pourquoi |
 |---|---|---|
 | P1 — Pas de conscience au moment d'acheter | Contredit pour lui | Il sait quoi regarder et le fait. Il affirme en revanche que la plupart des acheteurs se font avoir : c'est son opinion. |
-| P2 — Confiance dans les professionnels | Nuance | Lui ne s'en remet à personne. Il juge que l'agence veut vendre « sans trop mentir » et ne dit pas tout. |
+| P2 — Confiance dans les professionnels | Nuance | Lui ne s'en remet à personne. Il juge que l'agence veut vendre et n'insiste pas sur les défauts et ne dit pas tout. |
 | P3 — Le sujet compte pour l'acheteur | Confirme pour lui | Il y passe du temps et réserve 10 à 30 % du budget aux imprévus. Pas de note sur 10 demandée. |
 | H1 — Problème fréquent | Confirme | Selon lui, il y a toujours quelque chose de caché, dans l'ancien comme dans le neuf. |
 | H2 — Problème coûteux | Confirme | Sa marge de 10 à 30 %, et le cas d'une acheteuse qui a perdu sa mise après une trace d'humidité non creusée. |
