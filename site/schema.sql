@@ -2,6 +2,7 @@
 -- Un acheteur connecté dépose, retrouve et supprime ses demandes, et rien de celles des autres.
 -- Un avis publié se relit sans compte, avec sa référence complète (fonction lire_avis).
 -- Les membres de l'équipe (table membres) lisent tout, rédigent l'avis et suppriment.
+-- Les admins (profils.is_admin) ont la roadmap, et rien de plus.
 
 create table if not exists public.demandes (
   id            uuid primary key,
@@ -232,3 +233,132 @@ as $$
 $$;
 revoke all on function public.lire_avis(uuid) from public, anon, authenticated;
 grant execute on function public.lire_avis(uuid) to anon, authenticated;
+
+-- ROADMAP, pour les admins seulement.
+
+-- Une ligne par compte. is_admin ne se change que dans le tableau de bord Supabase (Table Editor >
+-- profils) : aucun compte connecté n'a le droit d'écrire ici. Un compte lit sa seule ligne.
+create table if not exists public.profils (
+  user_id   uuid primary key references auth.users (id) on delete cascade,
+  is_admin  boolean not null default false
+);
+alter table public.profils enable row level security;
+revoke all on public.profils from anon, authenticated;
+grant select on public.profils to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'profils'
+                 and policyname = 'son propre profil') then
+    create policy "son propre profil" on public.profils for select to authenticated
+      using (user_id = (select auth.uid()));
+  end if;
+end $$;
+
+-- À l'inscription. Rien n'est lu du client, et une erreur ici n'empêche jamais de créer le compte :
+-- le profil manquant est ajouté en relançant ce fichier.
+create or replace function public.creer_profil() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  insert into public.profils (user_id) values (new.id) on conflict do nothing;
+  return null;
+exception when others then
+  raise warning 'profil_non_cree : %', sqlerrm;
+  return null;
+end $$;
+revoke all on function public.creer_profil() from public, anon, authenticated;
+create or replace trigger creer_profil after insert on auth.users
+  for each row execute function public.creer_profil();
+
+insert into public.profils (user_id) select u.id from auth.users u on conflict do nothing;
+
+create or replace function public.est_admin() returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (select 1 from public.profils p where p.user_id = auth.uid() and p.is_admin)
+$$;
+revoke all on function public.est_admin() from public, anon, authenticated;
+grant execute on function public.est_admin() to authenticated;
+
+-- Personnes à qui affecter une carte. Rien pour un non-admin.
+create or replace function public.admins()
+returns table (user_id uuid, email text)
+language sql stable security definer set search_path = ''
+as $$
+  select u.id, u.email::text
+  from public.profils p join auth.users u on u.id = p.user_id
+  where p.is_admin and public.est_admin()
+  order by u.email
+$$;
+revoke all on function public.admins() from public, anon, authenticated;
+grant execute on function public.admins() to authenticated;
+
+-- Position : plus petite = plus prioritaire. Infini et NaN sont refusés, ils cassent le tri.
+create table if not exists public.taches (
+  id            uuid primary key default gen_random_uuid(),
+  titre         text not null check (char_length(titre) <= 120 and titre ~ '\S'),
+  description   text check (char_length(description) <= 4000),
+  colonne       text not null default 'backlog' check (colonne in ('backlog', 'pret', 'en_cours', 'termine')),
+  position      double precision not null check (position > '-infinity' and position < 'infinity'),
+  assigne_a     uuid references auth.users (id) on delete set null,
+  -- Écrits par le coordinateur seul, hors du site :
+  agent         text check (agent in ('w1', 'w2', 'w3')),
+  compte_rendu  text check (char_length(compte_rendu) <= 4000),
+  -- Écrits par la base :
+  cree_par      uuid default auth.uid() references auth.users (id) on delete set null,
+  cree_le       timestamptz not null default now(),
+  maj_le        timestamptz not null default now(),
+  terminee_le   timestamptz
+);
+alter table public.taches enable row level security;
+revoke all on public.taches from anon, authenticated;
+grant select, delete on public.taches to authenticated;
+grant insert (titre, description, colonne, position, assigne_a),
+      update (titre, description, colonne, position, assigne_a) on public.taches to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'taches'
+                 and policyname = 'roadmap admins') then
+    create policy "roadmap admins" on public.taches for all to authenticated
+      using ((select public.est_admin())) with check ((select public.est_admin()));
+  end if;
+end $$;
+
+create or replace function public.dater_tache() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  new.maj_le := now();
+  if new.colonne is distinct from 'termine' then
+    new.terminee_le := null;
+  elsif tg_op = 'INSERT' or old.colonne <> 'termine' then
+    new.terminee_le := now();
+  else
+    new.terminee_le := old.terminee_le;
+  end if;
+  return new;
+end $$;
+revoke all on function public.dater_tache() from public, anon, authenticated;
+create or replace trigger dater_tache before insert or update on public.taches
+  for each row execute function public.dater_tache();
+
+-- Après l'écriture, donc après le contrôle des droits : un non-admin ne peut pas s'en servir pour
+-- savoir qui est admin. Une carte déjà affectée à un ancien admin reste modifiable.
+create or replace function public.controler_tache() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if new.assigne_a is not null and (tg_op = 'INSERT' or new.assigne_a is distinct from old.assigne_a)
+     and not exists (select 1 from public.profils p where p.user_id = new.assigne_a and p.is_admin) then
+    raise exception 'assigne_non_admin' using errcode = '23514';
+  end if;
+  if tg_op = 'INSERT' then
+    -- Verrou : des créations simultanées ne dépassent pas la limite.
+    perform pg_advisory_xact_lock(hashtextextended('public.taches', 0));
+    if (select count(*) from public.taches) > 500 then
+      raise exception 'limite_taches' using errcode = 'P0001';
+    end if;
+  end if;
+  return null;
+end $$;
+revoke all on function public.controler_tache() from public, anon, authenticated;
+create or replace trigger controler_tache after insert or update on public.taches
+  for each row execute function public.controler_tache();
