@@ -68,7 +68,7 @@ open $port="8000": (_besoin "curl")
 
 #== Contrôler
 
-# Vérifie site/ : syntaxe JS, marqueurs de conflit, fichiers liés, clés secrètes, droits d'accès
+# Vérifie site/ : syntaxe JS, conflits, fichiers liés, clés secrètes, droits d'accès, registre RGPD
 check dossier=justfile_directory(): (_besoin "python3" "node")
     #!/usr/bin/env bash
     set -uo pipefail
@@ -123,6 +123,53 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
                 if not os.path.isfile(vise): soucis.append('%s : « %s » introuvable' % (chemin, lien))
     if soucis: print("\n".join(soucis))
     sys.exit(bool(soucis))
+    PY
+    # RGPD : chaque hôte appelé et chaque table sont cités, entre ` ` dans le registre ou en <code> dans legal.html.
+    python3 -I - <<'PY' || souci=1
+    import os, re, sys
+    from html.parser import HTMLParser
+    def lire(chemin): return open(chemin, encoding='utf-8', errors='replace').read()
+    HOTE = r'([a-z0-9-]+(?:\.[a-z0-9-]+)+)'
+    # Adresse complète, ou « //hote » au début d'une chaîne ou d'un url(). w3.org nomme un format, .invalid n'existe pas.
+    def hotes(texte):
+        trouves = re.findall(r'(?:https?|wss?):(?:\\?/){2}' + HOTE, texte, re.I) + re.findall(r'["\x27`(]//' + HOTE, texte, re.I)
+        return {h.lower() for h in trouves if h.lower() != 'www.w3.org' and not h.lower().endswith('.invalid')}
+    class Page(HTMLParser):
+        # Ce qu'une page appelle : CSP, ressources, formulaires, scripts et styles écrits dedans. Pas ses liens à cliquer.
+        def __init__(self): super().__init__(); self.appels, self.cites, self.dans = [], [], None
+        def handle_starttag(self, nom, attributs):
+            a = dict(attributs)
+            if nom in ('script', 'style', 'code'): self.dans = nom
+            if nom == 'meta' and (a.get('http-equiv') or '').lower() == 'content-security-policy':
+                # Une source de CSP peut s'écrire sans https://.
+                self.appels += [s if '://' in s else 'https://' + s.removeprefix('*.') for s in re.split(r'[\s;]+', a.get('content') or '') if '.' in s]
+            noms = ['src', 'srcset', 'poster', 'data', 'action', 'formaction', 'style'] + ['href'] * (nom == 'link')
+            self.appels += ['"%s"' % a[n] for n in noms if a.get(n)]
+        def handle_endtag(self, nom):
+            if nom == self.dans: self.dans = None
+        def handle_data(self, texte):
+            if self.dans == 'code': self.cites.append(texte.strip())
+            elif self.dans: self.appels.append(texte)
+    ou = {}
+    for racine, _, noms in os.walk('site'):
+        for nom in sorted(noms):
+            chemin = os.path.join(racine, nom)
+            if nom.endswith(('.js', '.mjs', '.css')): texte = lire(chemin)
+            elif nom.endswith('.html'): page = Page(); page.feed(lire(chemin)); texte = '\n'.join(page.appels)
+            else: continue
+            for h in hotes(texte): ou.setdefault(h, (chemin, 'hôte'))
+    sql = re.sub(r'--[^\n]*', '', lire('site/schema.sql'))
+    for t in re.findall(r'create\s+(?:unlogged\s+)?table\s+(?:if\s+not\s+exists\s+)?(?:"?public"?\.)?"?(\w+)', sql, re.I):
+        ou.setdefault(t.lower(), ('site/schema.sql', 'table'))
+    if not os.path.isfile('site/rgpd/registre.md'): sys.exit(print('site/rgpd/registre.md manque : le registre RGPD est obligatoire.') or 1)
+    legal = Page(); legal.feed(lire('site/legal.html'))
+    registre = re.sub(r'<!--.*?-->', '', lire('site/rgpd/registre.md'), flags=re.S)
+    cites = {c.lower() for c in re.findall(r'`([^`\n]+)`', registre) + legal.cites}
+    absents = sorted(n for n in ou if n not in cites)
+    for n in absents:
+        print('%s : %s « %s » cité(e) ni dans site/rgpd/registre.md ni dans site/legal.html' % (ou[n][0], ou[n][1], n))
+    if absents: print('Décrire ce que cela change pour les données (site/AGENTS.md), ou classer l’hôte en simple lien dans le registre.')
+    sys.exit(bool(absents))
     PY
     [ -f site/DROITS.md ] || { souci=1; echo "site/DROITS.md manque : c'est la liste des droits d'accès, obligatoire."; }
     grep -qsx '@DROITS.md' site/AGENTS.md || { souci=1; echo "site/AGENTS.md n'importe pas DROITS.md (ligne « @DROITS.md »)."; }
