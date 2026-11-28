@@ -1,6 +1,8 @@
 /* Roadmap : s'ajoute à style.css. */
 .roadmap .haut { max-width: 1560px; padding-top: 10px; padding-bottom: 10px; }
 .roadmap .haut .discret { padding: 8px 4px; }
+.haut #outils { margin-left: auto; } .haut [hidden] { display: none; } #version:not(:empty) { margin-right: 8px; font-variant-numeric: tabular-nums; }
+#rafraichir:disabled { text-decoration: none; cursor: wait; }
 .roadmap main > section { max-width: 1560px; padding-top: 10px; padding-bottom: 16px; }
 .roadmap main > section.etroit { max-width: 680px; padding-top: 32px; }
 .roadmap h1 { font-size: 1.7rem; letter-spacing: -.02em; }
@@ -49,6 +51,7 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
 [data-agent] { margin: 12px 0 0; font-weight: 600; } [data-agent]:empty { display: none; } [data-dates] { margin: 14px 0 0; } #fiche .erreur { margin: 12px 0 0; min-height: 0; }
 .conflit { margin: 12px 0 0; padding: 10px 12px; background: #fff0c2; white-space: pre-line; overflow-wrap: anywhere; }
 .gestes { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; }
+.gestes kbd { margin: 0 -4px 0 auto; font-family: inherit; }
 [data-supprimer] { color: var(--urgent); } [data-supprimer]:disabled { opacity: .5; cursor: default; }
 .bouton.danger { background: var(--urgent); color: #fff; } .bouton.danger:hover { background: #a3241f; }
 
@@ -62,4 +65,9 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
   #colonnes { display: flex; margin-inline: -20px; padding: 0 20px 8px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 20px; overscroll-behavior-x: contain; }
   .colonne { flex: 0 0 min(300px, calc(100vw - 72px)); max-height: max(340px, calc(100dvh - 196px)); scroll-snap-align: start; }
 }
-@media (max-width: 480px) { .deux { grid-template-columns: minmax(0, 1fr); } dialog { padding: 16px; } }
+/* Pas de clavier : le raccourci n'est pas annoncé. */
+@media (hover: none) { .gestes kbd { display: none; } }
+@media (max-width: 480px) {
+  .roadmap .haut { flex-wrap: wrap; row-gap: 0; } .haut #outils { order: 1; flex: 1 0 100%; text-align: right; }
+  .colonne { max-height: max(340px, calc(100dvh - 240px)); } .gestes kbd { display: none; }
+  .deux { grid-template-columns: minmax(0, 1fr); } dialog { padding: 16px; } }

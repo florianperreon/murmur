@@ -114,6 +114,7 @@ function montrer(nom) {
   vue = nom;
   for (const s of document.querySelectorAll('[data-vue]')) s.hidden = s.dataset.vue !== nom;
   $('#sortir').hidden = nom === 'connexion' || nom === 'attente' || !moi;
+  $('#outils').hidden = nom !== 'tableau';
   if (nom !== 'attente') $(`[data-vue=${nom}] h1`).focus();
 }
 
@@ -214,6 +215,7 @@ async function entrer() {
   dessiner();
   chargerPersonnes();
   charger();
+  lireVersion();
 }
 
 // Rouvre la carte dont la saisie attendait une reconnexion, même supprimée entre-temps. Une autre carte
@@ -744,7 +746,7 @@ function synchroniser() {
 
 formFiche.addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (enregistre || formFiche.querySelector('[type=submit]').disabled) return;
+  if (!fiche || enregistre || formFiche.querySelector('[type=submit]').disabled) return;
   const n = tour;
   const { id } = fiche;
   $('[data-erreur]').textContent = '';
@@ -795,6 +797,21 @@ formFiche.addEventListener('submit', async (e) => {
       return formFiche.querySelector('[type=submit]').focus();
     }
   }
+});
+
+// Ctrl+Entrée ou Cmd+Entrée, depuis un champ. Sur un bouton, Entrée garde son effet.
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+$('.gestes kbd').textContent = MAC ? 'Cmd+Entrée' : 'Ctrl+Entrée';
+formFiche.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || !(e.target.name in CHAMPS)) return;
+  e.preventDefault(); // l'envoi du navigateur en ferait un second
+  if (!e.repeat) formFiche.requestSubmit();
+});
+// Sur Mac, Ctrl+clic ouvre le menu contextuel au lieu de cliquer.
+if (MAC) formFiche.querySelector('[type=submit]').addEventListener('contextmenu', (e) => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  formFiche.requestSubmit();
 });
 
 async function creer() {
@@ -910,7 +927,61 @@ $('#actualiser').addEventListener('click', async () => { if (await charger()) di
 $('#souci button').addEventListener('click', () => alerter());
 
 const saisieEnCours = () => Boolean(garde) || (fiche !== null && modifies().length > 0);
-addEventListener('beforeunload', (e) => { if (saisieEnCours() || attente) e.preventDefault(); });
+let depart = false; // rechargement voulu, saisie déjà confirmée
+addEventListener('beforeunload', (e) => { if (!depart && (saisieEnCours() || attente)) e.preventDefault(); });
+
+// ---------- Rafraîchir ----------
+
+// Version publiée. L'adresse unique évite aussi le cache de GitHub Pages.
+async function lireVersion() {
+  try {
+    const r = await fetch(`version.json?v=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(DELAI) });
+    const numero = r.ok && (await r.json()).version;
+    if (numero) $('#version').textContent = `Version en ligne : ${numero}`;
+  } catch { /* sans réseau, le dernier numéro lu reste affiché */ }
+}
+
+// Remplace dans le cache du navigateur la page et tout ce dont elle dépend : les fichiers déjà chargés, et
+// ceux que la nouvelle version appelle. Seul le cache HTTP est touché : ni session, ni stockage.
+async function reprendreFichiers() {
+  const dossier = new URL('.', location.href).href;
+  const page = location.href.split('#')[0];
+  const signal = AbortSignal.timeout(DELAI);
+  const vus = new Set([page]);
+  const suivre = (liens, depuis) => Promise.all(liens.map((l) => new URL(l, depuis)).filter((u) => u.href.startsWith(dossier) && !u.search)
+    .map((u) => u.href.split('#')[0]).filter((u) => !vus.has(u) && vus.add(u)).map(reprendreFichier));
+  async function reprendreFichier(url) {
+    const r = await fetch(url, { cache: 'reload', signal });
+    const texte = await r.text(); // lu jusqu'au bout, sinon il n'entre pas dans le cache
+    if (r.status === 404 && url !== page) return; // fichier retiré du site depuis
+    if (!r.ok) throw erreur('site', 'Le site ne répond pas comme prévu. La page n’a pas été rechargée : réessayez plus tard.');
+    if (url === page) await suivre([...new DOMParser().parseFromString(texte, 'text/html').querySelectorAll('script[src], link[rel=stylesheet]')].map((e) => e.getAttribute('src') ?? e.getAttribute('href')), url);
+    else if (url.endsWith('.js')) await suivre([...texte.matchAll(/(?:from|import)\s*\(?\s*['"](\.[^'"]+)['"]/g)].map((m) => m[1]), url);
+  }
+  await Promise.all([reprendreFichier(page), suivre(['version.json', ...performance.getEntriesByType('resource').map((e) => e.name)], page)]);
+}
+
+$('#rafraichir').addEventListener('click', async () => {
+  const bouton = $('#rafraichir');
+  if (bouton.disabled) return;
+  if (saisieEnCours() && !await confirmer('Rafraîchir la page ?', 'Un texte n’est pas enregistré. Il sera perdu.', 'Rester', 'Rafraîchir')) return;
+  if (vue !== 'tableau') return; // session perdue pendant la question
+  alerter();
+  $('#menu').hidePopover();
+  $('main').inert = bouton.disabled = true; // aucune saisie ne commence pendant ce temps
+  bouton.textContent = 'Rafraîchissement…';
+  try {
+    await reprendreFichiers();
+    await file; // les écritures en cours se terminent
+    depart = true;
+    location.reload();
+  } catch (e) {
+    $('main').inert = bouton.disabled = false;
+    bouton.textContent = 'Rafraîchir';
+    bouton.focus();
+    alerter(e.code === 'site' ? e.message : 'La connexion a échoué. La page n’a pas été rechargée : vérifiez votre réseau, puis réessayez.');
+  }
+});
 
 function actualiser() {
   if (document.hidden || vue !== 'tableau' || glisse || attente || lectures || enregistre) return;
@@ -918,6 +989,7 @@ function actualiser() {
 }
 setInterval(actualiser, PERIODE);
 document.addEventListener('visibilitychange', actualiser);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && vue === 'tableau') lireVersion(); });
 
 surChangement((u) => { if (u) ouvrir(u); else if (moi) demanderConnexion('Vous êtes déconnecté.', true); });
 
