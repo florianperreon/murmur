@@ -195,6 +195,10 @@ summary.som-t{cursor:pointer;border-radius:9px}summary.som-t:hover{background:va
 .docs-liste{margin:6px 0 14px;padding-left:20px;font-size:.92rem}
 .pied-site{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:28px;padding-bottom:36px;font-size:.9rem}.pied-site a{color:var(--pierre)}
 .accord{font-size:.82rem;color:var(--pierre);margin-top:10px}
+.depot-global{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px;border:2px dashed var(--cordeau);background:#F5F8FF}.depot-global.survol{background:#E4ECFE}.depot-global p{font-size:.92rem;color:var(--pierre);max-width:68ch;margin-top:2px}.depot-global label.btn{display:inline-flex;align-items:center;cursor:pointer}.depot-etat{color:var(--ardoise)!important;font-weight:600}
+.jur-q{flex:1 1 100%;border:1.5px solid var(--joint);background:var(--blanc);border-radius:12px;padding:12px 16px;margin:4px 0 0}.jur-q legend{font-weight:600;padding:0 6px}.jur-q .q{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 0}.jur-q .q>span{flex:1 1 100%;font-weight:500}.jur-q label{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}.jur-q .champ{flex-direction:column;align-items:flex-start;font-size:.85rem;color:var(--pierre)}.jur-q .champ input{font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:8px;padding:6px 10px;width:12em}
+.jur-type{background:var(--enduit);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.n-protection{background:#EAF1FB;color:#1F4E8C}.dchap.c-protection{border-left-color:#1F4E8C}
 .renvoi-docs{margin:-4px 0 14px;font-size:.95rem}
 .tab-docs{margin-bottom:8px}.docs-bilan{font-size:.92rem;color:var(--pierre);margin:6px 0 16px}
 .dchap{border:1.5px solid var(--joint);border-left:6px solid var(--joint);border-radius:12px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:20px}
@@ -375,6 +379,14 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </section>
   <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
+  <div class="carte depot-global" id="depot"><div><b>Déposez vos documents</b><p>Diagnostics du vendeur, compromis ou promesse de vente : en PDF, glissez-les ici. Chaque fichier est reconnu et analysé dans votre navigateur ; rien n’est envoyé.</p><p id="depot-etat" class="depot-etat" aria-live="polite"></p><p id="depot-liste" class="depot-liste"></p></div><label class="btn" for="depot-in">Ajouter des PDF</label><input id="depot-in" type="file" accept="application/pdf" multiple hidden>
+  <fieldset class="jur-q" id="jur-q"><legend>Pour lire le compromis selon votre situation</legend>
+          <div class="q"><span>Empruntez-vous pour cet achat ?</span><label><input type="radio" name="jq-pret" value="oui"> Oui</label><label><input type="radio" name="jq-pret" value="non"> Non</label>
+            <label class="champ">Montant emprunté (€)<input id="jq-montant" inputmode="decimal" autocomplete="off"></label><label class="champ">Taux annoncé par votre banque (%)<input id="jq-taux" inputmode="decimal" autocomplete="off"></label></div>
+          <div class="q"><span>Devez-vous vendre un logement pour payer cet achat ?</span><label><input type="radio" name="jq-vendre" value="oui"> Oui</label><label><input type="radio" name="jq-vendre" value="non"> Non</label></div>
+          <div class="q"><span>Voulez-vous habiter la maison vous-même ?</span><label><input type="radio" name="jq-habiter" value="oui"> Oui</label><label><input type="radio" name="jq-habiter" value="non"> Non</label></div>
+        </fieldset>
+  </div>
   <div class="mise">
     <nav id="sommaire" class="carte" aria-label="Sommaire du rapport">
       <div class="bilan"><span class="gros" id="b-alerte">…</span><span id="b-texte">Lecture des sources en cours</span></div>
@@ -382,6 +394,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p class="som-t">Votre dossier</p>
       <button type="button" class="som" data-p="s-visite"><span>Ma liste pour la visite</span><span class="nb" id="nb-visite"></span></button>
       <button type="button" class="som" data-p="s-docs"><span>Les diagnostics du vendeur</span></button>
+      <button type="button" class="som" data-p="s-jur"><span>Le compromis de vente</span></button>
       <details id="som-autour" open><summary class="som-t">Autour du bien</summary>
       <button type="button" class="som" data-p="s-carte"><span>Carte du quartier</span></button>
       <button type="button" class="som" data-p="s-bati"><span>Le bâtiment</span></button>
@@ -397,6 +410,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <section class="section actif" id="s-impacts"><div class="carte"><div id="c-impacts" class="attente">Analyse en cours…</div><p class="renvoi-docs"><button type="button" class="lien" data-p="s-docs">Ajoutez les diagnostics du vendeur</button> : ils complètent ces chapitres.</p></div></section>
       <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut regarder sur place et demander au vendeur, regroupé, à cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
       <section class="section" id="s-docs"><div class="carte"><h2>Les diagnostics du vendeur</h2><p class="sous">Pour chaque document, seulement les mauvaises surprises : la ligne exacte du document et sa page, puis ce qu’elle veut dire en mots simples. Les documents obligatoires absents ou périmés sont signalés.</p><div class="depot-docs"><div><b>Ajoutez les diagnostics du vendeur</b><p>DPE, amiante, plomb, électricité, gaz, termites, assainissement, étude de sol : en PDF. Ils sont lus dans votre navigateur et sont comparés aux données publiques.</p></div><label class="btn sec" for="docs-in">Ajouter des PDF</label><input id="docs-in" type="file" accept="application/pdf" multiple hidden></div><p id="docs-etat" class="attente"></p><ul id="docs-liste" class="docs-liste"></ul><div id="c-docs" class="attente">Analyse en cours…</div></div></section>
+      <section class="section" id="s-jur"><div class="carte"><h2>Le compromis ou la promesse de vente</h2><p class="sous">Seulement les phrases aux conséquences lourdes : celles qui peuvent vous coûter de l’argent, vous obliger à acheter, vous empêcher d’entrer dans la maison ou bloquer la vente. Chacune avec son article, sa page, et sa traduction en mots simples.</p>
+        <div class="depot-docs"><div><b>Ajoutez le compromis ou la promesse</b><p>En PDF, lu dans votre navigateur.</p></div><label class="btn sec" for="jur-in">Ajouter le contrat</label><input id="jur-in" type="file" accept="application/pdf" hidden></div>
+        <div id="c-jur" class="attente">Déposez le compromis ou la promesse de vente (PDF).</div></div></section>
       <section class="section libre" id="s-carte"><div class="carte"><h2>Carte du quartier</h2><p class="sous">Le bien, les ventes récentes et les anciens sites industriels autour.</p><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:var(--ardoise)"></i>Le bien</span><span><i class="pt" style="background:var(--cordeau)"></i>Maison vendue</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement vendu</span><span><i class="pt" style="background:var(--fissure)"></i>Ancien site industriel</span></div></div></section>
       <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
       <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
@@ -411,6 +427,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Bâtiment, copropriété, dernière vente du bâtiment : Base de données nationale des bâtiments (BDNB, CSTB), version ouverte.</li>
       <li>DPE : observatoire des DPE de l'ADEME (logements existants, depuis juillet 2021). L’adresse probable d’une annonce vient du croisement de son DPE (consommation, émissions, surface) avec cette base : un DPE antérieur à juillet 2021 ne peut pas être retrouvé.</li>
       <li>Ventes : DVF open data, via l'API du Cerema.</li>
+      <li>Compromis ou promesse de vente : lu dans votre navigateur, rien n’est envoyé. Règles citées : service-public.gouv.fr (pages F2965, F188, F1673), lues le 28/11/2026 ; les autres règles (clause pénale, vices cachés, bail, préemption, urbanisme, copropriété) sont à vérifier dans les textes officiels. Seuil d’écart de taux retenu : 0,5 point, à valider.</li>
       <li>Diagnostics du vendeur : lus dans votre navigateur (pdf.js, et Tesseract pour les scans), rien n’est envoyé. Le DPE est lu par son numéro dans l’observatoire de l’ADEME ; la parcelle vient du cadastre (API Carto de l’IGN). Règles d’obligation et de validité : service-public.gouv.fr (pages F10798, F1142, F742, F12239, F3150, F31685, F16096), lues le 28/11/2026. Lecture des sigles amiante, gaz, plomb et électricité : à confirmer dans les arrêtés officiels.</li>
     </ul>
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
@@ -614,7 +631,7 @@ function lancer(ctx){
   $('#b-alerte').textContent='…';$('#b-texte').textContent='Lecture des sources en cours';renderVoyants();
   initCarte(ctx);
   setTimeout(()=>$('#rapport').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),60);
-  R.docs=[];R.docDpe=null;renderDocs();const taches=[bati(ctx),sol(ctx),catnat(ctx),energie(ctx),prix(ctx),env(ctx),sousSol(ctx)].map(p=>p.catch(e=>console.warn(e)));
+  R.docs=[];R.docDpe=null;R.jur=null;renderDocs();renderJur();renderDepot();$('#depot-etat').textContent='';const taches=[bati(ctx),sol(ctx),catnat(ctx),energie(ctx),prix(ctx),env(ctx),sousSol(ctx)].map(p=>p.catch(e=>console.warn(e)));
   Promise.allSettled(taches).then(bilan);
 }
 $('#copier').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copier').textContent='Lien copié'}catch(e){$('#copier').textContent='Copie impossible'}setTimeout(()=>$('#copier').textContent='Copier le lien du rapport',1800)};
@@ -1096,23 +1113,197 @@ function lignesPage(items){const out=[];let cur='',y=null;for(const it of items)
 let tessP=null;
 function chargerOcr(){if(window.Tesseract)return Promise.resolve(window.Tesseract);if(tessP)return tessP;tessP=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=ko;document.head.appendChild(s)});return tessP}
 async function ocrPdf(pdf,st,nom){const T=await chargerOcr();const w=await T.createWorker('fra');const pages=[];try{for(let i=1;i<=Math.min(pdf.numPages,12);i++){st.textContent=`Lecture du scan « ${nom} » : page ${i} sur ${Math.min(pdf.numPages,12)}…`;const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const r=await w.recognize(c);pages.push(r.data.text.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l.length>1))}}finally{await w.terminate()}return pages}
-async function lireDiagnostics(files){
-  const st=$('#docs-etat');st.textContent='Lecture des documents…';
-  let lib;try{lib=await chargerPdfjs()}catch(e){st.textContent='Le lecteur de PDF n’a pas pu être chargé.';return}
+async function lireDiagnostics(lus){
   R.docs=R.docs||[];
-  for(const f of files){const d={nom:f.name,types:[],ok:false,lignes:[],parts:{}};
-    try{const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;let pages=[];
-      for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();pages.push(lignesPage(c.items))}
-      if(pages.flat().join('').replace(/\s/g,'').length<60){d.scan=true;try{pages=await ocrPdf(pdf,st,f.name)}catch(e){console.warn(e)}}
-      let prec=null;pages.forEach((ls,i)=>{const k=typePage(ls.join(' '))||prec;prec=k;ls.forEach(t=>d.lignes.push({p:i+1,t,k}));if(k)d.parts[k]=(d.parts[k]||'')+ls.join('\n')+'\n'});
-      d.texte=pages.map(l=>l.join('\n')).join('\n');d.ok=d.texte.replace(/\s/g,'').length>=60;d.types=Object.keys(d.parts);
-      if(d.types.includes('dpe')){const t=d.parts.dpe,m=t.match(/\b(\d{4}[A-Z]\d{7}[A-Z])\b/);const L=t.match(/(?:classe|[ée]tiquette)\s*(?:[ée]nergie\s*)?:?\s*([A-G])\b/i);
-        if(m){d.numDpe=m[1];R.docDpe={num:m[1],lettre:L?L[1].toUpperCase():null};
-          try{const r=await j(ADEME+'lines?q='+encodeURIComponent(m[1])+'&q_fields=numero_dpe&size=1');const a=r.results&&r.results.find(x=>x.numero_dpe===m[1]);if(a){d.dpeApi=a;R.docDpe.lettre=a.etiquette_dpe;R.docDpe.api=a;if(!R.dpe)R.dpe=a}}catch(e){}}}
-    }catch(e){d.erreur=true}
+  for(const {nom,r} of lus){const d={nom,types:[],ok:false,lignes:[],parts:{},scan:r&&r.scan};
+    if(!r){d.erreur=true;R.docs.push(d);continue}
+    const pages=r.pages;let prec=null;pages.forEach((ls,i)=>{const k=typePage(ls.join(' '))||prec;prec=k;ls.forEach(t=>d.lignes.push({p:i+1,t,k}));if(k)d.parts[k]=(d.parts[k]||'')+ls.join('\n')+'\n'});
+    d.texte=pages.map(l=>l.join('\n')).join('\n');d.ok=d.texte.replace(/\s/g,'').length>=60;d.types=Object.keys(d.parts);
+    if(d.types.includes('dpe')){const t=d.parts.dpe,m=t.match(/\b(\d{4}[A-Z]\d{7}[A-Z])\b/);const L=t.match(/(?:classe|[ée]tiquette)\s*(?:[ée]nergie\s*)?:?\s*([A-G])\b/i);
+      if(m){d.numDpe=m[1];R.docDpe={num:m[1],lettre:L?L[1].toUpperCase():null};
+        try{const x=await j(ADEME+'lines?q='+encodeURIComponent(m[1])+'&q_fields=numero_dpe&size=1');const a=x.results&&x.results.find(y=>y.numero_dpe===m[1]);if(a){d.dpeApi=a;R.docDpe.lettre=a.etiquette_dpe;R.docDpe.api=a;if(!R.dpe)R.dpe=a}}catch(e){}}}
     R.docs.push(d)}
-  st.textContent='';renderDocs();renderDocsAnalyse();if(R.fini){renderChapitres();majGate();enregistrer()}
+  renderDocs();renderDocsAnalyse();if(R.fini){renderChapitres();majGate();enregistrer()}
 }
+/* ---------- Dépôt de fichiers : une seule zone, chaque PDF va à la bonne analyse ---------- */
+async function lirePdf(f,st){const lib=await chargerPdfjs();const pdf=await lib.getDocument({data:await f.arrayBuffer()}).promise;let pages=[],scan=false;
+  for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();pages.push(lignesPage(c.items))}
+  if(pages.flat().join('').replace(/\s/g,'').length<60){scan=true;try{pages=await ocrPdf(pdf,st,f.name)}catch(e){console.warn(e)}}
+  return{pages,scan}}
+const estContrat=pages=>/compromis de vente|promesse (unilat[ée]rale |synallagmatique )?de vente|avant[- ]contrat/i.test(pages.slice(0,2).flat().join(' ').slice(0,3000));
+async function deposer(files){
+  if(!R)return;files=[...files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));if(!files.length)return;
+  const st=$('#depot-etat');st.textContent='Lecture des documents…';
+  try{await chargerPdfjs()}catch(e){st.textContent='Le lecteur de PDF n’a pas pu être chargé.';return}
+  const diag=[];let contrat=null;
+  for(const f of files){let r=null;try{st.textContent=`Lecture de « ${f.name} »…`;r=await lirePdf(f,st)}catch(e){}
+    if(r&&estContrat(r.pages))contrat={nom:f.name,...r};else diag.push({nom:f.name,r})}
+  if(diag.length)await lireDiagnostics(diag);
+  if(contrat)lireContrat(contrat);
+  st.textContent=`${files.length} document${files.length>1?'s':''} lu${files.length>1?'s':''}${contrat?' : le contrat est analysé dans « Le compromis de vente »':''}${diag.length?(contrat?', ':' : ')+'les diagnostics dans « Les diagnostics du vendeur »':''}.`;
+  renderDepot();
+}
+function renderDepot(){const l=[...(R.docs||[]).map(d=>d.nom+' (diagnostic)'),...(R.jur?[R.jur.nom+' (contrat)']:[])];$('#depot-liste').textContent=l.length?'Déjà déposés : '+l.join(', ')+'.':''}
+
+/* ---------- Analyse juridique du compromis ou de la promesse (spec « analyse juridique », 28/11/2026) ----------
+   Seulement les phrases aux conséquences lourdes, avec article et page. Liste fermée de mots-clés ; jamais deviner. */
+const JNIV={alerte:'Alerte',vigilance:'Point de vigilance',protection:'Votre protection',rien:'Rien à signaler',absent:'Absent du contrat'};
+const JRANG={alerte:0,vigilance:1,protection:2,rien:3,absent:4};
+const JCLS={alerte:'alerte',vigilance:'vigilance',protection:'protection',rien:'sans',absent:'indispo'};
+const SPJ='https://www.service-public.gouv.fr/particuliers/vosdroits/';
+function lireContrat(c){
+  // Découpage par articles, puis en phrases ; chaque phrase garde son article et sa page.
+  const ph=[];let art=null,buf=null;const flush=()=>{if(buf&&buf.t.trim().length>8)ph.push(buf);buf=null};
+  c.pages.forEach((ls,i)=>ls.forEach(t=>{
+    const m=t.match(/^(?:ARTICLE|Article)\s+([0-9]+(?:[.\-][0-9]+)*|[IVXLC]+|premier|unique)\b/);
+    const titre=!m&&/^[A-ZÉÈÀÂÊÎÔÛÇ0-9'’ ,\-–]{8,90}$/.test(t)&&/[A-Z]{4}/.test(t);
+    if(m||titre){flush();art=m?'article '+m[1]:'« '+t.charAt(0)+t.slice(1).toLowerCase()+' »';if(m&&t.length>m[0].length+3)buf={t:t,p:i+1,art};return}
+    if(!buf)buf={t:'',p:i+1,art};buf.t+=(buf.t?' ':'')+t;
+    if(/[.;]$/.test(t)||buf.t.length>700)flush()}));flush();
+  const tx=c.pages.flat().join(' ');
+  R.jur={nom:c.nom,ph,ok:tx.replace(/\s/g,'').length>=200,type:/promesse unilat[ée]rale/i.test(tx)?'promesse':/compromis|promesse synallagmatique/i.test(tx)?'compromis':null};
+  renderJur();if(R.fini)enregistrer();
+}
+const jQ=()=>{const v=n=>{const e=document.querySelector(`input[name="${n}"]:checked`);return e?e.value:null};const num=id=>{const x=parseFloat(String($(id)?.value||'').replace(/\s/g,'').replace(',','.'));return isNaN(x)?null:x};
+  return{pret:v('jq-pret'),montant:num('#jq-montant'),taux:num('#jq-taux'),vendre:v('jq-vendre'),habiter:v('jq-habiter')}};
+const euros=t=>[...String(t).matchAll(/(\d{1,3}(?:[ .  ]\d{3})+|\d{3,})(?:,(\d{1,2}))?\s*(?:€|euros?\b|EUR\b)/gi)].map(m=>+(m[1].replace(/[ .  ]/g,'')+'.'+(m[2]||0)));
+const pcts=t=>[...String(t).matchAll(/(\d{1,2}(?:[,.]\d{1,3})?)\s*%/g)].map(m=>parseFloat(m[1].replace(',','.')));
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function dates(t){const o=[];for(const m of String(t).matchAll(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\b/g))o.push(new Date(+m[3],+m[2]-1,+m[1]));
+  for(const m of String(t).matchAll(/\b(\d{1,2}|1er)\s+(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\s+(\d{4})\b/gi))o.push(new Date(+m[3],MOIS.findIndex(x=>nrmD(x)===nrmD(m[2])),m[1]==='1er'?1:+m[1]));return o.filter(d=>!isNaN(d))}
+const pf=v=>String(v).replace('.',',');
+const ou=x=>`${x.art?x.art+', ':''}page ${x.p}`;
+function analyseJur(){
+  const J=R.jur,P=J.ph,q=jQ(),T=[],tx=P.map(x=>x.t).join(' ');
+  const cherche=(re,non)=>P.filter(x=>re.test(x.t)&&!(non&&non.test(x.t)));
+  const voisins=x=>P.filter(y=>y.art===x.art&&y.art).map(y=>y.t).join(' ')||x.t;
+  const lire=x=>`À lire avec le notaire : ${x.art||'page '+x.p}.`;
+  // Prix
+  const sp=P.find(x=>/\bprix\b/i.test(x.t)&&/(principal|de vente|fix[ée]|moyennant|convenu)/i.test(x.t)&&euros(x.t).some(v=>v>=10000));const prix=sp?Math.max(...euros(sp.t).filter(v=>v>=10000)):null;
+  const pc=v=>prix&&v?`, soit ${pf((v/prix*100).toFixed(1))} % du prix`:'';
+  const add=(k,titre,niv,o)=>T.push({k,titre,niv,...o});
+  // 3.1 Rétractation
+  const r1=cherche(/r[ée]tractation|L\.?\s?271-1|dix jours|10 jours/i);
+  if(r1.length)add('retract','Le droit de changer d’avis','protection',{ext:r1.slice(0,2),sens:['Après avoir reçu le contrat par lettre recommandée, vous avez 10 jours pour changer d’avis, sans donner de raison.','Les 10 jours partent du lendemain du jour où le facteur présente la lettre.','Il faut répondre par lettre recommandée avec accusé de réception.'],arrive:'Vous changez d’avis dans les 10 jours : on vous rend tout l’argent versé.',verif:['Le délai écrit est bien de 10 jours.','La date de présentation de la lettre recommandée.'],notaire:[],regle:['F2965','Délai de rétractation de 10 jours']});
+  else add('retract','Le droit de changer d’avis','alerte',{absent:true,sens:['Le contrat ne dit rien sur le délai de 10 jours pour changer d’avis.'],arrive:'Vous ne savez pas à partir de quand ni comment vous pouvez renoncer sans frais.',verif:[],notaire:['Comment et quand le contrat vous sera notifié pour faire partir le délai de 10 jours.'],regle:['F2965','Délai de rétractation de 10 jours']});
+  // 3.2 Argent versé
+  const r2=cherche(/d[ée]p[ôo]t de garantie|indemnit[ée] d.immobilisation|s[ée]questre/i);
+  if(r2.length){const x=r2.find(y=>euros(y.t).length)||r2[0],ctx=voisins(x),m=euros(x.t)[0]||euros(ctx).find(v=>!prix||v<prix)||null,pr=pcts(x.t)[0];
+    const agent=/entre les mains (de l.agent|du mandataire|de l.agence|du vendeur)|vers[ée] (directement )?(au vendeur|[àa] l.agen)/i.test(ctx),notaire=/notaire|s[ée]questre/i.test(ctx);
+    const montant=m||(pr&&prix?prix*pr/100:null);
+    add('depot','L’argent versé à la signature',agent?'alerte':'vigilance',{ext:[x],sens:montant?[`Vous versez ${eur(montant)}${pc(montant)}.`,agent?'Cette somme est versée à l’agent ou au vendeur, pas au notaire.':notaire?'Le notaire la garde jusqu’à la vente.':'Le contrat ne dit pas clairement qui garde cette somme.',J.type==='promesse'?'Si vous renoncez sans cause légitime, le vendeur la garde ; elle vous est rendue si une condition suspensive échoue.':'Si vous renoncez sans raison prévue au contrat, le vendeur garde cette somme.']:[lire(x)],
+      arrive:montant?`Vous renoncez sans raison prévue au contrat : vous perdez ${eur(montant)}.`:'Vous renoncez sans raison prévue au contrat : vous perdez la somme versée.',verif:['Le montant et à qui il est versé.'],notaire:['La liste exacte des raisons qui permettent de renoncer sans perdre cette somme.'],regle:['F2965',J.type==='promesse'?'Indemnité d’immobilisation, entre 5 et 10 % du prix':'Dépôt de garantie, habituellement 10 % du prix'],montant})}
+  else add('depot','L’argent versé à la signature','absent',{absent:true,sens:['Le contrat ne dit rien sur l’argent versé à la signature.'],arrive:'Vous ne savez pas combien vous perdez si vous renoncez.',verif:[],notaire:['Combien vous versez, à qui, et quand vous le perdez.'],regle:['F2965','Dépôt de garantie ou indemnité d’immobilisation']});
+  const depot=(T.find(t=>t.k==='depot')||{}).montant;
+  const perte=depot?`les ${eur(depot)} versés`:'l’argent versé';
+  // 3.3 Prêt
+  const r3=cherche(/condition suspensive.{0,120}pr[êe]t|obtention d.un (ou plusieurs )?pr[êe]ts?|offre de pr[êe]t|L\.?\s?313-4[01]/i),sans=cherche(/ne pas recourir [àa] (un|aucun) pr[êe]t|sans (avoir )?recours [àa] (un|aucun) pr[êe]t|n.a pas l.intention de recourir/i);
+  {const c3=[...new Set(r3.flatMap(x=>P.filter(y=>y.art&&y.art===x.art)))],ct=(c3.length?c3:r3).map(x=>x.t).join(' ');
+    const mont=Math.max(0,...euros(ct).filter(v=>v>=5000&&(!prix||v<=prix*1.2)))||null,tm=(ct.match(/taux[^%]{0,80}?(\d{1,2}[,.]\d{1,3})\s*%/i)||[])[1],taux=tm?parseFloat(tm.replace(',','.')):null;
+    const duree=(ct.match(/dur[ée]e[^.]{0,40}?(\d{1,2})\s*ans/i)||ct.match(/(\d{1,2})\s*ans/)||[])[1],dl=r3.map(x=>(x.t.match(/(?:au plus tard|avant le|jusqu.au|d[ée]lai expirant le)[^0-9]{0,15}([^.;]{0,30})/i)||[])[1]).map(s=>s&&dates(s)[0]).find(Boolean)||null;
+    const jrs=(ct.match(/d[ée]lai (?:de |d.)?(\d{1,3})\s*jours/i)||[])[1],delaiCourt=jrs&&+jrs<30;
+    const nb=(ct.match(/(?:au moins|aupr[èe]s de|minimum de)\s*(trois|quatre|cinq|[3-9])\s*(banques|[ée]tablissements|organismes)/i)||[])[1],lourd=!!nb||/r[ée]ponse (écrite|[ée]crite) de chacun|refus [ée]crits? de chacun/i.test(ct);
+    J.pretDate=dl;
+    const regle=['F188','Condition suspensive de prêt : au moins 1 mois ; prêt refusé, l’argent est rendu sans retenue'];
+    if(r3.length){const al=[],vi=[];
+      if(q.pret==='oui'&&q.montant&&mont&&mont<q.montant)al.push(`Le contrat prévoit un prêt de ${eur(mont)}, moins que les ${eur(q.montant)} dont vous avez besoin.`);
+      if(q.pret==='oui'&&q.taux&&taux&&taux>q.taux+0.5)al.push(`Le taux maximum du contrat (${pf(taux)} %) est nettement au-dessus du taux annoncé par votre banque (${pf(q.taux)} %).`);
+      if(delaiCourt)al.push(`Le délai pour obtenir le prêt est de ${jrs} jours, moins d’un mois.`);
+      if(q.pret==='oui'&&sans.length)al.push('Une mention dit que vous n’empruntez pas, alors que vous empruntez.');
+      if(lourd)vi.push('Le contrat vous impose des démarches lourdes auprès de plusieurs banques.');
+      const base=mont?[`Si aucune banque ne vous prête ${eur(mont)}, la vente s’annule et on vous rend votre argent.`,taux?`Mais si une banque propose un taux jusqu’à ${pf(taux)} %, vous devez acheter.`:null,dl?`Date limite pour obtenir le prêt : ${dfr(dl)}.`:null].filter(Boolean):[lire(r3[0])];
+      const niv=al.length?'alerte':vi.length?'vigilance':q.pret?'protection':'vigilance';
+      add('pret','Le prêt (condition suspensive)',niv,{ext:[...r3,...sans].slice(0,3),sens:[...al,...vi,...base].slice(0,3),arrive:taux?`Une banque vous prête à ${pf(taux)} %, un taux trop cher pour vous. Si vous renoncez, le vendeur garde ${perte}.`:`Votre prêt est refusé : vous devez prévenir le vendeur et le notaire dans les délais, avec les justificatifs, pour récupérer votre argent.`,
+        verif:['Le taux, le montant, la durée'+(duree?` (${duree} ans)`:'')+', la date.'],notaire:['Quels justificatifs envoyer si le prêt est refusé, et à qui.'],regle,note:q.pret?null:'Répondez à la question sur votre prêt pour un niveau précis.'})}
+    else if(sans.length)add('pret','Le prêt (condition suspensive)',q.pret==='oui'?'alerte':q.pret==='non'?'rien':'vigilance',{ext:sans.slice(0,2),sens:['Vous déclarez acheter sans prêt.',q.pret==='oui'?'Or vous empruntez : si la banque refuse, vous devez quand même acheter.':'Si vous empruntez finalement et que la banque refuse, la vente n’est pas annulée.'],arrive:`La banque refuse votre prêt : vous devez quand même acheter, ou perdre ${perte}.`,verif:['La mention écrite de votre main.'],notaire:[],regle:['F1673','Achat sans prêt : mention manuscrite']});
+    else if(q.pret!=='non')add('pret','Le prêt (condition suspensive)',q.pret==='oui'?'alerte':'vigilance',{absent:true,sens:['Le contrat ne dit rien sur votre prêt.'],arrive:`La banque refuse votre prêt : vous devez quand même acheter, ou perdre ${perte}.`,verif:[],notaire:['Si une condition suspensive de prêt doit figurer au contrat.'],regle});}
+  // 3.4 Vente du logement actuel
+  const r4=cherche(/vente pr[ée]alable|condition suspensive de (la )?vente|bien (appartenant [àa] l.|de l.)acqu[ée]reur/i);
+  if(r4.length)add('vente','La vente de votre logement actuel',q.vendre?'protection':'vigilance',{ext:r4.slice(0,2),sens:['Si votre logement actuel ne se vend pas à temps, la vente de celui-ci s’annule.'],arrive:'Votre logement ne se vend pas : on vous rend votre argent.',verif:['La date limite pour vendre votre logement.'],notaire:[],regle:null,regleNv:'Condition facultative, à négocier entre les parties'});
+  else if(q.vendre!=='non')add('vente','La vente de votre logement actuel',q.vendre==='oui'?'alerte':'vigilance',{absent:true,sens:['Le contrat ne dépend pas de la vente de votre logement actuel.'],arrive:`Votre logement ne se vend pas à temps. Vous devez quand même acheter celui-ci, ou perdre ${perte}.`,verif:[],notaire:['Si une condition de vente de votre logement peut figurer au contrat.'],regleNv:'Condition facultative, à négocier entre les parties'});
+  // 3.5 Clause pénale
+  const r5=cherche(/clause p[ée]nale|[àa] titre d.indemnit[ée] forfaitaire|indemnit[ée] forfaitaire|ex[ée]cution forc[ée]e/i);
+  if(r5.length){const x=r5.find(y=>euros(y.t).length||pcts(y.t).length)||r5[0];const m=euros(x.t)[0]||(pcts(x.t)[0]&&prix?prix*pcts(x.t)[0]/100:null);
+    add('penale','La pénalité si la vente ne se fait pas','vigilance',{ext:[x],sens:m?[`Celui qui refuse d’aller au bout de la vente paie ${eur(m)} à l’autre${pc(m)}.`,'L’autre peut aussi demander au juge de forcer la vente.']:['Celui qui refuse d’aller au bout de la vente paie une somme à l’autre.','L’autre peut aussi demander au juge de forcer la vente.',lire(x)],arrive:m?`Vous renoncez hors des cas prévus : vous devez ${eur(m)} au vendeur.`:'Vous renoncez hors des cas prévus : vous devez une pénalité au vendeur.',verif:['Le montant, et s’il vise l’acheteur, le vendeur ou les deux.'],notaire:['Si cette somme s’ajoute à l’argent déjà versé.'],regleNv:'Code civil, article 1231-5'})}
+  // 3.6 Vices cachés
+  const r6=cherche(/vices? cach[ée]s?|dans l.[ée]tat o[ùu] (il|le bien|l.immeuble) se trouve|sans recours|sans garantie/i);
+  if(r6.length){const large=r6.some(x=>/pour quelque cause que ce soit|quelle qu.en soit la cause|de toute nature/i.test(x.t)),pro=/professionnel de l.immobilier|marchand de biens|promoteur/i.test(tx);
+    add('vices','Les défauts cachés',large&&!pro?'alerte':'vigilance',{ext:r6.slice(0,2),sens:['Vous achetez la maison telle qu’elle est.','Si un défaut caché apparaît après l’achat, vous ne pourrez pas, en principe, vous retourner contre le vendeur.','Sauf s’il connaissait le défaut et l’a caché'+(pro?', ou s’il est professionnel.':'.')],arrive:'Un défaut apparaît après l’achat. Les réparations sont pour vous.',verif:['Les mots « pour quelque cause que ce soit » : la clause est alors très large.'],notaire:['Que le vendeur écrive dans le contrat ce qu’il sait des défauts, sinistres et travaux.'],regleNv:'Code civil, articles 1641 à 1643'})}
+  // 3.7 Occupation
+  const r7=cherche(/libre de toute (occupation|location)|\bbail\b|locataire|occup[ée]|entr[ée]e en jouissance|jouissance/i);
+  if(r7.length){const loue=r7.filter(x=>/(lou[ée]|occup[ée]) (par|[àa])|bail (en cours|d.habitation|consenti)|locataire (en place|actuel)/i.test(x.t)&&!/libre de toute/i.test(x.t));
+    const ent=r7.find(x=>/jouissance/i.test(x.t)),dEnt=ent&&dates(ent.t)[0],libre=r7.find(x=>/libre de toute/i.test(x.t));J.entree=dEnt||null;
+    if(loue.length)add('occup','La maison est-elle libre ?',q.habiter==='non'?'vigilance':q.habiter==='oui'?'alerte':'vigilance',{ext:loue.slice(0,2),sens:['La maison est louée. Le locataire reste après la vente.','Vous devenez son propriétaire : vous touchez le loyer, mais vous ne pouvez pas habiter la maison.'],arrive:'Vous ne pouvez pas emménager à la date prévue.',verif:['La date de fin du bail.'],notaire:['Le bail, sa date de fin, le montant du loyer et du dépôt de garantie du locataire.'],regleNv:'Le bail en cours continue avec le nouveau propriétaire'});
+    else if(dEnt)add('occup','La maison est-elle libre ?','vigilance',{ext:[ent],sens:[`Vous entrerez dans la maison le ${dfr(dEnt)}, pas forcément le jour de la vente.`],arrive:'Vous ne pouvez pas emménager le jour de la vente.',verif:['La date d’entrée et la date de vente.'],notaire:['Ce qui se passe si le vendeur n’est pas parti à la date d’entrée.']});
+    else add('occup','La maison est-elle libre ?','rien',{ext:[libre||ent||r7[0]],sens:['La maison sera libre le jour de la vente.']})}
+  // 3.8 Propriétaires
+  const r8=cherche(/indivision|succession|usufruit|nu.propri[ée]taire|interviendra (à|a|[àa] l.acte|ult[ée]rieurement|plus tard)|se porte fort|procuration|divorce|\bmineur\b|tutelle|curatelle/i);
+  if(r8.length){const manque=r8.filter(x=>/se porte fort|interviendra/i.test(x.t));
+    add('proprio','Qui est propriétaire ?',manque.length?'alerte':'vigilance',{ext:(manque.length?manque:r8).slice(0,2),sens:manque.length?['Un des propriétaires ne signe pas aujourd’hui.','Il doit signer plus tard, chez le notaire.']:['La maison a plusieurs propriétaires, ou un propriétaire dans une situation particulière (succession, usufruit, tutelle…).','Tous doivent être d’accord pour vendre.'],arrive:'Un propriétaire refuse de signer. La vente ne se fait pas, après des mois d’attente.',verif:['Les noms de tous les vendeurs, et qui signe.'],notaire:['L’accord écrit de tous les propriétaires ; la date de leur signature.']})}
+  // 3.9 Servitudes
+  const r9=cherche(/servitude|droit de passage|droit de vue|canalisation|au profit de la parcelle/i);
+  if(r9.length){const rien=r9.every(x=>/n.a (cr[ée]{1,2} ni laiss[ée] acqu[ée]rir|connaissance d.aucune)|aucune servitude|pas de servitude|n.existe aucune|non d[ée]clar[ée]e?|dont le vendeur n.a pas connaissance/i.test(x.t));
+    const quoi=/passage/i.test(r9.map(x=>x.t).join(' '))?'passer sur votre terrain':/canalisation|r[ée]seau/i.test(r9.map(x=>x.t).join(' '))?'faire passer un tuyau sous votre terrain':/vue/i.test(r9.map(x=>x.t).join(' '))?'avoir une vue sur votre terrain':'utiliser une partie de votre terrain';
+    const parc=(r9.map(x=>x.t).join(' ').match(/parcelle\s+(?:cadastr[ée]e\s+)?(?:section\s+)?([A-Z]{1,2}\s*n?°?\s*\d+)/i)||[])[1];
+    add('servi','Les droits des autres sur le terrain',rien?'rien':'vigilance',{ext:r9.slice(0,2),sens:rien?['Le vendeur déclare ne connaître aucun droit d’un voisin sur le terrain.']:[`Le propriétaire de ${parc?'la parcelle '+parc:'un terrain voisin'} peut ${quoi}.`,'Ce droit reste après la vente.'],arrive:rien?'':'Vous ne pouvez pas fermer ce passage par un portail ou un mur.',verif:rien?[]:['Le terrain voisin concerné, et ce qu’il a le droit de faire.'],notaire:rien?['S’il existe un plan des limites et des réseaux du terrain.']:['L’acte qui crée la servitude et un plan.']})}
+  // 3.10 Travaux sans autorisation
+  const r10=cherche(/permis de construire|d[ée]claration pr[ée]alable|d[ée]claration attestant l.ach[èe]vement|conformit[ée]|extension|v[ée]randa|am[ée]nagement des combles|sans autorisation/i);
+  {const al=r10.filter(x=>/sans (autorisation|permis|d[ée]claration)|fait son affaire (personnelle )?de (la|toute) r[ée]gularisation|n.a (pas )?fait l.objet d.aucune (autorisation|d[ée]claration)|non (d[ée]clar|autoris)/i.test(x.t)),vi=r10.filter(x=>!al.includes(x)&&/(pas|aucun|non|absence de)\s.{0,40}conformit[ée]|conformit[ée].{0,40}(pas|non) (d[ée]livr|obtenu)/i.test(x.t));
+    if(al.length)add('travaux','Les travaux faits sans autorisation','alerte',{ext:al.slice(0,2),sens:['Des travaux ont été faits sans l’autorisation de la mairie.',/fait son affaire/i.test(al.map(x=>x.t).join(' '))?'Le contrat vous laisse le soin de régulariser.':'Le contrat ne dit pas qui régularise.'],arrive:'La mairie peut demander de régulariser, voire de démolir. Les frais sont pour vous.',verif:['Quels travaux sont concernés.'],notaire:['Les autorisations et leur date ; l’avis de la mairie sur ces travaux.'],regleNv:'Délais et sanctions de l’urbanisme'});
+    else if(vi.length)add('travaux','Les travaux faits sans autorisation','vigilance',{ext:vi.slice(0,2),sens:['Des travaux ont été autorisés, mais leur conformité n’a pas été attestée par la mairie.'],arrive:'La mairie peut contester les travaux plus tard.',verif:['La date de l’autorisation et des travaux.'],notaire:['Le certificat de non-contestation de la conformité.'],regleNv:'Délais et sanctions de l’urbanisme'});}
+  // 3.11 Dommages-ouvrage
+  const r11=cherche(/dommages?.ouvrage|garantie d[ée]cennale/i);
+  if(r11.length){const sansDO=r11.filter(x=>/(pas|aucune|n.a pas [ée]t[ée]|non)\s.{0,40}(souscrit|assurance dommages)|sans assurance dommages|d[ée]faut d.assurance/i.test(x.t));
+    add('do','La maison de moins de 10 ans',sansDO.length?'alerte':'protection',{ext:(sansDO.length?sansDO:r11).slice(0,2),sens:sansDO.length?['La maison ou des gros travaux ont moins de 10 ans, mais aucune assurance ne couvre les gros défauts de construction.']:['Une assurance dommages-ouvrage couvre les gros défauts de construction pendant 10 ans.'],arrive:sansDO.length?'Un gros défaut apparaît. Vous devez attaquer vous-même le constructeur, à vos frais.':'Un gros défaut apparaît : l’assurance paie les réparations.',verif:['La date de fin des travaux.'],notaire:['L’attestation d’assurance dommages-ouvrage et les assurances décennales des entreprises.']})}
+  // 3.12 Préemption
+  const r12=cherche(/droit de pr[ée]emption|d[ée]claration d.intention d.ali[ée]ner|\bDIA\b/i);
+  if(r12.length){const non=r12.every(x=>/(n.est pas|non) (soumis|situ[ée]|grev[ée])|pas de droit de pr[ée]emption|hors (de toute )?zone/i.test(x.t));
+    add('preempt','Le droit de la commune d’acheter à votre place',non?'rien':'vigilance',{ext:r12.slice(0,2),sens:non?['La maison n’est pas dans une zone où la commune peut acheter à votre place.']:['La commune peut décider d’acheter la maison à votre place.','Le contrat s’annule alors, et on vous rend votre argent.'],arrive:non?'':'Vous attendez la réponse de la commune avant de pouvoir acheter.',verif:[],notaire:non?[]:['Le délai de réponse de la commune.'],regleNv:non?null:'Délai de réponse de la commune'})}
+  // 3.13 Copropriété, lotissement
+  const r13=cherche(/copropri[ée]t[ée]|\bsyndic\b|travaux vot[ée]s|fonds de travaux|association syndicale|cahier des charges|lotissement/i);
+  if(r13.length){const tv=r13.filter(x=>/travaux vot[ée]s|travaux d[ée]cid[ée]s/i.test(x.t)&&/acqu[ée]reur/i.test(x.t)&&/charge|supporter|payer|r[ée]gler/i.test(x.t));const m=tv.length?euros(tv.map(x=>x.t).join(' '))[0]:null;
+    const lot=/lotissement|association syndicale|cahier des charges/i.test(r13.map(x=>x.t).join(' '));
+    add('copro',lot?'Le lotissement':'La copropriété',tv.length?'alerte':'vigilance',{ext:(tv.length?tv:r13).slice(0,2),sens:tv.length?[`Des travaux sont déjà votés${m?' pour '+eur(m):''}.`,'Le contrat les met à votre charge.']:[lot?'La maison est dans un lotissement : un règlement commun s’applique (clôtures, extensions, couleurs…).':'Le bien est en copropriété : vous paierez des charges chaque année.'],arrive:tv.length?`Vous payez${m?' '+eur(m):''} de travaux décidés avant votre arrivée.`:'Vous devez respecter des règles communes et payer votre part des frais.',verif:['Le montant des charges annuelles.'],notaire:['Les procès-verbaux des dernières assemblées ; le montant des charges.'],regleNv:tv.length?'Qui paie les travaux votés avant la vente':null})}
+  // 3.14 Frais en plus du prix
+  const r14=cherche(/honoraires|commission|frais d.acte|frais de notaire|\bmobilier\b|\bmeubles?\b/i);
+  const hon=r14.filter(x=>/honoraires|commission/i.test(x.t)&&/charge de l.acqu[ée]reur|acqu[ée]reur (paiera|supportera|r[ée]glera|versera)/i.test(x.t)),mob=r14.filter(x=>/\bmobilier\b|\bmeubles?\b/i.test(x.t)&&euros(x.t).length);
+  const honM=hon.length?euros(hon.map(x=>x.t).join(' ')).filter(v=>!prix||v<prix*.2)[0]||null:null,notM=(r14.find(x=>/frais d.acte|frais de notaire/i.test(x.t)&&euros(x.t).length)||{}).t;const notaireM=notM?euros(notM)[0]:null;
+  if(hon.length||mob.length){const s=[];if(hon.length)s.push(honM?`Vous payez ${eur(honM)} à l’agence, en plus du prix${pc(honM)}.`:'Vous payez les honoraires de l’agence, en plus du prix.');s.push(notaireM?`Les frais de notaire (environ ${eur(notaireM)}) s’ajoutent encore.`:'Les frais de notaire s’ajoutent encore.');
+    if(mob.length){const mm=euros(mob[0].t)[0];s.push(`${eur(mm)} du prix correspondent à des meubles.`)}
+    add('frais','Ce que vous payez en plus du prix',hon.length?'vigilance':'rien',{ext:[...hon,...mob].slice(0,3),sens:s.slice(0,3),arrive:honM?`Le jour de la vente, vous payez au moins ${eur((prix||0)+honM)}, plus les frais de notaire.`:'',verif:['Chaque somme et qui la paie.'],notaire:['Le total à payer le jour de la vente.']})}
+  J.prix=prix;J.hon=honM;J.notaire=notaireM;
+  // 3.15 Dates
+  const r15=cherche(/r[ée]it[ée]ration|acte authentique|sign[ée] (au plus tard|avant)/i).filter(x=>dates(x.t).length);
+  const dVente=r15.length?dates(r15[0].t)[0]:null;J.vente=dVente;
+  if(dVente){const s=[`La vente chez le notaire aura lieu au plus tard le ${dfr(dVente)}.`];if(J.entree)s.push(`Vous entrerez dans la maison le ${dfr(J.entree)}.`);
+    const pb=[];if(J.pretDate&&J.pretDate>dVente)pb.push(`La date limite du prêt (${dfr(J.pretDate)}) est après la date de vente.`);if(J.entree&&J.entree>dVente)pb.push(`Vous entrerez dans la maison ${Math.round((J.entree-dVente)/864e5)} jours après la vente.`);
+    if(J.pretDate&&!pb.length)s.push(`Date limite pour le prêt : ${dfr(J.pretDate)}.`);
+    add('dates','Les dates',pb.length?'vigilance':'rien',{ext:[r15[0]],sens:[...pb,...s].slice(0,3),arrive:pb.length?'Vous risquez de devoir acheter avant de savoir si vous avez le prêt, ou de payer avant d’entrer.':'',verif:['La date de vente, la date d’entrée, la date limite du prêt.'],notaire:pb.length?['Si les dates peuvent être mises dans le bon ordre.']:[]})}
+  else add('dates','Les dates','absent',{absent:true,sens:['Le contrat ne dit rien sur la date de la vente chez le notaire.'],arrive:'Vous ne savez pas quand vous deviendrez propriétaire.',verif:[],notaire:['La date limite de signature chez le notaire.']});
+  return T.map((t,i)=>({...t,o:i})).sort((a,b)=>(JRANG[a.niv]-JRANG[b.niv])||(a.o-b.o));
+}
+function renderJur(){
+  const el=$('#c-jur');if(!el||!R)return;const J=R.jur;
+  if(!J){el.className='attente';el.textContent='Déposez le compromis ou la promesse de vente (PDF) : il est lu dans votre navigateur.';return}
+  if(!J.ok){el.className='absent';el.textContent=`Le texte de « ${J.nom} » n’a pas pu être lu. Lisez-le avec le notaire.`;return}
+  const T=analyseJur(),q=jQ();
+  const type=J.type==='compromis'?'Compromis de vente : vous et le vendeur êtes tous les deux engagés.':J.type==='promesse'?'Promesse unilatérale de vente : le vendeur est engagé ; vous avez une option pour acheter.':'Type de contrat non reconnu : à lire avec le notaire.';
+  const total=J.prix?`Total à payer : ${eur(J.prix+(J.hon||0)+(J.notaire||0))} (prix ${eur(J.prix)}${J.hon?' + frais d’agence '+eur(J.hon):''}${J.notaire?' + frais de notaire '+eur(J.notaire):''})${J.notaire?'':' + frais de notaire'}.`:'Prix non trouvé dans le contrat.';
+  const regle=t=>t.regle?`<p class="src-loi">Règle citée : ${esc(t.regle[1])}. Source : <a href="${SPJ}${t.regle[0]}" target="_blank" rel="noopener">service-public.gouv.fr, page ${t.regle[0]}</a></p>`:t.regleNv?`<p class="src-loi">Règle citée : ${esc(t.regleNv)} (à vérifier dans le texte officiel).</p>`:'';
+  const badge=t=>t.absent?`<span class="niv n-${JCLS[t.niv]}">${t.niv==='absent'?'Absent du contrat':'Absent du contrat · '+JNIV[t.niv]}</span>`:`<span class="niv n-${JCLS[t.niv]}">${JNIV[t.niv]}</span>`;
+  const carte=t=>{const ext=(t.ext||[]).filter(Boolean),ou1=ext[0];return`<article class="dchap c-${JCLS[t.niv]}" id="jur-${t.k}"><header><h3>${esc(t.titre)}</h3>${badge(t)}</header>
+    ${t.absent?`<p><b>${esc(t.sens[0])}</b></p>`:`<h4>Ce qui est écrit dans le contrat${ou1?' ('+esc(ou(ou1))+')':''}</h4><div class="extrait">${ext.map(x=>`<p><span class="pg">${esc(x.art?x.art.replace('article ','art. ')+' · ':'')}p. ${x.p}</span>${esc(x.t.length>520?x.t.slice(0,520)+'…':x.t)}</p>`).join('')}</div>
+    <h4>Ce que ça veut dire</h4><ol>${t.sens.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}
+    ${t.arrive?`<h4>Ce qui peut vous arriver</h4><p>${esc(t.arrive)}</p>`:''}
+    ${t.verif&&t.verif.length?`<h4>À vérifier dans le texte</h4><ul>${t.verif.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+    ${t.notaire&&t.notaire.length?`<h4>À demander au notaire</h4><ul>${t.notaire.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+    ${t.note?`<p class="note-doc">${esc(t.note)}</p>`:''}${regle(t)}</article>`};
+  el.className='';el.innerHTML=`<p class="jur-type"><b>${esc(type)}</b><br>${esc(total)}</p>
+    <table class="tab-chap tab-docs"><tbody>${T.map(t=>`<tr><td><a href="#jur-${t.k}">${esc(t.titre)}</a></td><td>${badge(t)}</td></tr>`).join('')}</tbody></table>
+    ${(!q.pret||!q.vendre||!q.habiter)?'<p class="note-doc">Répondez aux trois questions de la zone « Déposez vos documents » : le prêt, la vente de votre logement et l’occupation de la maison restent en point de vigilance sans réponse.</p>':''}
+    ${T.map(carte).join('')}<p class="pied">Cette lecture traduit le contrat en mots simples ; elle ne remplace pas les explications du notaire.</p>`;
+}
+
 function renderDocs(){const l=R.docs||[];$('#docs-liste').innerHTML=l.map(d=>`<li><b>${esc(d.nom)}</b> : ${d.erreur?'illisible':!d.ok?'texte illisible, même après lecture du scan':d.types.length?esc(d.types.map(k=>TYPES_DOC.find(x=>x[0]===k)[1]).join(', '))+(d.scan?' (scan lu par reconnaissance de caractères)':''):'type non reconnu'}</li>`).join('')}
 
 /* ---------- Analyse des documents du vendeur (spec « analyse des documents », 28/11/2026) ----------
@@ -1392,7 +1583,12 @@ function majGate(){
   const pts=nbPoints();
   g.innerHTML=`<b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance. Le plus important est offert ci-dessous ; un crédit débloque tout le rapport.`;
 }
-$('#docs-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)lireDiagnostics(f)});
+$('#docs-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)deposer(f)});
+$('#depot-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)deposer(f)});
+$('#jur-in').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!R)return;const st=$('#depot-etat');st.textContent='Lecture du contrat…';try{await chargerPdfjs();lireContrat({nom:f.name,...await lirePdf(f,st)});st.textContent='Contrat lu : voir « Le compromis de vente ».'}catch(x){st.textContent='Le contrat n’a pas pu être lu.'}renderDepot()});
+{const z=$('#depot');['dragenter','dragover'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('survol')}));['dragleave','drop'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.remove('survol')}));z.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length)deposer(e.dataTransfer.files)})}
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#jur-q')&&R)renderJur()});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#jur-q')&&R&&R.jur)renderJur()});
 function clicDebloquer(){if(user&&credits()>0){debloquer();return}afficherTarifs()}
 document.addEventListener('click',e=>{if(e.target.closest('.btn-debloquer'))clicDebloquer()});
 function carteDeblocage(C){
