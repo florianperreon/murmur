@@ -38,6 +38,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
 | Créer un compte (toujours résident) | Oui | – | – | – | Fait |
+| Créer un compte ou se connecter avec Google (toujours résident) | Oui | Oui | Oui | Oui | En cours |
 | Se connecter, se déconnecter | Oui | Oui | Oui | Oui | Fait |
 | Supprimer son propre compte | Non | Le sien | Le sien | Le sien | Prévu (à la main dans Supabase) |
 | Voir la liste des comptes | Non | Non | Non | Oui | Prévu (tableau de bord Supabase) |
