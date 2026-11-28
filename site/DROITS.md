@@ -37,7 +37,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
-| Voir le rapport d'une adresse (données publiques) | Oui | Oui | Oui | Oui | En cours |
+| Voir le rapport d'une adresse (données publiques) | Oui | Oui | Oui | Oui | Fait |
+| Enregistrer une analyse (adresse, date, nombre de points ; 50 par compte) | Non | Siennes | Siennes | Siennes | En cours |
+| Voir, rouvrir, supprimer une analyse enregistrée | Non | Siennes | Siennes | Siennes | En cours |
+| Voir les analyses des autres | Non | Non | Non | Non | En cours |
 | Faire lire ses documents PDF dans le navigateur (rien n'est envoyé ni gardé) | Oui | Oui | Oui | Oui | En cours |
 
 ### Compte
@@ -90,10 +93,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Désigner un admin responsable d'une carte | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
 | Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
-| Lire les commentaires d'une carte (auteur et heure) | Non | Non | Non | Toutes | En cours |
-| Écrire un commentaire, en son nom seulement | Non | Non | Non | Toutes | En cours |
-| Modifier ou supprimer un commentaire | Non | Non | Non | Non | En cours |
-| Écrire au nom d'un agent, marquer ou lever un blocage | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
+| Lire les commentaires d'une carte (auteur et heure) | Non | Non | Non | Toutes | Fait |
+| Écrire un commentaire, en son nom seulement | Non | Non | Non | Toutes | Fait |
+| Modifier ou supprimer un commentaire | Non | Non | Non | Non | Fait |
+| Écrire au nom d'un agent, marquer ou lever un blocage | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |
 
 ### Design system
