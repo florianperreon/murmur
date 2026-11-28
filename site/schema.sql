@@ -438,3 +438,31 @@ end $$;
 revoke all on function public.check_task() from public, anon, authenticated;
 create or replace trigger check_task after insert or update on public.tasks
   for each row execute function public.check_task();
+
+-- Un compte connecté, même admin, crée dans Backlog, et déplace une carte (colonne ou ordre) dans et
+-- entre Backlog et Prêt. Le reste est au coordinateur : rôle postgres, sans compte. Le rôle de session
+-- est lu par current_setting, que « security definer » ne change pas : un jeton sans identité reste un jeton.
+create or replace function public.guard_task_move() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if auth.uid() is null and current_setting('role') in ('none', 'postgres') then
+    return null;
+  end if;
+  if tg_op = 'INSERT' then
+    if new.status <> 'backlog' then
+      raise exception 'deplacement_interdit' using errcode = '42501';
+    end if;
+  elsif (new.status is distinct from old.status or new.position is distinct from old.position)
+     and (old.status not in ('backlog', 'ready') or new.status not in ('backlog', 'ready')) then
+    raise exception 'deplacement_interdit' using errcode = '42501';
+  end if;
+  return null;
+end $$;
+revoke all on function public.guard_task_move() from public, anon, authenticated;
+create or replace trigger guard_task_move after insert or update on public.tasks
+  for each row execute function public.guard_task_move();
+
+-- Version du site dans laquelle la carte a été publiée, écrite par le coordinateur seul.
+alter table public.tasks
+  add column if not exists version text check (char_length(version) <= 20 and version ~ '^[0-9]+\.[0-9]+\.[0-9]+$');
