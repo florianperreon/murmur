@@ -1,0 +1,277 @@
+# Registre des activités de traitement
+
+Registre de l'article 30 du RGPD pour le site `site/`. Il décrit ce que le code et
+`schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.17.**
+
+- **Pas relu par un juriste.** Les bases légales sont proposées, **à valider**.
+- Ce qui est [entre crochets] reste à remplir. Le dépôt est public : aucune personne
+  n'est nommée ici.
+- Les textes entre « » sont ceux de la [politique de protection des
+  données](../legal.html#confidentialite), mot à mot. L'un ne change pas sans l'autre.
+- `just check` échoue si un service appelé par le site ou une table de `schema.sql`
+  n'est pas cité ici entre accents graves.
+
+Responsable du traitement : [dénomination, adresse, contact]. Représentant de la
+personne morale : [prénom et nom]. Délégué à la protection des données : [désigné ou
+non, à décider].
+
+Sources, lues le 29 novembre 2026 : [article 30 du
+RGPD](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4#Article30),
+[registre selon la CNIL](https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement).
+Moins de 250 salariés ne dispense pas : ces traitements ne sont pas occasionnels.
+
+## Qui accède à quoi
+
+Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par la base.
+
+- **Résident** : toute personne qui a un compte. **Expert** : membre de la table
+  `members`. **Admin** : `is_admin` dans `profiles`.
+- **L'équipe** : « les personnes qui administrent le projet ». « Celles qui
+  administrent la base chez Supabase peuvent techniquement accéder à tout ce qui y est
+  gardé. »
+
+## Destinataires et sous-traitants communs
+
+| Qui | Rôle proposé | Pays | Ce qu'il traite | À confirmer |
+|---|---|---|---|---|
+| Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : [région à confirmer] | Tout ce qui est gardé en ligne, les connexions | [accord de traitement à signer], [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
+| GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
+| Google | Responsable de sa connexion | États-Unis, Irlande | La connexion, si la personne la choisit | Vérification de l'application chez Google |
+| jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
+| Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
+| Services publics (fiche 7) | Responsables de leur service | France | Adresse IP, ce que la fiche 7 liste | – |
+| Anthropic (Claude) | Sous-traitant : outil de l'équipe, hors du site | États-Unis | Cartes et commentaires de la roadmap, lus par les agents (fiche 6) | [contrat et réglages], accès à la base par l'outil : [étendue] |
+
+**Transferts hors de l'Union européenne** : « GitHub, Supabase, Google et jsDelivr
+peuvent traiter des données hors de l’Union européenne. » Anthropic aussi, pour la
+fiche 6. Garanties (clauses types, cadre UE–États-Unis) : à confirmer contrat par
+contrat.
+
+## Mesures de sécurité communes
+
+- **La base décide** : droits retirés par défaut, RLS sur chaque table, colonnes
+  ouvertes une par une, rôles jamais lus du client. Testé par `just sql` (droits et refus).
+- **Photos** : espace privé `photos`, JPEG de 5 Mo au plus, un dossier par compte,
+  quota de 200 ; l'expert les voit par des liens signés de 5 minutes.
+- **Mots de passe** : gérés par Supabase, 8 caractères au moins ; l'équipe ne les lit pas.
+- **Aucun secret publié** : seule la clé publique est dans `config.js` ; `just check`
+  refuse une clé secrète ou un jeton.
+- **Code tiers figé** : supabase-js et les bibliothèques du rapport à version exacte ; `script-src` et `connect-src`
+  limités (CSP) sur le rapport et la lecture de documents.
+- **Pas de fuite par l'adresse** : le bien et la référence d'avis sont dans le
+  fragment, que GitHub ne reçoit pas ; `no-referrer` ; rapport non indexé.
+- **Session** : jetons Google, nom et photo retirés de ce que le navigateur garde ;
+  session de l'expert limitée à l'onglet.
+- HTTPS : GitHub Pages et Supabase. Journaux d'accès aux données : [à confirmer].
+
+## Fiche 1. Comptes, par e-mail ou avec Google
+
+| | |
+|---|---|
+| Finalité | « Vous connecter », « Vous connecter sans mot de passe », « Ouvrir votre session et la protéger », « Reconnaître votre compte et vos droits » |
+| Base légale (à valider) | Exécution du service ; intérêt légitime (sécurité, gestion des droits) pour les connexions et le profil |
+| Personnes | Résidents, experts, admins |
+| Données | E-mail, mot de passe (forme illisible), dates ; « e-mail, nom, adresse de votre photo, identifiant Google » ; « date, adresse IP, type de navigateur » ; profil : numéro du compte, e-mail recopié, admin ou non ; numéro des comptes experts |
+| Tables | `profiles`, `members` ; comptes et connexions gérés par Supabase Auth |
+| Accès | Chacun son profil. Les admins voient la liste des admins, e-mail compris. Tous les comptes : tableau de bord Supabase seulement |
+| Destinataires | Supabase ; Google si la personne clique sur « Continuer avec Google » |
+| Hors UE | Voir les destinataires communs |
+| Durée | « jusqu’à ce que sa suppression soit demandée » ; le profil et le rôle partent avec le compte |
+| Sécurité | Connexion Google protégée (PKCE) ; `profiles` et `members` non modifiables depuis le site ; l'e-mail est recopié par la base seule, aussi quand il change |
+| Écarts | Adresses e-mail non vérifiées ; pas de bouton de suppression ; Google transmet plus que l'e-mail utilisé |
+
+## Fiche 2. Demandes d'avis et photos
+
+| | |
+|---|---|
+| Finalité | « Préparer l’avis et vous le rendre » |
+| Base légale (à valider) | Exécution du service, avec accord coché avant l'envoi : choisir l'une ou l'autre |
+| Personnes | Résidents ; occupants ou vendeurs que les photos ou le texte libre pourraient montrer |
+| Données | « type de logement, époque, étape de l’achat, ce qui vous inquiète, e-mail du compte ; adresse ou commune et description si vous les donnez » ; 1 à 12 photos ; date ; accord |
+| Tables | `requests` ; espace de fichiers `photos` |
+| Accès | La personne : les siennes. « Lue par l’équipe et l’expert. » Aucune modification après le dépôt |
+| Destinataires | Supabase |
+| Hors UE | Voir les destinataires communs |
+| Durée | « supprimés au plus tard trois mois après l’envoi. » La personne peut les supprimer plus tôt dans Mon compte |
+| Sécurité | Photo redessinée dans le navigateur avant l'envoi, sans position GPS ; compte et e-mail fixés par la base ; 10 demandes et 200 photos par compte |
+| Écarts | Aucune suppression automatique à trois mois ; photos non effacées avec le compte (un membre les efface dans l'espace expert) ; experts et admins non distingués par la base (DROITS.md) ; pas de protection contre les robots |
+
+## Fiche 3. Avis d'expert
+
+| | |
+|---|---|
+| Finalité | « Répondre et suivre la demande » |
+| Base légale (à valider) | Exécution du service |
+| Personnes | Résidents qui ont déposé une demande |
+| Données | Niveau de l'avis, observations, limites, qui appeler, questions, date de publication, état de la demande, commentaire interne |
+| Tables | `requests` |
+| Accès | Avis publié : « toute personne qui a son lien ». Brouillon et commentaire interne : l'équipe et l'expert |
+| Destinataires | Supabase |
+| Hors UE | Voir les destinataires communs |
+| Durée | Comme la demande (fiche 2) |
+| Sécurité | Référence aléatoire, lecture d'un seul avis à la fois, rien avant publication, ni e-mail ni photo |
+| Écarts | Le lien n'expire pas avant la suppression de la demande ; comme la fiche 2 |
+
+Aucune décision automatique : l'avis est rédigé par un expert.
+
+## Fiche 4. Analyses enregistrées
+
+| | |
+|---|---|
+| Finalité | « La retrouver dans Mon compte » |
+| Base légale (à valider) | Exécution du service, à la demande de la personne |
+| Personnes | Résidents |
+| Données | « adresse, position, commune, date, nombre de points à regarder » ; numéro du compte |
+| Tables | `analyses` |
+| Accès | « Sur le site, vous seul la voyez. » Ni l'expert, ni l'admin |
+| Destinataires | Supabase |
+| Hors UE | Voir les destinataires communs |
+| Durée | « jusqu’à ce que vous les supprimiez dans Mon compte ou que votre compte soit supprimé. » |
+| Sécurité | RLS au propriétaire seul ; 50 par compte ; ni rapport ni document gardé |
+| Écarts | Aucune limite de durée tant que le compte existe |
+
+## Fiche 5. Comptage anonyme
+
+| | |
+|---|---|
+| Finalité | « Savoir combien de personnes passent chaque étape » |
+| Base légale (à valider) | Intérêt légitime : améliorer le site |
+| Personnes | Visiteurs et personnes connectées |
+| Données | « nom de l’étape et heure » : cinq étapes fixes, sans compte, sans identifiant |
+| Tables | `events` |
+| Accès | Admins, selon DROITS.md. Écart : la base les ouvre aussi aux experts |
+| Destinataires | Supabase, qui reçoit l'adresse IP de l'appel sans qu'elle entre dans le comptage |
+| Hors UE | Voir les destinataires communs |
+| Durée | « [durée à décider] » |
+| Sécurité | Écriture du seul nom d'étape, dans une liste fermée ; aucune lecture publique |
+| Écarts | Durée absente ; personne connectée : le jeton part avec l'appel, sans être gardé dans le comptage |
+
+## Fiche 6. Roadmap et commentaires de l'équipe
+
+| | |
+|---|---|
+| Finalité | « Organiser le travail » |
+| Base légale (à valider) | Intérêt légitime |
+| Personnes | Admins (l'équipe) |
+| Données | Cartes : titre, description, colonne, ordre, responsable, auteur, modèle et effort de l'agent, agent, compte rendu, version, blocage, dates. Commentaires : texte, auteur, e-mail de l'auteur, date |
+| Tables | `tasks`, `task_comments` |
+| Accès | Admins. Agent, compte rendu, version, blocage : écrits par le coordinateur, hors du site |
+| Destinataires | Supabase ; Anthropic (les agents Claude lisent les cartes et commentaires pour faire le travail) |
+| Hors UE | Supabase et Anthropic, voir les destinataires communs |
+| Durée | « [durée à décider] » |
+| Sécurité | RLS réservée aux admins ; auteur et heure fixés par la base ; commentaires non modifiables |
+| Écarts | Durée absente ; l'e-mail de l'auteur reste dans ses commentaires après la suppression de son compte ; texte libre |
+
+## Fiche 7. Adresse, rapport et services publics
+
+| | |
+|---|---|
+| Finalité | « Produire le rapport demandé » |
+| Base légale (à valider) | Exécution du service |
+| Personnes | Visiteurs ; occupants du logement cherché, indirectement |
+| Données | Adresse ou texte saisi, position, codes de la commune, de l'adresse, du bâtiment ; adresse IP reçue par chaque service |
+| Tables | Aucune : « Nous ne la gardons pas, sauf si vous enregistrez l’analyse. » |
+| Accès | La personne, dans son navigateur |
+| Destinataires | Services de la liste des hôtes, plus bas |
+| Hors UE | Non pour les services publics ; jsDelivr pour la carte |
+| Durée | Aucune chez nous ; historique et stockage du navigateur : la personne décide |
+| Sécurité | Ni adresse de page, ni cookie envoyés ; ventes montrées en médianes d'au moins cinq ; rapport non indexé |
+| Écarts | Les journaux de ces services suivent leurs propres règles |
+
+Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans le
+navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
+cartes déjà lues, place dans la page) : liste dans
+[legal.html](../legal.html#navigateur). Aucun cookie.
+
+## Fiche 8. Lecture locale d'annonces et de PDF
+
+| | |
+|---|---|
+| Finalité | « Retrouver l’adresse probable du logement », « Les lire pour vous » |
+| Base légale (à valider) | Exécution du service |
+| Personnes | Visiteurs ; vendeur, occupant ou diagnostiqueur cités dans un document |
+| Données | Texte d'annonce collé, texte des PDF : lus dans le navigateur, ni envoyés, ni gardés |
+| Tables | Aucune |
+| Accès | La personne seule |
+| Destinataires | Si la personne lance la recherche : Géoplateforme (commune), ADEME (« le code de la commune, le type, la surface à 5 m² près et les classes DPE et GES » ; ou « le numéro du DPE »). jsDelivr : fichiers de pdf.js et Tesseract, rien du document |
+| Hors UE | jsDelivr |
+| Durée | Aucune : oublié à la fermeture de la page |
+| Sécurité | Lecture dans un espace isolé, réseau coupé ; envois listés avant la recherche |
+| Écarts | Un texte non reconnu comme annonce est cherché comme une adresse |
+
+## Hôtes appelés par le site
+
+Lus par `just check`, entre accents graves. Ce qu'ils reçoivent : table « Services
+appelés par votre navigateur » de la politique. L'adresse IP part toujours.
+
+| Hôte | Service | Fiches |
+|---|---|---|
+| `sizikpzfgymyysgbeqdr.supabase.co` | Supabase | 1 à 6 |
+| `cdn.jsdelivr.net` | jsDelivr | toutes |
+| `fonts.bunny.net` | Bunny Fonts | toutes |
+| `data.geopf.fr` | Géoplateforme (IGN) | 7, 8 |
+| `www.georisques.gouv.fr` | Géorisques | 7 |
+| `geoservices.brgm.fr` | BRGM | 7 |
+| `apicarto.ign.fr` | API Carto (IGN) | 7 |
+| `api.bdnb.io` | BDNB (CSTB) | 7 |
+| `data.ademe.fr` | ADEME | 7, 8 |
+| `dvf-api.data.gouv.fr` | API des DVF | 7 |
+
+Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouverte par
+Supabase).
+
+Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
+`www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
+`leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
+
+## Quand mettre à jour
+
+Dans la même livraison que le code, avec `legal.html` (date et historique compris).
+
+| Si on change… | Revoir |
+|---|---|
+| `schema.sql` : `profiles`, `members`, déclencheurs sur les comptes | Fiche 1 |
+| `schema.sql` : `requests`, espace `photos` ; `db.js`, `diagnostic.*` | Fiche 2 |
+| `avis.*`, `expert.*`, `expert-db.js` ; fonctions `read_opinion`, `orphan_photos` | Fiches 2 et 3 |
+| `schema.sql` : `analyses` ; `analyses.js`, `rapport-enregistrer.js` | Fiche 4 |
+| `schema.sql` : `events` ; `departs.js`, `compter` dans `db.js` | Fiche 5 |
+| `schema.sql` : `tasks`, `task_comments` ; `roadmap.*` ; outils des agents | Fiche 6 |
+| `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
+| `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
+| `session.js`, `compte-formulaire.js`, `retour-google.*` | Fiche 1, stockage du navigateur |
+| `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
+| `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js` | Politique, « Ce qui reste dans votre navigateur » |
+| Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
+| `DROITS.md` | Lignes « Accès » |
+| Une durée, une suppression automatique | Lignes « Durée » et « Écarts », politique |
+| Un prix, un crédit, un paiement | CGV entières, nouvelle fiche « Ventes » |
+
+Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
+tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
+relire à la main.
+
+## Écarts connus, à traiter
+
+1. Contact vide dans `config.js` : personne ne peut exercer ses droits par le site.
+2. Trois mois annoncés, sans suppression automatique ; photos non effacées avec le compte.
+3. Adresses e-mail non vérifiées ; suppression du compte à la main.
+4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
+5. Durées à décider : comptage, roadmap, comptes inactifs, sauvegardes.
+6. Contrats à signer ou confirmer : Supabase, GitHub, Google, Anthropic ; région des serveurs.
+7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
+8. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
+   dépôt, comptes rendus publiés avec un prénom) et les e-mails reçus par l'équipe.
+
+## À faire valider par un juriste
+
+Responsable du traitement et rôles (article 26 ou 28) ; base légale de chaque fiche,
+dont l'accord coché pour les photos ; intérêt légitime (comptage, connexions, roadmap) ;
+durées ; transferts hors UE ; personnes visibles sur les photos ou citées dans un
+document ; besoin d'une analyse d'impact ; mineurs ; procédure en cas de violation de
+données et de demande de droits.
+
+## Historique
+
+| Date | Version du site | Changement |
+|---|---|---|
+| 29 novembre 2026 | suivant la 0.1.17 | Création : huit fiches, hôtes, règle de mise à jour |
