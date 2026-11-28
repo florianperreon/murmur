@@ -17,13 +17,24 @@
     }
     h1 { font-size: 3rem; margin: 0 0 .5rem; }
     p { margin: 0; color: #9aa0a6; }
+    nav { margin-top: 2rem; display: grid; gap: .6rem; text-align: left; }
+    nav a { display: block; padding: .8rem 1.1rem; border-radius: 12px; background: #1a1e26; color: #f2f2f2; text-decoration: none; }
+    nav a:hover, nav a:focus-visible { background: #242a35; outline: none; }
+    nav b { color: #ff7a45; }
+    nav span { display: block; color: #9aa0a6; font-size: .9rem; margin-top: .15rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>Murmur</h1>
     <p>Déploiement OK ✅</p>
-    <p style="margin-top:1.5rem"><a href="artefact/" style="color:#ff7a45">Tableau de bord du projet →</a></p>
+    <!-- Un lien par dossier de la racine : voir AGENTS.md -->
+    <nav aria-label="Dossiers du projet">
+      <a href="artefact/"><b>artefact/</b><span>Tableau de bord du projet</span></a>
+      <a href="https://github.com/florianperreon/murmur/tree/main/docs"><b>docs/</b><span>Problème, hypothèses, interviews, étude de marché, étapes à venir</span></a>
+      <a href="https://github.com/florianperreon/murmur/tree/main/data"><b>data/</b><span>Grilles de l'étude et registre des sources</span></a>
+      <a href="https://github.com/florianperreon/murmur/tree/main/visuels"><b>visuels/</b><span>Rendus HTML à montrer</span></a>
+    </nav>
   </main>
 </body>
 </html>

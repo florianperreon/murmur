@@ -28,6 +28,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 |---|---|---|
 | 28/11 | Hypothèses d'abord testées sur les 4 segments acheteurs | Ils arrivent en tête de la matrice segments × impacts (20 à 23 points sur 24) |
 | 28/11 | Données brutes et notes d'interviews gardées hors du dépôt | Le dépôt est public : droits d'auteur des sources, données personnelles |
+| 28/11 | Tout nouveau dossier à la racine a son lien dans `index.html` | Retrouver chaque dossier depuis la page d'accueil du site |
 
 ## Organisation du dépôt
 

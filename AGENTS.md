@@ -23,6 +23,11 @@ et l'avancement.
 - Une hypothèse invalidée reste dans `hypotheses.md`, avec son résultat.
 - Après chaque étape franchie ou décision prise, mettre à jour la checklist et
   le tableau des décisions du README.
+- Chaque nouveau dossier créé à la racine du dépôt a son lien dans `index.html`
+  (celui de la racine), ajouté dans le même commit. Le lien pointe vers
+  `dossier/` si le dossier contient un `index.html`, sinon vers sa page GitHub
+  (`https://github.com/florianperreon/murmur/tree/main/dossier`). Un dossier
+  renommé ou supprimé : son lien est corrigé ou retiré.
 
 ## Site du projet : `artefact/index.html`
 
@@ -51,5 +56,5 @@ README), mettre à jour le site **dans le même commit** :
 4. Ouvrir la page dans un navigateur, ou au minimum vérifier que le HTML reste
    valide, avant de pousser.
 
-Le `index.html` de la racine n'est qu'une page d'accueil qui renvoie vers
-`artefact/` : on ne le modifie pas.
+Le `index.html` de la racine n'est qu'une page d'accueil : on n'y touche que
+pour tenir à jour les liens vers les dossiers (règle ci-dessus).
