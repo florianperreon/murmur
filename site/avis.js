@@ -13,24 +13,24 @@ const BIENS = { maison: 'Maison', appartement: 'Appartement' };
 const racine = '00000000-0000-4000-8000-00000000000';
 const EXEMPLES = new Map([
   [`${racine}1`, {
-    avis: 'rien d\'urgent', type_bien: 'appartement', doutes: ['fissures'], publie_le: '2026-11-28T10:00:00Z',
-    vu: 'Une fissure fine et droite, au raccord entre le plafond et la cloison. Elle ne dépasse pas l’enduit sur la photo de près.',
-    inconnu: 'L’autre côté de la cloison n’a pas été photographié.',
-    qui_appeler: 'Rien ne presse. Si la fissure s’élargit, un bureau d’études structure.',
+    verdict: 'rien d\'urgent', property_type: 'appartement', concerns: ['fissures'], published_at: '2026-11-28T10:00:00Z',
+    observed: 'Une fissure fine et droite, au raccord entre le plafond et la cloison. Elle ne dépasse pas l’enduit sur la photo de près.',
+    unknown: 'L’autre côté de la cloison n’a pas été photographié.',
+    who_to_call: 'Rien ne presse. Si la fissure s’élargit, un bureau d’études structure.',
     questions: 'Depuis quand la fissure est là.\nSi des travaux ont eu lieu dans la pièce ou à l’étage du dessus.',
   }],
   [`${racine}2`, {
-    avis: 'expert recommandé', type_bien: 'maison', doutes: ['fissures', 'humidite'], publie_le: '2026-11-28T10:00:00Z',
-    vu: 'Une fissure en escalier sous la fenêtre, plus large en haut. Une trace d’humidité en bas du même mur.',
-    inconnu: 'Si la fissure évolue, et si elle traverse le mur. Une photo ne suffit pas pour le dire.',
-    qui_appeler: 'Un bureau d’études structure.',
+    verdict: 'expert recommandé', property_type: 'maison', concerns: ['fissures', 'humidite'], published_at: '2026-11-28T10:00:00Z',
+    observed: 'Une fissure en escalier sous la fenêtre, plus large en haut. Une trace d’humidité en bas du même mur.',
+    unknown: 'Si la fissure évolue, et si elle traverse le mur. Une photo ne suffit pas pour le dire.',
+    who_to_call: 'Un bureau d’études structure.',
     questions: 'Depuis quand la fissure est là.\nSi un sinistre a été déclaré à l’assurance.\nSi le mur a déjà été réparé, avec les factures.',
   }],
   [`${racine}3`, {
-    avis: 'expert urgent', type_bien: 'maison', doutes: ['electricite'], publie_le: '2026-11-28T10:00:00Z',
-    vu: 'Des fils dénudés à côté du tableau. Des traces noires autour d’une protection.',
-    inconnu: 'L’état des fils dans les murs, et si la partie noircie est encore alimentée.',
-    qui_appeler: 'Un électricien qualifié. D’ici là, ne touchez pas au tableau et prévenez l’occupant.',
+    verdict: 'expert urgent', property_type: 'maison', concerns: ['electricite'], published_at: '2026-11-28T10:00:00Z',
+    observed: 'Des fils dénudés à côté du tableau. Des traces noires autour d’une protection.',
+    unknown: 'L’état des fils dans les murs, et si la partie noircie est encore alimentée.',
+    who_to_call: 'Un électricien qualifié. D’ici là, ne touchez pas au tableau et prévenez l’occupant.',
     questions: 'Si la partie noircie est encore en service.\nDe quand date l’installation.\nSi quelqu’un est intervenu dessus, avec les factures.',
   }],
 ]);
@@ -47,23 +47,23 @@ function montrer(etat) {
 }
 
 // « Maison, fissures, humidité » : de quoi reconnaître sa demande, sans rien d'identifiant.
-function sujet({ type_bien, doutes }) {
-  return [BIENS[type_bien], ...(doutes ?? []).map((d) => DOUTES[d])].filter(Boolean).join(', ');
+function sujet({ property_type, concerns }) {
+  return [BIENS[property_type], ...(concerns ?? []).map((d) => DOUTES[d])].filter(Boolean).join(', ');
 }
 
 function remplir(ref, ligne, fictif) {
-  const { classe, sens } = NIVEAUX.get(ligne.avis);
+  const { classe, sens } = NIVEAUX.get(ligne.verdict);
   $('#fictif').hidden = !fictif;
   $('#bloc-niveau').className = `niveau-avis ${classe}`;
-  $('#niveau').textContent = ligne.avis.replace('\'', '’');
+  $('#niveau').textContent = ligne.verdict.replace('\'', '’');
   $('#sens').textContent = sens;
   for (const dd of document.querySelectorAll('[data-champ]')) {
     const texte = ligne[dd.dataset.champ]?.trim() ?? '';
     dd.textContent = texte;
     dd.parentElement.hidden = !texte;
   }
-  const date = new Date(ligne.publie_le);
-  $('#date').dateTime = ligne.publie_le;
+  const date = new Date(ligne.published_at);
+  $('#date').dateTime = ligne.published_at;
   $('#date').textContent = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   $('#reference').textContent = ref.slice(0, 8);
 }
@@ -81,7 +81,7 @@ async function charger() {
       const exemple = pret ? undefined : EXEMPLES.get(ref);
       const ligne = exemple ?? await lireAvis(ref);
       if (moi !== lecture) return; // le lien a changé entre-temps
-      etat = !ligne ? 'inconnue' : ligne.publie_le && NIVEAUX.has(ligne.avis) ? 'publie' : 'attente';
+      etat = !ligne ? 'inconnue' : ligne.published_at && NIVEAUX.has(ligne.verdict) ? 'publie' : 'attente';
       if (etat === 'publie') remplir(ref, ligne, Boolean(exemple));
       const s = ligne ? sujet(ligne) : '';
       $('#avis [data-sujet]').textContent = s && ` · ${s}`;
