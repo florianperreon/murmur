@@ -36,15 +36,17 @@
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement ou lien d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1000" placeholder="Une adresse ou un lien d’annonce">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse, lien ou texte d’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <button type="submit" class="bouton">Analyser</button>
         </div>
         <p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
         <p id="message-adresse" class="message" role="status"></p>
-        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas.</p>
+        <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
       </form>
+      <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
       <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a class="bouton sec" href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
     </section>
 
