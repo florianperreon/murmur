@@ -635,7 +635,28 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
   </section>
 </main>
-<footer class="page pied-site"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Données personnelles</a><a href="legal.html#cgu">Conditions d’utilisation</a></footer>
+<footer class="pied-site pied-nuit">
+  <div class="pied-carte" aria-hidden="true">
+    <img src="fond-vue-aerienne.svg" alt="" loading="lazy" decoding="async">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g class="pied-repere" fill="none">
+        <circle class="onde" cx="988" cy="475" r="30"/>
+        <circle cx="988" cy="475" r="58" stroke="#21a3bc"/>
+        <circle cx="988" cy="475" r="44" stroke="#1dc5ae"/>
+        <circle cx="988" cy="475" r="30" stroke="#95db6c"/>
+        <path class="bien" d="M968.8 489L983.6 451.3L1008.2 461L993.4 498.6Z"/>
+        <path class="trait" d="M988 415V392"/>
+        <text x="988" y="380" text-anchor="middle">LE BIEN · 47,218 N · 1,554 O</text>
+      </g>
+    </svg>
+  </div>
+  <div class="page pied-contenu">
+    <a class="pied-marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
+    <p class="pied-phrase">Avant d’acheter ou de vendre une maison, voyez ce que l’annonce ne montre pas.</p>
+    <nav class="pied-liens" aria-label="Informations légales"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Données personnelles</a><a href="legal.html#cgu">Conditions d’utilisation</a></nav>
+    <p class="pied-note">Données publiques : Base adresse nationale, Géorisques, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p>
+  </div>
+</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-titre">
   <button id="dlg-fermer" type="button" aria-label="Fermer">×</button>
