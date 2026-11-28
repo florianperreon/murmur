@@ -13,13 +13,24 @@ et s'y conformer.**
   fonctions). Masquer un bouton ne protège rien.
 - **Pas de droit nouveau sans accord.** Une fonctionnalité absente du tableau, ou
   un droit à changer : le proposer au coordinateur, qui demande à l'utilisateur.
-  Ne pas modifier le tableau pour l'accorder au code.
-- **L'état suit le code.** Une fonctionnalité livrée passe à « Fait » dans le même
-  commit, et un écart comblé sort de la liste.
+- **L'état est tenu par le coordinateur.** L'agent indique dans son rapport les
+  lignes qu'il livre et les écarts qu'il comble ; il ne modifie pas le tableau.
 - **Un rôle ne vient jamais du client** : ni `user_metadata`, ni un champ de
   formulaire, ni une colonne que l'utilisateur peut écrire.
 - **Tester chaque type d'utilisateur**, refus compris : visiteur, résident, autre
   résident, expert, admin. Un droit sans test de refus n'est pas livré.
+
+## Qui change les règles
+
+**Seul le coordinateur modifie les règles** : tous les `AGENTS.md` et `CLAUDE.md`,
+et `site/DROITS.md`. Les agents les appliquent. Pour en changer une, ils le
+proposent dans leur rapport.
+
+- La version de `murmur/` (branche `main`) fait foi. Une copie plus ancienne dans
+  un worktree ne vaut rien.
+- Avant de lancer un agent, le coordinateur avance son worktree sur `main`.
+- Une livraison qui modifie un fichier de règles n'est pas fusionnée telle quelle :
+  le coordinateur en retire ces changements.
 
 ## Worktrees et livraison
 
