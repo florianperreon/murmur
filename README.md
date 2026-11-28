@@ -38,6 +38,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11, 11 h 30 | Trame d'interview : retour aux questions d'origine, avec deux ajouts (se rassurer, le prix) | La version détaillée par cible ajoutait trop de questions ; l'équipe veut un déroulé court |
 | 28/11, 11 h 30 | La question du prix revient en fin d'entretien, pour savoir qui paie (H32) ; H6 reste retirée | Remarque d'un mentor : placer la monétisation au bon endroit, peut-être chez le professionnel plutôt que chez l'acheteur |
 | 28/11, 11 h 30 | Le rapport montre aussi les sujets « évidents » qui rassurent l'acheteur (H33) | Remarque d'un mentor : ne pas oublier la part affective d'un premier achat |
+| 28/11 | Agence immobilière : entretien en entonnoir, dix questions (G1 à G5, G7, G8, G10, G12, G15) | Partir du général et ne parler de l'état du bien qu'à la fin, pour voir s'il vient spontanément |
 
 ## Organisation du dépôt
 

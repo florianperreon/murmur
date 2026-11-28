@@ -53,8 +53,22 @@ atelier.
 - Ajout du 28/11 : « L'expertise avant de signer existe pour l'industrie ou les
   objets d'art. Pourquoi pas pour une maison individuelle ? »
 
-**Agent immobilier** : suivre [guide-agence.md](guide-agence.md) ; en version
-courte, ses questions ★ (G2, G3, G4, G10), puis le prix et le contact.
+**Agent immobilier** — entonnoir en dix questions, retenu le 28/11. Les numéros
+renvoient à [guide-agence.md](guide-agence.md), qui donne les relances et le
+guide complet. Version courte : G2, G3, G4, G10.
+
+- G1 : « Depuis combien de temps faites-vous ce métier, et combien de ventes ces 12 derniers mois ? »
+- G2 : « Sur vos dernières ventes, combien se sont bien passées, du mandat jusqu'à l'acte ? »
+- G3 : « Racontez-moi la dernière vente qui s'est mal passée. »
+- G4 : « Dans les ventes qui se passent mal, qu'est-ce qui revient le plus souvent ? »
+- G5 : « À quel moment de la vente ces problèmes apparaissent-ils, en général ? »
+- G7 : « Que faites-vous aujourd'hui pour éviter que ça arrive ? »
+- G8 : « Pendant les visites, que vous demandent les acheteurs ? »
+- G10 : « Entre la visite et l'offre, que font les acheteurs ? Et vous ? »
+- G12 : « Comment convainquez-vous un vendeur de signer le mandat chez vous ? »
+- G15 : « Si les acheteurs arrivaient à la visite en connaissant déjà l'état du bien, qu'est-ce que ça changerait pour vous ? »
+
+Puis le prix, version professionnel, et le contact.
 
 **Le prix, pour un professionnel** (agence, assureur) : « Vous le paieriez pour
 vos clients ? Vous le répercuteriez dans vos honoraires ? »
