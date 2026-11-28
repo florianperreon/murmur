@@ -31,8 +31,8 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 28/11 | Tout nouveau dossier à la racine a son lien dans `index.html` | Retrouver chaque dossier depuis la page d'accueil du site |
 | 28/11 | Une trame d'interview par cible, question par question : acheteur, acheteur en cours, vendeur, assureur | La dérouler sans hésiter, et se recadrer quand l'échange part dans tous les sens |
 | 28/11 | Hypothèse H6 (prix à payer) retirée des interviews | Trop tôt : le prix se testera une fois l'offre définie |
-| 28/11, 11 h | Trois hypothèses prioritaires pour les interviews acheteurs : HA1 pas de conscience au moment d'acheter, HA2 confiance dans les professionnels, HA3 le sujet compte pour l'acheteur | On ne peut pas tout vérifier en une matinée ; si l'acheteur s'en fiche, ce n'est pas lui le client |
-| 28/11, 11 h | Interviews du week-end centrées sur les acheteurs ; les vendeurs joignables par le réseau sont interviewés quand même, sur deux hypothèses : HV1 le vendeur ne connaît pas les risques de son bien, HV2 il veut les connaître pour se protéger | Les acheteurs sont les plus faciles à joindre ; deux vendeurs sont disponibles dans le réseau de l'équipe |
+| 28/11, 11 h | Trois hypothèses prioritaires pour les interviews acheteurs : P1 pas de conscience au moment d'acheter, P2 confiance dans les professionnels, P3 le sujet compte pour l'acheteur | On ne peut pas tout vérifier en une matinée ; si l'acheteur s'en fiche, ce n'est pas lui le client |
+| 28/11, 11 h | Interviews du week-end centrées sur les acheteurs ; les vendeurs joignables par le réseau sont interviewés quand même, sur deux hypothèses : PV1 le vendeur ne connaît pas les risques de son bien, PV2 il veut les connaître pour se protéger | Les acheteurs sont les plus faciles à joindre ; deux vendeurs sont disponibles dans le réseau de l'équipe |
 
 ## Organisation du dépôt
 

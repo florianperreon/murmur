@@ -4,8 +4,8 @@ Une hypothèse = une affirmation qui peut se révéler fausse. On la teste, on n
 le résultat, on ne l'efface pas si elle tombe.
 
 - **Statut** : à tester · validée · invalidée · nuancée
-- **Priorités** : côté acheteur, l'équipe a choisi 3 hypothèses (P1 à P3,
-  ci-dessous). Les autres sont classées **haute** (rattachées à P1-P3),
+- **Priorités** : l'équipe a choisi 3 hypothèses côté acheteur (P1 à P3) et 2
+  côté vendeur (PV1, PV2), ci-dessous. Les autres sont classées **haute** (rattachées à P1-P3),
   **moyenne** (si le temps le permet) ou **basse** (plus tard, ou déjà éclairées
   par l'étude de marché : question d'échauffement seulement).
 - **Numéros** : ils ne changent jamais, la trame d'interview y renvoie. Une
@@ -21,26 +21,26 @@ seuils sont des propositions, à fixer en équipe **avant** les interviews.
 ## Hypothèses prioritaires
 
 Choisies en équipe le 28/11 vers 11 h, pour les interviews du samedi : trois
-pour l'acheteur (**HA1 à HA3**), deux pour le vendeur (**HV1, HV2**). Ces codes
-évitent la confusion avec H1 à H12, qui restent le détail plus bas, et avec les
-numéros de questions de la trame. Leur formulation ne bouge plus avant la fin
-des interviews. Le week-end reste centré sur les acheteurs ; les vendeurs
-joignables par le réseau de l'équipe sont interviewés quand même.
+pour l'acheteur (**P1 à P3**), deux pour le vendeur (**PV1, PV2**). Leur code et
+leur formulation ne bougent plus avant la fin des interviews. Le week-end reste
+centré sur les acheteurs ; les vendeurs joignables par le réseau de l'équipe
+sont interviewés quand même. À ne pas confondre avec les questions P1 à P10 du
+script assureur de la trame.
 
 ### Acheteur
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| HA1 | **Pas de conscience au moment d'acheter.** Au moment d'acheter, les acheteurs n'ont pas conscience des mauvaises surprises possibles sur le bien, ni de leurs conséquences. | En parlent-ils d'eux-mêmes ? Ont-ils une idée de ce que ça peut coûter ? Si c'est un sujet pour eux : comment le traitent-ils. Si ce n'en est pas un : pourquoi, sans finir la phrase à leur place. | A4, A5, A6, A13, A14 · B3, B4, B5 | H3, lue à l'envers ; H1 et H2 pour les conséquences | à tester | |
-| HA2 | **Confiance dans les professionnels.** Les acheteurs s'en remettent aux professionnels de la vente. | À quel professionnel exactement : agent immobilier, notaire, courtier, diagnostiqueur ? S'ils n'ont pas confiance : pourquoi, qu'est-ce qui cloche ? Après un problème, qu'est-ce que ça a changé ? | A9, A10, A15 · B8 | H4 | à tester | |
-| HA3 | **Le sujet compte pour l'acheteur.** Une fois le sujet amené, l'acheteur le juge important et s'y intéresse. S'il s'en fiche, ce n'est pas lui le client. | L'importance qu'il lui donne, sur 10. Ceux qui ont déjà eu un problème sont-ils devenus plus vigilants ? | A16 · B11, en partie : aucune question ne porte encore directement sur l'importance du sujet | Formulation du 27/11 : « l'acheteur s'en fiche-t-il vraiment ? » | à tester | |
+| P1 | **Pas de conscience au moment d'acheter.** Au moment d'acheter, les acheteurs n'ont pas conscience des mauvaises surprises possibles sur le bien, ni de leurs conséquences. | En parlent-ils d'eux-mêmes ? Ont-ils une idée de ce que ça peut coûter ? Si c'est un sujet pour eux : comment le traitent-ils. Si ce n'en est pas un : pourquoi, sans finir la phrase à leur place. | A4, A5, A6, A13, A14 · B3, B4, B5 | H3, lue à l'envers ; H1 et H2 pour les conséquences | à tester | |
+| P2 | **Confiance dans les professionnels.** Les acheteurs s'en remettent aux professionnels de la vente. | À quel professionnel exactement : agent immobilier, notaire, courtier, diagnostiqueur ? S'ils n'ont pas confiance : pourquoi, qu'est-ce qui cloche ? Après un problème, qu'est-ce que ça a changé ? | A9, A10, A15 · B8 | H4 | à tester | |
+| P3 | **Le sujet compte pour l'acheteur.** Une fois le sujet amené, l'acheteur le juge important et s'y intéresse. S'il s'en fiche, ce n'est pas lui le client. | L'importance qu'il lui donne, sur 10. Ceux qui ont déjà eu un problème sont-ils devenus plus vigilants ? | A16 · B11, en partie : aucune question ne porte encore directement sur l'importance du sujet | Formulation du 27/11 : « l'acheteur s'en fiche-t-il vraiment ? » | à tester | |
 
-- **Les mots à garder** : « mauvaises surprises » pour HA1, « conflit de valeur »
-  pour HA2. Le second vient d'une acheteuse entendue le 28/11 au matin, à propos
+- **Les mots à garder** : « mauvaises surprises » pour P1, « conflit de valeur »
+  pour P2. Le second vient d'une acheteuse entendue le 28/11 au matin, à propos
   des agents immobiliers (vendre à tout prix) : un premier signal, pas une
   validation.
-- **HA1 et H3 mesurent la même chose, en sens inverse.** Si HA1 se confirme, H3
-  (« les acheteurs s'inquiètent avant l'offre ») tombe, et tout repose sur HA3 :
+- **P1 et H3 mesurent la même chose, en sens inverse.** Si P1 se confirme, H3
+  (« les acheteurs s'inquiètent avant l'offre ») tombe, et tout repose sur P3 :
   s'intéressent-ils au sujet une fois qu'on le leur montre ?
 - **Seuils** : à fixer en équipe avant de compter les résultats.
 - Source : enregistrement du point d'équipe du 28/11, de 10 h 58 à 11 h 05.
@@ -49,12 +49,12 @@ joignables par le réseau de l'équipe sont interviewés quand même.
 
 | # | Hypothèse | Ce qu'on vérifie | Questions de la [trame](../03-interviews/trame.md) | Recoupe | Statut | Résultat |
 |---|---|---|---|---|---|---|
-| HV1 | **Le vendeur ne connaît pas les risques de son bien.** Le vendeur n'a pas connaissance des risques et des mauvaises surprises possibles sur le bien qu'il vend. | Ce qu'il sait de l'état de son bien au-delà des diagnostics obligatoires. Ce qu'il a fait vérifier en plus. Les travaux réalisés, et par qui. | V3, V4, V6 | Énoncé du problème vendeur : « il n'a que les diagnostics obligatoires » | à tester | |
-| HV2 | **Le vendeur veut les connaître, pour se protéger.** Le vendeur a envie de connaître les risques et les mauvaises surprises de son bien avant de vendre, pour se protéger. | Veut-il savoir, ou préfère-t-il ne pas savoir ? Accepte-t-il d'afficher un défaut, quitte à vendre moins cher, pour avoir moins d'ennuis ensuite ? | V5, V8, V9, V10 | Formulation du 27/11, en sens inverse : « les vendeurs ne veulent pas savoir » | à tester | |
+| PV1 | **Le vendeur ne connaît pas les risques de son bien.** Le vendeur n'a pas connaissance des risques et des mauvaises surprises possibles sur le bien qu'il vend. | Ce qu'il sait de l'état de son bien au-delà des diagnostics obligatoires. Ce qu'il a fait vérifier en plus. Les travaux réalisés, et par qui. | V3, V4, V6 | Énoncé du problème vendeur : « il n'a que les diagnostics obligatoires » | à tester | |
+| PV2 | **Le vendeur veut les connaître, pour se protéger.** Le vendeur a envie de connaître les risques et les mauvaises surprises de son bien avant de vendre, pour se protéger. | Veut-il savoir, ou préfère-t-il ne pas savoir ? Accepte-t-il d'afficher un défaut, quitte à vendre moins cher, pour avoir moins d'ennuis ensuite ? | V5, V8, V9, V10 | Formulation du 27/11, en sens inverse : « les vendeurs ne veulent pas savoir » | à tester | |
 
 - **Pas de troisième hypothèse vendeur à ce stade** : la question a été posée en
   séance, sans réponse enregistrée.
-- **L'ambiguïté de HV2** : se protéger suppose d'afficher les défauts, donc
+- **L'ambiguïté de PV2** : se protéger suppose d'afficher les défauts, donc
   d'accepter un prix plus bas. C'est ce tiraillement qu'il faut faire raconter.
 - **Argument entendu en séance, à vérifier** : un défaut affiché dans la vente
   ne pourrait plus être invoqué comme vice caché ni servir à renégocier.
@@ -130,6 +130,9 @@ mandataires.
 | H20 | Basse | **Condition suspensive d'expertise.** Vendeurs et notaires acceptent une condition suspensive d'expertise rédigée sur un critère objectif. | « Avez-vous déjà vu une condition d'expertise ou de devis dans une promesse ? Le vendeur l'a-t-il acceptée ? » | Au moins un agent sur deux l'a déjà vue acceptée | Étude, phase 2 | à tester | |
 
 ## 4. Autres cibles — reprises pour mémoire, non priorisées
+
+Le vendeur a deux hypothèses prioritaires, PV1 et PV2, en tête de fichier : H31
+est PV2 lue en sens inverse.
 
 | # | Cible | Hypothèse | Équipe | Statut |
 |---|---|---|---|---|
