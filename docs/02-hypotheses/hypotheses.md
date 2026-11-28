@@ -153,7 +153,25 @@ mandataires.
 | H18 | Basse | **Documents de copropriété avant l'offre**, côté agence : l'agent les transmet sur demande. | « Un acheteur vous demande les PV d'AG avant l'offre : que faites-vous ? » | La majorité les transmet | Étude, phase 2 | à tester | |
 | H20 | Basse | **Condition suspensive d'expertise.** Vendeurs et notaires acceptent une condition suspensive d'expertise rédigée sur un critère objectif. | « Avez-vous déjà vu une condition d'expertise ou de devis dans une promesse ? Le vendeur l'a-t-il acceptée ? » | Au moins un agent sur deux l'a déjà vue acceptée | Étude, phase 2 | à tester | |
 
-## 4. Autres cibles — reprises pour mémoire, non priorisées
+## 4. Assureur — habitation et protection juridique
+
+Les 3 hypothèses prioritaires de l'équipe sont PA1 à PA3 (plus haut). Celles-ci
+les détaillent. Interroger en priorité un agent général ou un courtier en
+assurance (joignables le week-end), sinon un gestionnaire sinistres ou
+protection juridique. Viser 2 ou 3 entretiens.
+
+| # | Priorité | Hypothèse | Comment la tester | Validée si | Équipe | Statut | Résultat |
+|---|---|---|---|---|---|---|---|
+| H34 | Haute | **Sinistres liés à un état antérieur.** Une part notable des sinistres habitation (dégâts des eaux, fissures, toiture) vient d'un défaut qui existait déjà quand le client a pris le contrat. Détaille PA2. | « Racontez-moi le dernier gros sinistre habitation. D'où venait le problème, depuis quand existait-il ? » | La majorité cite des cas fréquents, ou un ordre de grandeur supérieur à 10 % | PA2 | à tester | |
+| H35 | Haute | **Litiges d'achat en protection juridique.** Les litiges entre acheteur et vendeur sur l'état du logement pèsent en protection juridique (nombre, durée, coût). Détaille PA2. | « En protection juridique, quels litiges liés à l'achat d'un logement voyez-vous ? Combien de temps durent-ils ? » | Cités parmi les principaux litiges habitation | PA2 | à tester | |
+| H13 | Haute | **Prescripteur aligné.** Un assureur (aussi un courtier ou une banque) recommanderait, voire financerait, une vérification avant l'achat, parce qu'elle réduit son propre risque. Détaille PA3. | « Que faites-vous aujourd'hui pour éviter les sinistres plutôt que les payer ? » puis, en fin d'entretien, la question de l'idée | Au moins 1 sur 3 cite un gain propre et un exemple d'action de prévention | PA3, étude phase 2 | à tester | |
+| H38 | Moyenne | **Il connaît l'adresse, pas le bâtiment.** L'assureur utilise déjà des données sur l'adresse (zones inondables, argiles) pour tarifer, mais rien sur l'état du bâtiment lui-même. Détaille PA1. | « Utilisez-vous des informations sur l'adresse pour tarifer ou accepter un contrat ? Lesquelles ? » | La majorité utilise un zonage, aucune l'état du bâti | PA1 | à tester | |
+| H40 | Moyenne | **Il préfère ne pas savoir.** Connaître l'état du bien avant le contrat l'empêcherait ensuite d'opposer une fausse déclaration à l'assuré : il n'a pas intérêt à savoir. Point de droit à faire vérifier. Si c'est vrai, l'assureur est un frein. | « Quand un client déclare mal son logement, que se passe-t-il au moment du sinistre ? » | La majorité s'appuie sur la déclaration de l'assuré pour refuser ou réduire (risque pour nous) | Note de séance sur PA3 | à tester | |
+| H36 | Moyenne | **Une offre existe déjà.** L'assureur propose ou connaît une offre au moment d'un achat (expertise avant achat comme MAIF avec Izymo, garantie revente). | « Que proposez-vous aux clients qui achètent un logement ? Qui l'utilise ? » | 1 sur 3 a une offre, et sait si elle est utilisée | Étude, phase 1 (A02) | à tester | |
+| H37 | Moyenne | **L'achat est le moment où il gagne ses clients.** L'achat d'un logement est le moment où l'assureur gagne ou perd un client habitation et emprunteur ; il cherche à être présent à ce moment. | « Comment trouvez-vous les clients qui viennent d'acheter ? Qu'est-ce qui les fait choisir chez vous ? » | La majorité cite l'achat comme moment clé | — | à tester | |
+| H39 | Basse | **Coût d'un sinistre sécheresse.** Vérifier l'ordre de grandeur : le site de l'équipe indique 70 à 150 k€, l'étude 16 500 à 21 000 € en moyenne (T09, T29). | « Combien coûte en moyenne un sinistre fissures ou sécheresse chez vous ? » | Vérification de chiffre | Site de l'équipe | à vérifier | |
+
+## 5. Autres cibles — reprises pour mémoire, non priorisées
 
 Le vendeur a deux hypothèses prioritaires, PV1 et PV2, en tête de fichier : H31
 est PV2 lue en sens inverse. L'assureur en a trois, PA1 à PA3 ; H13 recoupe PA3.
@@ -162,7 +180,6 @@ est PV2 lue en sens inverse. L'assureur en a trois, PA1 à PA3 ; H13 recoupe PA3
 |---|---|---|---|---|
 | H31 | Vendeur | **Les vendeurs ne veulent pas savoir.** Un défaut connu les oblige à le déclarer et fait baisser le prix. | E6 | à tester |
 | H16 | Vendeur | **Vendeur payeur.** Un vendeur paierait un rapport d'état joint à l'annonce s'il réduit la renégociation ou le risque de recours. Pas de question de prix pour l'instant. | Étude, phase 2 | plus tard |
-| H13 | Assureur, banque, courtier | **Prescripteur aligné.** Un assureur, un courtier ou une banque recommanderait, voire financerait, une vérification avant l'achat, parce qu'elle réduit son propre risque. | Étude, phase 2 | à tester |
 
 ## Retirée
 
