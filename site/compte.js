@@ -1,3 +1,4 @@
+import { lienRapport, mesAnalyses, supprimerAnalyse } from './analyses.js';
 import { compter } from './db.js';
 import { monter } from './compte-formulaire.js';
 import { deconnecter, mesDemandes, pret, supabase, supprimerDemande, surChangement, utilisateur } from './session.js';
@@ -11,6 +12,7 @@ const el = (nom, texte, classe = '') => Object.assign(document.createElement(nom
 let moi = null;        // compte affiché
 let formulaire = null; // formulaire de compte monté
 let tour = 0;          // annule l'affichage d'une lecture dépassée
+let tourAnalyses = 0;
 
 function montrer(vue) {
   for (const s of document.querySelectorAll('[data-vue]')) s.hidden = s.dataset.vue !== vue;
@@ -22,16 +24,24 @@ function dire(message = '', erreur = '') {
   $('#message').textContent = message;
   $('#erreur').textContent = erreur;
 }
+function direAnalyses(message = '', erreur = '') {
+  $('#message-analyses').textContent = message;
+  $('#erreur-analyses').textContent = erreur;
+}
 
 // Rien du compte précédent ne reste dans la page.
 function vider() {
   tour++;
+  tourAnalyses++;
   moi = null;
   dire();
+  direAnalyses();
   $('#email').textContent = '';
   $('#admin').hidden = true;
   $('#liste').replaceChildren();
   $('#vide').hidden = true;
+  $('#analyses').replaceChildren();
+  $('#vide-analyses').hidden = true;
   if ($('#confirmer').open) $('#confirmer').close('');
 }
 
@@ -58,6 +68,7 @@ function ouvrir(u) {
   $('#email').textContent = u.email;
   montrer('demandes');
   charger();
+  chargerAnalyses();
   proposerRoadmap();
 }
 
@@ -71,26 +82,42 @@ async function proposerRoadmap() {
   } catch (e) { console.error(e); }
 }
 
+const jour = (date) => new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const sujet = (d) => [BIENS[d.property_type] ?? 'Logement', ...(d.concerns ?? []).map((x) => DOUTES[x] ?? x)].join(', ');
 
 function ligne(d) {
   const li = el('li');
   const photos = d.photos?.length ?? 0;
-  const envoi = new Date(d.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const details = [pret ? null : 'Exemple fictif', d.location, `envoyée le ${envoi}`, `${photos} photo${photos > 1 ? 's' : ''}`];
-  const titre = el('h2', sujet(d));
+  const details = [pret ? null : 'Exemple fictif', d.location, `envoyée le ${jour(d.created_at)}`, `${photos} photo${photos > 1 ? 's' : ''}`];
+  const titre = el('h3', sujet(d));
   titre.id = `d-${d.id}`;
   const publie = Boolean(d.published_at && d.verdict);
   const etat = publie ? d.verdict.charAt(0).toUpperCase() + d.verdict.slice(1).replace("'", '’') : 'En attente de lecture par un expert';
   const lien = el('a', publie ? 'Lire l’avis' : 'Ouvrir le lien de suivi');
   lien.href = `avis.html#${encodeURIComponent(d.id)}`;
+  li.append(titre, el('p', details.filter(Boolean).join(' · '), 'note'), el('p', etat, `etat ${publie ? CLASSES[d.verdict] ?? '' : 'attente'}`), gestes(titre, lien, (bouton) => supprimer(d, bouton)));
+  return li;
+}
+
+function gestes(titre, lien, surSuppression) {
   const effacer = el('button', 'Supprimer', 'discret');
   effacer.type = 'button';
-  effacer.addEventListener('click', () => supprimer(d, effacer));
+  effacer.addEventListener('click', () => surSuppression(effacer));
   for (const geste of [lien, effacer]) geste.setAttribute('aria-describedby', titre.id);
-  const gestes = el('div', '', 'gestes');
-  gestes.append(lien, effacer);
-  li.append(titre, el('p', details.filter(Boolean).join(' · '), 'note'), el('p', etat, `etat ${publie ? CLASSES[d.verdict] ?? '' : 'attente'}`), gestes);
+  const div = el('div', '', 'gestes');
+  div.append(lien, effacer);
+  return div;
+}
+
+function ligneAnalyse(a) {
+  const li = el('li');
+  const titre = el('h3', a.label);
+  titre.id = `a-${a.id}`;
+  const lien = el('a', 'Rouvrir le rapport');
+  lien.href = lienRapport(a);
+  li.append(titre, el('p', `enregistrée le ${jour(a.created_at)}`, 'note'),
+    el('p', `${a.points} point${a.points > 1 ? 's' : ''} à regarder de près`, `etat ${a.points ? 'attention' : 'attente'}`),
+    gestes(titre, lien, (bouton) => retirerAnalyse(a, bouton)));
   return li;
 }
 
@@ -114,9 +141,33 @@ async function charger() {
   }
 }
 
-function confirmer(d) {
+// Même règle que charger(). Les deux listes sont indépendantes : l'une peut échouer sans l'autre.
+async function chargerAnalyses() {
+  const n = ++tourAnalyses;
+  $('#analyses').setAttribute('aria-busy', 'true');
+  direAnalyses('Chargement…');
+  try {
+    const analyses = await mesAnalyses();
+    if (n !== tourAnalyses) return false;
+    direAnalyses();
+    $('#analyses').replaceChildren(...analyses.map(ligneAnalyse));
+    $('#vide-analyses').hidden = analyses.length > 0;
+    return true;
+  } catch (e) {
+    if (n !== tourAnalyses && (e.code !== 'session' || moi)) return false;
+    if (e.code === 'session') demanderConnexion(e.message);
+    else direAnalyses('', `Vos analyses n’ont pas pu être chargées. ${e.message}`);
+    return false;
+  } finally {
+    if (n === tourAnalyses) $('#analyses').removeAttribute('aria-busy');
+  }
+}
+
+function confirmer(titre, quoi, perte) {
   const boite = $('#confirmer');
-  $('#quoi').textContent = sujet(d);
+  $('#t-confirmer').textContent = titre;
+  $('#quoi').textContent = quoi;
+  $('#perte').textContent = perte;
   boite.returnValue = '';
   boite.showModal();
   return new Promise((r) => boite.addEventListener('close', () => r(boite.returnValue === 'oui'), { once: true }));
@@ -124,7 +175,7 @@ function confirmer(d) {
 
 async function supprimer(d, bouton) {
   const compte = moi;
-  if (!await confirmer(d) || moi !== compte) return;
+  if (!await confirmer('Supprimer cette demande ?', sujet(d), 'La demande, ses photos et son avis seront effacés. Vous ne pourrez pas les récupérer.') || moi !== compte) return;
   dire('Suppression…');
   bouton.disabled = true;
   try {
@@ -140,7 +191,24 @@ async function supprimer(d, bouton) {
     dire('', `La demande n’a pas pu être supprimée en entier. ${e.message}`);
   }
   bouton.disabled = false;
-  $('[data-vue=demandes] h1').focus();
+  $('#t-demandes').focus();
+}
+
+async function retirerAnalyse(a, bouton) {
+  const compte = moi;
+  if (!await confirmer('Supprimer cette analyse ?', a.label, 'L’adresse, la date et le nombre de points seront effacés de votre compte.') || moi !== compte) return;
+  direAnalyses('Suppression…');
+  bouton.disabled = true;
+  let echec = null;
+  try { await supprimerAnalyse(a); } catch (e) { echec = e; }
+  if (echec?.code === 'session' && (moi === compte || !moi)) return demanderConnexion(echec.message);
+  if (moi !== compte) return;
+  const lues = await chargerAnalyses(); // après un échec aussi : la réponse a pu se perdre après l'effacement
+  if (moi !== compte) return;
+  if (echec) direAnalyses('', `L’analyse n’a pas pu être supprimée. ${echec.message}`);
+  else if (lues) direAnalyses('Analyse supprimée.');
+  bouton.disabled = false;
+  $('#t-analyses').focus();
 }
 
 async function demarrer() {
@@ -161,6 +229,7 @@ $('#sortir').addEventListener('click', () => {
 });
 $('[data-vue=panne] [data-reessayer]').addEventListener('click', demarrer);
 $('[data-vue=demandes] [data-reessayer]').addEventListener('click', async () => { dire(); if (await charger()) dire('Liste à jour.'); });
+$('#relire-analyses').addEventListener('click', async () => { if (await chargerAnalyses()) direAnalyses('Liste à jour.'); });
 surChangement((u) => { if (u) ouvrir(u); else if (moi) demanderConnexion('Vous êtes déconnecté.'); });
 
 if (!pret) $('#demo').hidden = false;
