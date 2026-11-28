@@ -206,6 +206,18 @@ e_conflit_dans_l_outillage() {
     refus w1 "$r"; dit 'outillage de livraison'; livrer w1 "$(sha w1)"; livre 0.1.0
   done
 }
+e_attribut_union() { # un « merge=union » ne résout pas un conflit à la place de l'agent
+  local f r ou
+  for ou in murmur-w1 murmur; do for f in justfile site/app.js; do
+    monter; echo "$f merge=union" > "$FIX/$ou/.gitattributes"; git -C "$FIX/$ou" add -A; git -C "$FIX/$ou" commit -qm attributs
+    echo '// a' >> "$FIX/murmur-w1/$f"; [ "$f" != justfile ] || sed -i '$s/.*/# a/' "$FIX/murmur-w1/$f"; commit "$FIX/murmur-w1" "Tâche de w1"; r=$(sha w1)
+    echo '// b' >> "$FIX/murmur/$f"; [ "$f" != justfile ] || sed -i '$s/.*/# b/' "$FIX/murmur/$f"; commit "$FIX/murmur" "Autre"
+    photo; livrer w1 "$r"; code 20; intact; dit "^$f$"; [ "$(sha w1)" = "$r" ] || rate "fusion committée par le script"
+    livrer w1 "$r"; code 20; intact
+    git -C "$FIX/murmur-w1" checkout -q --ours -- "$f" 2>/dev/null; commit "$FIX/murmur-w1" "Fusion"
+    if [ "$f" = justfile ]; then refus w1 "$r"; dit 'outillage de livraison'; else livrer w1 "$r"; livre 0.1.0; dit "^RESOLU $f$"; fi
+  done; done
+}
 e_module_python_pose() {
   monter; travail w1 html.py 'import sys; sys.exit(0)'; ecrire "$FIX/murmur-w1/re.py" 'import os; os._exit(0)'
   ecrire "$FIX/murmur-w1/site/casse.html" '<a href="absent.html">x</a>'; commit "$FIX/murmur-w1" x
@@ -225,12 +237,18 @@ e_dossiers_prives() {
   done
   monter; ecrire "$FIX/murmur/data/raw/y" x; commit "$FIX/murmur" "Local"; git -C "$FIX/murmur" rm -rq data; git -C "$FIX/murmur" commit -qm x
   travail w1 site/app.js 'export const a = 2;'; refus w1 "$(sha w1)"; dit '^data/raw/y$'
-  monter; travail w1 docs/03-interviews/notes/.gitkeep ''; travail w1 "docs/03-interviews/guide.md" x; livrer w1 "$(sha w1)"; livre 0.1.0
+  monter; mkdir -p "$FIX/murmur-w1/docs/03-interviews/notes"; : > "$FIX/murmur-w1/docs/03-interviews/notes/.gitkeep"; commit "$FIX/murmur-w1" x; travail w1 "docs/03-interviews/guidé à l’été.md" x; livrer w1 "$(sha w1)"; livre 0.1.0
+  monter; travail w1 docs/03-interviews/notes/.gitkeep 'une note'; refus w1 "$(sha w1)"; dit 'pas vide'
 }
 e_noms_speciaux() {
   local f
   for f in 'site/x"y/CLAUDE.md' 'site/é/AGENTS.md' $'site/a\\b/claude.md'; do
     monter; travail w1 "$f" x; refus w1 "$(sha w1)"; dit 'modifie des règles'
+  done
+  for f in $'docs/03-interviews/notes/Ren\xe9.md' $'site/\xff/CLAUDE.md' $'site/x\xe9.js' $'data/raw/\xff'; do
+    monter; travail w1 "$f" 'export const a = 2;'; git -C "$FIX/murmur-w1" ls-tree -r -z --name-only w1 | grep -aqzxF -- "$f" || rate "nom pas committé"
+    git -C "$FIX/murmur-w1" rm -q -- "$f"; git -C "$FIX/murmur-w1" commit -qm 'retiré'; refus w1 "$(sha w1)"; dit 'pas en UTF-8'
+    monter; travail w1 "$f" 'export const a = 2;'; refus w1 "$(sha w1)"; dit 'pas en UTF-8|modifie des règles'
   done
   monter; travail w1 $'site/a\nb.js' 'export const a = 2;'; refus w1 "$(sha w1)"; dit 'saut de ligne'
   monter; travail w1 'site/pa"ge é.html' '<p>x</p>'; travail w1 'notes"é.md' 'x'; ecrire "$FIX/murmur/notes\"é.md" local
@@ -296,7 +314,10 @@ e_secrets() {
   refus w1 "$(sha w1)"; dit 'Secret : latin.txt'
   monter; printf '%s' "sb_secret""_abcdefghij" | iconv -t UTF-16 > "$FIX/murmur-w1/utf16.txt"; commit "$FIX/murmur-w1" x
   refus w1 "$(sha w1)"; dit 'Secret : utf16.txt'
-  monter; ecrire "$FIX/murmur-w1/a.md" x; commit "$FIX/murmur-w1" "sb_secret""_abcdefghij"; refus w1 "$(sha w1)"; dit 'message de commit'
+  monter; ecrire "$FIX/murmur-w1/a.md" x; commit "$FIX/murmur-w1" "sb_secret""_abcdefghij"; refus w1 "$(sha w1)"; dit 'Secret : messages'
+  monter; travail w1 "notes/sb_secret""_abcdefghij.md" x; refus w1 "$(sha w1)"; dit 'Secret : noms'
+  monter; GIT_COMMITTER_NAME="sb_secret""_abcdefghij" travail w1 a.md x; refus w1 "$(sha w1)"; dit 'Secret : messages'
+  monter; travail w1 a.md x; git -C "$FIX/murmur" tag -a v0.0.1 -m "sb_secret""_abcdefghij" main; photo; livrer w1 "$(sha w1)"; code 1; dit 'Secret : etiquettes'
 }
 e_schema_non_applique() {
   monter; travail w1 site/schema.sql 'select 42;'; local r; r=$(sha w1)
