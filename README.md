@@ -57,6 +57,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | `data/grilles/` | Tableaux produits par l'étude (concurrents, client / utilisateur, analogues, obligations, expertises, problèmes…) |
 | `data/sources/` | Registre des sources, un CSV par axe, avec URL et nom du fichier brut |
 | `data/raw/` | Fichiers téléchargés (PDF, HTML…), par axe ; **non publié** |
+| `platform/` | L'outil Previo : rapport d'un bien à partir d'une adresse ou d'un lien d'annonce, sur données publiques en direct |
 | `visuels/` | Rendus HTML à montrer ; les données font foi dans les `.md` |
 | `todo.md` | Notes en vrac et prochaines actions |
 
