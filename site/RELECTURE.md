@@ -45,7 +45,8 @@ avis sur le code, puis seulement compare.
   l'équipe sont intacts. Pas de `todo.md` ni de fichier local dans un commit.
 - **Fonctionnement** : erreurs réseau, double clic, session expirée, retour arrière
   et reprise ne perdent pas la saisie et ne laissent pas d'état faux.
-- **Textes** : ni « pas besoin d'expert », ni « diagnostic », ni chiffrage, délai,
+- **Textes** : ni « pas besoin d'expert », ni « diagnostic » pour nommer notre avis (le mot
+  reste juste pour les diagnostics obligatoires du vendeur), ni chiffrage de travaux, délai,
   témoignage ou chiffre inventé. Les exemples sont marqués « Exemple fictif ».
 
 **À signaler, sans bloquer**
