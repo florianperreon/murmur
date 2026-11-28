@@ -25,6 +25,8 @@ const $ = (id) => document.getElementById(id);
 const [champ, liste, message, resultat, listeFaits] = ['adresse', 'suggestions', 'message-adresse', 'resultat', 'faits'].map($);
 const NIVEAUX = { 'a-verifier': 'À vérifier', ras: 'Rien de signalé', inconnu: 'Pas d’information' };
 
+const LIEN = /^(https?:|www\.)/i; // un lien d'annonce ne part pas au service d'adresses
+
 let choix = [];      // suggestions affichées
 let actif = -1;      // option survolée au clavier
 let retenu = null;   // adresse choisie
@@ -76,6 +78,7 @@ async function chercher() {
   const moi = recherche = new AbortController();
   const texte = champ.value.trim();
   if (texte.length < 3) { ouvrir([]); dire(''); return false; }
+  if (LIEN.test(texte)) { ouvrir([]); dire('Les liens d’annonce ne sont pas pris en charge. Entrez l’adresse du logement.', true); return false; }
   try {
     const trouves = await suggerer(texte, moi.signal);
     if (moi.signal.aborted) return false;
@@ -97,6 +100,13 @@ function oublier() {
   listeFaits.replaceChildren();
 }
 
+// Ferme le clavier du téléphone et amène le résultat en haut de l'écran.
+function viser() {
+  const titre = $('titre-resultat');
+  titre.focus({ preventScroll: true });
+  titre.scrollIntoView({ block: 'start' });
+}
+
 function retenir(adresse) {
   clearTimeout(minuteur);
   recherche?.abort();
@@ -104,7 +114,7 @@ function retenir(adresse) {
   fermer();
   retenu = adresse;
   montrer();
-  $('titre-resultat').focus(); // ferme le clavier du téléphone et amène le résultat à l'écran
+  viser();
 }
 
 function afficher(faits) {
@@ -115,7 +125,7 @@ function afficher(faits) {
     lien.setAttribute('aria-label', `${f.source} (nouvel onglet)`);
     const source = creer('p', 'source', 'Source : ');
     source.append(lien);
-    li.append(creer('p', 'niveau', NIVEAUX[f.niveau]), creer('h4', '', f.titre), creer('p', '', f.phrase), source);
+    li.append(creer('p', 'niveau', NIVEAUX[f.niveau]), creer('h3', '', f.titre), creer('p', '', f.phrase), source);
     return li;
   }));
 }
@@ -169,11 +179,20 @@ champ.addEventListener('keydown', (e) => {
 $('form-adresse').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (actif >= 0) return retenir(choix[actif]);
-  if (retenu) return montrer();
+  if (retenu) return retenir(retenu);
   if (champ.value.trim().length < 3) { dire('Entrez au moins trois caractères.', true); champ.focus(); return; }
   champ.focus();
+  dire('Recherche de l’adresse…');
   if (!await chercher() || !choix.length) return;
   if (choix.length === 1) retenir(choix[0]);
   else dire('Choisissez l’adresse dans la liste.');
 });
-$('reessayer').addEventListener('click', () => { $('reessayer').hidden = true; montrer(); $('titre-resultat').focus(); });
+for (const exemple of document.querySelectorAll('[data-exemple]')) {
+  exemple.addEventListener('click', async () => {
+    oublier();
+    champ.value = exemple.dataset.exemple;
+    dire('Recherche de l’adresse…');
+    if (await chercher() && choix.length) retenir(choix[0]);
+  });
+}
+$('reessayer').addEventListener('click', () => { $('reessayer').hidden = true; montrer(); viser(); });
