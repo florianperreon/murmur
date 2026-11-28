@@ -89,6 +89,51 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .mes-ouvrir{flex:1;text-align:left;background:var(--enduit);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
 .mes-ouvrir:hover{border-color:var(--cordeau)}
 .mes-ouvrir span{font-size:.88rem;color:var(--pierre)}.mes-ouvrir .mes-pts.a{color:var(--ambre);font-weight:600}
+/* Achat de rapports : grille calée sur carVertical France (N40, relevé du 28/11/2026) */
+.credits{font-size:.88rem;font-weight:600;color:var(--cordeau);background:#EEF2FE;border-radius:999px;padding:5px 11px;white-space:nowrap}
+#tarifs{margin-bottom:28px}
+#tarifs .carte{padding:26px}
+#tarifs .t-sous{color:#2B3B44;max-width:62ch;margin-top:8px}
+.t-pro{display:inline-flex;align-items:center;gap:10px;margin:22px 0 4px;font-size:.95rem;font-weight:500;cursor:pointer;user-select:none}
+.t-pro input{position:absolute;opacity:0;pointer-events:none}
+.t-pro .piste{width:40px;height:22px;border-radius:11px;background:var(--joint);position:relative;transition:background .15s;flex:none}
+.t-pro .piste::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--blanc);transition:transform .15s}
+.t-pro input:checked+.piste{background:var(--cordeau)}.t-pro input:checked+.piste::after{transform:translateX(18px)}
+.t-pro input:focus-visible+.piste{outline:3px solid var(--cordeau);outline-offset:3px}
+.t-pro em{font-style:normal;font-size:.78rem;font-weight:700;color:#fff;background:var(--cordeau);border-radius:6px;padding:2px 7px}
+.packs{display:grid;gap:22px;margin-top:22px}
+@media(min-width:820px){.packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.pack{position:relative;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--blanc);border:1.5px solid var(--joint);border-radius:14px;padding:22px 20px 18px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pack:hover{border-color:var(--pierre)}
+.pack[aria-checked="true"]{border-color:var(--ardoise);box-shadow:5px 5px 0 var(--ardoise);transform:translate(-2px,-2px)}
+.pack .badge{position:absolute;top:-12px;left:20px;font-size:.78rem;font-weight:600;color:#fff;background:var(--cordeau);border-radius:999px;padding:3px 11px}
+.pack .haut{display:flex;gap:12px;align-items:flex-start}
+.pack .case{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--pierre);display:grid;place-items:center;margin-top:2px}
+.pack[aria-checked="true"] .case{background:var(--cordeau);border-color:var(--cordeau)}
+.pack .case svg{width:12px;height:10px;opacity:0}.pack[aria-checked="true"] .case svg{opacity:1}
+.pack .nom{font-weight:600;font-size:1.05rem}.pack .quoi{font-size:.85rem;color:var(--pierre)}
+.pack .prix{font-family:var(--titre);font-weight:700;font-size:2.3rem;line-height:1;margin-top:20px;letter-spacing:-.015em}
+.pack .prix small{font-family:var(--texte);font-size:1rem;font-weight:500;color:var(--pierre);letter-spacing:0}
+.pack .total{font-size:.95rem;font-weight:600;margin-top:10px}.pack .total s{color:var(--fissure);font-weight:500;margin-left:4px}
+.pack .remise{align-self:flex-start;margin-top:12px;font-size:.82rem;font-weight:700;color:#fff;background:var(--fissure);border-radius:6px;padding:3px 8px}
+.pack .remise.zero{background:var(--enduit);color:var(--pierre)}
+.pack ul{list-style:none;padding:14px 0 0;margin:16px 0 0;border-top:1px solid var(--joint);display:grid;gap:8px;font-size:.92rem}
+.pack li{display:flex;gap:8px;align-items:flex-start}.pack li svg{flex:none;width:16px;height:16px;margin-top:3px}
+.t-cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;text-align:center}
+.t-cta .btn{min-width:240px;min-height:50px;font-size:1.05rem;border:1.5px solid var(--ardoise);box-shadow:4px 4px 0 var(--ardoise)}
+.t-cta .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ardoise)}
+#t-resume{color:var(--pierre)}.t-fin{font-size:.82rem;color:var(--pierre)}
+.t-pay{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.t-pay span{font-size:.75rem;font-weight:600;border:1px solid var(--joint);border-radius:5px;padding:2px 7px;color:var(--pierre)}
+#t-ok{color:var(--ok);font-weight:600}
+.t-pro-bloc{margin-top:22px;border:1.5px solid var(--ardoise);border-radius:14px;padding:22px;box-shadow:5px 5px 0 var(--ardoise)}
+.t-pro-bloc p{color:#2B3B44;margin:6px 0 14px;max-width:62ch}
+#tarifs.pro .packs,#tarifs.pro .t-cta{display:none}#tarifs:not(.pro) .t-pro-bloc{display:none}
+.t-pourquoi{display:grid;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--joint)}
+@media(min-width:820px){.t-pourquoi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.t-pourquoi p{font-size:.92rem;color:var(--pierre);margin-top:4px}
+.gate .prix-gate{font-size:.9rem;color:var(--pierre);margin-top:10px}
+.lien-compte{white-space:nowrap}
+@media(max-width:600px){#compte{gap:8px}#compte .credits{display:none}.lien-compte{padding:0 10px}}
 .impact{border:1.5px solid var(--joint);border-left:6px solid var(--cordeau);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:var(--blanc)}
 .impact.i-alerte{border-left-color:var(--fissure)}.impact.i-verif{border-left-color:var(--ambre)}
 .impact header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
@@ -215,6 +260,55 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 
 <div class="page" id="mes"></div>
+<div class="page" id="tarifs" hidden>
+  <section class="carte" aria-labelledby="t-titre">
+    <div class="mes-tete"><h2 id="t-titre">Acheter des rapports</h2><button class="lien" type="button" id="t-fermer">Fermer</button></div>
+    <p class="t-sous" id="t-sous">Les 11 chapitres de la maison, du sol au toit, les ventes réelles autour, votre liste pour la visite et les questions à poser au vendeur. Vous comparez plusieurs biens&nbsp;? Les packs font baisser le prix de chaque rapport.</p>
+    <label class="t-pro"><input type="checkbox" id="t-pro-switch"><span class="piste" aria-hidden="true"></span>Afficher les tarifs pour les professionnels <em>-73 %</em></label>
+    <div class="packs" role="radiogroup" aria-label="Choisir un pack de rapports">
+      <button type="button" class="pack" role="radio" aria-checked="false" data-pack="3">
+        <div class="haut"><span class="case" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="nom">Vérifier 3 biens</div><div class="quoi">Maisons, appartements, terrains</div></div></div>
+        <div class="prix">19,99&nbsp;€ <small>/ rapport</small></div>
+        <div class="total">Prix total 59,97&nbsp;€ <s>98,97&nbsp;€</s></div>
+        <span class="remise">-39&nbsp;%</span>
+        <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Vous obtenez 3 rapports</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5.5 2v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8l1.8 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Garantie rapport recrédité</li></ul>
+      </button>
+      <button type="button" class="pack" role="radio" aria-checked="true" data-pack="2">
+        <span class="badge">Le plus populaire</span>
+        <div class="haut"><span class="case" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="nom">Vérifier 2 biens</div><div class="quoi">Maisons, appartements, terrains</div></div></div>
+        <div class="prix">21,99&nbsp;€ <small>/ rapport</small></div>
+        <div class="total">Prix total 43,98&nbsp;€ <s>65,98&nbsp;€</s></div>
+        <span class="remise">-33&nbsp;%</span>
+        <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Vous obtenez 2 rapports</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5.5 2v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8l1.8 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Garantie rapport recrédité</li></ul>
+      </button>
+      <button type="button" class="pack" role="radio" aria-checked="false" data-pack="1">
+        <div class="haut"><span class="case" aria-hidden="true"><svg viewBox="0 0 12 10"><path d="M1 5l3.2 3L11 1.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="nom">Vérifier 1 bien</div><div class="quoi">Maisons, appartements, terrains</div></div></div>
+        <div class="prix">32,99&nbsp;€ <small>/ rapport</small></div>
+        <div class="total">Plein tarif</div>
+        <span class="remise zero">-0&nbsp;%</span>
+        <ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Vous obtenez 1 rapport</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l5.5 2v4c0 3.5-2.4 6-5.5 7-3.1-1-5.5-3.5-5.5-7v-4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 8l1.8 1.7 3.2-3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Garantie rapport recrédité</li></ul>
+      </button>
+    </div>
+    <div class="t-cta">
+      <p id="t-resume">2 rapports · 43,98&nbsp;€</p>
+      <button class="btn" id="t-payer" type="button">Continuer</button>
+      <p id="t-ok" role="status"></p>
+      <p class="t-fin">La TVA peut s'appliquer. Maquette&nbsp;: le paiement est simulé, rien n'est débité.</p>
+      <div class="t-pay" aria-label="Moyens de paiement acceptés"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span></div>
+    </div>
+    <div class="t-pro-bloc">
+      <h3>Agents immobiliers, notaires, courtiers</h3>
+      <p>Joignez un rapport Previo à chaque annonce pour rassurer les acheteurs et vendre plus vite. Volumes, facturation mensuelle, rapports à vos couleurs&nbsp;: jusqu'à -73&nbsp;% sur le plein tarif.</p>
+      <button class="btn" id="t-devis" type="button">Demander un devis pro</button>
+      <p id="t-devis-ok" role="status" style="color:var(--ok);font-weight:600;margin-top:10px"></p>
+    </div>
+    <div class="t-pourquoi">
+      <div><h3>Garantie rapport recrédité</h3><p>Si l'adresse ne renvoie pas de données exploitables, le rapport est recrédité sur votre compte pour un autre bien.</p></div>
+      <div><h3>Des données officielles</h3><p>Géorisques, ADEME, ventes notariées DVF, base nationale des bâtiments&nbsp;: des sources publiques, citées dans chaque rapport.</p></div>
+      <div><h3>Pensé pour l'offre</h3><p>Chaque point d'attention dit quoi regarder pendant la visite et quoi demander au vendeur avant de signer.</p></div>
+    </div>
+  </section>
+</div>
 <main id="rapport" class="page" aria-live="polite">
   <div class="cordeau"></div>
   <div class="titre-rapport">
@@ -226,9 +320,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="gate">
       <div>
         <h2>Votre analyse est prête à être consultée</h2>
-        <p>Créez votre compte gratuit pour voir le détail et retrouver cette analyse à tout moment.</p>
+        <p>Débloquez le rapport complet pour voir le détail des chapitres, votre liste pour la visite, et retrouver cette analyse à tout moment.</p>
         <p id="gate-etat">Analyse en cours…</p>
-        <div class="actions"><button class="btn" id="gate-creer" type="button">Créer mon compte gratuit</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
+        <div class="actions"><button class="btn" id="gate-creer" type="button">Débloquer le rapport</button><button class="btn sec" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
+        <p class="prix-gate" id="gate-prix">32,99&nbsp;€ le rapport, dès 19,99&nbsp;€ en pack. <button class="lien" type="button" id="gate-tarifs">Voir les tarifs</button></p>
       </div>
       <div class="verrous" aria-hidden="true"><div>Le sol<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Murs et structure<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Toiture<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Fenêtres<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Électricité<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Chauffage<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Aération<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Plomb et amiante<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Eaux usées<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Énergie<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div><div>Urbanisme<i></i><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#55656D"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#55656D" stroke-width="1.6"/></svg></div></div>
     </div>
@@ -449,7 +544,7 @@ function ecartPrix(med,lib){
 /* ---------- Rapport ---------- */
 let carte,calque,R;
 function lancer(ctx){
-  R={ctx,voy:{},chap:null};blocAnnonce();$('#r-enr').hidden=true;verrouiller(!user);majGate();$('#mes').style.display='none';
+  R={ctx,voy:{},chap:null};blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -928,18 +1023,19 @@ const cleAnalyses=()=>'previo_analyses_'+(user?user.email:'');
 const analyses=()=>ST.get(cleAnalyses(),[]);
 function renderCompte(){
   const z=$('#compte');
-  if(!user){z.innerHTML='<button class="lien-compte" id="btn-connexion" type="button">Se connecter</button>';$('#btn-connexion').onclick=()=>ouvrirCompte('connexion');return}
-  const n=analyses().length;
-  z.innerHTML=`<button class="lien-compte" id="btn-mes" type="button">Mes analyses${n?' ('+n+')':''}</button><button class="avatar" id="btn-avatar" type="button" aria-label="Mon compte" title="${esc(user.email)}">${esc((user.nom||user.email)[0].toUpperCase())}</button><div class="menu" id="menu-compte" hidden><p>${esc(user.nom||'')}<br><span>${esc(user.email)}</span></p><button type="button" id="btn-deco">Se déconnecter</button></div>`;
-  $('#btn-mes').onclick=afficherMesAnalyses;
+  const btT='<button class="lien" id="btn-tarifs" type="button">Tarifs</button>';
+  if(!user){z.innerHTML=btT+'<button class="lien-compte" id="btn-connexion" type="button">Se connecter</button>';$('#btn-connexion').onclick=()=>ouvrirCompte('connexion');$('#btn-tarifs').onclick=()=>afficherTarifs();return}
+  const n=analyses().length,c=credits();
+  z.innerHTML=btT+`<span class="credits" title="Rapports disponibles">${c} rapport${c>1?'s':''}</span><button class="lien-compte" id="btn-mes" type="button">Mes analyses${n?' ('+n+')':''}</button><button class="avatar" id="btn-avatar" type="button" aria-label="Mon compte" title="${esc(user.email)}">${esc((user.nom||user.email)[0].toUpperCase())}</button><div class="menu" id="menu-compte" hidden><p>${esc(user.nom||'')}<br><span>${esc(user.email)}</span><br><span>${c} rapport${c>1?'s':''} disponible${c>1?'s':''}</span></p><button type="button" id="btn-deco">Se déconnecter</button></div>`;
+  $('#btn-mes').onclick=afficherMesAnalyses;$('#btn-tarifs').onclick=()=>afficherTarifs();
   $('#btn-avatar').onclick=()=>{const m=$('#menu-compte');m.hidden=!m.hidden};
-  $('#btn-deco').onclick=()=>{user=null;ST.set('previo_session',null);renderCompte();$('#mes').style.display='none';if(R)verrouiller(true)};
+  $('#btn-deco').onclick=()=>{user=null;ST.set('previo_session',null);renderCompte();$('#mes').style.display='none';if(R){verrouiller(true);majGate()}};
 }
 let modeCompte='creation';
 function ouvrirCompte(mode){
   modeCompte=mode||'creation';const d=$('#dlg');
-  $('#dlg-titre').textContent=modeCompte==='creation'?'Créez votre compte gratuit':'Connectez-vous';
-  $('#dlg-sous').textContent=modeCompte==='creation'?'Votre analyse s’affiche dès la création du compte, et reste enregistrée dans votre espace.':'Retrouvez vos analyses enregistrées.';
+  $('#dlg-titre').textContent=modeCompte==='creation'?(achatEnAttente?'Créez votre compte':'Créez votre compte gratuit'):'Connectez-vous';
+  $('#dlg-sous').textContent=achatEnAttente?`Dernière étape : ${achatEnAttente>1?'vos '+achatEnAttente+' rapports sont crédités':'votre rapport est crédité'} sur ce compte${R?', et cette analyse se débloque aussitôt':''}.`:modeCompte==='creation'?'Vos analyses restent enregistrées dans votre espace.':'Retrouvez vos analyses et vos rapports.';
   $('#f-nom-l').style.display=modeCompte==='creation'?'block':'none';
   $('#f-ok').textContent=modeCompte==='creation'?'Créer mon compte':'Se connecter';
   $('#bascule').innerHTML=modeCompte==='creation'?'Déjà un compte ? <button type="button" class="lien">Se connecter</button>':'Pas encore de compte ? <button type="button" class="lien">Créer un compte</button>';
@@ -950,10 +1046,11 @@ function ouvrirCompte(mode){
 }
 function connecter(u){
   user=u;ST.set('previo_session',u);$('#dlg').close?$('#dlg').close():$('#dlg').removeAttribute('open');
-  renderCompte();if(R){verrouiller(false);enregistrer()}
+  if(achatEnAttente){crediter(achatEnAttente);achatEnAttente=null;achatFait()}
+  renderCompte();if(R){if(estDebloque())verrouiller(false);enregistrer();majGate()}
 }
 function enregistrer(){
-  if(!user||!R||!R.fini)return;
+  if(!user||!R||!R.fini||!estDebloque())return;
   const pts=nbPoints();
   const a=R.ctx.annonce;const ctx={...R.ctx,annonce:a?{...a,texteNorm:undefined}:undefined};
   const l=analyses().filter(x=>x.label!==R.ctx.label);
@@ -975,12 +1072,16 @@ function verrouiller(on){
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');
+  const c=credits();
+  $('#gate-creer').textContent=user&&c>0?`Débloquer avec 1 de mes ${c} rapport${c>1?'s':''}`:'Débloquer le rapport';
+  $('#gate-connecter').hidden=!!user;$('#gate-prix').hidden=!!(user&&c>0);
   if(!R.fini){g.textContent='Analyse en cours : sol, eau, bâtiment, énergie, environnement, prix…';return}
   const pts=nbPoints();
   g.innerHTML=`Analyse prête : <b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance.`;
 }
 $('#docs-in').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length&&R)lireDiagnostics(f)});
-$('#gate-creer').onclick=()=>ouvrirCompte('creation');
+$('#gate-creer').onclick=()=>{if(user&&credits()>0){debloquer();return}afficherTarifs()};
+$('#gate-tarifs').onclick=()=>afficherTarifs();
 $('#gate-connecter').onclick=()=>ouvrirCompte('connexion');
 $('#f-compte').addEventListener('submit',e=>{e.preventDefault();
   const email=$('#f-email').value.trim(),mdp=$('#f-mdp').value,nom=$('#f-nom').value.trim();
@@ -988,7 +1089,57 @@ $('#f-compte').addEventListener('submit',e=>{e.preventDefault();
   if(mdp.length<8){$('#f-err').textContent='Le mot de passe doit faire au moins 8 caractères.';return}
   connecter({email,nom:nom||email.split('@')[0],via:'email'})});
 $('#f-google').onclick=()=>connecter({email:'demo.google@previo.fr',nom:'Compte Google (démo)',via:'google'});
-$('#dlg-fermer').onclick=()=>{$('#dlg').close?$('#dlg').close():$('#dlg').removeAttribute('open')};
+$('#dlg-fermer').onclick=()=>{$('#dlg').close?$('#dlg').close():$('#dlg').removeAttribute('open');if(!user)achatEnAttente=null};
+$('#dlg').addEventListener('close',()=>{if(!user)achatEnAttente=null});
+
+/* ---------- Achat de rapports (simulé) : grille de carVertical France, relevée le 28/11/2026 (N40) ---------- */
+const PACKS={1:{n:1,total:'32,99'},2:{n:2,total:'43,98'},3:{n:3,total:'59,97'}};
+let packChoisi=2,achatEnAttente=null;
+const cleCredits=()=>'previo_credits_'+(user?user.email:'');
+const cleDebloques=()=>'previo_debloques_'+(user?user.email:'');
+function credits(){return user?ST.get(cleCredits(),0):0}
+function crediter(n){if(user)ST.set(cleCredits(),credits()+n)}
+function estDebloque(){
+  if(!user||!R)return false;const l=R.ctx.label;
+  return ST.get(cleDebloques(),[]).includes(l)||analyses().some(x=>x.label===l);
+}
+function debloquer(){
+  if(!user||!R)return false;
+  if(!estDebloque()){
+    const c=credits();if(c<1)return false;
+    ST.set(cleCredits(),c-1);ST.set(cleDebloques(),[R.ctx.label,...ST.get(cleDebloques(),[])].slice(0,200));
+  }
+  verrouiller(false);enregistrer();renderCompte();majGate();
+  $('#tarifs').hidden=true;$('#rapport').scrollIntoView({behavior:'smooth',block:'start'});return true;
+}
+function choisirPack(n){
+  packChoisi=n;
+  document.querySelectorAll('.pack').forEach(b=>{const on=+b.dataset.pack===n;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  const p=PACKS[n];$('#t-resume').innerHTML=`${p.n} rapport${p.n>1?'s':''} · ${p.total}&nbsp;€`;$('#t-ok').textContent='';
+}
+function afficherTarifs(){
+  const t=$('#tarifs');t.hidden=false;$('#mes').style.display='none';$('#t-ok').textContent='';
+  t.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function achatFait(n){
+  const c=credits();
+  $('#t-ok').textContent=`Paiement accepté : vous avez ${c} rapport${c>1?'s':''} disponible${c>1?'s':''}.`;
+  if(R&&!estDebloque())debloquer();
+}
+document.querySelectorAll('.pack').forEach(b=>{
+  b.addEventListener('click',()=>choisirPack(+b.dataset.pack));
+  b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
+    const l=[...document.querySelectorAll('.pack')],i=l.indexOf(b),nx=l[(i+d+l.length)%l.length];choisirPack(+nx.dataset.pack);nx.focus()});
+});
+choisirPack(2);
+$('#t-payer').onclick=()=>{
+  const n=PACKS[packChoisi].n;
+  if(!user){achatEnAttente=n;ouvrirCompte('creation');return}
+  crediter(n);renderCompte();majGate();achatFait();
+};
+$('#t-fermer').onclick=()=>{$('#tarifs').hidden=true};
+$('#t-pro-switch').onchange=e=>$('#tarifs').classList.toggle('pro',e.target.checked);
+$('#t-devis').onclick=()=>{$('#t-devis-ok').textContent='Merci ! Un conseiller vous rappelle sous 24 h (démo).'};
 document.addEventListener('click',e=>{const m=$('#menu-compte');if(m&&!m.hidden&&!e.target.closest('#compte'))m.hidden=true});
 renderCompte();
 
