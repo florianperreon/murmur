@@ -29,7 +29,7 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com, région Paris (`eu-west-3`).
-2. `just schema` copie `schema.sql` : le coller dans SQL Editor, puis Run. Il peut
+2. `just copier-schema` copie `schema.sql` : le coller dans SQL Editor, puis Run. Il peut
    être relancé sans risque. Une base aux anciens noms français est renommée sur place,
    lignes gardées : le faire en même temps que la mise en ligne du site.
 3. Authentication > Sign In / Providers : inscriptions ouvertes, connexion anonyme
