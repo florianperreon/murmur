@@ -1,7 +1,9 @@
 // Compte acheteur et seul client Supabase des pages publiques. Aucun DOM, hors chargement du script.
 // N'importe pas db.js, qui dépend d'ici : `compter` est laissé aux pages.
 // Toute erreur levée est une `Error` au message français affichable, avec un `code` :
-// 'existant', 'identifiants', 'a-confirmer', 'email', 'faible', 'trop', 'session', 'reseau', 'serveur'.
+// 'existant', 'identifiants', 'a-confirmer', 'email', 'faible', 'trop', 'session', 'reseau', 'serveur',
+// et ceux de la connexion Google : 'google-annule', 'google-refus', 'google-bloque', 'google-ferme',
+// 'google-expire', 'google-ailleurs', 'google-sans-email'.
 import { config } from './config.js';
 
 export const pret = Boolean(config.supabaseUrl && config.supabaseKey);
@@ -10,8 +12,8 @@ const DELAI = 15000;
 
 const erreur = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 const ERREURS = {
-  existant: 'Un compte existe déjà avec cet e-mail. Connectez-vous.',
-  identifiants: 'E-mail ou mot de passe incorrect.',
+  existant: 'Un compte existe déjà avec cet e-mail. Connectez-vous, avec votre mot de passe ou avec Google si vous l’avez créé ainsi.',
+  identifiants: 'E-mail ou mot de passe incorrect. Si vous avez créé ce compte avec Google, utilisez « Continuer avec Google ».',
   'a-confirmer': 'Confirmez votre adresse depuis l’e-mail reçu, puis connectez-vous.',
   email: 'Cette adresse e-mail n’est pas acceptée. Vérifiez-la.',
   faible: 'Ce mot de passe est trop facile à deviner. Choisissez-en un plus long.',
@@ -19,6 +21,13 @@ const ERREURS = {
   session: 'Votre session a expiré. Reconnectez-vous.',
   reseau: 'La connexion a échoué. Vérifiez votre réseau, puis réessayez.',
   serveur: 'Le service ne répond pas comme prévu. Réessayez plus tard.',
+  'google-annule': 'Connexion Google annulée. Réessayez, ou utilisez votre e-mail.',
+  'google-refus': 'La connexion avec ce compte Google a été refusée. Essayez un autre compte, ou utilisez votre e-mail.',
+  'google-bloque': 'Votre navigateur a bloqué la fenêtre Google. Autorisez les fenêtres de ce site et réessayez, ou utilisez votre e-mail.',
+  'google-ferme': 'La fenêtre Google s’est fermée avant la fin. Réessayez, ou utilisez votre e-mail.',
+  'google-expire': 'Cette connexion Google a expiré. Recommencez.',
+  'google-ailleurs': 'Cette connexion Google n’a pas été lancée ici. Recommencez depuis la page de connexion.',
+  'google-sans-email': 'Ce compte Google ne donne pas d’adresse e-mail, nécessaire pour votre compte. Choisissez-en un autre, ou utilisez votre e-mail.',
 };
 const echec = (code, cause) => erreur(code, ERREURS[code], cause);
 
@@ -33,8 +42,24 @@ const CODES_AUTH = {
   session_expired: 'session', session_not_found: 'session', refresh_token_not_found: 'session',
   refresh_token_already_used: 'session', bad_jwt: 'session', user_not_found: 'session',
 };
+// Retour de Google : erreurs de l'adresse (error_code) et de l'échange du code.
+const CODES_GOOGLE = {
+  flow_state_expired: 'google-expire', flow_state_not_found: 'google-expire', bad_oauth_state: 'google-expire',
+  bad_code_verifier: 'google-ailleurs', pkce_code_verifier_not_found: 'google-ailleurs',
+  provider_email_needs_verification: 'google-refus', signup_disabled: 'google-refus', provider_disabled: 'google-refus',
+  oauth_provider_not_supported: 'google-refus', email_address_not_authorized: 'google-refus', user_banned: 'google-refus',
+  over_request_rate_limit: 'trop', request_timeout: 'serveur',
+};
+// Ce que Supabase reproche au mot de passe (AuthWeakPasswordError.reasons).
+const FAIBLESSES = {
+  length: `Ce mot de passe est trop court. Choisissez-en un d’au moins ${MDP_MIN} caractères.`,
+  characters: 'Ce mot de passe est trop simple. Mélangez des minuscules, des majuscules, des chiffres et un signe.',
+  pwned: 'Ce mot de passe figure dans une liste de mots de passe volés. Choisissez-en un autre.',
+};
 function traduire(e) {
   if (e?.code in ERREURS && e instanceof Error) return e;
+  const faiblesse = e?.reasons?.find?.((r) => Object.hasOwn(FAIBLESSES, r));
+  if (faiblesse) return erreur('faible', FAIBLESSES[faiblesse], e);
   // supabase-js range sous ce nom un réseau coupé (statut 0) et une panne du serveur (5xx).
   if (e?.name === 'AuthRetryableFetchError') return echec(e.status ? 'serveur' : 'reseau', e);
   if (e?.name === 'TimeoutError' || e?.name === 'AbortError') return echec('reseau', e);
@@ -65,6 +90,26 @@ function demander(url, options = {}) {
   return fetch(url, { ...options, signal: AbortSignal.timeout(DELAI) });
 }
 
+// Du compte, seul l'e-mail est gardé sur ce navigateur : ni les jetons de Google, ni le nom et la photo
+// qu'il transmet. (Le jeton d'accès signé par Supabase les contient encore : la page ne peut pas l'amputer.)
+function alleger(texte) {
+  const session = JSON.parse(texte);
+  if (!session?.access_token) return texte;
+  delete session.provider_token;
+  delete session.provider_refresh_token;
+  if (session.user) { session.user.user_metadata = {}; delete session.user.identities; }
+  return JSON.stringify(session);
+}
+const stockage = (garder = () => true) => ({
+  getItem: (cle) => (garder(cle) ? localStorage.getItem(cle) : null),
+  setItem: (cle, valeur) => { if (garder(cle)) localStorage.setItem(cle, alleger(valeur)); },
+  removeItem: (cle) => localStorage.removeItem(cle),
+});
+// Stockage refusé par le navigateur : supabase-js garde alors la session en mémoire.
+function stockagePermis() {
+  try { localStorage.setItem('essai', ''); localStorage.removeItem('essai'); return true; } catch { return false; }
+}
+
 let client;
 export function supabase() {
   if (!pret) return Promise.reject(erreur('serveur', 'Mode démo : Supabase n’est pas branché.'));
@@ -73,12 +118,54 @@ export function supabase() {
     return m.createClient(config.supabaseUrl, config.supabaseKey, {
       // Jamais de session lue dans l'adresse : le fragment sert à avis.html, et un lien piégé
       // pourrait connecter au compte d'un autre. Clé distincte de celle de l'espace expert.
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'compte-acheteur' },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'compte-acheteur', storage: stockagePermis() ? stockage() : undefined },
       global: { fetch: demander },
     });
   }).catch((e) => { client = undefined; throw e; }); // un échec réseau ne bloque pas la tentative suivante
   return client;
 }
+
+// ---------- Google ----------
+// Un compte Google est un résident comme un autre : aucun rôle n'est lu dans ce que Google transmet.
+//
+// Protection contre le lien piégé (connecter la victime au compte de l'attaquant) : PKCE. Le code reçu par
+// retour-google.html ne vaut rien sans le vérificateur, qui n'existe que dans le navigateur où l'on a cliqué,
+// sous le numéro de connexion (`flux`) que seule cette connexion connaît.
+//
+// RISQUE CONNU, non traité ici : « Confirm email » est désactivé. Supabase rattache donc un compte Google au
+// compte e-mail existant de même adresse, même si personne n'a prouvé posséder cette adresse. Quelqu'un peut
+// créer d'avance un compte à l'adresse d'un autre, attendre sa connexion Google, et garder l'accès par son
+// mot de passe. Le remède est d'activer « Confirm email » ; le site ne peut rien y faire seul.
+//
+// Ce second client ne sert qu'à l'échange : il garde les vérificateurs, jamais de session. Le premier reste
+// tel quel, l'inscription par e-mail aussi.
+let clientGoogle;
+function supabaseGoogle() {
+  clientGoogle ??= supabase().then(() => window.supabase.createClient(config.supabaseUrl, config.supabaseKey, {
+    auth: {
+      flowType: 'pkce', detectSessionInUrl: false, autoRefreshToken: false, persistSession: true,
+      experimental: { appendPkceFlowIdToRedirects: true }, // le numéro de connexion revient dans l'adresse
+      storageKey: 'connexion-google', storage: stockage((cle) => cle.endsWith('-code-verifier')),
+    },
+    global: { fetch: demander },
+  })).catch((e) => { clientGoogle = undefined; throw e; });
+  return clientGoogle;
+}
+const FLUX = 'sb_flow_id'; // nom fixé par supabase-js
+
+function refusGoogle(p) {
+  const code = p.get('error_code');
+  const connu = Object.hasOwn(CODES_GOOGLE, code) && CODES_GOOGLE[code];
+  if (connu) return echec(connu);
+  if (/email/i.test(p.get('error_description')) && /external provider/i.test(p.get('error_description'))) return echec('google-sans-email');
+  // Sans error_code, c'est le refus de Google lui-même : la personne a cliqué sur Annuler.
+  if (p.get('error') === 'access_denied') return echec(code ? 'google-refus' : 'google-annule');
+  return echec('serveur');
+}
+
+// Ce que la fenêtre de retour dit à la page d'origine : jamais un code ni un jeton, seulement un nom d'erreur.
+// Un BroadcastChannel ne sort pas de cette origine.
+const CANAL = 'retour-google';
 
 const reduire = (u) => (u ? { id: u.id, email: u.email } : null);
 
@@ -131,6 +218,31 @@ const reel = {
     const { data, error } = await (await supabase()).auth.signInWithPassword({ email, password });
     if (error) throw error;
     return reduire(data.user);
+  },
+
+  async preparerGoogle() {
+    const { data, error } = await (await supabaseGoogle()).auth.signInWithOAuth({
+      provider: 'google',
+      options: { skipBrowserRedirect: true, redirectTo: new URL('retour-google.html', import.meta.url).href, queryParams: { prompt: 'select_account' } },
+    });
+    if (error) throw error;
+    return { url: data.url, flux: data.flowId };
+  },
+
+  async finirGoogle(p) {
+    if (p.get('error') || p.get('error_code')) throw refusGoogle(p);
+    const [code, flux] = [p.get('code'), p.get(FLUX)];
+    if (!code || !flux) throw echec('google-ailleurs');
+    // On ne remplace jamais en silence un compte déjà ouvert.
+    if (await reel.utilisateur()) return { nouveau: false };
+    const { data, error } = await (await supabaseGoogle()).auth.exchangeCodeForSession(code, { flowId: flux });
+    if (error) throw Object.hasOwn(CODES_GOOGLE, error.code) ? echec(CODES_GOOGLE[error.code], error) : error;
+    if (!data.user.email) throw echec('google-sans-email');
+    const { access_token, refresh_token } = data.session;
+    const { error: e } = await (await supabase()).auth.setSession({ access_token, refresh_token });
+    if (e) throw e;
+    // Deux dates du serveur : égales, à peu de chose près, à la première connexion seulement.
+    return { nouveau: Math.abs(Date.parse(data.user.last_sign_in_at) - Date.parse(data.user.created_at)) < 10000 };
   },
 
   // La session locale est effacée même sans réseau.
@@ -204,6 +316,8 @@ const demo = {
     return { utilisateur: connecte, aConfirmer: false };
   },
   async connecter(email) { changer(compteDemo(email)); return connecte; },
+  async preparerGoogle() { changer(compteDemo('google-fictif@example.org')); return { utilisateur: connecte }; },
+  async finirGoogle() { throw echec('google-ailleurs'); },
   async deconnecter() { changer(null); },
   surChangement(fn) { abonnes.add(fn); return () => abonnes.delete(fn); },
   async mesDemandes() { if (!connecte) throw echec('session'); return structuredClone(fictives); },
@@ -220,6 +334,30 @@ export const inscrire = (email, mdp) => essayer(() => { verifier(email = email.t
 
 /** -> { id, email } */
 export const connecter = (email, mdp) => essayer(() => { verifier(email = email.trim(), mdp, false); return base.connecter(email, mdp); });
+
+/** Prépare une connexion Google : { url, flux } à ouvrir. En démo, { utilisateur } : c'est déjà fait. */
+export const preparerGoogle = () => essayer(() => base.preparerGoogle());
+
+/** Termine la connexion avec les paramètres de l'adresse de retour. -> { nouveau } */
+export const finirGoogle = (parametres) => essayer(() => base.finirGoogle(parametres));
+
+/** Prévient la page d'origine d'un échec. */
+export function annoncerGoogle(parametres, code) {
+  const canal = new BroadcastChannel(CANAL);
+  canal.postMessage({ flux: parametres.get(FLUX), code });
+  canal.close();
+}
+
+/** Appelle fn(erreur) si cette connexion échoue dans sa fenêtre. Rend l'arrêt. */
+export function surEchecGoogle(flux, fn) {
+  const canal = new BroadcastChannel(CANAL);
+  canal.onmessage = ({ origin, data }) => {
+    if (origin !== location.origin || data?.flux !== flux || !Object.hasOwn(ERREURS, data.code)) return;
+    fn(echec(data.code));
+  };
+  return () => canal.close();
+}
+export const erreurGoogle = (cas) => echec(`google-${cas}`);
 
 export const deconnecter = () => essayer(() => base.deconnecter());
 
