@@ -117,10 +117,10 @@ function alerter(message = '') {
 }
 
 if (!pret) {
-  [['backlog', 'Exemple : imprimer un avis en une page'], ['backlog', 'Exemple : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.' }],
-    ['ready', 'Exemple : prévenir quand une photo est floue', { description: 'Avant l’envoi, sur le téléphone, sans bloquer la personne.' }], ['ready', 'Exemple : relire la mention RGPD', { assignee_id: 'fictif' }],
-    ['in_progress', 'Exemple : page roadmap', { agent: 'w2' }],
-    ['done', 'Exemple : aperçu des risques à une adresse', { agent: 'w3', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
+  [['backlog', 'Exemple fictif : imprimer un avis en une page'], ['backlog', 'Exemple fictif : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.' }],
+    ['ready', 'Exemple fictif : prévenir quand une photo est floue', { description: 'Avant l’envoi, sur le téléphone, sans bloquer la personne.' }], ['ready', 'Exemple fictif : relire la mention RGPD', { assignee_id: 'fictif' }],
+    ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2' }],
+    ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
   ].forEach(([status, title, plus], i) => demo.creer({ status, title, position: (i + 1) * PAS, created_by: null, ...plus }));
 }
 
@@ -351,16 +351,11 @@ function deplacer(id, colonne, indice) {
   });
 }
 
-const GESTES = {
-  monter: (t, l, i) => deplacer(t.id, t.status, i - 1),
-  descendre: (t, l, i) => deplacer(t.id, t.status, i + 1),
-  premiere: (t) => deplacer(t.id, t.status, 0),
-};
 function bouger(id, geste) {
   const t = taches.get(id);
   if (!t) return alerter(ABSENTE);
-  const liste = cartes(t.status);
-  if (GESTES[geste]) GESTES[geste](t, liste, liste.indexOf(t));
+  const pas = { monter: -1, descendre: 1 }[geste];
+  if (pas) deplacer(id, t.status, cartes(t.status).indexOf(t) + pas);
   else deplacer(id, geste, Infinity); // dans une autre colonne : en dernier, sans voler la priorité
 }
 
@@ -477,7 +472,7 @@ function remplacer(ancien, neuf, focus) {
   if (geste) neuf.querySelector(geste)?.focus({ preventScroll: true });
 }
 
-// Une carte déplacée ou supprimée : le clavier reste sur elle, ou dans sa colonne.
+// Après un déplacement au menu, le clavier reste sur la carte.
 const viserBouton = (id) => noeuds.get(id)?.li.querySelector('.deplacer').focus({ preventScroll: true });
 
 $('#colonnes').addEventListener('click', (e) => {
@@ -521,7 +516,7 @@ function ouvrirMenu(id) {
     });
     return b;
   };
-  $('#menu').replaceChildren(choix('monter', 'Monter', rang > 0), choix('descendre', 'Descendre', rang < liste.length - 1), choix('premiere', 'Mettre en premier', rang > 0), el('hr'),
+  $('#menu').replaceChildren(choix('monter', 'Monter', rang > 0), choix('descendre', 'Descendre', rang < liste.length - 1), el('hr'),
     ...Object.entries(COLONNES).filter(([c]) => c !== t.status).map(([c, nom]) => choix(c, `Vers ${nom}`)));
   menuDe = id;
   $('#menu').showPopover();
