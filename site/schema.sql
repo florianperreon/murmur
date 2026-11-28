@@ -475,3 +475,99 @@ create or replace trigger guard_task_move after insert or update on public.tasks
 -- Version du site dans laquelle la carte a été publiée, écrite par le coordinateur seul.
 alter table public.tasks
   add column if not exists version text check (char_length(version) <= 20 and version ~ '^[0-9]+\.[0-9]+\.[0-9]+$');
+
+-- Carte bloquée par une question : écrit par le coordinateur seul, blocked_at par la base.
+-- Seule une carte en cours peut être bloquée : la sortir de cette colonne lève le blocage.
+alter table public.tasks
+  add column if not exists blocked     boolean not null default false,
+  add column if not exists blocked_at  timestamptz;
+
+create or replace function public.stamp_task_block() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  new.blocked := new.blocked and new.status = 'in_progress';
+  if not new.blocked then
+    new.blocked_at := null;
+  elsif tg_op = 'INSERT' or not old.blocked then
+    new.blocked_at := now();
+  else
+    new.blocked_at := old.blocked_at;
+  end if;
+  return new;
+end $$;
+revoke all on function public.stamp_task_block() from public, anon, authenticated;
+create or replace trigger stamp_task_block before insert or update on public.tasks
+  for each row execute function public.stamp_task_block();
+
+-- Discussion sur une carte. Un message vient d'un compte ou d'un agent, jamais des deux. L'e-mail est
+-- copié à l'écriture : il reste lisible si le compte n'est plus admin, ou est supprimé.
+create table if not exists public.task_comments (
+  id            uuid primary key default gen_random_uuid(),
+  task_id       uuid not null references public.tasks (id) on delete cascade,
+  author_id     uuid references auth.users (id) on delete set null,
+  author_email  text,
+  author_agent  text check (author_agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9')),
+  body          text not null check (char_length(body) <= 4000 and body ~ '\S'),
+  created_at    timestamptz not null default now(),
+  constraint task_comments_one_author check (
+    (author_agent is null) <> (author_email is null) and (author_agent is null or author_id is null)
+  )
+);
+create index if not exists task_comments_task_id on public.task_comments (task_id, created_at);
+alter table public.task_comments enable row level security;
+revoke all on public.task_comments from anon, authenticated;
+grant select on public.task_comments to authenticated;
+grant insert (task_id, body) on public.task_comments to authenticated;
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'task_comments'
+                 and policyname = 'task_comments select admin') then
+    create policy "task_comments select admin" on public.task_comments for select to authenticated
+      using ((select public.is_admin()));
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'task_comments'
+                 and policyname = 'task_comments insert admin') then
+    create policy "task_comments insert admin" on public.task_comments for insert to authenticated
+      with check ((select public.is_admin()));
+  end if;
+end $$;
+
+-- L'auteur et l'heure viennent de la base. Le coordinateur (même critère que guard_task_move) donne
+-- seulement l'agent ; tout autre écrit en son nom.
+create or replace function public.stamp_task_comment() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if auth.uid() is null and current_setting('role') in ('none', 'postgres') then
+    if new.author_agent is null or new.author_id is not null or new.author_email is not null then
+      raise exception 'auteur_interdit' using errcode = '42501';
+    end if;
+  else
+    if new.author_agent is not null or new.author_id is not null or new.author_email is not null then
+      raise exception 'auteur_interdit' using errcode = '42501';
+    end if;
+    new.author_id := auth.uid();
+    new.author_email := (select coalesce(u.email, '') from auth.users u where u.id = new.author_id);
+  end if;
+  new.created_at := now();
+  return new;
+end $$;
+revoke all on function public.stamp_task_comment() from public, anon, authenticated;
+create or replace trigger stamp_task_comment before insert on public.task_comments
+  for each row execute function public.stamp_task_comment();
+
+-- Après l'écriture, donc après le contrôle des droits : un non-admin n'apprend rien de la carte.
+create or replace function public.check_task_comment() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  -- Verrou : des messages simultanés ne dépassent pas la limite.
+  perform pg_advisory_xact_lock(hashtextextended('public.task_comments', 0));
+  if (select count(*) from public.task_comments c where c.task_id = new.task_id) > 200 then
+    raise exception 'limite_commentaires' using errcode = 'P0001';
+  end if;
+  return null;
+end $$;
+revoke all on function public.check_task_comment() from public, anon, authenticated;
+create or replace trigger check_task_comment after insert on public.task_comments
+  for each row execute function public.check_task_comment();
