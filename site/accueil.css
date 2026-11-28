@@ -1,0 +1,80 @@
+/* Accueil seulement : charte (enduit, ardoise, cordeau), en-tête et sections. S'ajoute à style.css.
+   La voix : un rapport d'expert clair, sans jargon, qui dit d'abord l'essentiel.
+   L'idée : le constat d'un expert du bâtiment, posé sur l'enduit, tiré au cordeau bleu. */
+:root {
+  --encre: #17252d; --doux: #55656d; --fond: #f2f4f3; --trait: #d3dadc; --teinte: #eef2fe;
+  --accent: #1e4fd8; --ok: #1b7448; --urgent: #c8372d;
+  --titre: 'Bricolage Grotesque', system-ui, sans-serif;
+  --police: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --marge: max(4vw, 16px);
+  color-scheme: light; scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+body { font-size: 1rem; overflow-x: clip; }
+h1, h2, h3, .marque, .verdict { font-family: var(--titre); letter-spacing: -.015em; }
+h1 { font-size: clamp(2rem, 5.4vw, 3.3rem); font-weight: 700; }
+h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.08rem; line-height: 1.25; letter-spacing: 0; }
+a { color: var(--accent); }
+:focus-visible { border-radius: 4px; }
+.page, footer { max-width: 1180px; margin: 0 auto; padding: 0 var(--marge); }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border-radius: 10px; color: #fff; font-size: 1rem; white-space: nowrap; }
+.bouton:hover { background: #173fb0; }
+.bouton.sec { border: 1.5px solid var(--encre); background: var(--carte); color: var(--encre); }
+.bouton.sec:hover { background: var(--teinte); }
+.bouton.petit { padding: 6px 14px; }
+.bouton:focus-visible { border-radius: 10px; }
+.lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
+
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; }
+.marque { display: inline-flex; align-items: center; gap: 9px; color: var(--encre); font-size: 1.45rem; letter-spacing: -.03em; line-height: 1.1; }
+.marque svg { flex: none; width: 28px; height: 28px; }
+.toit { fill: var(--accent); } .fente { fill: #fff; }
+.liens { display: flex; align-items: center; gap: 18px; }
+.liens .vers-photos { padding: 10px 0; }
+.cordeau { position: relative; height: 2px; background: var(--accent); }
+.cordeau::before, .cordeau::after { content: ''; position: absolute; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.cordeau::before { left: 0; } .cordeau::after { right: 0; }
+
+main > section { max-width: 1180px; padding: clamp(32px, 5vw, 56px) var(--marge); }
+main > section.resultat { padding-top: 0; }
+main > section[id] { scroll-margin-top: 8px; }
+.entree h1 { max-width: 15.5em; }
+.chapo { max-width: 40em; margin: 14px 0 0; color: #2b3b44; font-size: 1.15rem; text-wrap: pretty; }
+.entree .bandeau { margin-top: 18px; text-align: left; border-radius: 10px; }
+
+.etapes ol { gap: 16px 28px; margin: 24px 0 28px; }
+.etapes li { border-color: var(--accent); border-top-width: 2px; padding-top: 14px; }
+.etapes li::before { font-family: var(--titre); font-size: 1.45rem; margin-bottom: 4px; color: var(--accent); }
+.etapes p { margin-top: 4px; }
+
+.fiche { border: 1.5px solid var(--encre); border-radius: 14px; box-shadow: 6px 6px 0 var(--encre); padding: clamp(18px, 3vw, 28px); }
+.verdict { font-size: 1.5rem; }
+
+main > section.limites, main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 18px clamp(28px, 5vw, 64px); align-items: start; }
+.chiffre p { max-width: none; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.3; }
+.chiffre p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.chiffre strong { color: var(--accent); font: 700 clamp(3.2rem, 9vw, 5.5rem)/1 var(--titre); letter-spacing: -.03em; }
+.chiffre span { max-width: 30ch; }
+.chiffre p.note { font-size: .88rem; margin-top: 10px; }
+.limites ul { list-style: none; margin: 0; padding: 0; }
+.limites ul, .questions > div { border-top: 2px solid var(--encre); }
+.limites li { padding: 14px 0; border-bottom: 1px solid var(--trait); }
+.limites strong { display: block; font-weight: 600; }
+.questions details { border-bottom: 1px solid var(--trait); }
+.questions summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+.questions details p { margin: 0 0 16px; max-width: 62ch; scroll-margin-top: 80px; }
+
+footer { padding-top: 24px; padding-bottom: 36px; border: 0; }
+.pied-liens { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 10px; }
+.pied-liens a { padding: 10px 0; color: var(--doux); }
+
+@media (max-width: 760px) {
+  main > section.limites, main > section.questions { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .marque { font-size: 1.15rem; gap: 7px; }
+  .liens .vers-photos { display: none; } /* le bouton est juste sous la recherche */
+  .entree .chapo { font-size: 1.08rem; }
+}
