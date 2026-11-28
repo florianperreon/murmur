@@ -21,7 +21,7 @@ update public.demandes set cree_le = '2026-11-03 10:00', statut = 'envoyée', av
 \if :roadmap
 update public.profils set is_admin = true where user_id = :'A';
 insert into public.taches (titre, description, colonne, position, assigne_a, agent, compte_rendu, cree_par)
-select 'carte ' || c, 'd', c, 1.5, :'A', 'w2', 'r', :'A' from unnest(array['backlog', 'pret', 'en_cours', 'termine']) c;
+select 'carte ' || c, 'd', c, 1.5, :'A', a, 'r', :'A' from unnest(array['backlog', 'pret', 'en_cours', 'termine'], array['w1', 'w2', 'w3', null]) v(c, a);
 alter table public.taches disable trigger user;
 update public.taches set maj_le = '2026-11-05', cree_le = '2026-11-04';
 update public.taches set terminee_le = '2026-11-05' where colonne = 'termine';
