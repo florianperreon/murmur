@@ -53,6 +53,8 @@ button{font:inherit;cursor:pointer}
 .apercu #copier,.apercu .depot-docs,.apercu #docs-etat,.apercu #docs-liste{display:none}
 .apercu .chap~.chap .corps{filter:blur(6px);user-select:none;pointer-events:none;max-height:96px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
 .apercu .chap~.chap header h3::after{content:" 🔒";font-size:.85em}
+.apercu .chap~.chap{border-left-color:var(--joint)}
+.apercu .chap~.chap .niv,.apercu .tab-chap tr~tr .niv{filter:blur(5px);user-select:none}
 .apercu .chap:first-of-type{border-color:var(--ardoise);border-left-color:var(--fissure)}
 .apercu .chap:first-of-type header h3::before{content:"Offert";font-family:var(--texte);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
 .apercu .section[id]:not(#s-impacts) .carte{position:relative;max-height:250px;overflow:hidden}
@@ -1314,7 +1316,7 @@ function verrouiller(on){
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#c-impacts .chap~.chap .corps,.section[id]:not(#s-impacts) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#c-impacts .chap~.chap .corps,#c-impacts .chap~.chap .niv,.tab-chap tr~tr .niv,.section[id]:not(#s-impacts) .carte>:not(h2):not(.sous)').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();
