@@ -15,7 +15,8 @@ démo : tout s'affiche, rien n'est envoyé.
 | `departs.js` | Comptage des départs vers l'envoi de photos |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
-| `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion et demandes |
+| `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion, demandes et analyses |
+| `analyses.js`, `rapport-enregistrer.js` | Analyses du compte, et le bouton qui en enregistre une |
 | `expert.html`, `expert.js`, `expert.css`, `expert-db.js` | Espace expert |
 | `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
 | `design-system.html`, `.js`, `.css` | Charte et composants, affichés aux admins |
