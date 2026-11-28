@@ -377,7 +377,7 @@ create table if not exists public.tasks (
   position      double precision not null check (position > '-infinity' and position < 'infinity'),
   assignee_id   uuid references auth.users (id) on delete set null,
   -- Écrits par le coordinateur seul, hors du site :
-  agent         text check (agent in ('w1', 'w2', 'w3')),
+  agent         text check (agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9')),
   report        text check (char_length(report) <= 4000),
   -- Écrits par la base :
   created_by    uuid default auth.uid() references auth.users (id) on delete set null,
@@ -385,6 +385,15 @@ create table if not exists public.tasks (
   updated_at    timestamptz not null default now(),
   completed_at  timestamptz
 );
+-- Une base d'avant n'acceptait que w1, w2 et w3 : la contrainte est remplacée, une seule fois.
+do $$ begin
+  if not exists (select 1 from pg_constraint where conrelid = 'public.tasks'::regclass
+                 and conname = 'tasks_agent_check' and pg_get_constraintdef(oid) like '%''w9''%') then
+    alter table public.tasks
+      drop constraint if exists tasks_agent_check,
+      add constraint tasks_agent_check check (agent in ('w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'w9'));
+  end if;
+end $$;
 alter table public.tasks enable row level security;
 revoke all on public.tasks from anon, authenticated;
 grant select, delete on public.tasks to authenticated;
