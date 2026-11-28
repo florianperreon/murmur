@@ -1,0 +1,96 @@
+/* Rapport d'un bien : une colonne de lecture, dans la charte de l'accueil (accueil.css, contexte.css). */
+.page-rapport { --barre: 52px; }
+.rapport { max-width: calc(880px + 2 * var(--marge)); margin: 0 auto; padding: 0 var(--marge) 40px; }
+.rapport > .bandeau { margin-top: 18px; }
+.hors-ecran { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.titre-rapport { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 24px; padding-top: clamp(24px, 4vw, 40px); }
+.titre-rapport > div:first-child { flex: 1 1 22ch; min-width: 0; }
+.titre-rapport h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); overflow-wrap: anywhere; }
+.titre-rapport .note { margin: 8px 0 0; }
+.outils { display: flex; flex-wrap: wrap; gap: 10px; }
+.annonce, .imprecis { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: var(--teinte); overflow-wrap: anywhere; }
+.annonce p { margin: 0; }
+.imprecis { background: #fff1dc; color: #5e3800; }
+
+.autre { margin-top: 16px; }
+.autre > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; cursor: pointer; list-style: none; }
+.autre > summary::-webkit-details-marker { display: none; }
+[data-etat=accueil] .autre > summary, [data-etat=echec] .autre > summary { display: none; }
+.autre .cherche { max-width: none; margin: 10px 0 8px; padding-right: 6px; }
+
+.progression { margin-top: 28px; }
+.progression p { margin: 0 0 8px; font-weight: 600; }
+.progression progress { width: 100%; height: 10px; accent-color: var(--accent); }
+
+.r-nav { position: sticky; top: 0; z-index: 4; display: flex; gap: 0 22px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; background: var(--fond); border-bottom: 1px solid var(--trait); }
+.r-nav a { display: inline-flex; align-items: center; flex: none; min-height: var(--barre); color: var(--doux); font-weight: 600; text-decoration: none; }
+.r-nav a:hover { color: var(--encre); text-decoration: underline; }
+.r-nav a:focus-visible { outline-offset: -4px; }
+/* La partie « Vos documents » n'apparaît que si elle est remplie. */
+#documents:empty { display: none; }
+body:has(#documents:empty) .nav-documents { display: none; }
+
+.partie { padding-top: 36px; scroll-margin-top: calc(var(--barre) - 12px); }
+.partie > h2 { margin-bottom: 14px; }
+.partie h2:focus, .chap h3:focus, .titre-rapport h1:focus { outline: none; }
+.bilan { margin: 0 0 14px; font-size: 1.15rem; }
+.bilan strong { font: 700 1.6rem/1 var(--titre); }
+.bilan .a-voir { color: var(--urgent); }
+.sum { list-style: none; margin: 0; padding: 0; background: var(--carte); border: 1.5px solid var(--encre); border-radius: 14px; overflow: hidden; }
+.sum li + li { border-top: 1px solid var(--trait); }
+.sum .ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 18px; color: inherit; text-decoration: none; }
+.sum .ligne:hover { background: var(--teinte); }
+.sum .ligne:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.sum b { font-weight: 600; }
+.niv { font-family: var(--titre); font-weight: 700; white-space: nowrap; }
+.n-alerte { color: var(--urgent); } .n-vigilance { color: var(--attention); } .n-sans { color: var(--ok); } .n-indispo, .n-document { color: var(--doux); }
+.pannes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; padding: 12px 16px; border: 1.5px dashed #8b94a7; border-radius: 10px; }
+.pannes p { flex: 1 1 30ch; margin: 0; font-size: .93rem; }
+.legende { margin-top: 10px; }
+.legende summary, .constat summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.legende dl { margin: 4px 0 0; } .legende dd:last-child { margin-bottom: 0; }
+
+.chap { margin: 0 0 18px; padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-left: 10px solid #8b94a7; border-radius: 10px; scroll-margin-top: calc(var(--barre) + 12px); overflow-wrap: anywhere; }
+.c-alerte { border-left-color: var(--urgent); } .c-vigilance { border-left-color: var(--attention); } .c-sans { border-left-color: var(--ok); }
+.chap header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
+.chap h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; }
+.chap h4 { margin: 0 0 2px; font: 600 1rem/1.4 var(--police); }
+.chap p { margin: 0; }
+.chap ul { margin: 4px 0 0; padding-left: 20px; }
+.chap li { margin-bottom: 3px; }
+.constat { padding: 12px 16px; border-radius: 8px; background: var(--fond); }
+.bloc { margin-top: 14px; }
+.vers-expert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--teinte); }
+.vers-expert p { flex: 1 1 26ch; }
+.chap .src { margin-top: 14px; color: var(--doux); font-size: .88rem; }
+.rapport .suite-photos { margin-top: 32px; padding: 20px 22px; background: var(--carte); border: 1.5px solid var(--encre); border-radius: 14px; box-shadow: 6px 6px 0 var(--encre); }
+.sources { margin: 0 0 14px; padding-left: 20px; }
+.sources li { margin-bottom: 6px; }
+
+@media (max-width: 600px) {
+  .r-nav { margin: 14px calc(-1 * var(--marge)) 0; padding: 0 var(--marge); }
+  .sum .ligne { padding: 11px 14px; }
+  .chap { padding: 16px; border-left-width: 8px; }
+  .outils { width: 100%; }
+  .outils .bouton { flex: 1; }
+  .chap li, .legende dd { font-size: 1rem; }
+}
+
+@media print {
+  @page { margin: 14mm; }
+  :root { --fond: #fff; }
+  body { background: #fff; font-size: 10pt; }
+  .liens, .outils, .autre, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
+  .rapport { max-width: none; padding: 0; }
+  .partie { padding-top: 14pt; }
+  .chap { padding: 10pt 12pt; margin-bottom: 10pt; break-inside: avoid; }
+  .constat details { margin: 0; }
+  .chap li { margin-bottom: 0; }
+  .bloc { margin-top: 6pt; }
+  .legende { break-inside: avoid; }
+  .chap header, h2, h3, h4 { break-after: avoid; }
+  .constat { padding: 0; }
+  .sum { break-inside: avoid; }
+  .niv, .chap, .bilan strong { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
