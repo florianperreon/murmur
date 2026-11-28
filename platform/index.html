@@ -331,7 +331,7 @@ body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}bod
 .titre-rapport{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:32px;border-top:3px solid var(--encre)}
 .titre-rapport h1{font-size:clamp(1.9rem,4.4vw,2.8rem);letter-spacing:-.03em;overflow-wrap:anywhere}.titre-rapport .note{margin-top:8px}
 #r-enr{display:inline-block;margin-top:6px;font-size:.9rem;color:var(--ok);font-weight:600}
-.r-nav{position:sticky;top:0;z-index:20;display:flex;gap:4px 22px;flex-wrap:wrap;background:var(--fond);padding:12px 0;margin:18px 0 8px;border-bottom:1px solid var(--trait)}
+.r-nav{position:sticky;top:var(--h-barre);z-index:20;display:flex;gap:4px 22px;flex-wrap:wrap;background:var(--fond);padding:12px 0;margin:18px 0 8px;border-bottom:1px solid var(--trait)}
 .r-nav a{font-weight:600;text-decoration:none;color:var(--doux);padding:4px 0}.r-nav a:hover{color:var(--encre);text-decoration:underline}
 .partie{padding:40px 0 8px;scroll-margin-top:56px}.partie>h2{margin-bottom:14px}
 .sous-t{margin:32px 0 12px;font-size:1.35rem;font-weight:800;letter-spacing:-.015em}
@@ -435,18 +435,22 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <link rel="stylesheet" href="charte-baraque.css">
 </head>
 <body>
-<div class="nuit">
-<div class="scene-anim" aria-hidden="true"></div>
+<div class="nuit barre">
 <header class="haut">
   <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
   <nav id="compte" aria-label="Compte"></nav>
 </header>
+</div>
+<div class="nuit">
+<div class="scene-anim" aria-hidden="true"></div>
+
 <div class="page">
   <section class="accroche">
     <div>
-      <h1 class="logo-titre"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg><span>Previo</span></h1>
+      <h1 class="punch">Ce que le vendeur ne vous dira pas.</h1>
+      <p class="chapeau">Collez le lien d’une annonce ou tapez une adresse. Previo croise les données publiques sur le sol, l’eau, le bâtiment, l’énergie et les prix du quartier, puis vous dit ce qui peut coûter cher et quoi demander avant de faire une offre. Chaque constat cite sa source.</p>
       <form class="cherche" id="f" autocomplete="off">
-        <label for="q">Localiser le bien</label>
+        <label for="q" class="sr">Adresse du bien ou lien de l’annonce</label>
         <div class="saisie">
           <div class="combo"><input id="q" type="text" placeholder="Adresse du bien ou lien de l’annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
           <button class="btn" type="submit">Voir le bien</button>

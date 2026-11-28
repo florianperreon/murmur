@@ -69,7 +69,7 @@ body.avec-rapport .scene-anim{display:none}
 
 @media(max-width:760px){
   .nuit .accroche{padding-top:16px}
-  .nuit .logo-titre{margin-bottom:min(70vw,320px)}
+  .nuit .punch{font-size:38px;margin-bottom:calc(min(74vw,340px) + 8px)}
   .scene-anim iframe{left:0;right:0;width:100%;top:150px;height:min(74vw,340px)}
   .scene-anim::after{background:linear-gradient(180deg,rgba(11,20,35,0) 0,rgba(11,20,35,0) 60%,var(--nuit) 100%)}
   .sous-accroche{grid-template-columns:1fr}
@@ -77,10 +77,7 @@ body.avec-rapport .scene-anim{display:none}
 
 
 /* ---------- haut de page repris de la page d'accueil : le logo en titre, une phrase, la recherche, la légende ---------- */
-.logo-titre{display:flex;align-items:center;gap:.22em;font:600 clamp(52px,7vw,96px)/1 var(--titres);letter-spacing:-.045em;color:var(--nuit-encre)}
-.logo-titre svg{height:.74em;width:auto;flex:none;overflow:visible}
-.logo-titre span{white-space:nowrap}
-body:not(.avec-rapport) .nuit .haut .marque{visibility:hidden}
+.punch{font:600 clamp(40px,5.2vw,72px)/1.02 var(--titres);letter-spacing:-.04em;color:var(--nuit-encre);max-width:12em;text-wrap:balance}
 .nuit .chapeau{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:34em}
 .nuit .chapeau strong{color:var(--nuit-encre);font-weight:500}
 .nuit form.cherche>label{font-family:var(--titres)}
@@ -144,3 +141,8 @@ body.avec-rapport .nuit .accroche{min-height:0}
   .pied-nuit .pied-contenu{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
   .pied-liens{grid-column:1;grid-row:auto;align-items:flex-start}
 }
+/* ---------- barre du haut : logo + Previo toujours visibles ---------- */
+:root{--h-barre:64px}
+html{scroll-padding-top:calc(var(--h-barre) + 56px)}
+.nuit.barre{position:sticky;top:0;z-index:60;overflow:visible;background:rgba(11,20,35,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #293345}
+.nuit.barre .haut{height:var(--h-barre);padding-top:0;padding-bottom:0}
