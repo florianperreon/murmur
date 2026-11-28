@@ -2,14 +2,27 @@
 import { config } from './config.js';
 import { pret } from './db.js';
 
-const EVENEMENTS = ['vue_accueil', 'clic_commencer', 'debut_formulaire', 'envoi'];
+const EVENEMENTS = ['vue_accueil', 'clic_commencer', 'debut_formulaire', 'compte_cree', 'envoi'];
 const DUREE_LIEN = 300; // secondes
+
+// Même fichier figé, même empreinte que dans session.js.
+function chargerSupabase() {
+  return new Promise((reussi, rate) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
+    script.integrity = 'sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ';
+    script.crossOrigin = 'anonymous';
+    script.onload = () => reussi(window.supabase);
+    script.onerror = () => { script.remove(); rate(new Error('supabase-js inaccessible')); };
+    document.head.append(script);
+  });
+}
 
 let client;
 function supabase() {
-  client ??= import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm').then((m) => {
+  client ??= chargerSupabase().then((m) => {
     if (config.supabaseKey.startsWith('sb_secret_')) throw new Error('Clé secrète dans config.js : à retirer et à révoquer.');
-    // Session limitée à cet onglet : elle disparaît à sa fermeture.
+    // Session limitée à cet onglet, distincte du compte acheteur : elle disparaît à sa fermeture.
     return m.createClient(config.supabaseUrl, config.supabaseKey, {
       auth: { storage: sessionStorage, storageKey: 'espace-expert', detectSessionInUrl: false },
     });
@@ -17,8 +30,11 @@ function supabase() {
   return client;
 }
 
-// Les chemins viennent du public : on n'ouvre que ceux du dossier de la demande.
-export const cheminsSurs = (d) => d.photos.filter((c) => c.startsWith(`${d.id}/`) && /^[0-9a-f-]{36}\/[0-9a-z-]{1,40}\.jpg$/.test(c));
+// Une demande reçue avant les comptes n'a ni compte, ni dossier de compte.
+const dossierDe = (d) => (d.user_id ? `${d.user_id}/${d.id}` : d.id);
+
+// Les chemins viennent de l'acheteur : on n'ouvre que ceux du dossier de la demande.
+export const cheminsSurs = (d) => d.photos.filter((c) => c.startsWith(`${dossierDe(d)}/`) && /^[0-9a-z-]{1,40}\.jpg$/.test(c.slice(dossierDe(d).length + 1)));
 
 async function estMembre(sb) {
   const { data, error } = await sb.from('membres').select('user_id').limit(1);
@@ -26,21 +42,27 @@ async function estMembre(sb) {
   return data.length === 1;
 }
 
+async function refuser(sb) {
+  await sb.auth.signOut({ scope: 'local' });
+  throw Object.assign(new Error('Ce compte n’ouvre pas l’espace expert : il est réservé à l’équipe.'), { affichable: true });
+}
+
 const reel = {
-  // Vrai si une session d'un membre est déjà ouverte dans cet onglet.
+  // Vrai si une session d'un membre est déjà ouverte dans cet onglet. Refuse un compte sorti de l'équipe.
   async session() {
     const sb = await supabase();
     const { data } = await sb.auth.getSession();
-    return Boolean(data.session) && estMembre(sb);
+    if (!data.session) return false;
+    return (await estMembre(sb)) || refuser(sb);
   },
 
   async connecter(email, password) {
     const sb = await supabase();
     const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) throw new Error(error.status === 400 ? 'E-mail ou mot de passe incorrect.' : 'La connexion a échoué. Réessayez.');
-    if (await estMembre(sb)) return;
-    await sb.auth.signOut({ scope: 'local' });
-    throw new Error('Ce compte ne fait pas partie de l’équipe. Demandez à y être ajouté.');
+    if (error?.code === 'email_not_confirmed') throw Object.assign(new Error('Confirmez votre adresse depuis l’e-mail reçu, puis connectez-vous.'), { affichable: true });
+    if (error?.status === 400) throw Object.assign(new Error('E-mail ou mot de passe incorrect.'), { affichable: true });
+    if (error) throw error;
+    if (!await estMembre(sb)) await refuser(sb);
   },
 
   async deconnecter() { await (await supabase()).auth.signOut({ scope: 'local' }); },
@@ -74,16 +96,29 @@ const reel = {
   async supprimer(demande) {
     const sb = await supabase();
     const dossier = sb.storage.from('photos');
-    const { data: fichiers, error } = await dossier.list(demande.id, { limit: 1000 });
+    const { data: fichiers, error } = await dossier.list(dossierDe(demande), { limit: 1000 });
     if (error) throw error;
     if (fichiers.length) {
-      const { data, error: e } = await dossier.remove(fichiers.map((f) => `${demande.id}/${f.name}`));
+      const { data, error: e } = await dossier.remove(fichiers.map((f) => `${dossierDe(demande)}/${f.name}`));
       if (e) throw e;
       if (data.length !== fichiers.length) throw new Error('photos non supprimées');
     }
     const { data, error: e2 } = await sb.from('demandes').delete().eq('id', demande.id).select('id');
     if (e2) throw e2;
     if (!data.length) throw new Error('demande non supprimée');
+  },
+
+  // Envois abandonnés, photos remplacées, comptes supprimés : rien ne les efface autrement.
+  async photosSansDemande() {
+    const { data, error } = await (await supabase()).rpc('photos_sans_demande');
+    if (error) throw error;
+    return data;
+  },
+
+  async supprimerPhotos(chemins) {
+    const { data, error } = await (await supabase()).storage.from('photos').remove(chemins);
+    if (error) throw error;
+    if (data.length !== chemins.length) throw new Error('photos non supprimées');
   },
 
   async compteurs() {
@@ -113,7 +148,8 @@ const ilYA = (heures) => new Date(Date.now() - heures * 3600e3).toISOString();
 const vierge = { avis: null, vu: null, inconnu: null, qui_appeler: null, questions: null, publie_le: null };
 function fictive(n, d, vues) {
   const id = `00000000-0000-4000-8000-00000000000${n}`;
-  return { ...vierge, id, email: `acheteur${n}@example.org`, consentement: true, photos: vues.map((v) => `${id}/${v}.jpg`), ...d };
+  const user_id = `00000000-0000-4000-9000-00000000000${n}`;
+  return { ...vierge, id, user_id, email: `acheteur${n}@example.org`, consentement: true, photos: vues.map((v) => `${user_id}/${id}/${v}.jpg`), ...d };
 }
 let fictives = [
   fictive(1, {
@@ -126,13 +162,14 @@ let fictives = [
   fictive(2, {
     cree_le: ilYA(2), statut: 'nouvelle', type_bien: 'maison', lieu: 'Commune fictive', epoque: '1949-1974', moment: 'Offre en négociation',
     doutes: ['fissures'], description: 'Exemple fictif. La fissure part de la fenêtre du salon. L’agent dit qu’elle est ancienne.',
-  }, ['ensemble', 'fissure-entiere', 'fissure-pres']),
+  }, ['ensemble', 'fissure-entiere', 'fissure-pres-2']),
   fictive(3, {
     cree_le: ilYA(8), statut: 'en cours', type_bien: 'maison', lieu: null, epoque: 'Avant 1949', moment: 'Après la visite',
     doutes: ['humidite', 'autre'], description: 'Exemple fictif. Odeur de moisi dans la cuisine.', avis: 'expert recommandé',
     vu: 'Une tache qui monte du sol, au-dessus de la plinthe.',
   }, ['humidite-entiere', 'humidite-bas']),
 ];
+let abandonnees = ['00000000-0000-4000-9000-000000000009/00000000-0000-4000-8000-000000000009/ensemble.jpg'];
 let connecte = true;
 
 const demo = {
@@ -141,14 +178,16 @@ const demo = {
   async deconnecter() { connecte = false; },
   async surFin() {},
   async demandes() { return structuredClone(fictives); },
-  async photos(d) { return d.photos.map((chemin) => ({ chemin, url: DESSINS[chemin.slice(37, -4)] })); },
+  async photos(d) { return d.photos.map((chemin) => ({ chemin, url: DESSINS[chemin.slice(chemin.lastIndexOf('/') + 1, -4).replace(/-\d+$/, '')] })); },
   async enregistrer(id, champs) {
     const d = fictives.find((f) => f.id === id);
     Object.assign(d, champs, champs.publie_le && { publie_le: new Date().toISOString() });
     return { ...d };
   },
   async supprimer(demande) { fictives = fictives.filter((f) => f.id !== demande.id); },
-  async compteurs() { return [12, 7, 5, 3]; },
+  async photosSansDemande() { return abandonnees; },
+  async supprimerPhotos() { abandonnees = []; },
+  async compteurs() { return [12, 7, 5, 4, 3]; },
 };
 
 export { pret };

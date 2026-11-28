@@ -10,7 +10,7 @@ const LEGENDES = {
   'toit-dehors': 'Le toit vu du sol', 'toit-dessous': 'Le plafond sous le toit',
   'autre-detail': 'Le détail qui inquiète, avec une pièce de 1 €',
 };
-const ETAPES = ['Vues de l’accueil', 'Clics pour commencer', 'Formulaires commencés', 'Demandes envoyées'];
+const ETAPES = ['Vues de l’accueil', 'Clics pour commencer', 'Formulaires commencés', 'Comptes créés', 'Demandes envoyées'];
 const CHAMPS = ['avis', 'vu', 'inconnu', 'qui_appeler', 'questions'];
 const ORDRE = ['nouvelle', 'en cours', 'envoyée'];
 
@@ -74,10 +74,45 @@ async function dessinerCompteurs() {
   }
 }
 
+// Chemins bruts, sans aperçu : on n'ouvre pas les photos d'un envoi abandonné.
+let abandonnees = [];
+async function dessinerAbandonnees(suite = '') {
+  const erreur = $('#abandonnees .erreur');
+  try {
+    abandonnees = await base.photosSansDemande();
+    const n = abandonnees.length;
+    $('#abandonnees').hidden = !n && !suite;
+    $('#abandonnees details').hidden = $('#vider').hidden = !n;
+    $('#abandonnees-nombre').textContent = suite || `${n} photo${n > 1 ? 's' : ''} de plus d’un jour, rattachée${n > 1 ? 's' : ''} à aucune demande${pret ? '' : ' (exemple fictif)'}. Envoi abandonné, photo remplacée ou compte supprimé.`;
+    $('#abandonnees ul').replaceChildren(...abandonnees.map((c) => el('li', c)));
+    $('#vider').textContent = n > 1 ? `Supprimer ces ${n} photos` : 'Supprimer cette photo';
+    erreur.textContent = '';
+  } catch (e) {
+    console.error(e);
+    $('#abandonnees').hidden = false;
+    erreur.textContent = 'Les photos sans demande n’ont pas pu être vérifiées.';
+  }
+}
+$('#vider').addEventListener('click', async () => {
+  if (!confirm('Supprimer définitivement ces photos ?')) return;
+  $('#vider').disabled = true;
+  try {
+    await base.supprimerPhotos(abandonnees);
+    await dessinerAbandonnees();
+    if (!abandonnees.length) await dessinerAbandonnees('Photos supprimées.');
+  } catch (e) {
+    console.error(e);
+    $('#abandonnees .erreur').textContent = 'La suppression n’est pas complète. « Actualiser », puis réessayez.';
+  } finally {
+    $('#vider').disabled = false;
+  }
+});
+
 async function charger() {
   const erreur = vues.liste.querySelector('.erreur');
   erreur.textContent = '';
   dessinerCompteurs();
+  dessinerAbandonnees();
   try {
     demandes = await base.demandes();
     dessinerListe();
@@ -112,7 +147,7 @@ function dessinerDetail(demande) {
       const recues = await base.photos(d);
       const absente = () => { parties.recharger.hidden = false; return el('p', 'Photo indisponible.', 'absente'); };
       parties.photos.replaceChildren(...recues.map(({ chemin, url }) => {
-        const nom = chemin.slice(chemin.indexOf('/') + 1, -4);
+        const nom = chemin.slice(chemin.lastIndexOf('/') + 1, -4).replace(/-\d+$/, ''); // « -2 » : photo remplacée
         const legende = LEGENDES[nom] ?? nom;
         const figure = el('figure');
         if (url) {
@@ -270,6 +305,8 @@ function fermer(oublier = false) {
   if (oublier) saisies.clear();
   vues.detail.replaceChildren();
   $('#demandes').replaceChildren();
+  abandonnees = [];
+  $('#abandonnees ul').replaceChildren();
   if ($('#zoom').open) $('#zoom').close();
   montrer('connexion');
 }
@@ -286,7 +323,7 @@ $('#form-connexion').addEventListener('submit', async (e) => {
     await ouvrir();
   } catch (err) {
     console.error(err);
-    erreur.textContent = /^(E-mail|La connexion|Ce compte)/.test(err.message) ? err.message : 'La connexion a échoué. Réessayez.';
+    erreur.textContent = err.affichable ? err.message : 'La connexion a échoué. Réessayez.';
   } finally {
     bouton.disabled = false;
   }
@@ -306,5 +343,6 @@ try {
 } catch (e) {
   console.error(e);
   fermer();
+  $('#connexion .erreur').textContent = e.affichable ? e.message : 'La session n’a pas pu être vérifiée. Réessayez.';
 }
 base.surFin(() => { if (connecte) fermer(); }).catch(console.error);

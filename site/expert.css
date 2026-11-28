@@ -16,6 +16,8 @@
 #demandes strong { font-weight: 600; font-size: 1.15rem; overflow-wrap: anywhere; }
 #demandes .etat { grid-row: span 2; align-self: center; text-align: right; }
 .etat { font-weight: 600; color: var(--doux); } .etat.nouvelle { color: var(--urgent); } .etat.cours { color: var(--attention); }
+#abandonnees { margin-bottom: 48px; } #abandonnees p { margin: 0 0 12px; }
+#abandonnees ul { padding-left: 20px; overflow-wrap: anywhere; font-size: .9rem; } #abandonnees .second { margin-top: 12px; }
 #compteurs { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 0 8px; }
 #compteurs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 #compteurs dt { font-weight: 400; color: var(--doux); font-size: .95rem; }
