@@ -7,8 +7,12 @@ démo : tout s'affiche, rien n'est envoyé.
 | Fichier | Rôle |
 |---|---|
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
-| `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et aperçu des risques à une adresse |
-| `contexte.js` | Données publiques : adresses (IGN), risques (Géorisques) |
+| `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et recherche d'une adresse |
+| `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
+| `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
+| `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
+| `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
+| `departs.js` | Comptage des départs vers l'envoi de photos |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
 | `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion et demandes |
