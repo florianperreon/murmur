@@ -4,6 +4,7 @@ const VIDE = {
   pret: false,        // vrai quand toutes les sources ont répondu ou échoué
   libelle: '',        // ce qui est affiché en titre
   adresse: null,      // adresse avec numéro, sinon null
+  id: null,           // identifiant de la Base adresse nationale
   echelle: null,      // 'adresse', 'rue' ou 'commune'
   lat: null, lon: null,
   commune: '', codeCommune: null,
