@@ -396,7 +396,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </head>
 <body>
 <div class="nuit">
-<div class="scene-anim" aria-hidden="true"><iframe src="animation-trois-risques.html?fond=transparent&amp;theme=nuit" title="La maison et ses trois risques : le sol, la chaleur, l’humidité" tabindex="-1"></iframe></div>
+<div class="scene-anim" aria-hidden="true"></div>
 <header class="haut">
   <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
   <nav id="compte" aria-label="Compte"></nav>
@@ -404,13 +404,13 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <div class="page">
   <section class="accroche">
     <div>
-      <h1>Ce que la maison ne dit pas, avant de faire une offre.</h1>
-      <p class="chapeau">Entrez l’adresse ou l’annonce. Ajoutez les diagnostics et le compromis. Previo vous dit en mots simples ce qui peut coûter cher.</p>
+      <h1 class="logo-titre"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg><span>Previo</span></h1>
+      <p class="chapeau">Avant d’acheter ou de vendre une maison, voyez ce que l’annonce ne montre pas&nbsp;: <strong>le sol qui bouge, la chaleur qui s’échappe, l’eau qui imbibe les murs.</strong></p>
       <form class="cherche" id="f" autocomplete="off">
-        <label for="q">Adresse, lien ou texte de l’annonce</label>
+        <label for="q">Localiser le bien</label>
         <div class="saisie">
-          <div class="combo"><input id="q" type="text" placeholder="Ex. 20 rue Crébillon, Nantes" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
-          <button class="btn" type="submit">Analyser</button>
+          <div class="combo"><input id="q" type="text" placeholder="Adresse du bien ou lien de l’annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
+          <button class="btn" type="submit">Voir le bien</button>
         </div>
       </form>
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
@@ -418,6 +418,16 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
       <p class="etat" id="etat" role="status"></p>
     </div>
   </section>
+</div>
+<div class="page lecteur-page accueil-seul">
+  <div class="lecteur" id="lecteur">
+    <button class="pause" id="pause" type="button" aria-pressed="false" aria-label="Mettre l’animation en pause"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="icone" d="M4 3h3v12H4zM11 3h3v12h-3z" fill="currentColor"/></svg></button>
+    <ol aria-label="Les trois risques de l’animation">
+      <li class="scene" style="--c:#ffcc59"><span class="nom">Le sol qui bouge</span><span class="src">argiles, Géorisques</span><i class="barre"></i></li>
+      <li class="scene" style="--c:#fd7837"><span class="nom">La chaleur qui s’échappe</span><span class="src">DPE, ADEME</span><i class="barre"></i></li>
+      <li class="scene" style="--c:#1ec8b4"><span class="nom">L’eau qui imbibe</span><span class="src">inondation, nappes</span><i class="barre"></i></li>
+    </ol>
+  </div>
 </div>
 </div>
 <div class="page">
@@ -604,6 +614,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="charte-baraque.js" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
