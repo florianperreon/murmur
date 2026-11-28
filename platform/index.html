@@ -247,7 +247,7 @@ async function traiter(v){
   try{etat('Recherche de l’adresse…');const c=await geocode(v);etat('');lancer(c)}catch(e){etat('Adresse introuvable. Essayez avec le numéro, la rue et la ville.')}
 }
 const BASE=location.origin+location.pathname;
-const BOOKMARK="javascript:(()=>{let h='';try{const a=window.__NEXT_DATA__.props.pageProps.ad,t={};(a.attributes||[]).forEach(x=>t[x.key]=x.value_label||x.value);h='Prix : '+(a.price&&a.price[0])+' €\\nSurface : '+t.square+' m²\\nPièces : '+t.rooms+'\\nClasse énergie : '+t.energy_rate+'\\nGES : '+t.ges+'\\nType : '+t.real_estate_type+'\\nVille : '+a.location.city+' ('+a.location.zipcode+')\\n'}catch(e){}const l=[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join(' ').slice(0,4000);const x=(h+document.title+'\\n'+document.body.innerText).slice(0,14000)+'\\n'+l;window.open('"+BASE+"#annonce='+encodeURIComponent(location.href)+'&texte='+encodeURIComponent(x))})()";
+const BOOKMARK="javascript:(()=>{let h='';try{const a=window.__NEXT_DATA__.props.pageProps.ad,t={};(a.attributes||[]).forEach(x=>t[x.key]=x.value_label||x.value);h='Prix : '+(a.price&&a.price[0])+' €\\nSurface : '+t.square+' m²\\nPièces : '+t.rooms+'\\nClasse énergie : '+t.energy_rate+'\\nGES : '+t.ges+'\\nType : '+t.real_estate_type+'\\nVille : '+a.location.city+' ('+a.location.zipcode+')\\n'+(t.building_year?'Année de construction : '+t.building_year+'\\n':'')+(t.heating_mode?'Chauffage : '+t.heating_mode+'\\n':'')+(t.land_plot_surface?'Terrain : '+t.land_plot_surface+'\\n':'')+(t.annual_energy_budget_min?'Budget énergie : entre '+t.annual_energy_budget_min+' et '+t.annual_energy_budget_max+'\\n':'')+(a.location.lat?'Position : '+a.location.lat+','+a.location.lng+'\\n':'')+'\\n'+(a.body||'')+'\\n'}catch(e){}const l=[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join(' ').slice(0,4000);const x=(h+document.title+'\\n'+document.body.innerText).slice(0,14000)+'\\n'+l;window.open('"+BASE+"#annonce='+encodeURIComponent(location.href)+'&texte='+encodeURIComponent(x))})()";
 function afficherLien(L,commune,url){
   const p=$('#precise');p.style.display='block';
   const quoi=[L.type?L.type[0].toUpperCase()+L.type.slice(1):'Bien',commune?'à '+commune.city+' ('+commune.postcode+')':null].filter(Boolean).join(' ');
@@ -281,6 +281,10 @@ function lireAnnonce(texte,url){
   if((m=t.match(/(?:classe [ée]nergie|DPE|performance [ée]nerg[ée]tique|[ée]tiquette [ée]nergie|consommation [ée]nerg[ée]tique)[^A-Za-z\d\n]{0,8}(?:classe\s)?([A-G])\b/i)))a.dpe=m[1].toUpperCase();
   if((m=t.match(/(?:GES|gaz [àa] effet de serre|classe climat|[ée]missions de gaz)[^A-Za-z\d\n]{0,8}(?:classe\s)?([A-G])\b/i)))a.ges=m[1].toUpperCase();
   if((m=t.match(/(?:construit|construction|bâtie?|année)[^\d\n]{0,20}((?:18|19|20)\d{2})/i)))a.annee=+m[1];
+  if((m=t.match(/entre\s*(\d[\d ]{2,6})\s?€?\s*et\s*(\d[\d ]{2,6})\s?€?/i))){const x=num(m[1]),y=num(m[2]);if(x>=100&&y>x&&y<30000){a.budgetMin=x;a.budgetMax=y}}
+  if((m=t.match(/chauffage[^\n]{0,40}?(gaz|[ée]lectri\w*|fioul|fuel|bois|granul\w*|pompe [àa] chaleur|r[ée]seau)/i)))a.chauffage=m[1];
+  if((m=t.match(/Position : (-?[\d.]+),(-?[\d.]+)/))){a.lat=+m[1];a.lon=+m[2]}
+  a.texteNorm=nrm(t).slice(0,20000);
   if(!a.cp){if((m=t.match(/"postalCode"\s*:\s*"(\d{5})"/))||(m=t.match(/\((\d{5})\)/))||(m=t.match(/\b([0-9][0-9AB]\d{3})\b(?=[ ,]+[A-ZÀ-Ý])/)))a.cp=m[1]}
   if(!a.ville){if((m=t.match(/"addressLocality"\s*:\s*"([^"]+)"/))||(m=t.match(/Ville\s*:\s*([^\n(]+)/))||(a.cp&&(m=t.match(new RegExp("([A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+(?:[ -][A-Za-zÀ-ÿ'’-]+){0,3})\\s*\\(?"+a.cp)))))a.ville=m[1].trim()}
   return a;
@@ -296,31 +300,48 @@ async function analyserAnnonce(texte,url){
   if(a.cands.length){try{const ctx=await geocode(a.cands[0].adresse_ban);ctx.typeHint=a.type;ctx.annonce=a;lancer(ctx);return}catch(e){}}
   commune.typeHint=a.type;commune.annonce=a;lancer(commune);
 }
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ');
+const GENERIQUES=new Set('rue avenue boulevard chemin impasse allee place route residence square quai cours sentier passage lotissement hameau lieu dit village grande petite saint sainte'.split(' '));
+const energieDe=s=>{s=nrm(s);return/gaz/.test(s)?'gaz':/electri|pompe|pac/.test(s)?'elec':/fioul|fuel/.test(s)?'fioul':/bois|granul/.test(s)?'bois':/reseau/.test(s)?'reseau':null};
 async function trouverAdresse(a){
   if(!a.citycode||!(a.kwh||a.dpe))return null;
-  const base=['code_insee_ban:'+a.citycode];if(a.type)base.push('type_batiment:'+a.type);
-  const e=[];if(a.kwh)e.push('conso_5_usages_par_m2_ep:'+a.kwh);else e.push('etiquette_dpe:'+a.dpe);
-  const g=a.kgco2?'emission_ges_5_usages_par_m2:'+a.kgco2:a.ges?'etiquette_ges:'+a.ges:null;
-  const S=(d)=>a.surface?['surface_habitable_logement:['+(a.surface-d).toFixed(1)+' TO '+(a.surface+d).toFixed(1)+']']:[];
-  const essais=[[...base,...e,...(g?[g]:[]),...S(1.5)],[...base,...e,...(g?[g]:[]),...S(4)],[...base,...e,...S(1.5)]];
   if(!a.surface&&!a.kwh)return null;
-  for(const f of essais){
-    const d=await j(ADEME+'lines?size=60&sort=-date_etablissement_dpe&select=adresse_ban,surface_habitable_logement,date_etablissement_dpe,etiquette_dpe,conso_5_usages_par_m2_ep,type_batiment&qs='+encodeURIComponent(f.join(' AND ')));
-    const vus=new Map();(d.results||[]).filter(r=>r.adresse_ban).forEach(r=>{if(!vus.has(r.adresse_ban))vus.set(r.adresse_ban,r)});
-    const l=[...vus.values()].sort((x,y)=>Math.abs((x.surface_habitable_logement||0)-(a.surface||0))-Math.abs((y.surface_habitable_logement||0)-(a.surface||0)));
-    if(l.length&&l.length<=12){a.critere=f.slice(1).map(x=>{const[k,v]=x.split(/:(.*)/s);return({type_batiment:v,conso_5_usages_par_m2_ep:'consommation '+v+' kWh/m²',emission_ges_5_usages_par_m2:'émissions '+v+' kg CO₂/m²',etiquette_dpe:'DPE '+v,etiquette_ges:'GES '+v,surface_habitable_logement:'surface '+v.replace(/[\[\]]/g,'').replace(' TO ',' à ').replace(/\./g,',')+' m²'})[k]||v}).join(', ');return l.slice(0,5)}
-    if(l.length>12){a.trop=l.length}
-  }
-  return null;
+  const f=['code_insee_ban:'+a.citycode];if(a.type)f.push('type_batiment:'+a.type);
+  f.push(a.kwh?'conso_5_usages_par_m2_ep:'+a.kwh:'etiquette_dpe:'+a.dpe);
+  const g=a.kgco2?'emission_ges_5_usages_par_m2:'+a.kgco2:a.ges?'etiquette_ges:'+a.ges:null;
+  const s=a.surface?['surface_habitable_logement:['+(a.surface-5)+' TO '+(a.surface+5)+']']:[];
+  const sel='adresse_ban,surface_habitable_logement,date_etablissement_dpe,etiquette_dpe,annee_construction,cout_total_5_usages,type_energie_principale_chauffage,_geopoint';
+  let rows=[];
+  for(const essai of [[...f,...(g?[g]:[]),...s],[...f,...s]]){const d=await j(ADEME+'lines?size=500&select='+sel+'&qs='+encodeURIComponent(essai.join(' AND ')),30000);rows=d.results||[];if(rows.length)break}
+  if(!rows.length)return null;
+  const centreCout=a.budgetMin&&a.budgetMax?(a.budgetMin/0.835+a.budgetMax/1.159)/2:null;
+  const en=energieDe(a.chauffage),txt=' '+(a.texteNorm||'')+' ';
+  const dist=(p)=>{if(!a.lat||!p)return null;const[la,lo]=p.split(',').map(Number),t=Math.PI/180;return 6371*2*Math.asin(Math.sqrt(Math.sin((la-a.lat)*t/2)**2+Math.cos(a.lat*t)*Math.cos(la*t)*Math.sin((lo-a.lon)*t/2)**2))};
+  const parAdr=new Map();
+  for(const r of rows){if(!r.adresse_ban)continue;let sc=0;const pourquoi=[];
+    if(a.surface&&r.surface_habitable_logement!=null){const ds=Math.abs(r.surface_habitable_logement-a.surface);sc-=ds*0.8;if(ds<=1.5)pourquoi.push('surface')}
+    if(centreCout&&r.cout_total_5_usages){const e=Math.abs(r.cout_total_5_usages-centreCout)/centreCout;sc-=e*60;if(e<=.03){sc+=3;pourquoi.push('budget énergie')}}
+    if(en){const ec=energieDe(r.type_energie_principale_chauffage);if(ec===en){sc+=1;pourquoi.push('chauffage')}else if(ec)sc-=2}
+    if(a.annee&&r.annee_construction){const dy=Math.abs(r.annee_construction-a.annee);sc-=Math.min(dy,30)/6;if(dy<=3)pourquoi.push('année')}
+    const dk=dist(r._geopoint);if(dk!=null)sc-=Math.min(dk,8)*0.6;
+    const rue=nrm(r.adresse_ban.replace(/^\s*\d+\s*(bis|ter|[a-z])?\s+/i,'').replace(/\s\d{5}\s.*$/,'')).split(' ').filter(w=>w.length>=5&&!GENERIQUES.has(w));
+    if(rue.length&&rue.some(w=>txt.includes(' '+w+' '))){sc+=8;pourquoi.push('rue citée dans l’annonce')}
+    const prev=parAdr.get(r.adresse_ban);if(!prev||sc>prev.sc)parAdr.set(r.adresse_ban,{...r,sc,pourquoi})}
+  const l=[...parAdr.values()].sort((x,y)=>y.sc-x.sc);
+  a.nbCompatibles=l.length;
+  const gap=l.length>1?l[0].sc-l[1].sc:99;
+  a.conf=l.length===1||gap>=4?'forte':gap>=1.5?'moyenne':'faible';
+  a.critere=[a.type,a.kwh?'consommation '+a.kwh+' kWh/m²':'DPE '+a.dpe,a.kgco2?'émissions '+a.kgco2+' kg CO₂/m²':a.ges?'GES '+a.ges:null,a.surface?'surface proche de '+a.surface+' m²':null].filter(Boolean).join(', ');
+  return l.slice(0,5);
 }
 function relancerAvec(adr){const a=R.ctx.annonce;geocode(adr).then(ctx=>{ctx.typeHint=a.type;ctx.annonce=a;lancer(ctx)}).catch(()=>etat('Adresse introuvable.'))}
 function blocAnnonce(){
   const el=$('#r-annonce'),a=R.ctx.annonce;if(!a){el.style.display='none';el.innerHTML='';return}
   el.style.display='block';
   const pm2=a.prix&&a.surface?a.prix/a.surface:null;
-  const n=a.cands.length,conf=n===1?'forte':n<=3?'moyenne':'faible';
+  const n=a.cands.length,conf=a.conf||'faible';
   let h=`<h2>L’annonce${a.site?' '+esc(a.site):''}</h2><div class="chiffres" style="margin-top:12px">${a.prix?chiffre('Prix affiché',eur(a.prix),pm2?eur(pm2)+'/m²':''):''}${a.surface?chiffre('Surface',nf.format(a.surface)+' m²',[a.pieces?a.pieces+' pièces':null,a.terrain?'terrain '+nf.format(a.terrain)+' m²':null].filter(Boolean).join(' · ')):''}${a.dpe||a.kwh?chiffre('DPE annoncé',a.dpe||'?',a.kwh?a.kwh+' kWh/m²/an':''):''}${a.ges||a.kgco2?chiffre('GES annoncé',a.ges||'?',a.kgco2?a.kgco2+' kg CO₂/m²/an':''):''}<div class="chiffre" id="ecart-prix"><div class="l">Prix au m² face au quartier</div><div class="v">…</div><div class="n">calcul en cours</div></div></div>`;
-  if(n){h+=`<div class="adresse-probable"><p><b>Adresse probable : ${esc(a.cands[0].adresse_ban)}</b> · confiance ${conf}</p><p class="n">Retrouvée en croisant le DPE de l’annonce avec la base de l’ADEME : ${esc(a.critere||'')}. ${n>1?'Autres adresses possibles :':'Un seul logement correspond.'}</p>${n>1?'<div class="cands">'+a.cands.map((c,i)=>`<button type="button" class="cand${c.adresse_ban===R.ctx.label?' on':''}" data-a="${esc(c.adresse_ban)}">${esc(c.adresse_ban)}<span>${c.surface_habitable_logement?Math.round(c.surface_habitable_logement)+' m² · ':''}DPE ${esc(c.etiquette_dpe)} du ${new Date(c.date_etablissement_dpe).toLocaleDateString('fr-FR')}</span></button>`).join('')+'</div>':''}</div>`}
+  if(n){h+=`<div class="adresse-probable"><p><b>Adresse probable : ${esc(a.cands[0].adresse_ban)}</b> · confiance ${conf}</p><p class="n">Retrouvée en croisant l’annonce avec la base des DPE de l’ADEME : ${esc(a.nbCompatibles)} logement${a.nbCompatibles>1?'s':''} compatible${a.nbCompatibles>1?'s':''} (${esc(a.critere||'')}), classés selon ${esc(a.cands[0].pourquoi&&a.cands[0].pourquoi.length?a.cands[0].pourquoi.join(', '):'la surface')}. ${n>1?'Autres adresses possibles :':''}</p>${n>1?'<div class="cands">'+a.cands.map((c,i)=>`<button type="button" class="cand${c.adresse_ban===R.ctx.label?' on':''}" data-a="${esc(c.adresse_ban)}">${esc(c.adresse_ban)}<span>${c.surface_habitable_logement?Math.round(c.surface_habitable_logement)+' m² · ':''}DPE ${esc(c.etiquette_dpe)} du ${new Date(c.date_etablissement_dpe).toLocaleDateString('fr-FR')}</span></button>`).join('')+'</div>':''}</div>`}
   else h+=`<p class="adresse-probable">Adresse non retrouvée : ${!(a.kwh||a.dpe)?'l’annonce ne donne pas de DPE exploitable':a.trop?'trop de logements correspondent au DPE ('+a.trop+')':'aucun DPE publié ne correspond'}. Le rapport porte sur la commune de ${esc(a.commune||'')}.</p>`;
   el.innerHTML=h;
   el.querySelectorAll('.cand').forEach(b=>b.onclick=()=>relancerAvec(b.dataset.a));
