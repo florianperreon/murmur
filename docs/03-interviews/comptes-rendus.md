@@ -20,63 +20,63 @@ que plusieurs entretiens ne concordent pas.
 | [Mark : David](#mark--david) | Acheteur expérimenté | 28/11 | Par téléphone |
 | [Mark : un acheteur averti](#mark--un-acheteur-averti) | Acheteur | 28/11 | Par téléphone |
 | [Jérémy : Aurélie](#jérémy--aurélie) | Agente immobilière | 28/11 | 55 min, par téléphone |
+| [Jean-Yves : Gary](#jean-yves--gary) | Investisseur, acheteur aguerri et vendeur | 28/11 | 30 min, échange libre |
+| [Jean-Yves : Camille](#jean-yves--camille) | Acheteuse, primo-accédante | 28/11 | 8 min |
 | [L'expert : la demande d'un agent, par SMS](#lexpert--la-demande-dun-agent-par-sms) | Signal de terrain, pas un entretien | — | — |
 
 ## Ce qui revient d'un entretien à l'autre
 
-État au 28/11 après-midi : neuf entretiens et un signal de terrain.
+État au 28/11, 14 h 30 : onze entretiens et un signal de terrain.
 
-- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom). Trois acheteurs sur cinq en racontent une. Les deux autres, plus aguerris, n'en rapportent pas pour eux-mêmes. Reporté dans hypotheses.md pour H1 et H2, avec réserve : ce sont des proches.
-- **Celui qui s'y connaît ne paiera pas** (Philippe, David). Ils vérifient eux-mêmes, avec des sources gratuites et des artisans amis. David se dit hors cible. Notre client est l'acheteur qui ne sait pas.
-- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par Tom, le courtier, Aurélie). Ce qui les gêne le plus : le financement, les délais administratifs, le vol, le prix mal estimé. À garder en tête pour P3 et pour le pitch.
+- **Les surprises coûtent cher** (Philippe, Sophie, l'acheteur vu par Tom). Trois acheteurs sur sept en racontent une. Les quatre autres n'en rapportent pas pour eux-mêmes : trois sont aguerris, et Camille, sans mauvaise surprise en cinq ans, vit avec des inconnues que ses travaux révéleront. Reporté dans hypotheses.md pour H1 et H2, avec réserve : ce sont des proches.
+- **Celui qui s'y connaît ne paiera pas** (Philippe, David · Gary, sans la question du prix). Ils vérifient eux-mêmes, avec des sources gratuites et des artisans amis. David se dit hors cible. Gary fait venir un maçon et un charpentier-couvreur à chaque achat. Notre client est l'acheteur qui ne sait pas.
+- **Le proche qui s'y connaît tient lieu d'expert** (Camille, David, Philippe, Gary · Aurélie le voit aussi). Le père de Camille a fait la visite technique ; deux proches ont rassuré la seconde personne de l'entretien de David ; Philippe joue ce rôle pour son entourage ; Gary a ses artisans. C'est notre concurrent gratuit (H25). Reste à savoir ce que font ceux qui n'ont personne.
+- **Notre sujet n'est le premier souci de personne** (Nicolas, l'acheteur vu par Tom, le courtier, Aurélie, Camille). Ce qui les gêne le plus : le financement, les délais administratifs, le vol, le prix mal estimé, les frais d'agence. À garder en tête pour P3 et pour le pitch.
 - **Faire confiance, puis déchanter** (Sophie, Philippe, l'acheteur vu par Tom). Sophie faisait entièrement confiance ; l'acheteur vu par Tom ne se fie plus à personne. P2 décrit l'avant, pas l'après.
-- **On ne peut pas tout voir** (Nicolas, Philippe, David, l'acheteur averti). Les découvertes se font en démontant ; David compare à une voiture d'occasion. Rester informatif : notre promesse est « alerter », pas « tout voir ».
+- **On ne peut pas tout voir** (Nicolas, Philippe, David, l'acheteur averti, Gary). Les découvertes se font en démontant ; David compare à une voiture d'occasion, et le pire risque selon Gary est un mur porteur fissuré derrière un doublage. Rester informatif : notre promesse est « alerter », pas « tout voir ».
 - **Avec les agents, pas contre eux** (David, l'agente, le SMS, Aurélie · Nicolas à l'inverse). David prévient qu'ils combattront un outil qui les remplace. L'agente et le SMS montrent un besoin d'expertise ; Aurélie sait lire un défaut mais veut l'écrit d'un expert pour l'affirmer ; Nicolas, formé au bâtiment, s'en passe.
-- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe). Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop.
+- **L'information ne passe pas du vendeur à l'acheteur** (Nicolas, Philippe, Camille, Gary). Pour l'agent, le vendeur ne sait pas. Pour l'acheteur expérimenté, le vendeur n'a pas intérêt à en dire trop. Camille n'a reçu aucun mode d'emploi de ce que l'ancien propriétaire avait construit lui-même. Gary, en vendeur, n'avait lu l'audit de sa copropriété qu'en diagonale.
+- **Les documents existent, personne ne les traduit** (Gary, Camille, Philippe). Un audit de copropriété lu comme une facture à venir, un dossier d'agence avec factures et plans mais sans mode d'emploi, une convocation d'assemblée plus parlante que le procès-verbal. La valeur est dans la lecture, pas dans le document, et cela vaut aussi pour la copropriété.
 - **Côté assurance, une piste et un frein** (Philippe, le courtier). L'assurance d'achat existe en partie, sous la forme d'une garantie de revente. Mais la fausse déclaration protège déjà l'assureur.
-- **Le prix reste sans chiffre** (David, l'acheteur averti, Philippe). Gratuit pour l'un, un abonnement pour l'autre, une assurance pour le troisième. Personne n'a donné de montant. Seul repère : selon Aurélie, une expertise coûte 1 500 à 2 000 €, payée par le vendeur sur conseil de l'agent, contre 15 000 à 20 000 € par baisse de prix.
-- **L'état du bien ne fait pas capoter les ventes, il fait le prix** (Nicolas, Aurélie). Deux agents sur deux : quasi aucune annulation pour cause de bâtiment, mais un défaut repéré pèse sur l'estimation et la négociation. Reporté dans hypotheses.md pour H27 et H9.
+- **Le prix reste sans chiffre** (David, l'acheteur averti, Philippe). Gratuit pour l'un, un abonnement pour l'autre, une assurance pour le troisième. Personne n'a donné de montant ; la question n'a pas été posée à Gary, et la réponse de Camille n'a pas été enregistrée. Seul repère : selon Aurélie, une expertise coûte 1 500 à 2 000 €, payée par le vendeur sur conseil de l'agent, contre 15 000 à 20 000 € par baisse de prix.
+- **L'état du bien ne fait pas capoter les ventes, il fait le prix** (Nicolas, Aurélie · Gary en contre-exemple). Deux agents sur deux : quasi aucune annulation pour cause de bâtiment, mais un défaut repéré pèse sur l'estimation et la négociation. Reporté dans hypotheses.md pour H27 et H9. Un contre-exemple chez Gary : un compromis annulé à la lecture de l'audit de la copropriété, pour des travaux seulement à l'étude, pas pour l'état de l'appartement.
 
 ## Hypothèses à vérifier : ce que disent les entretiens
 
 Les huit hypothèses prioritaires, plus le prix (H32) et la réassurance (H33),
-face aux neuf entretiens et au signal de terrain. Case vide : sujet non abordé.
+face aux onze entretiens et au signal de terrain. Case vide : sujet non abordé.
 Oui = confirme ou appuie ; Mitigé = nuance, ou vrai en partie ; Non = contredit.
 Les verdicts sont les nôtres, à partir de notes parfois très courtes.
 
-| Hypothèse | Sophie (acheteuse) | Acheteur (vu par Tom) | Acheteur averti (vu par Mark) | Philippe (aguerri) | David (aguerri) | Nicolas (agent) | Agente (vue par l'expert) | Aurélie (agente) | SMS (agent) | Courtier (assurance) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **P1** Pas de conscience au moment d'acheter | Oui | Oui | Oui | Non | Non |  |  | Oui |  |  |
-| **P2** Confiance dans les professionnels | Oui | Non | Mitigé | Mitigé | Mitigé | Mitigé |  |  |  |  |
-| **P3** Le sujet compte pour l'acheteur | Mitigé | Mitigé |  | Oui | Oui |  |  |  |  |  |
-| **PV1** Le vendeur ne connaît pas les risques de son bien |  |  |  | Mitigé |  | Oui |  | Oui |  |  |
-| **PV2** Le vendeur veut les connaître, pour se protéger |  |  | Mitigé | Non |  | Mitigé |  | Mitigé |  |  |
-| **PA1** L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir |  |  |  |  |  |  |  |  |  | Mitigé |
-| **PA2** Cette méconnaissance lui coûte cher |  |  |  |  |  |  |  |  |  | Non |
-| **PA3** L'assureur veut proposer l'analyse à son client |  |  |  | Oui |  |  |  |  |  | Mitigé |
-| **H32** Le payeur est le professionnel, pas l'acheteur |  |  |  | Mitigé | Mitigé | Mitigé |  | Mitigé |  |  |
-| **H33** Besoin d'être rassuré, même sans fondement |  |  |  |  | Oui |  |  | Oui |  |  |
+| Hypothèse | Sophie (acheteuse) | Camille (primo-accédante) | Acheteur (vu par Tom) | Acheteur averti (vu par Mark) | Philippe (aguerri) | David (aguerri) | Gary (aguerri, aussi vendeur) | Nicolas (agent) | Agente (vue par l'expert) | Aurélie (agente) | SMS (agent) | Courtier (assurance) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **P1** Pas de conscience au moment d'acheter | Oui | Oui | Oui | Oui | Non | Non | Non |  |  | Oui |  |  |
+| **P2** Confiance dans les professionnels | Oui | Mitigé | Non | Mitigé | Mitigé | Mitigé | Mitigé | Mitigé |  |  |  |  |
+| **P3** Le sujet compte pour l'acheteur | Mitigé | Mitigé | Mitigé |  | Oui | Oui | Oui |  |  |  |  |  |
+| **PV1** Le vendeur ne connaît pas les risques de son bien |  |  |  |  | Mitigé |  | Oui | Oui |  | Oui |  |  |
+| **PV2** Le vendeur veut les connaître, pour se protéger |  |  |  | Mitigé | Non |  | Mitigé | Mitigé |  | Mitigé |  |  |
+| **PA1** L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir |  |  |  |  |  |  |  |  |  |  |  | Mitigé |
+| **PA2** Cette méconnaissance lui coûte cher |  |  |  |  |  |  |  |  |  |  |  | Non |
+| **PA3** L'assureur veut proposer l'analyse à son client |  |  |  |  | Oui |  |  |  |  |  |  | Mitigé |
+| **H32** Le payeur est le professionnel, pas l'acheteur |  |  |  |  | Mitigé | Mitigé |  | Mitigé |  | Mitigé |  |  |
+| **H33** Besoin d'être rassuré, même sans fondement |  |  |  |  |  | Oui | Oui |  |  | Oui |  |  |
 
 ### Bilan par hypothèse
 
-- **P1 — Pas de conscience au moment d'acheter** : se confirme chez ceux qui ne s'y connaissent pas. Trois acheteurs sur cinq ne regardent pas l'état du bâtiment ; les deux qui le regardent sont aguerris. Une agente le constate aussi : acheteurs et vendeurs en savent peu, et l'expertise est méconnue. _Ce qu'il manque :_ Des acheteurs ordinaires, interrogés avec la trame complète, pour voir si le bâtiment vient de lui-même.
-- **P2 — Confiance dans les professionnels** : partagée. Vraie avant un problème, fausse après : Sophie se fiait à tous, l'acheteur vu par Tom ne se fie plus à personne. Les aguerris ne s'y fient pas pour eux-mêmes, et un agent admet que tous ses confrères ne vérifient pas. _Ce qu'il manque :_ Savoir à quel professionnel, précisément, les acheteurs s'en remettent : la question n'a pas été posée ainsi.
-- **P3 — Le sujet compte pour l'acheteur** : non mesurée. Il compte pour ceux qui savent déjà, et pour Sophie depuis ses déboires. Pour l'acheteur vu par Tom, l'administratif passe avant. _Ce qu'il manque :_ La note sur 10 n'a été demandée à personne. C'est la question la plus rapide à ajouter.
-- **PV1 — Le vendeur ne connaît pas les risques de son bien** : deux agents le constatent, aucun vendeur interrogé. Deux agents disent repérer eux-mêmes la plupart des défauts, les vendeurs ne voyant que l'esthétique. Un acheteur aguerri pense que certains savent et se taisent. _Ce qu'il manque :_ Aucun vendeur n'a été interrogé en tant que vendeur.
-- **PV2 — Le vendeur veut les connaître, pour se protéger** : mitigée. Le réflexe décrit côté vendeur est d'en dire le moins possible, et certains refusent la mauvaise nouvelle. Mais un devis ou un écrit d'expert les protège, et une agente les y pousse. _Ce qu'il manque :_ Un vendeur en cours de vente : a-t-il fait vérifier quelque chose de plus que l'obligatoire, et pourquoi ?
+- **P1 — Pas de conscience au moment d'acheter** : se confirme chez ceux qui ne s'y connaissent pas. Quatre acheteurs sur sept ne regardent pas l'état du bâtiment ; les trois qui le regardent sont aguerris. Camille s'en est remise à son père et aux diagnostics. Une agente le constate aussi : acheteurs et vendeurs en savent peu, et l'expertise est méconnue. _Ce qu'il manque :_ Des acheteurs ordinaires, interrogés avec la trame complète et sans annoncer le sujet, pour voir si le bâtiment vient de lui-même.
+- **P2 — Confiance dans les professionnels** : partagée. Vraie avant un problème, fausse après : Sophie se fiait à tous, l'acheteur vu par Tom ne se fie plus à personne. Les aguerris ne s'y fient pas pour eux-mêmes, et un agent admet que tous ses confrères ne vérifient pas. Camille se fie à l'agence pour les diagnostics, pas pour le conseil ; Gary, en vendeur, s'en remet à son notaire pour les documents. _Ce qu'il manque :_ Poser à chacun la question du professionnel précis : deux réponses seulement à ce jour, l'agence pour les diagnostics et le notaire pour les documents.
+- **P3 — Le sujet compte pour l'acheteur** : non mesurée. Il compte pour ceux qui savent déjà, et pour Sophie depuis ses déboires. Pour l'acheteur vu par Tom, l'administratif passe avant ; pour Camille, ce sont les frais d'agence. _Ce qu'il manque :_ La note sur 10 n'a été demandée à personne, sur onze entretiens. C'est la question la plus rapide à ajouter.
+- **PV1 — Le vendeur ne connaît pas les risques de son bien** : deux agents le constatent, un vendeur l'illustre. Deux agents disent repérer eux-mêmes la plupart des défauts, les vendeurs ne voyant que l'esthétique. Gary, vendeur pourtant aguerri, n'avait lu l'audit de sa copropriété qu'en diagonale, et y a perdu une vente. Un acheteur aguerri pense que certains savent et se taisent. _Ce qu'il manque :_ Un vendeur interrogé avec la trame vendeur : Gary n'apporte qu'un récit, au fil d'un échange libre.
+- **PV2 — Le vendeur veut les connaître, pour se protéger** : mitigée. Le réflexe décrit côté vendeur est d'en dire le moins possible, et certains refusent la mauvaise nouvelle. Mais un devis ou un écrit d'expert les protège, et une agente les y pousse. Gary ne veut suivre le dossier de sa copropriété qu'après coup, et parce qu'il garde le bien. _Ce qu'il manque :_ Un vendeur en cours de vente : a-t-il fait vérifier quelque chose de plus que l'obligatoire, et pourquoi ? Et la piste ouverte par Camille : un dossier de passation remis par le vendeur.
 - **PA1 — L'assureur ne connaît pas l'état du bien, et a intérêt à le savoir** : à moitié. Il ne le connaît pas : confirmé. Rien ne montre qu'il veuille le connaître, puisque la fausse déclaration le protège. _Ce qu'il manque :_ Une compagnie, pas un courtier, et la question sur la maison individuelle.
 - **PA2 — Cette méconnaissance lui coûte cher** : contredite, sur un seul entretien. Ce qui coûte au courtier, c'est le vol et la tempête, pas l'état du bâti. _Ce qu'il manque :_ Les chiffres de sinistralité de l'étude de marché diront mieux qu'un entretien ce que pèse la sécheresse.
 - **PA3 — L'assureur veut proposer l'analyse à son client** : idée bien reçue, canal incertain. Un acheteur imagine de lui-même une assurance d'achat ; le courtier décrit des produits grand public sans sur-mesure. _Ce qu'il manque :_ Trouver qui vend déjà la garantie de revente, et à quelles conditions.
-- **H32 — Le payeur est le professionnel, pas l'acheteur** : une piste : le vendeur. Les acheteurs aguerris ne paieraient pas, et un agent ne paie rien aujourd'hui. Pour Aurélie, c'est au vendeur de payer, sur le conseil de son agent : une expertise à 1 500 ou 2 000 € évite une baisse de prix de 15 000 à 20 000 €. _Ce qu'il manque :_ Poser la question à un vendeur, et le prix à un acheteur ordinaire sans présenter le projet avant.
-- **H33 — Besoin d'être rassuré, même sans fondement** : deux signaux. La seconde personne de l'entretien de David aurait renoncé à tort devant un enduit abîmé. Aurélie voit qu'un écrit d'expert rassure acheteurs et vendeurs, même pour un défaut sans gravité. _Ce qu'il manque :_ La question « Sur quoi aviez-vous besoin d'être rassuré ? » n'a encore été posée à personne.
+- **H32 — Le payeur est le professionnel, pas l'acheteur** : une piste : le vendeur. Les acheteurs aguerris ne paieraient pas, et un agent ne paie rien aujourd'hui. Pour Aurélie, c'est au vendeur de payer, sur le conseil de son agent : une expertise à 1 500 ou 2 000 € évite une baisse de prix de 15 000 à 20 000 €. Un indice chez Camille : ses frais d'agence, vécus comme payés pour rien. _Ce qu'il manque :_ Poser la question à un vendeur, et le prix à un acheteur ordinaire sans présenter le projet avant. Elle a échappé aux deux entretiens de Jean-Yves.
+- **H33 — Besoin d'être rassuré, même sans fondement** : trois signaux. La seconde personne de l'entretien de David aurait renoncé à tort devant un enduit abîmé. Aurélie voit qu'un écrit d'expert rassure acheteurs et vendeurs, même pour un défaut sans gravité. L'acheteur de Gary s'est rétracté devant des travaux de copropriété seulement à l'étude. _Ce qu'il manque :_ La question « Sur quoi aviez-vous besoin d'être rassuré ? » n'a encore reçu aucune réponse directe.
 
-**Ce qui tient le mieux** : P1. Ceux qui ne s'y connaissent pas ne regardent pas
-l'état du bâtiment.
+**Ce qui tient le mieux** : P1. Ceux qui ne s'y connaissent pas ne regardent pas l'état du bâtiment.
 
-**Ce qui bloque** : aucun acheteur ne s'est dit prêt à payer ; la question n'a
-été posée proprement à aucun. La piste la plus
-sérieuse est le vendeur, conseillé par son agent, et aucun vendeur n'a encore
-été interrogé.
+**Ce qui bloque** : Aucun acheteur ne s'est dit prêt à payer ; la question n'a été posée proprement à aucun. La piste la plus sérieuse est le vendeur, conseillé par son agent : on n'a qu'un récit de vendeur, et aucun entretien mené avec la trame vendeur.
 
 ## Modèle
 
@@ -633,6 +633,218 @@ proportion de ventes qui se passent bien n'a pas été chiffrée.
   expert structure.
 
 Suite : elle veut être tenue au courant.
+
+## Jean-Yves : Gary
+
+**Investisseur : rénovation, location et achat-revente** · samedi 28/11 ·
+30 minutes · échange libre, trame acheteur en partie. Il achète des maisons et
+des appartements en copropriété. Un appartement rénové pour la revente est
+finalement mis en location : le marché est tendu, et la vente est tombée.
+
+Biais à garder en tête : il sait lire un bâtiment et s'entoure d'artisans, ce
+n'est pas l'acheteur moyen ; il est engagé dans le débat sur les travaux de sa
+copropriété, et ses chiffres sont les siens.
+
+### À retenir
+
+1. **Une vente perdue sur un audit.** Le compromis était signé ; l'acheteur
+   s'est rétracté en lisant l'audit de la copropriété, qui envisage de gros
+   travaux. Rien n'est voté, mais il a pris peur. Le vendeur, lui, ne l'avait lu
+   qu'en diagonale, confiant dans son notaire. Appuie H27 vu par un vendeur,
+   PV1 et H33.
+2. **Un audit ne se lit pas seul.** Il sert à repérer les axes d'amélioration ;
+   un non-expert y lit une facture à venir. Pour lui, l'isolation par
+   l'extérieur préconisée coûterait 20 000 à 30 000 € par copropriétaire, quand
+   5 000 € de travaux intérieurs ont fait passer son appartement en C. Appuie H4.
+3. **Les préconisations ne sont pas neutres.** Selon lui, les fabricants
+   d'isolation poussent aux gros chantiers ; les subventions et la
+   défiscalisation décident souvent plus que le gain thermique. Et une bonne
+   classe énergétique ne protège pas de la chaleur l'été.
+4. **Lui s'entoure d'artisans.** Un maçon pour les murs en pierre, un
+   charpentier-couvreur pour la toiture : la structure d'abord. Comme Philippe
+   et David, il vérifie par lui-même. Confirme H25, contredit P1 pour lui.
+
+### Ce qui a été dit
+
+- **La vente tombée.** Compromis signé, puis rétractation de l'acheteur à la
+  lecture de l'audit. Les travaux n'étaient qu'à l'étude. Ce n'est pas une
+  surprise sur l'appartement qui a fait perdre la vente, mais la perspective de
+  travaux dans la copropriété.
+- **Ce qu'il regarde avant d'acheter.** L'aspect à la visite et l'histoire du
+  bâtiment : a-t-il été un local commercial, a-t-il toujours été habité ? Il
+  pose le maximum de questions, puis chaque corps de métier donne son avis. Pas
+  de document étudié en détail.
+- **Le pire risque, selon lui.** La structure : un mur porteur fissuré, découvert
+  en cassant un doublage. Cela ne lui est jamais arrivé. Mais le projet peut y
+  perdre sa rentabilité ou sa revente : un défaut connu doit être déclaré, sinon
+  c'est un vice caché.
+- **L'audit énergétique de la copropriété.** Utile pour voir ce qui ne va pas. Il
+  préconise l'isolation par l'extérieur, la meilleure technique en soi, avec
+  désenfumage et ventilation collective. Mais il faut, selon lui, quatre à cinq
+  ans d'études avant le premier chantier, pour un gain proche de celui de
+  l'isolation intérieure.
+- **Son contre-exemple chiffré.** Sur un appartement d'une quarantaine de mètres
+  carrés, isolation intérieure et VMC : 4 500 à 5 000 €, deux classes gagnées,
+  jusqu'en C. Restent les simples vitrages à changer, et les portes palières à
+  améliorer.
+- **Ce qui pousse aux travaux.** Les lois qui vont interdire de louer les
+  logements mal classés, dans un immeuble à moitié loué. Les subventions
+  locales, mises en avant par le syndic. La défiscalisation, pour un
+  propriétaire seul qui isole par l'extérieur. Et des bailleurs qui n'ont rien
+  investi pendant des années et comptent sur les aides. Les subventions sont
+  elles-mêmes un risque : rien ne dit qu'elles dureront.
+- **Un temps long, et flou.** Dans une grande copropriété qu'il connaît, après
+  quatre ans d'études, le chantier annoncé n'a toujours pas commencé. Pendant ce
+  temps, personne ne connaît le montant, et des copropriétaires repoussent leurs
+  propres travaux, comme changer leurs fenêtres. Selon le syndic, ce genre de
+  travaux est souvent rejeté en assemblée.
+- **Les classes énergétiques trompent.** Il habite une maison classée A : l'été,
+  la chaleur entre et ne ressort plus ; seule la climatisation fonctionne. Il ne
+  faut pas laisser croire qu'une bonne classe dispense de climatisation et de
+  chauffage.
+- **Sa position.** Il n'est pas contre les travaux, qui valorisent le bâti. Il
+  veut que chacun compare la dépense au gain réel.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Contredit pour lui | Il regarde la structure et fait venir ses artisans avant d'acheter. |
+| P2 — Confiance dans les professionnels | Nuance | En vendeur, il s'en remet au notaire pour les documents ; en acheteur, à ses propres artisans. |
+| P3 — Le sujet compte pour l'acheteur | Confirme | La structure est primordiale pour lui, et son acheteur a renoncé pour des travaux à venir. Pas de note sur 10. |
+| H2 — Problème coûteux | Appuie | 20 000 à 30 000 € par copropriétaire selon lui, et une vente perdue. |
+| H4 — Les pros ne suffisent pas | Appuie | L'audit est mal compris par les non-experts, et ses préconisations ne sont pas neutres à ses yeux. |
+| H15 — Fenêtre de 10 jours | Éclaire | L'acheteur a usé de la rétractation après le compromis, pour un document de copropriété, pas pour une inspection. |
+| H18 — Documents de copropriété avant l'offre | Éclaire, à vérifier | L'audit a pesé après le compromis ; reste à savoir s'il avait été transmis avant l'offre. |
+| H25 — L'ami qui s'y connaît suffit | Confirme | Un maçon et un charpentier-couvreur à chaque achat. |
+| H27 — Ventes qui capotent à cause de l'état du bien | Appuie, vu par un vendeur | Un compromis annulé à cause de travaux envisagés. |
+| H33 — Besoin d'être rassuré | Appuie | L'acheteur a fui des travaux non votés, que le vendeur juge peu justifiés. |
+| PV1 — Le vendeur ne connaît pas les risques de son bien | Appuie | Vendeur aguerri, il n'avait lu l'audit de sa copropriété qu'en diagonale. |
+| PV2 — Le vendeur veut les connaître, pour se protéger | Nuance | Après la vente perdue, il veut suivre le dossier, mais parce qu'il garde le bien en location. |
+| H32 — Le payeur est le professionnel | Rien | Question non posée. |
+
+Pour la solution : le rapport doit aussi lire la copropriété. Audit, plan de
+travaux, procès-verbaux : traduire les travaux envisagés en coût par lot, en
+chances d'être votés et en gain réel. C'est ce qui a manqué à l'acheteur qui
+s'est rétracté. Rejoint Philippe sur la convocation d'assemblée générale.
+
+Limite : ses chiffres sont ceux d'un praticien engagé dans le débat de sa
+copropriété, un avis et pas une expertise. Contredire un audit demandera un
+expert, pas une lecture automatique.
+
+### Questions non posées
+
+La note sur 10, le prix et qui paierait (H32), le nombre de biens étudiés et la
+façon de les comparer, l'argent dépensé pour se renseigner, ce qu'il prépare
+pour une vente au-delà des diagnostics, et la question de clôture.
+
+### À creuser
+
+- L'acheteur qui s'est rétracté : qu'a-t-il compris de l'audit, et qu'est-ce qui
+  l'aurait rassuré ?
+- Combien de ventes en copropriété tombent après lecture d'un audit ou d'un plan
+  de travaux ? Question pour un notaire ou un syndic.
+- Peut-on estimer, à partir d'un audit, le coût par lot et les chances que les
+  travaux soient votés ?
+- L'audit serait obligatoire tous les 10 à 15 ans : c'est ce qui a été dit, pas
+  une règle vérifiée.
+
+## Jean-Yves : Camille
+
+**Primo-accédante, maison achetée il y a cinq ans** · samedi 28/11 · 8 minutes ·
+trame acheteur, en questions ouvertes. Premier achat : une maison achetée à des
+particuliers par l'intermédiaire d'une agence, juste après le Covid.
+
+Biais à garder en tête : le sujet (risques, surprises) a été annoncé dès
+l'ouverture, ce que la trame déconseille : la spontanéité que teste P1 est
+faussée. Deux pistes (photos de l'installation, expert avec une sonde) viennent
+de l'intervieweur, pas d'elle. L'enregistrement ne sépare pas les voix et la fin
+n'a pas été captée.
+
+### À retenir
+
+1. **Aucune mauvaise surprise en cinq ans, mais des inconnues.** Une grande cuve
+   enterrée sous la terrasse qu'elle ne sait pas utiliser, des bouches de VMC
+   reliées à rien, une marche inexpliquée à l'étage. Les réponses viendront avec
+   les travaux prévus. Nuance H1.
+2. **Ce qui lui a manqué : le mode d'emploi de ce que l'ancien propriétaire a
+   construit.** Les équipements de marque ont leur notice, le fait-maison n'en a
+   aucune. Elle aurait voulu un écrit : quand ça a été fait, comment, et comment
+   ça marche. Appuie H4.
+3. **Elle ne sait pas juger un bâtiment : son père l'a fait pour elle.** Ses
+   critères : emplacement, prix, taille, jardin. Le technique a été confié à son
+   père, très bricoleur, et aux diagnostics. Confirme P1, H21 et H25.
+4. **Plus confiance en son père qu'en l'agence.** Pour elle, l'agence travaille
+   pour le vendeur. Ce qui l'a le plus agacée dans l'achat : environ 15 000 € de
+   frais pour une agence absente des visites. Nuance P2 et P3.
+
+### Ce qu'elle a dit
+
+- **Comment l'achat s'est fait.** Taux très bas juste après le Covid, décision
+  rapide, peu de maisons visitées. Aucun accompagnement en dehors de l'agence et
+  de son père.
+- **Ce qu'elle a vérifié.** Les diagnostics, dont l'énergétique et, croit-elle,
+  l'électricité. Son père a regardé l'installation électrique et les cloisons.
+  Elle comptait sur l'agence pour la fiabilité des diagnostics.
+- **L'agence.** Annonce sur un site de petites annonces, visites faites par les
+  propriétaires, qui répondaient aussi aux questions. Seul apport visible : un
+  dossier remis à l'achat avec les factures (chaudière, entretiens, réparations)
+  et les anciens plans.
+- **La cuve sous la terrasse.** Installée par l'ancien propriétaire, avec une
+  pompe à main et un branchement pour une pompe motorisée. On lui a montré le
+  branchement en passant. Elle ignore où est exactement la cuve, d'où vient
+  l'eau et comment s'en servir.
+- **Les mystères de la maison.** Des bouches de VMC et une mention VMC au
+  compteur, reliées à rien : un projet abandonné ? Rien n'a été démonté pour
+  vérifier. À l'étage, les chambres sont surélevées d'une marche d'une dizaine
+  de centimètres, dangereuse pour les visiteurs. Elle n'y a pas pensé à la visite
+  et aurait voulu savoir pourquoi.
+- **Ce qui l'aurait aidée.** Une notice pour ce qui a été fait maison et un
+  historique écrit des installations. Les photos sont une piste proposée par
+  l'intervieweur, qu'elle a reprise.
+- **Aujourd'hui.** Pas de vente prévue ; des travaux de rénovation à venir, qui
+  montreront ce qu'il y a sous la marche.
+
+### Hypothèses
+
+| Hypothèse | Verdict | Pourquoi |
+|---|---|---|
+| P1 — Pas de conscience au moment d'acheter | Confirme | Emplacement, prix, taille, jardin : l'état du bâti n'est pas dans ses critères. Signal affaibli, le sujet avait été annoncé. |
+| P2 — Confiance dans les professionnels | Nuance | Confiance dans l'agence pour les diagnostics, pas pour le conseil : l'agence travaille pour le vendeur. |
+| P3 — Le sujet compte pour l'acheteur | Nuance | Ce qui l'a le plus agacée, ce sont les frais d'agence. Pas de note sur 10. |
+| H1 — Problème fréquent | Nuance | Aucune mauvaise surprise en cinq ans, mais des inconnues qui ressortiront avec les travaux. |
+| H2 — Problème coûteux | Rien | Aucun coût évoqué. |
+| H4 — Les pros ne suffisent pas | Appuie | Ni les diagnostics ni le dossier de l'agence ne disent rien des installations faites par l'ancien propriétaire. |
+| H21 — Il ne sait pas quoi chercher | Confirme | Elle dit ne pas savoir juger la vétusté. |
+| H22 — Il ne sait pas quelles questions poser | Appuie | La marche, les bouches de VMC : elle n'a pas pensé à demander à la visite. |
+| H25 — L'ami qui s'y connaît suffit | Confirme | Son père a fait la visite technique ; elle lui fait plus confiance qu'à l'agence. |
+| H33 — Besoin d'être rassuré | Rien | Question posée dans l'introduction, sans réponse directe. |
+| H32 — Le payeur est le professionnel | Rien | Question posée en fin d'entretien, réponse non enregistrée. Seul indice : les frais d'agence, vécus comme payés pour rien. |
+
+Ce que ça apporte : un besoin qu'on n'avait pas formulé. Moins alerter sur un
+défaut que transmettre ce que l'ancien propriétaire savait de sa maison : notice
+du fait-maison, historique, photos. Cela rejoint un point déjà relevé,
+l'information ne passe pas du vendeur à l'acheteur, et ouvre une piste côté
+vendeur pour PV2, à tester.
+
+Limite : huit minutes, sujet annoncé et pistes suggérées par l'intervieweur. Un
+signal, pas une validation.
+
+### Questions non posées
+
+La relance de l'étape 3 (sans son père, comment aurait-elle fait ?), « Se
+rassurer » (noyée dans l'introduction), la note sur 10, la suite des questions
+sur le prix, et le contact (étape 7). La réponse sur les coûts en plus du prix
+n'a pas été enregistrée.
+
+### À creuser
+
+- Sans son père, comment aurait-elle jugé la maison ?
+- Sur 10, à combien la gênent ces inconnues, comparées aux frais d'agence ?
+- Un dossier de passation (notice, photos, historique des travaux) : qui devrait
+  le fournir, et paierait-elle pour l'avoir ?
+- Après les travaux : qu'auront révélé la marche et les bouches de VMC, et à quel
+  coût ?
 
 ## L'expert : la demande d'un agent, par SMS
 
