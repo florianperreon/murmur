@@ -76,10 +76,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Savoir si son propre compte est admin | Non | Oui | Oui | Oui | Fait |
 | Voir la roadmap et ses cartes | Non | Non | Non | Toutes | Fait |
 | Créer une carte, dans Backlog seulement | Non | Non | Non | Toutes | En cours |
-| Modifier le titre, la description, la personne ; supprimer une carte | Non | Non | Non | Toutes | Fait |
+| Modifier le titre, la description, le responsable ; supprimer une carte | Non | Non | Non | Toutes | Fait |
 | Déplacer une carte (colonne ou ordre), dans et entre Backlog et Prêt | Non | Non | Non | Toutes | En cours |
 | Déplacer une carte vers, dans ou depuis En cours et Terminé | Non | Non | Non | Non | En cours (coordinateur seul, hors du site) |
-| Affecter une carte à un admin | Non | Non | Non | Toutes | Fait |
+| Désigner un admin responsable d'une carte | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
 | Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
 | Changer `is_admin` | Non | Non | Non | Non | Fait (tableau de bord Supabase seulement) |

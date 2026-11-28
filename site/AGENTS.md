@@ -34,7 +34,7 @@ proposent dans leur rapport.
 
 ## Worktrees et livraison
 
-Le développement se fait dans trois worktrees permanents, à côté de `murmur/`.
+Le développement se fait dans quatre worktrees permanents, à côté de `murmur/`.
 On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 
 | Worktree | Branche locale |
@@ -42,6 +42,7 @@ On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 | `murmur-w1` | `w1` |
 | `murmur-w2` | `w2` |
 | `murmur-w3` | `w3` |
+| `murmur-w4` | `w4` |
 
 Un worktree n'est lié à aucun sujet : il prend la tâche suivante.
 

@@ -21,7 +21,7 @@ up $port="8000": (_besoin "python3" "git")
     set -euo pipefail
     principal=$(git rev-parse --path-format=absolute --git-common-dir); principal=${principal%/.git}
     # Jamais la racine du dépôt : elle contient des notes d'interviews privées.
-    exec python3 -c '
+    exec python3 -I -c '
     import errno, functools, http.server, os, sys
     dossier, port = sys.argv[1], sys.argv[2]
     if not os.path.isfile(os.path.join(dossier, "index.html")) or os.path.basename(dossier) != "site":
@@ -79,7 +79,8 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     while IFS= read -r -d '' f; do
       erreur=$(node --input-type=module --check - < "$f" 2>&1) || { souci=1; echo "Syntaxe : $f"; echo "$erreur" | head -5; }
     done < <(find site -name '*.js' -print0)
-    python3 - <<'PY' || souci=1
+    # -I : sans lui, un html.py posé dans le dossier contrôlé remplacerait le module de Python.
+    python3 -I - <<'PY' || souci=1
     import os, re, sys
     from html.parser import HTMLParser
     soucis = []
@@ -97,8 +98,8 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
     for racine, _, noms in os.walk('site'):
         for nom in sorted(noms):
             chemin = os.path.join(racine, nom)
-            try: texte = open(chemin, encoding='utf-8').read()
-            except UnicodeDecodeError: continue
+            # Aucun fichier sauté : une clé reste lisible dans un fichier qui n'est pas en UTF-8.
+            texte = open(chemin, encoding='utf-8', errors='replace').read().replace('\0', '')
             for motif, quoi in MOTIFS:
                 for m in motif.finditer(texte):
                     # La clé elle-même n'est pas affichée.
@@ -186,7 +187,7 @@ supabase: (_besoin "node")
     if (reglages.statut !== 200) arret(`Supabase refuse la clé ou l’adresse (HTTP ${reglages.statut}).`);
     for (const table of ['requests', 'events', 'members', 'profiles', 'tasks']) {
       const { statut, corps } = await lire(`/rest/v1/${table}?select=*&limit=1`);
-      if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just schema)`);
+      if (statut === 404) dire(false, `table ${table} absente : jouer schema.sql (just copier-schema)`);
       else if (corps?.code === '42501') dire(true, `table ${table} présente, lecture anonyme refusée`);
       else if (statut < 300) dire(false, `table ${table} LISIBLE SANS COMPTE : rejouer schema.sql tout de suite`);
       else dire(false, `table ${table} : réponse inattendue (HTTP ${statut}, ${corps?.code ?? 'sans code'})`);
@@ -202,7 +203,7 @@ supabase: (_besoin "node")
     JS
 
 # Copie schema.sql dans le presse-papiers, à coller dans Supabase > SQL Editor
-schema:
+copier-schema:
     #!/usr/bin/env bash
     set -euo pipefail
     for outil in "wl-copy" "xclip -selection clipboard" "xsel --clipboard --input" "pbcopy"; do
@@ -213,6 +214,9 @@ schema:
     done
     echo "Pas d'accès au presse-papiers (wl-copy, xclip, xsel ou pbcopy). Ouvrez site/schema.sql et copiez-le." >&2
     exit 1
+
+schema:
+    @echo "Rien de copié : utilisez just copier-schema."
 
 #== Git
 
@@ -281,3 +285,22 @@ push: (_besoin "git" "tar")
     read -r -p "Pousser ? Tapez oui : " reponse < /dev/tty || { echo "Pas de terminal : rien poussé." >&2; exit 1; }
     [ "$reponse" = oui ] || { echo "Rien poussé."; exit 1; }
     git push origin "$sha:refs/heads/main"
+
+#== Livrer
+
+# Livre une branche relue : fusion, contrôles, version, push, vérification (ship w1 SHA mineur, ou --dry-run)
+ship $branche $relu *$suite:
+    #!/usr/bin/env bash
+    set -euf
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" "$branche" "$relu" $suite
+
+# Montre tout ce qui partirait, sans rien écrire ni pousser
+ship-essai $branche $relu *$suite:
+    #!/usr/bin/env bash
+    set -euf
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" "$branche" "$relu" $suite --dry-run
+
+# Crée le commit qui annule la dernière version livrée, après confirmation
+rollback:
+    #!/usr/bin/env bash
+    exec bash "{{justfile_directory()}}/site/scripts/livrer.sh" --annuler
