@@ -30,33 +30,22 @@
   <main>
     <section class="entree">
       <h1>Ce qu’il faut savoir sur un bien, avant de faire une offre.</h1>
-      <p class="chapo">Sol, inondations, catastrophes passées&nbsp;: les données publiques autour d’une adresse, puis l’avis d’un expert du bâtiment sur les photos d’un défaut.</p>
+      <p class="chapo">Du sol au toit&nbsp;: les données publiques d’une adresse en 11 chapitres courts, puis l’avis d’un expert du bâtiment sur les photos d’un défaut.</p>
       <noscript><p class="bandeau">La recherche par adresse a besoin de JavaScript.</p></noscript>
       <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="Une adresse, avec la commune">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement ou lien d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1000" placeholder="Une adresse ou un lien d’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <button type="submit" class="bouton">Analyser</button>
         </div>
         <p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
         <p id="message-adresse" class="message" role="status"></p>
-        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN) et sa position à Géorisques, deux services publics. Nous ne la conservons pas.</p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas.</p>
       </form>
       <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a class="bouton sec" href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
-    </section>
-
-    <section id="resultat" class="resultat" aria-labelledby="titre-resultat" aria-busy="false" hidden>
-      <h2 id="titre-resultat" tabindex="-1"></h2>
-      <p id="imprecis" class="note" hidden>Sans numéro de rue, les faits sont lus à un seul point de la rue ou de la commune. Ils peuvent différer devant le logement.</p>
-      <ul id="faits" class="faits"></ul>
-      <button type="button" id="reessayer" class="lien" hidden>Réessayer les sources sans réponse</button>
-      <div class="suite-photos">
-        <p><strong>Ces faits parlent du lieu, pas du logement.</strong> Une zone exposée ne prouve aucun défaut, une zone sans signalement n’en exclut aucun. Pour un défaut que vous voyez, il faut des photos.</p>
-        <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
-      </div>
     </section>
 
     <section class="etapes" aria-labelledby="t-etapes">
@@ -128,6 +117,6 @@
   </footer>
 
   <script type="module" src="accueil.js"></script>
-  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'adresse saisie et les faits affichés. -->
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'adresse saisie. -->
 </body>
 </html>
