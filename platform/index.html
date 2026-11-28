@@ -391,6 +391,25 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pack{border-radius:8px}.pack[aria-checked="true"]{border:2px solid var(--encre);transform:none}.pack .badge,.t-pro em{background:var(--accent);color:#1a0d05}
 #tarifs .carte,#mes .carte,.carte{background:var(--carte);border:1px solid var(--trait);border-radius:8px}
 @media(max-width:760px){.accroche,.etapes ol{grid-template-columns:1fr}.saisie{flex-direction:column}.titre-rapport{flex-direction:column}.r-nav{gap:2px 16px}}
+
+/* Bulletin météo de la maison : 5 thèmes, le temps du thème = son chapitre le plus grave */
+.meteo{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+@media(max-width:900px){.meteo{grid-template-columns:repeat(2,minmax(0,1fr))}.meteo .global{grid-column:1/-1}}
+.meteo .tuile{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;min-height:118px}
+.meteo .tuile svg{width:40px;height:40px}
+.meteo .th{font-size:.82rem;font-weight:600;color:var(--doux);text-transform:uppercase;letter-spacing:.04em}
+.meteo .tps{font-weight:700;font-size:1.02rem;line-height:1.2}
+.meteo .det{font-size:.82rem;color:var(--doux);line-height:1.3}
+.meteo .global{background:var(--encre);color:#fff;border-color:var(--encre)}
+.meteo .global .th,.meteo .global .det{color:#c9cfdb}.meteo .global .tps{font-size:1.35rem}
+.meteo .m-orage .tps{color:var(--urgent)}.meteo .m-averse .tps{color:var(--attention)}.meteo .m-soleil .tps{color:var(--ok)}
+.meteo .global.m-orage .tps{color:#ff8a80}.meteo .global.m-averse .tps{color:#ffc46b}.meteo .global.m-soleil .tps{color:#7ee0a8}
+.apercu .meteo .tuile:not(.offert):not(.global) svg,.apercu .meteo .tuile:not(.offert):not(.global) .tps,.apercu .meteo .tuile:not(.offert):not(.global) .det{filter:blur(6px);user-select:none}
+.apercu .meteo .tuile:not(.offert):not(.global) .th::after{content:" 🔒"}
+/* Accueil : pour qui, et le chiffre qui pose le problème */
+.pour-qui{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
+.choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="charte-baraque.css">
 </head>
@@ -414,6 +433,12 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
         </div>
       </form>
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
+      <p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener">Baromètre Qualitel-Ipsos 2022</a></p>
+      <ul class="pour-qui" aria-label="Pour qui">
+        <li><b>Acheteur</b> · savoir avant l’offre</li>
+        <li><b>Vendeur</b> · rassurer l’acheteur</li>
+        <li><b>Agent, notaire</b> · un rapport par bien</li>
+      </ul>
       <div class="precise" id="precise"></div>
       <p class="etat" id="etat" role="status"></p>
     </div>
@@ -521,6 +546,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 
   <section class="partie" id="s-impacts" aria-labelledby="t-bref">
     <h2 id="t-bref">En bref</h2>
+    <div id="meteo" class="meteo" aria-label="Bulletin météo de la maison"></div>
     <p class="bilan"><span id="b-alerte">…</span> <span id="b-texte">Lecture des sources en cours</span></p>
     <div id="voyants" class="sum"></div>
     <div id="r-debloc"></div>
@@ -1198,8 +1224,26 @@ document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matche
   i.checked?COCHES.add(k):COCHES.delete(k);document.querySelectorAll('input[data-k]').forEach(o=>{if(o.dataset.k===k)o.checked=i.checked})});
 /* « En bref » : les 11 chapitres du plus grave au moins grave, avec leur niveau. */
 const CH_SRC={'Le sol':'BRGM (forages, cavités, nappes) ; Géorisques (zones inondables, argile, radon, sites industriels, catastrophes naturelles).','Murs et structure':'BDNB (matériaux, année) ; DPE de l’ADEME.','Toiture':'BDNB ; DPE de l’ADEME.','Fenêtres':'BDNB ; DPE de l’ADEME.','Électricité':'Diagnostic du vendeur.','Chauffage et eau chaude':'DPE de l’ADEME ; BDNB.','Aération':'DPE de l’ADEME ; BDNB.','Plomb et amiante':'BDNB (année de construction) ; diagnostics du vendeur.','Eaux usées':'Contrôle de l’assainissement du vendeur.','Énergie':'DPE de l’ADEME.','Règles de la commune':'Géoportail de l’urbanisme (zone, servitudes, monuments historiques).'};
+const THEMES=[['Sol et eau',['Le sol','Eaux usées']],['Structure',['Murs et structure','Toiture','Fenêtres']],['Énergie et confort',['Énergie','Chauffage et eau chaude','Aération']],['Santé et sécurité',['Plomb et amiante','Électricité']],['Règles',['Règles de la commune']]];
+const TEMPS={alerte:['orage','Orage','à regarder de près'],vigilance:['averse','Averses','à vérifier'],document:['brume','Brume','document à demander'],indispo:['couvert','Ciel couvert','pas de donnée'],sans:['soleil','Soleil','rien à signaler']};
+const ICO={
+  soleil:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="7.5" fill="#F5B82E"/><g stroke="#F5B82E" stroke-width="2.6" stroke-linecap="round"><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.7 8.7l2.8 2.8M28.5 28.5l2.8 2.8M8.7 31.3l2.8-2.8M28.5 11.5l2.8-2.8"/></g></svg>',
+  averse:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 25a6 6 0 0 1-.6-12A8.5 8.5 0 0 1 28 12.5 6.3 6.3 0 0 1 28.5 25z" fill="#8C97A8"/><g stroke="#2E7BD6" stroke-width="2.4" stroke-linecap="round"><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5"/></g></svg>',
+  orage:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 24a6 6 0 0 1-.6-12A8.5 8.5 0 0 1 28 11.5 6.3 6.3 0 0 1 28.5 24z" fill="#4B5568"/><path d="M21 22l-5 9h5l-2 7 8-11h-5l3-5z" fill="#F5B82E"/></svg>',
+  brume:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 22a6 6 0 0 1-.6-12A8.5 8.5 0 0 1 28 9.5 6.3 6.3 0 0 1 28.5 22z" fill="#B7C0CC"/><g stroke="#8C97A8" stroke-width="2.4" stroke-linecap="round"><path d="M8 27h24M11 32h20"/></g></svg>',
+  couvert:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 29a7 7 0 0 1-.7-14A10 10 0 0 1 29.6 14 7.4 7.4 0 0 1 30 29z" fill="#B7C0CC"/></svg>'};
+function renderMeteo(C){
+  const par=Object.fromEntries(C.map(c=>[c.titre,c]));
+  const tuiles=THEMES.map(([nom,tits])=>{const cs=tits.map(t=>par[t]).filter(Boolean);if(!cs.length)return'';
+    const niv=cs.map(c=>c.niv).sort((a,b)=>RANG[a]-RANG[b])[0],[k,lib,det]=TEMPS[niv],off=cs.some(c=>c.offert);
+    const n=cs.filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
+    return `<div class="tuile m-${k}${off?' offert':''}">${ICO[k]}<span class="th">${esc(nom)}</span><span class="tps">${lib}</span><span class="det">${n?n+' chapitre'+(n>1?'s':'')+' '+det:det}</span></div>`}).join('');
+  const pire=C.length?C[0].niv:'indispo',[k,lib]=TEMPS[pire],pts=nbPoints();
+  const verdict={alerte:'Avis de tempête : à voir avant toute offre',vigilance:'Temps variable : des points à vérifier',document:'Éclaircies : quelques documents à demander',indispo:'Données incomplètes',sans:'Beau temps sur la maison'}[pire];
+  $('#meteo').innerHTML=`<div class="tuile global m-${k}">${ICO[k]}<span class="th">La météo de la maison</span><span class="tps">${verdict}</span><span class="det">${pts} point${pts>1?'s':''} à regarder sur ${C.length} chapitres</span></div>${tuiles}`;
+}
 function renderSommaire(){
-  const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();
+  const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();renderMeteo(C);
   $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres.`;
   $('#voyants').innerHTML=C.map(c=>`<a class="ligne${c.offert?' offert':''}" href="#${c.id}" data-ch="${esc(c.titre)}"><b>${c.n}. ${esc(c.titre)}</b><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></a>`).join('');$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
@@ -1724,7 +1768,7 @@ function verrouiller(on){
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#meteo .tuile:not(.offert):not(.global) .tps,#meteo .tuile:not(.offert):not(.global) .det,#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
