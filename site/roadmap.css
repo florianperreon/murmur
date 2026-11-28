@@ -89,4 +89,4 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
 @media (max-width: 480px) {
   .roadmap .haut { flex-wrap: wrap; row-gap: 0; } .haut #outils { order: 1; flex: 1 0 100%; text-align: right; }
   .colonne { max-height: max(340px, calc(100dvh - 240px)); } .gestes kbd, .envoi kbd { display: none; }
-  .deux { grid-template-columns: minmax(0, 1fr); } dialog { padding: 16px; } }
+  .deux:not(.serre) { grid-template-columns: minmax(0, 1fr); } dialog { padding: 16px; } }

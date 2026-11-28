@@ -7,7 +7,13 @@ import { deconnecter, pret, supabase, surChangement, utilisateur } from './sessi
 const COLONNES = { backlog: 'Backlog', ready: 'Prêt', in_progress: 'En cours', done: 'Terminé' };
 const MOBILES = ['backlog', 'ready']; // seules colonnes où le site déplace une carte, la base applique la même règle
 const NOTES = { in_progress: 'Cartes déplacées par le coordinateur.', done: 'Cartes déplacées par le coordinateur.' };
-const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable' };
+const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable', model: 'Modèle', effort: 'Effort' };
+// Agent lancé par le coordinateur : valeurs et défauts de schema.sql.
+const CHOIX = {
+  model: { opus: 'Opus', sonnet: 'Sonnet', haiku: 'Haiku', fable: 'Fable' },
+  effort: { low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' },
+};
+const DEFAUTS = { model: 'opus', effort: 'medium' };
 const LUS = '*'; // une colonne nommée qui manque à la base (version) ferait échouer toute la lecture
 const PERIODE = 10000;
 const DELAI = 15000;
@@ -104,7 +110,7 @@ const demo = {
   taches: async () => structuredClone([...fictives.values()]),
   async creer(v) {
     const maintenant = new Date().toISOString();
-    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, blocked: false, blocked_at: null, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
+    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, blocked: false, blocked_at: null, ...DEFAUTS, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
     if (t.status === 'done') t.completed_at = maintenant;
     fictives.set(t.id, t);
     return structuredClone(t);
@@ -178,7 +184,7 @@ function alerter(message = '') {
 }
 
 if (!pret) {
-  [['backlog', 'Exemple fictif : imprimer un avis en une page'], ['backlog', 'Exemple fictif : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.' }],
+  [['backlog', 'Exemple fictif : imprimer un avis en une page'], ['backlog', 'Exemple fictif : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.', model: 'sonnet', effort: 'high' }],
     ['ready', 'Exemple fictif : prévenir quand une photo est floue', { description: 'Avant l’envoi, sur le téléphone, sans bloquer la personne.' }], ['ready', 'Exemple fictif : relire la mention RGPD', { assignee_id: 'fictif' }],
     ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2' }],
     ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', version: '0.1.0', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
@@ -337,6 +343,7 @@ async function charger() {
     $('#fraicheur').textContent = `· à jour à ${new Date().toLocaleTimeString('fr-FR')}`;
     $('#fraicheur').className = '';
     dessiner();
+    montrerChoix();
     synchroniser();
     reprendre();
     rendreEbauches();
@@ -507,6 +514,10 @@ function dessinerResponsable({ assignee_id: id }) {
 // L'agent qui y travaille ; une fois terminée, la version du site qui la contient.
 const marque = (t) => (t.status === 'done' ? t.version && `v${t.version}` : t.agent && `Agent ${t.agent}`);
 
+// Modèle et effort, dits seulement s'ils diffèrent du défaut. La base peut ne pas encore les avoir.
+const nomChoix = (c, v) => CHOIX[c][v] ?? v;
+const reglage = (t) => (Object.keys(CHOIX).some((c) => versChamp(t, c) !== DEFAUTS[c]) ? Object.keys(CHOIX).map((c) => nomChoix(c, versChamp(t, c))).join('\u00a0·\u00a0') : '');
+
 function dessinerCarte(t) {
   const li = el('li', '', 'carte');
   li.dataset.id = t.id;
@@ -520,7 +531,7 @@ function dessinerCarte(t) {
     li.classList.add('bloquee');
     li.append(question(t));
   }
-  const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`].filter(Boolean).join(' · ');
+  const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`, reglage(t)].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
   tete.append(h3, ...(li.draggable ? [boutonDeplacer(lien)] : []));
   li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
@@ -593,7 +604,7 @@ function dessiner() {
   for (const [colonne, z] of zones) {
     const liste = cartes(colonne).sort(pourEcran);
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), t.completed_at && livree(t.completed_at), MOBILES.includes(t.status),
+      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), MOBILES.includes(t.status),
         bloquee(t) && [demande(t), suite(t), questionDe(t)?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
@@ -737,7 +748,7 @@ document.addEventListener('dragend', finirGlisse);
 
 const formFiche = $('#fiche form');
 const champs = () => formFiche.elements;
-const versChamp = (t, c) => t[c] ?? '';
+const versChamp = (t, c) => t[c] ?? DEFAUTS[c] ?? '';
 const lireFiche = () => Object.fromEntries(Object.keys(CHAMPS).map((c) => [c, champs()[c].value]));
 const modifies = () => Object.keys(CHAMPS).filter((c) => champs()[c].value !== fiche.origine[c]);
 
@@ -746,6 +757,15 @@ function remplirPersonnes(valeur) {
   if (valeur && !options.some((o) => o.value === valeur)) options.push(new Option(personnes ? 'Ancien admin' : valeur === moi.id ? moi.email : 'Responsable actuel', valeur));
   champs().assignee_id.replaceChildren(new Option('Personne', ''), ...options);
   champs().assignee_id.value = valeur;
+}
+for (const c of Object.keys(CHOIX)) champs()[c].append(...Object.entries(CHOIX[c]).map(([v, nom]) => new Option(nom, v)));
+function remplirChoix(c, valeur) {
+  if (![...champs()[c].options].some((o) => o.value === valeur)) champs()[c].append(new Option(valeur, valeur));
+  champs()[c].value = valeur;
+}
+// La base n'a pas encore ces colonnes : les listes n'apparaissent pas.
+function montrerChoix() {
+  $('[data-choix]').hidden = serveur.size > 0 && ![...serveur.values()].some((t) => 'model' in t);
 }
 // Une nouvelle carte est proposée au compte qui la crée, s'il est toujours admin.
 function verifierMoi() {
@@ -763,7 +783,7 @@ function remplirColonne(valeur) {
   $('#fige').textContent = libre ? '' : FIGEE;
 }
 function remplir(c, valeur) {
-  if (c === 'assignee_id') remplirPersonnes(valeur); else if (c === 'status') remplirColonne(valeur); else champs()[c].value = valeur;
+  if (c === 'assignee_id') remplirPersonnes(valeur); else if (c === 'status') remplirColonne(valeur); else if (c in CHOIX) remplirChoix(c, valeur); else champs()[c].value = valeur;
   if (c in LIMITES) jauger(c);
 }
 // Ce qui serait écrit dans la base.
@@ -820,6 +840,7 @@ function ouvrirFiche(id, reprise) {
   $('#t-fiche').textContent = id ? 'Carte' : 'Nouvelle carte';
   for (const s of ['[data-colonne]', '[data-supprimer]', '[data-fermer]', '[data-discussion]']) $(s).hidden = !id;
   $('[data-annuler]').hidden = Boolean(id);
+  montrerChoix();
   for (const c of Object.keys(CHAMPS)) {
     remplir(c, versChamp(t, c));
     fiche.recu[c] = versChamp(t, c);
@@ -849,7 +870,7 @@ function occuper(oui, texte = fiche?.id ? 'Enregistrer' : 'Créer') {
   for (const b of boutons) b.disabled = oui;
   for (const c of ['title', 'description']) champs()[c].readOnly = oui;
   champs().status.disabled = oui || !MOBILES.includes(champs().status.value);
-  champs().assignee_id.disabled = oui;
+  for (const c of ['assignee_id', ...Object.keys(CHOIX)]) champs()[c].disabled = oui;
   boutons[0].textContent = texte;
 }
 
@@ -886,7 +907,7 @@ function synchroniser() {
     if (curseur || figee) fiche.suivis.add(c);
     if (curseur && champ.setSelectionRange) champ.setSelectionRange(...curseur);
   }
-  const lisible = (c) => ({ status: COLONNES[t.status], assignee_id: t.assignee_id ? nomDe(t.assignee_id) : 'Personne' }[c] ?? (abreger(t[c] ?? '', 300) || 'vide'));
+  const lisible = (c) => ({ status: COLONNES[t.status], assignee_id: t.assignee_id ? nomDe(t.assignee_id) : 'Personne', model: nomChoix('model', versChamp(t, 'model')), effort: nomChoix('effort', versChamp(t, 'effort')) }[c] ?? (abreger(t[c] ?? '', 300) || 'vide'));
   const texte = [...Object.keys(fiche.annonce).map((c) => `${CHAMPS[c]} : changé ailleurs pendant votre saisie. Enregistrer remplacera « ${lisible(c)} ».`),
     ...[...fiche.suivis].map((c) => `${CHAMPS[c]} : changé ailleurs, le champ montre la nouvelle valeur.`)].join('\n');
   if ($('[data-conflit]').textContent !== texte) $('[data-conflit]').textContent = texte;
@@ -968,6 +989,7 @@ async function creer() {
   if (taches.size >= MAX) { $('[data-erreur]').textContent = REFUS.limite_taches; return; }
   const { cle } = fiche;
   const [title, description, assignee_id] = ['title', 'description', 'assignee_id'].map(aEcrire);
+  const choix = Object.fromEntries(Object.keys(CHOIX).map((c) => [c, aEcrire(c)]).filter(([c, v]) => v !== DEFAUTS[c])); // la base donne les défauts
   const [n, auteur, compare] = [tour, moi.id, charge];
   const saisie = JSON.stringify(lireFiche());
   const connues = new Set(serveur.keys());
@@ -975,7 +997,7 @@ async function creer() {
   let echec;
   try {
     await ecrire(async () => {
-      const t = await base.creer({ title, description, assignee_id, status: 'backlog', position: placer(cartes('backlog'), 0).position });
+      const t = await base.creer({ title, description, assignee_id, ...choix, status: 'backlog', position: placer(cartes('backlog'), 0).position });
       if (n !== tour) return oublier(auteur, cle, saisie);
       serveur.set(t.id, t);
       taches.set(t.id, t); // la création suivante en tient compte, même si d'autres écritures attendent
