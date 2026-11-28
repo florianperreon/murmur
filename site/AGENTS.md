@@ -52,8 +52,9 @@ Ces branches restent locales : seul `main` est poussé.
 **Chaque fois qu'un agent a fini**, il livre sur sa branche :
 
 1. Committer, fichier par fichier, uniquement ses fichiers.
-2. `git merge main`, pour s'actualiser. Conflit dans un fichier d'un autre :
-   s'arrêter et prévenir le coordinateur. Ne jamais réécrire un commit déjà livré.
+2. `git merge main`, pour s'actualiser. L'agent résout les conflits, sans rien
+   changer d'autre dans la fusion, et les cite dans son rapport. Ne jamais réécrire
+   un commit déjà livré.
 3. `just check`, `just sql` si la base change, et ses propres tests, sur le résultat.
 4. Rendre son rapport, avec le SHA complet. Le coordinateur lance un **agent
    relecteur**, qui suit [RELECTURE.md](RELECTURE.md). `REFUS` : l'auteur corrige et
@@ -63,7 +64,8 @@ Ces branches restent locales : seul `main` est poussé.
    `just --justfile murmur/justfile --working-directory murmur ship <w> <sha>`.
    Conflit : le script échoue, il résout, committe et relance la même commande. Toute
    autre erreur : corriger, ou la signaler au coordinateur.
-6. Annoncer la version livrée. Les agents ne poussent jamais autrement que par `ship`,
+   `site/version.json` et `site/schema-applique.txt` ne sont jamais écrits par un agent.
+6. Annoncer la version livrée et les lignes `RESOLU`, que le coordinateur fait relire. Les agents ne poussent jamais autrement que par `ship`,
    jamais de `--force`. Une action refusée par les autorisations ne se contourne pas.
 
 Un relecteur ne relit jamais son propre code.
