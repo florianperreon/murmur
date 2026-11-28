@@ -50,6 +50,12 @@ button{font:inherit;cursor:pointer}
 .precise .ligne{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .precise input{flex:1 1 260px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;min-height:44px}
 .etat{margin-top:14px;color:var(--fissure);font-weight:500;min-height:1.5em}
+.deux-voies{display:grid;gap:14px;margin-top:14px}@media(min-width:760px){.deux-voies{grid-template-columns:1.4fr 1fr}}
+.deux-voies>div{background:var(--enduit);border-radius:12px;padding:14px}.deux-voies p{font-size:.92rem;color:var(--pierre);margin:4px 0 10px}
+.deux-voies textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;margin-bottom:10px;resize:vertical}
+.favori{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ardoise);color:#fff;font-weight:700;text-decoration:none;cursor:grab}
+.adresse-probable{margin-top:16px;border-left:5px solid var(--cordeau);background:#EEF2FE;border-radius:10px;padding:12px 14px}.adresse-probable .n{font-size:.9rem;color:var(--pierre);margin-top:4px}
+.cands{display:grid;gap:6px;margin-top:10px}.cand{text-align:left;background:var(--blanc);border:1.5px solid var(--joint);border-radius:9px;padding:9px 12px;min-height:44px}.cand span{display:block;font-size:.85rem;color:var(--pierre)}.cand.on{border-color:var(--cordeau)}
 
 #rapport{display:none;padding-bottom:60px}
 .titre-rapport{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;padding:26px 0 18px}
@@ -137,7 +143,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <p class="chapo">Sol, inondations, catastrophes passées, énergie, prix du quartier, pollution : tout ce que disent les données publiques, réuni en un rapport.</p>
     <form class="cherche" id="f" autocomplete="off">
       <div class="barre">
-        <input id="q" type="text" placeholder="Une adresse, ou le lien d'une annonce" aria-label="Adresse ou lien d'annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <input id="q" type="text" placeholder="Une adresse, le lien ou le texte d'une annonce" aria-label="Adresse, lien ou texte d'annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
         <button class="btn" type="submit">Analyser</button>
       </div>
       <ul class="sugg" id="sugg" role="listbox"></ul>
@@ -155,6 +161,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <button class="btn sec" id="copier" type="button">Copier le lien du rapport</button>
   </div>
 
+  <div class="carte" id="r-annonce" style="display:none;margin-bottom:18px"></div>
   <div class="tete">
     <div class="carte">
       <div class="bilan"><span class="gros" id="b-alerte">…</span><span id="b-texte">Lecture des sources en cours</span></div>
@@ -178,7 +185,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <li>Adresse : Base adresse nationale, via le géocodeur de l'IGN (data.geopf.fr).</li>
       <li>Risques, argiles, catastrophes naturelles, radon, sismicité, sites pollués, installations classées, cavités, mouvements de terrain : API Géorisques (ministère de la Transition écologique, BRGM).</li>
       <li>Bâtiment, copropriété, dernière vente du bâtiment : Base de données nationale des bâtiments (BDNB, CSTB), version ouverte.</li>
-      <li>DPE : observatoire des DPE de l'ADEME (logements existants, depuis juillet 2021).</li>
+      <li>DPE : observatoire des DPE de l'ADEME (logements existants, depuis juillet 2021). L’adresse probable d’une annonce vient du croisement de son DPE (consommation, émissions, surface) avec cette base : un DPE antérieur à juillet 2021 ne peut pas être retrouvé.</li>
       <li>Ventes : DVF open data, via l'API du Cerema.</li>
     </ul>
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
@@ -230,30 +237,107 @@ function lireLien(url){let u;try{u=new URL(url)}catch(e){return null}const host=
 
 async function traiter(v){
   etat('');$('#precise').style.display='none';
-  if(!v){etat('Indiquez une adresse ou collez le lien d’une annonce.');return}
+  if(!v){etat('Indiquez une adresse, ou collez le lien ou le texte d’une annonce.');return}
+  if(v.length>160&&!/^https?:\/\/\S+$/i.test(v)){analyserAnnonce(v,null);return}
   if(/^https?:\/\//i.test(v)){
     const L=lireLien(v);if(!L){etat('Ce lien n’est pas lisible.');return}
     let commune=null;
     if(L.ville){try{commune=await geocode(L.ville+' '+(L.cp||''),'municipality')}catch(e){}}
-    afficherPrecision(L,commune);return}
+    afficherLien(L,commune,v);return}
   try{etat('Recherche de l’adresse…');const c=await geocode(v);etat('');lancer(c)}catch(e){etat('Adresse introuvable. Essayez avec le numéro, la rue et la ville.')}
 }
-function afficherPrecision(L,commune){
+const BASE=location.origin+location.pathname;
+const BOOKMARK="javascript:(()=>{let h='';try{const a=window.__NEXT_DATA__.props.pageProps.ad,t={};(a.attributes||[]).forEach(x=>t[x.key]=x.value_label||x.value);h='Prix : '+(a.price&&a.price[0])+' €\\nSurface : '+t.square+' m²\\nPièces : '+t.rooms+'\\nClasse énergie : '+t.energy_rate+'\\nGES : '+t.ges+'\\nType : '+t.real_estate_type+'\\nVille : '+a.location.city+' ('+a.location.zipcode+')\\n'}catch(e){}const l=[...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s=>s.textContent).join(' ').slice(0,4000);const x=(h+document.title+'\\n'+document.body.innerText).slice(0,14000)+'\\n'+l;window.open('"+BASE+"#annonce='+encodeURIComponent(location.href)+'&texte='+encodeURIComponent(x))})()";
+function afficherLien(L,commune,url){
   const p=$('#precise');p.style.display='block';
   const quoi=[L.type?L.type[0].toUpperCase()+L.type.slice(1):'Bien',commune?'à '+commune.city+' ('+commune.postcode+')':null].filter(Boolean).join(' ');
-  p.innerHTML=`<h3>Annonce ${esc(L.site)} lue : ${esc(quoi)}</h3>
-  <p style="margin-top:6px;color:var(--pierre)">${commune?'Le lien ne donne pas l’adresse exacte, et les annonces la cachent souvent.':'Le lien ne donne ni l’adresse ni la commune.'} Avec la rue, le rapport descend jusqu’au bâtiment ; sans elle, il porte sur la commune.</p>
-  <div class="ligne"><input id="q2" type="text" placeholder="${commune?'Rue et numéro, si l’annonce ou la visite les donnent':'Commune du bien'}" aria-label="Précision d’adresse" value="${commune?'':''}"><button class="btn" id="go2" type="button">Analyser</button>${commune?'<button class="btn sec" id="gocom" type="button">Analyser la commune</button>':''}</div>`;
-  const q2=$('#q2');q2.focus();
-  const go=async()=>{const v=q2.value.trim();if(!v)return;try{const c=await geocode(commune?v+' '+commune.postcode+' '+commune.city:v);c.typeHint=L.type;lancer(c)}catch(e){etat('Adresse introuvable.')}};
-  $('#go2').onclick=go;q2.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  p.innerHTML=`<h3>Annonce ${esc(L.site)} : ${esc(quoi)}</h3>
+  <p style="margin-top:6px;color:var(--pierre)">Les sites d’annonces empêchent un autre site de lire leurs pages. Envoyez-nous l’annonce en un geste : Previo en extrait prix, surface et DPE, puis retrouve l’adresse probable en croisant le DPE avec la base de l’ADEME.</p>
+  <div class="deux-voies">
+    <div><b>Coller le texte</b><p>Sur l’annonce, sélectionnez tout (Ctrl+A ou Cmd+A), copiez, puis collez ici.</p><textarea id="txt" rows="4" placeholder="Texte de l’annonce"></textarea><button class="btn" id="lire" type="button">Lire l’annonce</button></div>
+    <div><b>Ou en un clic, la prochaine fois</b><p>Glissez ce bouton dans votre barre de favoris. Sur n’importe quelle annonce, un clic l’ouvre dans Previo.</p><a class="favori" id="favori" href="#">Previo ↗</a></div>
+  </div>
+  ${commune?'<p style="margin-top:12px"><button class="btn sec" id="gocom" type="button">Analyser seulement la commune</button></p>':''}`;
+  $('#favori').href=BOOKMARK;$('#favori').onclick=e=>{e.preventDefault();etat('Glissez ce bouton dans la barre de favoris, puis cliquez dessus depuis une annonce.')};
+  $('#lire').onclick=()=>{const t=$('#txt').value.trim();if(t.length<40){etat('Collez le texte complet de l’annonce.');return}analyserAnnonce(t,url)};
   if(commune)$('#gocom').onclick=()=>{commune.typeHint=L.type;lancer(commune)};
+}
+
+/* Lecture d'une annonce (texte collé ou envoyé par le favori) */
+function lireAnnonce(texte,url){
+  const t=texte.replace(/[   ]/g,' ').replace(/&nbsp;/g,' ');
+  const num=s=>s==null?null:+String(s).replace(/[\s.]/g,'').replace(',','.');
+  const L=url?lireLien(url):null;const a={site:L&&L.site,url,type:L&&L.type,ville:L&&L.ville,cp:L&&L.cp&&L.cp.length===5?L.cp:null};
+  if(!a.type)a.type=/\b(maison|villa|pavillon|long[eè]re|corps de ferme)\b/i.test(t.slice(0,3000))?'maison':/\b(appartement|studio|duplex|loft|T\d\b|F\d\b)/i.test(t.slice(0,3000))?'appartement':null;
+  let m;const prixs=[...t.matchAll(/(\d{1,3}(?:[ .]\d{3})+|\d{5,8})\s?€(?!\s?(?:\/|par|le m|de charges|\/mois|mensuel))/g)].map(x=>num(x[1])).filter(v=>v>=20000&&v<20e6);
+  if((m=t.match(/"price"\s*:\s*"?(\d{4,9})/)))prixs.push(+m[1]);
+  if(prixs.length)a.prix=Math.max(...prixs);
+  if((m=t.match(/surface(?: habitable)?\s*:?\s*(\d{1,4}(?:[,.]\d+)?)\s?m(?:²|2)/i))||(m=t.match(/(\d{1,4}(?:[,.]\d+)?)\s?m(?:²|2)(?!\s*(?:de )?terrain)/i)))a.surface=num(m[1]);
+  if(a.surface&&(a.surface<9||a.surface>2000))a.surface=null;
+  if((m=t.match(/terrain[^\d\n]{0,25}(\d[\d ]{0,8})\s?m(?:²|2)/i)))a.terrain=num(m[1]);
+  if((m=t.match(/(\d{1,2})\s?pi[eè]ces?/i))||(m=t.match(/Pi[eè]ces\s*:\s*(\d{1,2})/i)))a.pieces=+m[1];
+  if((m=t.match(/(\d{1,3})\s?kWh(?:\s?(?:ep|EP|e\.p\.))?\s?\/\s?m(?:²|2)/i))||(m=t.match(/consommation[^\d\n]{0,40}(\d{1,3})\s?kWh/i)))a.kwh=+m[1];
+  if((m=t.match(/(\d{1,3})\s?kg\s?(?:eq\.?\s?)?CO(?:2|₂)\s?\/\s?m(?:²|2)/i))||(m=t.match(/[ée]missions?[^\d\n]{0,40}(\d{1,3})\s?kg/i)))a.kgco2=+m[1];
+  if((m=t.match(/(?:classe [ée]nergie|DPE|performance [ée]nerg[ée]tique|[ée]tiquette [ée]nergie|consommation [ée]nerg[ée]tique)[^A-Za-z\d\n]{0,8}(?:classe\s)?([A-G])\b/i)))a.dpe=m[1].toUpperCase();
+  if((m=t.match(/(?:GES|gaz [àa] effet de serre|classe climat|[ée]missions de gaz)[^A-Za-z\d\n]{0,8}(?:classe\s)?([A-G])\b/i)))a.ges=m[1].toUpperCase();
+  if((m=t.match(/(?:construit|construction|bâtie?|année)[^\d\n]{0,20}((?:18|19|20)\d{2})/i)))a.annee=+m[1];
+  if(!a.cp){if((m=t.match(/"postalCode"\s*:\s*"(\d{5})"/))||(m=t.match(/\((\d{5})\)/))||(m=t.match(/\b([0-9][0-9AB]\d{3})\b(?=[ ,]+[A-ZÀ-Ý])/)))a.cp=m[1]}
+  if(!a.ville){if((m=t.match(/"addressLocality"\s*:\s*"([^"]+)"/))||(m=t.match(/Ville\s*:\s*([^\n(]+)/))||(a.cp&&(m=t.match(new RegExp("([A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+(?:[ -][A-Za-zÀ-ÿ'’-]+){0,3})\\s*\\(?"+a.cp)))))a.ville=m[1].trim()}
+  return a;
+}
+async function analyserAnnonce(texte,url){
+  const a=lireAnnonce(texte,url);
+  let commune=null;
+  try{if(a.cp||a.ville)commune=await geocode([a.ville,a.cp].filter(Boolean).join(' '),'municipality')}catch(e){}
+  if(!commune){etat('Commune introuvable dans l’annonce. Tapez plutôt la ville ou l’adresse.');return}
+  a.commune=commune.city;a.citycode=commune.citycode;
+  etat('Annonce lue. Recherche de l’adresse par le DPE…');
+  const c=await trouverAdresse(a).catch(()=>null);a.cands=c||[];
+  if(a.cands.length){try{const ctx=await geocode(a.cands[0].adresse_ban);ctx.typeHint=a.type;ctx.annonce=a;lancer(ctx);return}catch(e){}}
+  commune.typeHint=a.type;commune.annonce=a;lancer(commune);
+}
+async function trouverAdresse(a){
+  if(!a.citycode||!(a.kwh||a.dpe))return null;
+  const base=['code_insee_ban:'+a.citycode];if(a.type)base.push('type_batiment:'+a.type);
+  const e=[];if(a.kwh)e.push('conso_5_usages_par_m2_ep:'+a.kwh);else e.push('etiquette_dpe:'+a.dpe);
+  const g=a.kgco2?'emission_ges_5_usages_par_m2:'+a.kgco2:a.ges?'etiquette_ges:'+a.ges:null;
+  const S=(d)=>a.surface?['surface_habitable_logement:['+(a.surface-d).toFixed(1)+' TO '+(a.surface+d).toFixed(1)+']']:[];
+  const essais=[[...base,...e,...(g?[g]:[]),...S(1.5)],[...base,...e,...(g?[g]:[]),...S(4)],[...base,...e,...S(1.5)]];
+  if(!a.surface&&!a.kwh)return null;
+  for(const f of essais){
+    const d=await j(ADEME+'lines?size=60&sort=-date_etablissement_dpe&select=adresse_ban,surface_habitable_logement,date_etablissement_dpe,etiquette_dpe,conso_5_usages_par_m2_ep,type_batiment&qs='+encodeURIComponent(f.join(' AND ')));
+    const vus=new Map();(d.results||[]).filter(r=>r.adresse_ban).forEach(r=>{if(!vus.has(r.adresse_ban))vus.set(r.adresse_ban,r)});
+    const l=[...vus.values()].sort((x,y)=>Math.abs((x.surface_habitable_logement||0)-(a.surface||0))-Math.abs((y.surface_habitable_logement||0)-(a.surface||0)));
+    if(l.length&&l.length<=12){a.critere=f.slice(1).join(' · ');return l.slice(0,5)}
+    if(l.length>12){a.trop=l.length}
+  }
+  return null;
+}
+function relancerAvec(adr){const a=R.ctx.annonce;geocode(adr).then(ctx=>{ctx.typeHint=a.type;ctx.annonce=a;lancer(ctx)}).catch(()=>etat('Adresse introuvable.'))}
+function blocAnnonce(){
+  const el=$('#r-annonce'),a=R.ctx.annonce;if(!a){el.style.display='none';el.innerHTML='';return}
+  el.style.display='block';
+  const pm2=a.prix&&a.surface?a.prix/a.surface:null;
+  const n=a.cands.length,conf=n===1?'forte':n<=3?'moyenne':'faible';
+  let h=`<h2>L’annonce${a.site?' '+esc(a.site):''}</h2><div class="chiffres" style="margin-top:12px">${a.prix?chiffre('Prix affiché',eur(a.prix),pm2?eur(pm2)+'/m²':''):''}${a.surface?chiffre('Surface',nf.format(a.surface)+' m²',[a.pieces?a.pieces+' pièces':null,a.terrain?'terrain '+nf.format(a.terrain)+' m²':null].filter(Boolean).join(' · ')):''}${a.dpe||a.kwh?chiffre('DPE annoncé',a.dpe||'?',a.kwh?a.kwh+' kWh/m²/an':''):''}${a.ges||a.kgco2?chiffre('GES annoncé',a.ges||'?',a.kgco2?a.kgco2+' kg CO₂/m²/an':''):''}<div class="chiffre" id="ecart-prix"><div class="l">Prix au m² face au quartier</div><div class="v">…</div><div class="n">calcul en cours</div></div></div>`;
+  if(n){h+=`<div class="adresse-probable"><p><b>Adresse probable : ${esc(a.cands[0].adresse_ban)}</b> · confiance ${conf}</p><p class="n">Retrouvée en croisant le DPE de l’annonce avec la base de l’ADEME (${esc(a.critere||'')}). ${n>1?'Autres adresses possibles :':'Un seul logement correspond.'}</p>${n>1?'<div class="cands">'+a.cands.map((c,i)=>`<button type="button" class="cand${c.adresse_ban===R.ctx.label?' on':''}" data-a="${esc(c.adresse_ban)}">${esc(c.adresse_ban)}<span>${c.surface_habitable_logement?Math.round(c.surface_habitable_logement)+' m² · ':''}DPE ${esc(c.etiquette_dpe)} du ${new Date(c.date_etablissement_dpe).toLocaleDateString('fr-FR')}</span></button>`).join('')+'</div>':''}</div>`}
+  else h+=`<p class="adresse-probable">Adresse non retrouvée : ${!(a.kwh||a.dpe)?'l’annonce ne donne pas de DPE exploitable':a.trop?'trop de logements correspondent au DPE ('+a.trop+')':'aucun DPE publié ne correspond'}. Le rapport porte sur la commune de ${esc(a.commune||'')}.</p>`;
+  el.innerHTML=h;
+  el.querySelectorAll('.cand').forEach(b=>b.onclick=()=>relancerAvec(b.dataset.a));
+}
+function ecartPrix(med,lib){
+  const a=R.ctx.annonce,el=$('#ecart-prix');if(!a||!el)return;
+  if(!(a.prix&&a.surface&&med)){el.querySelector('.v').textContent='Inconnu';el.querySelector('.n').textContent='prix ou surface absents';return}
+  const e=(a.prix/a.surface/med-1)*100;
+  el.querySelector('.v').textContent=(e>0?'+':'')+e.toFixed(0)+' %';el.querySelector('.n').textContent='médiane des '+lib+' : '+eur(med)+'/m²';
+  el.style.background=e>15?'#FCEDEB':e<-15?'#FFF6E8':'#EAF4EE';
+  return e;
 }
 
 /* ---------- Rapport ---------- */
 let carte,calque,R;
 function lancer(ctx){
-  R={ctx,voy:{}};
+  R={ctx,voy:{}};blocAnnonce();
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -434,7 +518,9 @@ async function prix(ctx){
     s.innerHTML=g};
   const ro=new ResizeObserver(draw);ro.observe(s);
   s.addEventListener('mousemove',e=>{const c=e.target.closest('circle[data-i]');if(!c)return hideTip();const x=ventes[+c.dataset.i];showTip(e,`<b>${x.t==='maison'?'Maison':'Appartement'}</b> · ${new Date(x.date).toLocaleDateString('fr-FR')}<br>${eur(x.v)} · ${Math.round(x.s)} m²<br>${eur(x.pm2)}/m²`)});s.addEventListener('mouseleave',hideTip);
-  voyant('prix','info',`${eur(median(base.map(x=>x.pm2)))}/m² pour les ${lib}${evo!=null?`, ${evo>0?'+':''}${evo.toFixed(0)} % depuis ${preA}`:''}.`);
+  const ec=ecartPrix(median(base.map(x=>x.pm2)),lib);
+  if(ec!=null)voyant('prix',ec>15?'verif':ec<-15?'verif':'ok',`Prix affiché ${ec>0?'+':''}${ec.toFixed(0)} % face à la médiane des ${lib} (${eur(median(base.map(x=>x.pm2)))}/m²).${ec<-15?' Un prix bas peut cacher un défaut.':''}`);
+  else voyant('prix','info',`${eur(median(base.map(x=>x.pm2)))}/m² pour les ${lib}${evo!=null?`, ${evo>0?'+':''}${evo.toFixed(0)} % depuis ${preA}`:''}.`);
 }
 function guessType(){const f=R.bdnb&&R.bdnb.ffo;if(f&&f.usage_niveau_1_txt)return/individuel/i.test(f.usage_niveau_1_txt)?'maison':'appartement';return null}
 function niceStep(r){const s=r/5,p=Math.pow(10,Math.floor(Math.log10(s))),n=s/p;return(n<1.5?1:n<3.5?2:n<7.5?5:10)*p}
@@ -467,8 +553,10 @@ async function env(ctx){
 }
 
 /* Lien partagé : ?q= */
+const hp=location.hash.startsWith('#annonce=')?new URLSearchParams(location.hash.slice(1)):null;
 const init=new URLSearchParams(location.search).get('q');
-if(init){input.value=init;traiter(init)}
+if(hp&&hp.get('texte')){history.replaceState(null,'',location.pathname);input.value=hp.get('annonce')||'';analyserAnnonce(hp.get('texte'),hp.get('annonce'))}
+else if(init){input.value=init;traiter(init)}
 }
 </script>
 </body>

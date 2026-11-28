@@ -29,6 +29,12 @@ et l'avancement.
   (`https://github.com/florianperreon/murmur/tree/main/dossier`). Un dossier
   renommé ou supprimé : son lien est corrigé ou retiré.
 
+## Site public : `site/`
+
+Avant toute tâche dans `site/`, lire [site/AGENTS.md](site/AGENTS.md) et
+[site/DROITS.md](site/DROITS.md) : fonctionnalités et droits d'accès par type
+d'utilisateur. Les respecter est obligatoire.
+
 ## Site du projet : `artefact/index.html`
 
 Le tableau de bord de l'équipe, publié par GitHub Pages
