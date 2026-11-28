@@ -40,6 +40,7 @@ function demanderConnexion(raison = '') {
   $('#raison').textContent = raison;
   montrer('connexion');
   formulaire ??= monter($('#formulaire-compte'), {
+    redirection: true, // rien à perdre sur cette page
     surConnecte(u, { nouveau }) {
       formulaire = null;
       if (nouveau) compter('compte_cree');

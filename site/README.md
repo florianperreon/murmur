@@ -7,14 +7,19 @@ démo : tout s'affiche, rien n'est envoyé.
 | Fichier | Rôle |
 |---|---|
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
-| `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et aperçu des risques à une adresse |
-| `contexte.js` | Données publiques : adresses (IGN), risques (Géorisques) |
+| `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et recherche d'une adresse |
+| `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
+| `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
+| `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
+| `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
+| `departs.js` | Comptage des départs vers l'envoi de photos |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
 | `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion et demandes |
 | `expert.html`, `expert.js`, `expert.css`, `expert-db.js` | Espace expert |
 | `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
 | `design-system.html`, `.js`, `.css` | Charte et composants, affichés aux admins |
+| `retour-google.html`, `.js` | Retour de la connexion Google |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
@@ -35,6 +40,10 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
    lignes gardées : le faire en même temps que la mise en ligne du site.
 3. Authentication > Sign In / Providers : inscriptions ouvertes, connexion anonyme
    désactivée, « Confirm email » désactivé, mot de passe de 8 caractères au moins.
+   Google (facultatif) : client OAuth « Application Web » chez Google, avec l'URI de retour
+   `https://<projet>.supabase.co/auth/v1/callback` ; identifiant et secret saisis dans
+   Providers > Google, jamais dans le dépôt ; URL Configuration : Site URL et Redirect URLs
+   (`…/site/**`).
 4. Project Settings > API Keys : copier l'adresse du projet et la clé
    **publishable** dans `config.js`. Jamais la clé `secret` ni `service_role` :
    le dépôt est public.
