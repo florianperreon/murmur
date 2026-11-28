@@ -18,6 +18,7 @@
 .autre > summary::-webkit-details-marker { display: none; }
 [data-etat=accueil] .autre > summary, [data-etat=echec] .autre > summary { display: none; }
 .autre .cherche { max-width: none; margin: 10px 0 8px; padding-right: 6px; }
+.autre .an-bloc { max-width: none; margin-right: 6px; }
 
 .progression { margin-top: 28px; }
 .progression p { margin: 0 0 8px; font-weight: 600; }

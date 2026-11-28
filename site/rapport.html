@@ -45,20 +45,22 @@
     <div id="enregistrer"></div>
 
     <details id="autre" class="autre" open>
-      <summary>Adresse ou lien d’annonce</summary>
+      <summary>Adresse, lien ou texte d’annonce</summary>
       <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement ou lien d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1000" placeholder="Une adresse ou un lien d’annonce">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse, lien ou texte d’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <button type="submit" class="bouton">Analyser</button>
         </div>
         <p id="message-adresse" class="message" role="status"></p>
         <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
-        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte.</p>
+        <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
       </form>
+      <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
     </details>
 
     <div id="progression-bloc" class="progression" hidden>
@@ -152,7 +154,7 @@
   </main>
 
   <footer>
-    <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a></nav>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav>
     <p>Projet du Startup Weekend 2026.</p>
   </footer>
 

@@ -1,6 +1,7 @@
 import { suggerer } from './contexte.js';
 import { compterDeparts } from './departs.js';
 import { publierDossier } from './rapport-dossier.js';
+import { brancherAnnonce } from './annonce-collee.js';
 import { brancherRecherche } from './rapport-recherche.js';
 import { estLien, lireLien } from './rapport-lien.js';
 import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.js';
@@ -24,6 +25,14 @@ monterEnregistrement($('enregistrer'));
 const recherche = brancherRecherche({
   surAdresse: (adresse) => aller(fragmentAdresse({ ...adresse, type: typeAnnonce })),
   surLien: (lien) => aller(fragmentLien(lien)),
+});
+const annonce = brancherAnnonce(recherche);
+// Un lien du panneau vers le bien déjà affiché ne change pas le fragment.
+$('annonce-collee').addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href^="rapport.html#"]');
+  if (!a || a.hash !== location.hash || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  analyser(true);
 });
 
 function aller(fragment) {
@@ -54,7 +63,7 @@ function etat(nom) {
   $('progression-bloc').hidden = nom !== 'lecture';
   $('rapport').hidden = nom !== 'pret';
   $('autre').open = nom === 'accueil' || nom === 'echec' || (nom === 'pret' && bien.echelle !== 'adresse');
-  $('autre').querySelector('summary').textContent = nom === 'pret' && bien.echelle !== 'adresse' ? 'Préciser l’adresse' : nom === 'accueil' || nom === 'echec' ? 'Adresse ou lien d’annonce' : 'Analyser une autre adresse';
+  $('autre').querySelector('summary').textContent = nom === 'pret' && bien.echelle !== 'adresse' ? 'Préciser l’adresse' : nom === 'accueil' || nom === 'echec' ? 'Adresse, lien ou texte d’annonce' : 'Analyser une autre adresse';
 }
 
 function vider(titre, meta = '') {
@@ -98,6 +107,7 @@ async function analyser(viser) {
   publierDossier();
   resultats = undefined;
   typeAnnonce = null;
+  annonce.replier();
   demande = lireFragment(location.hash);
   vider('Quel logement regardez-vous ?');
   if (!demande) { recherche.afficher(''); etat('accueil'); return; }
