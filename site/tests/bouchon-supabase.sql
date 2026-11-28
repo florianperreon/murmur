@@ -2,10 +2,14 @@
 -- Ne jamais l'exécuter sur le vrai projet.
 create role anon;
 create role authenticated;
+create role supabase_auth_admin; -- inscrit les comptes, sans aucun droit sur public
 
 create schema auth;
-grant usage on schema auth to anon, authenticated;
-create table auth.users (id uuid primary key, email text);
+grant usage on schema auth to anon, authenticated, supabase_auth_admin;
+create table auth.users (id uuid primary key, email varchar(255), raw_user_meta_data jsonb, raw_app_meta_data jsonb);
+grant all on auth.users to supabase_auth_admin;
+-- Compte créé avant la roadmap : schema.sql doit lui ajouter son profil.
+insert into auth.users values ('99999999-0000-4000-8000-000000000009', 'ancien@example.org');
 create function auth.uid() returns uuid language sql stable
 as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 
