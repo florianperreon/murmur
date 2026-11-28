@@ -89,6 +89,16 @@ dialog#dlg::backdrop{background:rgba(23,37,45,.45)}
 .mes-ouvrir{flex:1;text-align:left;background:var(--enduit);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;display:grid;gap:2px}
 .mes-ouvrir:hover{border-color:var(--cordeau)}
 .mes-ouvrir span{font-size:.88rem;color:var(--pierre)}.mes-ouvrir .mes-pts.a{color:var(--ambre);font-weight:600}
+.impact{border:1.5px solid var(--joint);border-left:6px solid var(--cordeau);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:var(--blanc)}
+.impact.i-alerte{border-left-color:var(--fissure)}.impact.i-verif{border-left-color:var(--ambre)}
+.impact header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+.impact header .s{font-size:.82rem;font-weight:700;white-space:nowrap}.i-alerte .s{color:var(--fissure)}.i-verif .s{color:var(--ambre)}.i-info .s{color:var(--cordeau)}
+.impact p{margin-top:6px;max-width:75ch}.impact .donnees{color:var(--pierre)}
+.imp-cols{display:grid;gap:12px;margin-top:12px}@media(min-width:760px){.imp-cols{grid-template-columns:1fr 1fr}}
+.imp-cols>div{background:var(--enduit);border-radius:10px;padding:10px 14px}.imp-cols h4{margin:0 0 6px;font-size:.92rem}.imp-cols ul{margin:0;padding-left:18px}.imp-cols li{margin:3px 0;font-size:.95rem}
+.impact .cout{background:#FFF6E8;border-radius:10px;padding:10px 14px;margin-top:12px;max-width:none}
+.rassure{margin-top:16px}.rassure h3{margin-bottom:10px}
+.coches{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.coches label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.coches input{width:18px;height:18px;margin-top:3px;accent-color:var(--cordeau);flex:none}
 .etat{margin-top:14px;color:var(--fissure);font-weight:500;min-height:1.5em}
 .deux-voies{display:grid;gap:14px;margin-top:14px}@media(min-width:760px){.deux-voies{grid-template-columns:1.4fr 1fr}}
 .deux-voies>div{background:var(--enduit);border-radius:12px;padding:14px}.deux-voies p{font-size:.92rem;color:var(--pierre);margin:4px 0 10px}
@@ -225,6 +235,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div>
 
+  <section class="section" id="s-impacts"><div class="carte"><h2>Ce que ça veut dire pour vous</h2><p class="sous">Chaque point traduit en conséquences concrètes : ce que ça peut faire à la maison, quoi regarder pendant la visite, quoi demander.</p><div id="c-impacts" class="attente">Analyse en cours…</div></div></section>
+  <section class="section" id="s-visite"><div class="carte"><h2>Votre liste pour la visite</h2><p class="sous">Tout ce qu’il faut vérifier sur place et demander, regroupé. À cocher pendant la visite.</p><div id="c-visite" class="attente">Analyse en cours…</div></div></section>
   <section class="section" id="s-bati"><div class="carte"><h2>Le bâtiment</h2><p class="sous">Ce que les fichiers fonciers et la base nationale des bâtiments disent de la construction.</p><div id="c-bati" class="attente">Chargement…</div></div></section>
   <section class="section" id="s-sol"><div class="carte"><h2>Sol et risques à l'adresse</h2><p class="sous">Le retrait-gonflement des argiles fissure les maisons quand le sol sèche puis se réhydrate. Les autres risques viennent de l'état des risques officiel.</p><div id="c-sol" class="attente">Chargement…</div></div></section>
   <section class="section" id="s-catnat"><div class="carte"><h2>Catastrophes naturelles reconnues dans la commune</h2><p class="sous">Chaque point est un arrêté de catastrophe naturelle paru au Journal officiel. Une commune souvent reconnue pour la sécheresse signale un sol qui bouge.</p><div id="c-catnat" class="attente">Chargement…</div></div></section>
@@ -433,7 +445,7 @@ function lancer(ctx){
   $('#rapport').style.display='block';
   $('#r-titre').textContent=ctx.label;
   $('#r-meta').textContent=(ctx.mode==='commune'?'Rapport à l’échelle de la commune':ctx.precision==='street'?'Rapport à l’échelle de la rue':'Rapport à l’adresse')+' · généré le '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-  ['bati','sol','catnat','energie','prix','env'].forEach(k=>{$('#c-'+k).className='attente';$('#c-'+k).textContent='Chargement…'});
+  ['impacts','visite','bati','sol','catnat','energie','prix','env'].forEach(k=>{$('#c-'+k).className='attente';$('#c-'+k).textContent='Chargement…'});
   $('#b-alerte').textContent='…';$('#b-texte').textContent='Lecture des sources en cours';renderVoyants();
   initCarte(ctx);
   setTimeout(()=>$('#rapport').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),60);
@@ -463,7 +475,7 @@ function bilan(){
   const b=R.voy.bati;if(b&&b.niv==='inconnu'&&R.anneeDpe&&R.ctx.id)R.voy.bati={niv:R.anneeDpe<1949?'verif':'info',txt:`Construit vers ${R.anneeDpe}, d’après le DPE.`};
   VOY.forEach(([k])=>{if(!R.voy[k])R.voy[k]={niv:'inconnu',txt:'Source indisponible pour le moment.'}});renderVoyants();
   const vs=Object.values(R.voy),a=vs.filter(v=>v.niv==='alerte').length,w=vs.filter(v=>v.niv==='verif').length,o=vs.filter(v=>v.niv==='ok').length;
-  $('#b-alerte').textContent=a+w;$('#b-texte').textContent=`point${a+w>1?'s':''} d’attention (${a} à surveiller, ${w} à vérifier) · ${o} rassurant${o>1?'s':''}`;R.fini=true;majGate();enregistrer()}
+  $('#b-alerte').textContent=a+w;$('#b-texte').textContent=`point${a+w>1?'s':''} d’attention (${a} à surveiller, ${w} à vérifier) · ${o} rassurant${o>1?'s':''}`;R.an=R.an||R.anneeDpe||null;R.fini=true;renderImpacts();majGate();enregistrer()}
 const vide=(k,t)=>{const el=$('#c-'+k);el.className='absent';el.textContent=t};
 const fill=(k,h)=>{const el=$('#c-'+k);el.className='';el.innerHTML=h};
 const chiffre=(l,v,n)=>`<div class="chiffre"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${n?`<div class="n">${esc(n)}</div>`:''}</div>`;
@@ -475,8 +487,8 @@ async function bati(ctx){
   if(!bg){vide('bati','Ce numéro n’est rattaché à aucun bâtiment dans la base nationale.');voyant('bati','inconnu','Bâtiment non identifié.');return}
   const t=n=>j(BD+n+'?batiment_groupe_id=eq.'+bg).then(r=>r[0]||null).catch(()=>null);
   const [ffo,topo,rnc,dvf,risq]=await Promise.all([t('batiment_groupe_ffo_bat'),t('batiment_groupe_bdtopo_bat'),t('batiment_groupe_rnc'),t('batiment_groupe_dvf_open_representatif'),t('batiment_groupe_risques')]);
-  R.bdnb={ffo,topo,rnc,dvf,risq};
-  const an=ffo&&ffo.annee_construction?+ffo.annee_construction:(R.anneeDpe||null);
+  R.bdnb={ffo,topo,rnc,dvf,risq};R.rnc=rnc;
+  const an=ffo&&ffo.annee_construction?+ffo.annee_construction:(R.anneeDpe||null);R.an=an;
   const cap=s=>s&&!/^ind[ée]termin/i.test(s)?String(s).charAt(0)+String(s).slice(1).toLowerCase():null;
   const usage=ffo&&ffo.usage_niveau_1_txt;
   let h='<div class="chiffres">'+chiffre('Construit en',an||'Inconnu',an?epoque(an):'')+chiffre('Murs',cap(ffo&&ffo.mat_mur_txt)||'Inconnu','')+chiffre('Toiture',cap(ffo&&ffo.mat_toit_txt)||'Inconnue','')+chiffre('Niveaux',ffo&&ffo.nb_niveau?ffo.nb_niveau:'Inconnu',topo&&topo.max_hauteur?'hauteur '+Math.round(topo.max_hauteur)+' m':'')+chiffre('Logements',ffo&&ffo.nb_log?ffo.nb_log:(rnc?Math.round(rnc.nb_log):'Inconnu'),usage||'')+'</div>';
@@ -500,7 +512,7 @@ async function sol(ctx){
   const [rr,rga]=await Promise.all([j(GR+'resultats_rapport_risque?latlon='+ll).catch(()=>null),ctx.mode==='commune'?null:j(GR+'rga?latlon='+ll).catch(()=>null)]);
   if(!rr&&!rga){vide('sol','Géorisques ne répond pas pour le moment. Réessayez dans quelques minutes.');return}
   R.rr=rr;let h='<div class="grille g2">';
-  const code=rga&&rga.codeExposition!=null?+rga.codeExposition:null;
+  const code=rga&&rga.codeExposition!=null?+rga.codeExposition:null;R.rga=code;
   h+=`<div><h3>Argiles à l’adresse</h3>`;
   if(code!=null){const cols=['#9FB4A8','#E3B04B','#D9822B','#C8372D'];h+=`<div class="jauge" role="img" aria-label="Exposition ${esc(rga.exposition)}">${[0,1,2,3].map(i=>`<div style="background:${i<=code?cols[code]:'var(--joint)'}"></div>`).join('')}</div><div class="jauge-l">${['Nulle','Faible','Moyenne','Forte'].map((t,i)=>`<span class="${i===code?'on':''}">${t}</span>`).join('')}</div><p style="margin-top:10px">${code>=3?'Exposition forte : le sol peut bouger fortement entre sécheresse et pluie. Regardez les fissures en façade, autour des portes et fenêtres.':code===2?'Exposition moyenne : des fissures sont possibles après des étés secs, surtout sur des fondations peu profondes.':'Exposition faible ou nulle : le risque de fissures liées au sol est limité.'}</p>`}
   else h+=`<p class="absent" style="margin-top:8px">${ctx.mode==='commune'?'L’exposition se lit à l’adresse : précisez la rue.':'Non disponible à ce point.'}</p>`;
@@ -517,7 +529,7 @@ async function sol(ctx){
   const mvt=/existant/i.test(stA('mouvementTerrain'));
   if(code!=null)voyant('sol',code>=3||mvt?'alerte':code===2?'verif':'ok',`Argiles : exposition ${['nulle','faible','moyenne','forte'][code]}.${mvt?' Mouvement de terrain signalé.':''}`);
   else if(rr)voyant('sol',mvt?'verif':'info',mvt?'Mouvement de terrain signalé sur la commune.':'Exposition aux argiles à lire à l’adresse.');
-  const inond=/existant/i.test(stA('inondation')),nappe=/existant/i.test(stA('remonteeNappe'));
+  const inond=/existant/i.test(stA('inondation')),nappe=/existant/i.test(stA('remonteeNappe'));R.inond=inond;R.nappe=nappe;R.mvt=mvt;R.rrOk=!!rr;
   if(rr)voyant('eau',inond&&nappe?'alerte':inond||nappe?'verif':'ok',inond||nappe?[inond?'Zone inondable signalée':null,nappe?'remontée de nappe possible':null].filter(Boolean).join(', ')+'.':'Ni inondation ni remontée de nappe signalées.');
 }
 
@@ -542,7 +554,7 @@ async function catnat(ctx){
     const ro=new ResizeObserver(draw);ro.observe(s);
     s.addEventListener('mousemove',e=>{const c=e.target.closest('circle');if(!c)return hideTip();const v=ev[+c.dataset.k];showTip(e,`<b>${esc(v.lib)}</b><br>du ${esc(v.deb)} au ${esc(v.fin)}<br>JO du ${esc(v.jo)}`)});s.addEventListener('mouseleave',hideTip);
   }
-  R.sech=sech;
+  R.sech=sech;R.ino=ino;R.inoDernier=ev.filter(e=>e.f===1).reduce((m,e)=>Math.max(m,e.annee),0)||null;
 }
 
 /* Énergie : DPE ADEME */
@@ -558,7 +570,7 @@ async function energie(ctx){
   const counts={};(agg&&agg.aggs||[]).forEach(a=>counts[a.value]=a.total);const tot=Object.values(counts).reduce((a,b)=>a+b,0);
   if(!dpes.length&&!tot){vide('energie','Aucun DPE publié autour de ce point.');voyant('energie','inconnu','Aucun DPE publié.');return}
   const freq={};dpes.forEach(d=>freq[d.etiquette_dpe]=(freq[d.etiquette_dpe]||0)+1);
-  const ref=dpes.length?dpes[0].etiquette_dpe:null;
+  const ref=dpes.length?dpes[0].etiquette_dpe:null;R.dpeRef=ref;
   const maxc=Math.max(...Object.values(counts),1);
   let h='<div class="grille g2"><div><h3>'+(dpes.length?`${dpes.length} DPE à cette adresse`:'Pas de DPE publié à cette adresse')+'</h3>';
   if(dpes.length){h+=`<div class="chiffres" style="margin-top:10px">${chiffre('Dernier DPE',ref,new Date(dpes[0].date_etablissement_dpe).toLocaleDateString('fr-FR'))}${dpes[0].conso_5_usages_par_m2_ep?chiffre('Consommation',Math.round(dpes[0].conso_5_usages_par_m2_ep)+' kWh/m²/an','énergie primaire'):''}${chiffre('Logement',(dpes[0].type_batiment||'')+(dpes[0].surface_habitable_logement?' · '+Math.round(dpes[0].surface_habitable_logement)+' m²':''),'')}</div>`;
@@ -608,7 +620,7 @@ async function prix(ctx){
     s.innerHTML=g};
   const ro=new ResizeObserver(draw);ro.observe(s);
   s.addEventListener('mousemove',e=>{const c=e.target.closest('circle[data-i]');if(!c)return hideTip();const x=ventes[+c.dataset.i];showTip(e,`<b>${x.t==='maison'?'Maison':'Appartement'}</b> · ${new Date(x.date).toLocaleDateString('fr-FR')}<br>${eur(x.v)} · ${Math.round(x.s)} m²<br>${eur(x.pm2)}/m²`)});s.addEventListener('mouseleave',hideTip);
-  const ec=ecartPrix(median(base.map(x=>x.pm2)),lib);
+  const ec=ecartPrix(median(base.map(x=>x.pm2)),lib);R.ecart=ec;R.median=median(base.map(x=>x.pm2));
   if(ec!=null)voyant('prix',ec>15?'verif':ec<-15?'verif':'ok',`Prix affiché ${ec>0?'+':''}${ec.toFixed(0)} % face à la médiane des ${lib} (${eur(median(base.map(x=>x.pm2)))}/m²).${ec<-15?' Un prix bas peut cacher un défaut.':''}`);
   else voyant('prix','info',`${eur(median(base.map(x=>x.pm2)))}/m² pour les ${lib}${evo!=null?`, ${evo>0?'+':''}${evo.toFixed(0)} % depuis ${preA}`:''}.`);
 }
@@ -628,7 +640,7 @@ async function env(ctx){
   const icL=(icpe&&icpe.data||[]).filter(i=>i.regime&&!/non icpe/i.test(i.regime));
   const seveso=icL.filter(i=>i.statutSeveso&&/seuil/i.test(i.statutSeveso));
   const nbSis=sis?sis.results||0:0,nbCav=cav?cav.results||0:0,nbMvt=mvt?mvt.results||0:0;
-  const rc=radon&&radon.data&&radon.data[0]?+radon.data[0].classe_potentiel:null,sz=sism&&sism.data&&sism.data[0]?sism.data[0].zone_sismicite:null;
+  const rc=radon&&radon.data&&radon.data[0]?+radon.data[0].classe_potentiel:null,sz=sism&&sism.data&&sism.data[0]?sism.data[0].zone_sismicite:null;R.env={proches,nbSis,seveso:seveso.map(s=>s.raisonSociale),nbCav,rc};R.envOk=!!cas;
   let h=`<div class="chiffres">${chiffre('Anciens sites industriels',casL.length,'à moins de 500 m'+(proches?', dont '+proches+' à moins de 150 m':''))}${chiffre('Sols pollués connus (SIS)',nbSis,'à moins de 1 km')}${chiffre('Installations classées',icL.length,'à moins de 1 km'+(seveso.length?', dont '+seveso.length+' Seveso':''))}${chiffre('Cavités, mouvements',nbCav+nbMvt,'recensés à moins de 1 km')}${chiffre('Radon',rc?['','Faible','Faible, avec facteurs aggravants','Significatif'][rc]:'Inconnu','potentiel de la commune')}${chiffre('Sismicité',sz?(t=>t.charAt(0)+t.slice(1).toLowerCase())(sz.replace(/^\d - /,'')).replace('Moderee','Modérée').replace('Tres faible','Très faible'):'Inconnue','zone '+(sz?sz[0]:'?')+' sur 5')}</div>`;
   const pts=[];
   if(proches)pts.push(['w',`${proches} ancien${proches>1?'s':''} site${proches>1?'s':''} industriel${proches>1?'s':''} à moins de 150 m : un sol pollué n’est pas certain, mais à vérifier pour un jardin potager ou un sous-sol.`]);
@@ -640,6 +652,98 @@ async function env(ctx){
   h+='<ul class="puces" style="margin-top:16px">'+pts.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('')+'</ul>';
   fill('env',h);
   voyant('env',seveso.length?'alerte':(proches||nbSis||nbCav||rc===3)?'verif':'ok',seveso.length?'Site Seveso à moins de 1 km.':[proches?proches+' ancien(s) site(s) industriel(s) tout proche(s)':null,nbSis?'sol pollué connu à moins de 1 km':null,rc===3?'radon significatif':null,nbCav?'cavités à proximité':null].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+(proches||nbSis||rc===3||nbCav?'.':'Rien de notable à proximité.'));
+}
+
+/* ---------- Ce que ça veut dire : la donnée traduite en conséquences concrètes ---------- */
+function regles(){
+  const c=[],ok=[],an=R.an,e=R.env||{},sech=R.sech||0;
+  // Sol argileux
+  if((R.rga!=null&&R.rga>=2)||sech>=2){c.push({niv:R.rga>=3||(R.rga>=2&&sech>=3)?'alerte':'verif',t:'Sol argileux : la maison peut bouger',
+    d:[R.rga!=null?`Exposition ${['nulle','faible','moyenne','forte'][R.rga]} au retrait-gonflement des argiles à cette adresse`:null,sech?`${sech} arrêté${sech>1?'s':''} de catastrophe naturelle pour sécheresse dans la commune`:null].filter(Boolean).join(' ; ')+'.',
+    f:`L’argile gonfle quand il pleut et se rétracte quand il fait sec. Le sol bouge de façon inégale sous la maison et les murs se fendent.${an&&an<1975?' Une maison ancienne a souvent des fondations peu profondes, plus sensibles à ces mouvements.':''} Les fissures s’aggravent après chaque été sec.`,
+    v:['Fissures en biais ou en escalier dans les murs et les joints de briques','Fissures autour des portes et fenêtres, portes ou fenêtres qui frottent','Sol qui penche, carrelage fendu','Arbre à moins de 5 m de la maison','Gouttières qui se vident au pied des murs'],
+    q:['Une étude de sol a-t-elle été faite ?','Des sinistres ont-ils été indemnisés au titre des catastrophes naturelles ? (le vendeur doit les déclarer)','Des fissures ont-elles été rebouchées ou réparées ? Factures et garantie décennale des travaux'],
+    k:'Réparer des fissures structurelles coûte en moyenne 16 500 à 21 000 €. L’assurance catastrophe naturelle ne joue que si la commune est reconnue, et environ une demande sur deux est refusée.'})}
+  else if(R.rga!=null)ok.push(`Exposition ${['nulle','faible'][R.rga]||'faible'} aux argiles : risque de fissures lié au sol limité.`);
+  // Inondation
+  if(R.inond){c.push({niv:(R.ino||0)>=3?'alerte':'verif',t:'Zone inondable : l’eau peut entrer',
+    d:`Risque d’inondation existant à cette adresse selon l’état des risques${R.ino?` ; ${R.ino} arrêté${R.ino>1?'s':''} inondation ou coulée de boue dans la commune, le dernier en ${R.inoDernier}`:''}.`,
+    f:'Rez-de-chaussée, garage ou cave inondés, murs humides et moisissures, chaudière et tableau électrique à remplacer. L’assurance couvre en catastrophe naturelle avec une franchise, et le bien se revend moins bien.',
+    v:['Trace horizontale sur le bas des murs','Enduits ou peintures refaits récemment en bas des murs','Plaques anti-eau (batardeaux) aux portes, clapets, pompe','Chaudière et tableau électrique placés en hauteur ou non'],
+    q:['La maison a-t-elle déjà été inondée ? Jusqu’à quelle hauteur ?','Des sinistres ont-ils été indemnisés ?','Le plan de prévention des risques impose-t-il des travaux à ce bien ?'],
+    k:null})}
+  else if(R.rrOk)ok.push('Pas de zone inondable signalée à cette adresse.');
+  // Nappe
+  if(R.nappe){c.push({niv:'verif',t:'Nappe d’eau proche : cave et murs humides',
+    d:'Remontée de nappe possible à cette adresse selon l’état des risques.',
+    f:'Après de fortes pluies, l’eau du sol peut monter jusqu’au sous-sol : cave ou rez-de-chaussée inondés, murs humides, salpêtre et moisissures.',
+    v:['Dépôts blancs ou poudreux en bas des murs (salpêtre)','Pompe de relevage dans la cave','Odeur de moisi, taches noires','Trace horizontale sur les murs de la cave'],
+    q:['La cave ou le sous-sol ont-ils déjà pris l’eau ? À quelle fréquence ?','Un drainage ou un cuvelage a-t-il été fait ?'],k:null})}
+  // Mouvements, cavités
+  if(R.mvt||e.nbCav){c.push({niv:'verif',t:'Sous-sol instable : affaissements possibles',
+    d:[R.mvt?'Risque de mouvement de terrain signalé':null,e.nbCav?`${e.nbCav} cavité${e.nbCav>1?'s':''} souterraine${e.nbCav>1?'s':''} recensée${e.nbCav>1?'s':''} à moins de 1 km`:null].filter(Boolean).join(' ; ')+'.',
+    f:'Un vide ou un sol meuble sous la maison peut s’affaisser : une partie du bâtiment s’enfonce et les murs se fendent.',
+    v:['Creux ou affaissements dans le jardin','Fissures en escalier, sol qui penche'],
+    q:['Une étude de sol existe-t-elle ?','Des carrières ou des caves anciennes sont-elles connues sous la parcelle ?'],k:null})}
+  // Radon
+  if(e.rc===3){c.push({niv:'verif',t:'Radon : un gaz à mesurer',
+    d:'Potentiel radon significatif dans la commune (catégorie 3, la plus élevée).',
+    f:'Le radon est un gaz radioactif naturel, sans odeur, qui remonte du sol et s’accumule dans les pièces basses mal ventilées. Respiré pendant des années, il augmente le risque de cancer du poumon.',
+    v:['Pièces de vie au rez-de-chaussée ou en sous-sol','Ventilation : bouches d’aération, VMC','Sol de cave en terre battue'],
+    q:['Une mesure du radon a-t-elle été faite ?'],
+    k:'Une mesure par dosimètre coûte quelques dizaines d’euros (deux mois en période de chauffage). Aérer et ventiler suffit souvent à faire baisser le taux.'})}
+  // Énergie
+  const ref=R.dpeRef;
+  if(ref&&/[EFG]/.test(ref)){c.push({niv:/[FG]/.test(ref)?'alerte':'verif',t:ref==='E'?'Énergie : logement énergivore':'Énergie : passoire thermique',
+    d:`DPE ${ref} à cette adresse${R.annonce&&R.annonce.budgetMin?`, budget énergie annoncé de ${eur(R.annonce.budgetMin)} à ${eur(R.annonce.budgetMax)} par an`:''}.`,
+    f:`Factures élevées, froid l’hiver ou chaleur l’été. ${ref==='G'?'Un logement G ne peut plus être loué depuis 2025.':ref==='F'?'Un logement F ne pourra plus être loué à partir de 2028, et son loyer est déjà gelé.':'Un logement E ne pourra plus être loué à partir de 2034.'} Le bien se revend avec une décote.`,
+    v:['Fenêtres en simple vitrage','Combles isolés ou non','Âge de la chaudière','Murs froids, traces de condensation'],
+    q:['Factures d’énergie des 12 derniers mois','Travaux recommandés dans le DPE et leur coût estimé'],
+    k:'Une rénovation énergétique coûte couramment de 18 000 à 53 000 €, en partie finançable par des aides.'})}
+  else if(ref)ok.push(`DPE ${ref} : pas de contrainte de location liée à l’énergie.`);
+  // Bâtiment ancien
+  if(an&&an<1997){const v=[],q=[];if(an<1949){v.push('Peintures anciennes écaillées (plomb possible)');q.push('Constat de risque d’exposition au plomb (CREP)')}
+    v.push('Dalles de sol anciennes, plaques ondulées, conduits en fibrociment (amiante possible)','Tableau électrique ancien, prises sans terre');q.push('Diagnostic amiante','Diagnostic électricité : nombre d’anomalies');
+    c.push({niv:an<1949?'verif':'info',t:an<1949?'Bâti ancien : plomb, amiante, électricité':'Bâti avant 1997 : amiante, électricité',
+    d:`Construit en ${an}${R.rnc?', en copropriété':''}.`,
+    f:`${an<1949?'Les peintures au plomb sont dangereuses quand elles s’écaillent, surtout pour les jeunes enfants. ':''}L’amiante ne pose problème que si on le perce ou le casse : les travaux peuvent coûter plus cher et prendre plus de temps. Une installation électrique ancienne est souvent à mettre aux normes.`,
+    v,q:[...q,...(R.rnc?['Procès-verbaux des trois dernières assemblées générales, travaux votés ou prévus']:[])],
+    k:'84 % des diagnostics électriques de vente relèvent au moins une anomalie ; la remise en état coûte de 800 à 15 000 €. Un désamiantage commence autour de 3 200 €.'})}
+  // Pollution
+  if(e.proches||e.nbSis){c.push({niv:'verif',t:'Sol peut-être pollué à proximité',
+    d:[e.proches?`${e.proches} ancien${e.proches>1?'s':''} site${e.proches>1?'s':''} industriel${e.proches>1?'s':''} à moins de 150 m`:null,e.nbSis?`${e.nbSis} secteur${e.nbSis>1?'s':''} de sol pollué connu à moins de 1 km`:null].filter(Boolean).join(' ; ')+'.',
+    f:'Une ancienne activité (garage, pressing, usine) peut avoir laissé des polluants dans le sol. Le risque concerne surtout un potager, des enfants qui jouent dans le jardin, ou des travaux de terrassement.',
+    v:['Traces d’ancienne activité sur la parcelle ou à côté','Cuve enterrée'],
+    q:['Quelle activité a occupé la parcelle avant ?','L’acte mentionne-t-il des restrictions d’usage du sol ?'],k:null})}
+  else if(R.envOk)ok.push('Aucun ancien site industriel tout proche.');
+  if(e.seveso&&e.seveso.length){c.push({niv:'alerte',t:'Site industriel à risque à moins de 1 km',
+    d:`Site Seveso à proximité : ${e.seveso.slice(0,3).join(', ')}.`,
+    f:'Un plan de prévention des risques technologiques peut imposer des travaux au logement (vitrages, pièce de confinement) et pèse sur le prix de revente.',
+    v:[],q:['Le bien est-il dans le périmètre d’un plan de prévention des risques technologiques ?','Des travaux y sont-ils prescrits ?'],k:null})}
+  // Prix
+  if(R.ecart!=null&&Math.abs(R.ecart)>15){c.push({niv:'verif',t:R.ecart>0?'Prix au-dessus du quartier':'Prix nettement sous le quartier',
+    d:`Prix affiché ${R.ecart>0?'+':''}${R.ecart.toFixed(0)} % par rapport à la médiane des ventes alentour (${eur(R.median)}/m²).`,
+    f:R.ecart>0?'Vous payez plus cher que les ventes réelles du quartier. C’est un argument de négociation, sauf prestation exceptionnelle.':'Un prix bas peut être une bonne affaire, ou le signe d’un défaut connu, de travaux importants ou d’une vente pressée.',
+    v:[],q:R.ecart>0?['Qu’est-ce qui justifie l’écart avec les ventes du quartier ?']:['Pourquoi ce prix ? Depuis combien de temps le bien est-il en vente ?','Des travaux importants sont-ils à prévoir ?'],k:null})}
+  else if(R.ecart!=null)ok.push('Prix cohérent avec les ventes du quartier.');
+  return{c,ok};
+}
+function renderImpacts(){
+  const{c,ok}=regles(),el=$('#c-impacts');if(!el)return;
+  const ordre={alerte:0,verif:1,info:2};c.sort((a,b)=>ordre[a.niv]-ordre[b.niv]);
+  const L={alerte:'À surveiller',verif:'À vérifier',info:'Bon à savoir'};
+  let h=c.length?c.map(x=>`<article class="impact i-${x.niv}"><header><h3>${esc(x.t)}</h3><span class="s">${L[x.niv]}</span></header>
+    <p class="donnees"><b>Ce que disent les données.</b> ${esc(x.d)}</p>
+    <p><b>Ce que ça peut faire à la maison.</b> ${esc(x.f)}</p>
+    <div class="imp-cols">${x.v.length?`<div><h4>À regarder pendant la visite</h4><ul>${x.v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}${x.q.length?`<div><h4>À demander</h4><ul>${x.q.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}</div>
+    ${x.k?`<p class="cout"><b>Ce que ça peut coûter.</b> ${esc(x.k)}</p>`:''}</article>`).join(''):'<p>Aucun point d’attention majeur dans les données publiques.</p>';
+  if(ok.length)h+=`<div class="rassure"><h3>Ce qui rassure</h3><ul class="puces">${ok.map(t=>`<li class="o">${esc(t)}</li>`).join('')}</ul></div>`;
+  el.className='';el.innerHTML=h;
+  const vis=[...new Set(c.flatMap(x=>x.v))],qs=[...new Set(c.flatMap(x=>x.q))];
+  const v=$('#c-visite');
+  if(!vis.length&&!qs.length){v.className='absent';v.textContent='Rien de particulier à vérifier en plus des diagnostics obligatoires.';return}
+  v.className='';v.innerHTML=`<div class="grille g2"><div><h3>Pendant la visite</h3><ul class="coches">${vis.map((t,i)=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul></div><div><h3>Questions au vendeur ou à l’agent</h3><ul class="coches">${qs.map(t=>`<li><label><input type="checkbox"> ${esc(t)}</label></li>`).join('')}</ul></div></div><p style="margin-top:14px"><button class="btn sec" id="copier-visite" type="button">Copier la liste</button></p>`;
+  $('#copier-visite').onclick=async()=>{const txt=`Visite : ${R.ctx.label}\n\nPendant la visite\n${vis.map(t=>'- '+t).join('\n')}\n\nQuestions au vendeur ou à l’agent\n${qs.map(t=>'- '+t).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('#copier-visite').textContent='Liste copiée'}catch(e){$('#copier-visite').textContent='Copie impossible'}};
 }
 
 /* ---------- Compte (simulé pour la maquette : rien ne quitte le navigateur) ---------- */
