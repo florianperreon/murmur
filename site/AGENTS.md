@@ -45,22 +45,16 @@ On les réutilise d'une tâche à l'autre, on ne les recrée pas.
 
 Ces branches restent locales : seul `main` est poussé.
 
-**Au début d'une tâche**, worktree propre :
-`git fetch origin`, puis `git merge --ff-only origin/main`.
+**Au début d'une tâche**, worktree propre : `git merge --ff-only main`.
 
-**Chaque fois qu'un agent a fini**, il livre lui-même sur `main` :
+**Chaque fois qu'un agent a fini**, il livre sur sa branche :
 
 1. Committer, fichier par fichier, uniquement ses fichiers.
-2. `git fetch origin`, puis `git rebase origin/main`.
-3. Relancer ses tests sur le résultat, vérifier qu'il ne reste aucun marqueur de conflit.
-4. `git push origin HEAD:main`. Si le push est refusé parce que `main` a avancé, reprendre à l'étape 2.
-
-Jamais de `--force`. En cas de conflit dans un fichier d'un autre, s'arrêter et
-prévenir le coordinateur au lieu de trancher.
-
-Si le push est refusé par les autorisations : ne pas insister. Fusionner le
-`main` local dans sa branche (`git merge main`), relancer les tests, et prévenir
-le coordinateur.
+2. `git merge main`, pour s'actualiser. Conflit dans un fichier d'un autre :
+   s'arrêter et prévenir le coordinateur. Ne jamais réécrire un commit déjà livré.
+3. `just check`, `just sql` si la base change, et ses propres tests, sur le résultat.
+4. Rendre son rapport. Le coordinateur relit, fusionne dans `main`, et pousse avec
+   l'accord de l'utilisateur. Les agents ne poussent pas. Jamais de `--force`.
 
 **Une seule adresse.** Le site se regarde toujours depuis le dépôt principal,
 `murmur/site/`, jamais depuis un worktree. `main` est extrait dans `murmur/` : le

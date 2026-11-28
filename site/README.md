@@ -6,29 +6,39 @@ démo : tout s'affiche, rien n'est envoyé.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html`, `accueil.js` | Page d'accueil |
-| `diagnostic.html`, `diagnostic.js` | Parcours en quatre étapes ; les vues demandées sont dans `VUES` |
-| `db.js` | Tous les échanges avec Supabase |
+| `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
+| `index.html`, `accueil.js`, `contexte.css` | Accueil et aperçu des risques à une adresse |
+| `contexte.js` | Données publiques : adresses (IGN), risques (Géorisques) |
+| `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
+| `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
+| `compte.html`, `compte.js`, `compte.css` | Mon compte : connexion et demandes |
+| `expert.html`, `expert.js`, `expert.css`, `expert-db.js` | Espace expert |
+| `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
+| `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase, contact, prix affiché |
-| `schema.sql` | Tables, droits et espace de stockage des photos |
-| `style.css` | Mise en forme des deux pages |
+| `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
+| `style.css` | Mise en forme commune |
 
-## Voir le site en local
+## Commandes
 
-Depuis la racine du dépôt : `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`,
-puis http://localhost:8000. Garder `--bind` et `--directory` : sans eux, tout le
-dépôt, notes d'interviews comprises, devient lisible depuis le Wi-Fi. Ouvrir le
-fichier directement ne marche pas, à cause des modules JS.
+Depuis la racine du dépôt, `just` liste toutes les cibles. `just up` sert le site
+sur http://127.0.0.1:8000, sans exposer le reste du dépôt, qui contient des notes
+d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules JS.
 
 ## Brancher Supabase
 
 1. Créer un projet sur supabase.com, région Paris (`eu-west-3`).
-2. SQL Editor : coller `schema.sql`, puis Run.
-3. Project Settings > API Keys : copier l'adresse du projet et la clé
+2. `just schema` copie `schema.sql` : le coller dans SQL Editor, puis Run. Il peut
+   être relancé sans risque.
+3. Authentication > Sign In / Providers : inscriptions ouvertes, connexion anonyme
+   désactivée, « Confirm email » désactivé, mot de passe de 8 caractères au moins.
+4. Project Settings > API Keys : copier l'adresse du projet et la clé
    **publishable** dans `config.js`. Jamais la clé `secret` ni `service_role` :
    le dépôt est public.
-4. Envoyer une demande de test, puis la retrouver dans Table Editor > `demandes`
-   et Storage > `photos`.
+5. `just supabase` contrôle le tout, en lecture seule.
+6. Expert : il crée son compte sur le site, puis, dans SQL Editor, avec son adresse
+   (jamais dans ce dépôt) :
+   `insert into public.membres (user_id) select id from auth.users where email = 'ADRESSE';`
 
 ## Avant de diffuser le lien
 

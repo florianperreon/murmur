@@ -37,8 +37,8 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
-| Créer un compte (toujours résident) | Oui | – | – | – | En cours |
-| Se connecter, se déconnecter | Oui | Oui | Oui | Oui | En cours (résident), Fait (expert) |
+| Créer un compte (toujours résident) | Oui | – | – | – | Fait |
+| Se connecter, se déconnecter | Oui | Oui | Oui | Oui | Fait |
 | Supprimer son propre compte | Non | Le sien | Le sien | Le sien | Prévu (à la main dans Supabase) |
 | Voir la liste des comptes | Non | Non | Non | Oui | Prévu (tableau de bord Supabase) |
 | Donner ou retirer le rôle expert | Non | Non | Non | Oui | Prévu (SQL à la main) |
@@ -51,7 +51,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Remplir le parcours sans l'envoyer | Oui | Oui | Oui | Oui | Fait |
 | Déposer une demande (10 par compte) | Non | Siennes | Siennes | Siennes | Fait |
 | Déposer des photos (200 par compte) | Non | Siennes | Siennes | Siennes | Fait |
-| Voir ses demandes et leur état | Non | Siennes | Siennes | Siennes | En cours |
+| Voir ses demandes et leur état | Non | Siennes | Siennes | Siennes | Fait |
 | Lire les demandes des autres, e-mail compris | Non | Non | Toutes | Toutes | Écart |
 | Voir les photos | Non | Siennes | Toutes | Toutes | Fait |
 | Modifier une demande déposée | Non | Non | Non | Non | Fait |
