@@ -53,6 +53,9 @@ atelier.
 - Ajout du 28/11 : « L'expertise avant de signer existe pour l'industrie ou les
   objets d'art. Pourquoi pas pour une maison individuelle ? »
 
+**Agent immobilier** : suivre [guide-agence.md](guide-agence.md) ; en version
+courte, ses questions ★ (G2, G3, G4, G10), puis le prix et le contact.
+
 **Le prix, pour un professionnel** (agence, assureur) : « Vous le paieriez pour
 vos clients ? Vous le répercuteriez dans vos honoraires ? »
 

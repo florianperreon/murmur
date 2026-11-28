@@ -403,12 +403,14 @@ ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:
 .qs .c{font-weight:800;font-size:13px;background:var(--surface);color:var(--muted);border-radius:10px;padding:6px 0;text-align:center;line-height:1.2}
 .qs .c i{font-style:normal;display:block;font-size:12px}
 .qs li.star .c{background:var(--accent);color:var(--accent-ink)}
+.qs li.add{outline:2px dashed var(--accent);outline-offset:-2px}
+.qs li.add .c{background:var(--accent-soft);color:var(--accent)}
 .qs .qq{font-size:16.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
 .qs .x{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:5px}
 .qs .x b{font-size:11.5px;color:var(--ink);margin-right:7px}
 .qs .hy{font-size:11.5px;font-weight:700;background:var(--surface);color:var(--muted);border-radius:99px;padding:4px 10px;max-width:130px;text-align:center;line-height:1.25}
 .qs li.star .hy{color:var(--accent)}
-.ttl code,.sub code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--surface2);border-radius:6px;padding:1px 5px}
+.ttl code,.sub code,.script .intro code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--surface2);border-radius:6px;padding:1px 5px}
 @media (max-width:900px){.pick{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.script{scroll-margin-top:240px}.pick{grid-template-columns:1fr}.qs li{grid-template-columns:46px 1fr}.qs .hy{grid-column:2;justify-self:start;max-width:none}.script>summary{padding:16px}.script .qs{padding:0 8px 10px}.script .intro,.script .then{margin-left:16px;margin-right:16px}}
 
@@ -465,7 +467,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 
 <header class="top">
   <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
-  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 11h35</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
+  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 11h45</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
 </header>
 
 <div class="navwrap">
@@ -1514,7 +1516,7 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 </section>
 
 <section class="tab" data-tab="interview">
-<div class="ttl"><h2>Trame d'interview</h2><p>La méthode donnée par Maxime : ne pas biaiser, partir large, resserrer. Les questions d'origine, avec deux ajouts encadrés en pointillés.</p></div>
+<div class="ttl"><h2>Trame d'interview</h2><p>La méthode donnée par Maxime : ne pas biaiser, partir large, resserrer. Un bloc par persona, à déplier. Les questions d'origine, une par ligne, à lire de haut en bas. Les ajouts du 28/11 sont marqués « + ».</p></div>
 <section class="slab" style="padding:28px;gap:16px">
   <span class="eyebrow">Acheteur · choisies en équipe samedi 11 h · on ne les reformule plus</span>
   <h2>Les 3 hypothèses prioritaires à vérifier</h2>
@@ -1582,53 +1584,97 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
     <p>Si on les prononce, la personne répondra qu'elle y fait attention. Le signal recherché est qu'elle en parle d'elle-même, ou pas du tout.</p>
   </div>
 </section>
-<section class="guide">
-  <article class="step">
-    <div class="hd"><span class="k">1</span><div><h3>Situer</h3><div class="goal">30 secondes</div></div></div>
-    <ul><li>Vous avez un projet d'achat ou de vente en ce moment ?</li><li>Maison ou appartement ?</li></ul>
-    <div class="note">Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ?</div>
-  </article>
-  <article class="step core">
-    <div class="hd"><span class="k">2</span><div><h3>La question ouverte</h3><div class="goal">Le cœur de l'entretien</div></div></div>
-    <ul><li>Qu'est-ce que vous regardez quand vous achetez un bien ?</li><li>Quels points sont importants pour vous ?</li></ul>
-    <div class="note"><b>À noter à chaque fois :</b> l'état technique du bien sort-il spontanément, oui ou non ? Surface et nombre de chambres ne comptent pas.</div>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">3</span><div><h3>Tirer le fil</h3><div class="goal">Si un contrôle est évoqué</div></div></div>
-    <ul><li>C'est-à-dire ? Vous vérifiez quoi exactement ?</li><li>Comment faites-vous pour l'identifier ?</li><li>Quels documents avez-vous regardés ? À qui avez-vous fait confiance ?</li></ul>
-    <div class="note">Si un proche compétent l'a aidé : « S'il n'avait pas été là, vous auriez fait comment ? »</div>
-  </article>
-  <article class="step" style="outline:2px dashed var(--accent)">
-    <div class="hd"><span class="k" style="background:var(--accent);color:var(--accent-ink)">+</span><div><h3>Se rassurer</h3><div class="goal">Ajout du 28/11 · après l'étape 3</div></div></div>
-    <ul><li>Sur quoi aviez-vous besoin d'être rassuré avant d'acheter ?</li><li>Qu'est-ce qui vous aurait rassuré ?</li></ul>
-    <div class="note">Tout noter, même ce qui paraît évident ou infondé à un expert : c'est ce que l'acheteur s'attend à trouver.</div>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">4</span><div><h3>Le vécu</h3><div class="goal">Sans dire « mauvaise » expérience</div></div></div>
-    <ul><li>Vous avez des expériences d'achat ou de vente à me raconter ? Comment ça s'est passé ?</li><li>À quoi c'était dû ? Comment l'avez-vous découvert ?</li><li>Comment l'avez-vous traité ? Quelle incidence sur votre vie ?</li></ul>
-  </article>
-  <article class="step">
-    <div class="hd"><span class="k">5</span><div><h3>Mesurer</h3><div class="goal">Trier l'important du reste</div></div></div>
-    <ul><li>Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ?</li><li>Sur 10, ça vous embête à combien ?</li></ul>
-    <div class="scale"><span class="lo">0 à 5 : pas important</span><span class="mid">7 : neutre</span><span class="hi">9 ou 10 : vrai problème</span></div>
-  </article>
-  <article class="step pm">
-    <div class="hd"><span class="k">6</span><div><h3>Montrer la solution</h3><div class="goal">Samedi après-midi seulement</div></div></div>
-    <ul><li>Qu'est-ce qui ferait que vous ne l'utiliseriez pas ?</li><li>Si un voisin avait ce problème, vous lui recommanderiez ?</li></ul>
-    <div class="note">Ne jamais demander « vous l'achèteriez ? » : tout le monde répond oui. Viser un engagement réel, filmé.</div>
-  </article>
-  <article class="step" style="outline:2px dashed var(--accent)">
-    <div class="hd"><span class="k" style="background:var(--accent);color:var(--accent-ink)">+</span><div><h3>Le prix</h3><div class="goal">Ajout du 28/11 · en toute fin, juste avant le contact</div></div></div>
-    <ul><li>Pour cet achat, qu'avez-vous payé en plus du prix : notaire, agence, diagnostics, expert ?</li><li>Un avis sur l'état du bien avant de faire une offre : vous auriez payé pour ça ? Combien ?</li><li>Qui devrait le payer, selon vous : vous, le vendeur, l'agence, l'assureur ?</li></ul>
-    <div class="note"><b>Professionnel (agence, assureur) :</b> « Vous le paieriez pour vos clients ? Vous le répercuteriez dans vos honoraires ? » Noter qui dit oui, à quel montant, et qui dit non. Un oui poli ne compte pas : relancer par « combien ? ».</div>
-  </article>
-  <article class="step" style="grid-column:1/-1">
-    <div class="hd"><span class="k">7</span><div><h3>Garder le contact</h3><div class="goal">Toujours finir par là</div></div></div>
-    <ul><li>Souhaitez-vous être tenu informé de la suite du projet ?</li><li>Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ?</li></ul>
-    <div class="note"><b>Noter mail + téléphone</b>, avec le prénom et le profil (acheteur, vendeur, assureur). Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</div>
-  </article>
-</section>
-<div class="grid3">
+<details class="script" id="script-A" open>
+  <summary><span class="k">A</span><span class="st">Acheteur<small>Les sept étapes d'origine, deux ajouts · entretien court : étapes 2 et 5 · 21 questions</small></span></summary>
+  <ol class="qs">
+    <li class="blk">1 · Situer · 30 secondes</li>
+    <li><span class="c">1</span><div><p class="qq">« Vous avez un projet d'achat ou de vente en ce moment ? »</p></div></li>
+    <li><span class="c">1</span><div><p class="qq">« Maison ou appartement ? »</p><span class="x"><b>Noter</b>Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ?</span></div></li>
+    <li class="blk">2 · La question ouverte · le cœur de l'entretien</li>
+    <li class="star"><span class="c">2</span><div><p class="qq">« Qu'est-ce que vous regardez quand vous achetez un bien ? »</p></div></li>
+    <li class="star"><span class="c">2</span><div><p class="qq">« Quels points sont importants pour vous ? »</p><span class="x"><b>Noter</b>L'état technique du bien sort-il spontanément, oui ou non ? Surface et nombre de chambres ne comptent pas.</span></div><span class="hy">P1</span></li>
+    <li class="blk">3 · Tirer le fil · si un contrôle est évoqué</li>
+    <li><span class="c">3</span><div><p class="qq">« C'est-à-dire ? Vous vérifiez quoi exactement ? »</p></div></li>
+    <li><span class="c">3</span><div><p class="qq">« Comment faites-vous pour l'identifier ? »</p></div><span class="hy">P1</span></li>
+    <li><span class="c">3</span><div><p class="qq">« Quels documents avez-vous regardés ? À qui avez-vous fait confiance ? »</p><span class="x"><b>Noter</b>Si un proche compétent l'a aidé : « S'il n'avait pas été là, vous auriez fait comment ? »</span></div><span class="hy">P2</span></li>
+    <li class="blk">+ Se rassurer · ajout du 28/11</li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Sur quoi aviez-vous besoin d'être rassuré avant d'acheter ? »</p><span class="x"><b>Noter</b>Tout noter, même ce qui paraît évident ou infondé à un expert.</span></div><span class="hy">H33</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Qu'est-ce qui vous aurait rassuré ? »</p></div></li>
+    <li class="blk">4 · Le vécu · sans dire « mauvaise » expérience</li>
+    <li><span class="c">4</span><div><p class="qq">« Vous avez des expériences d'achat ou de vente à me raconter ? Comment ça s'est passé ? »</p></div></li>
+    <li><span class="c">4</span><div><p class="qq">« À quoi c'était dû ? Comment l'avez-vous découvert ? »</p></div></li>
+    <li><span class="c">4</span><div><p class="qq">« Comment l'avez-vous traité ? Quelle incidence sur votre vie ? »</p></div><span class="hy">P1</span></li>
+    <li class="blk">5 · Mesurer · trier l'important du reste</li>
+    <li class="star"><span class="c">5</span><div><p class="qq">« Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ? »</p></div></li>
+    <li class="star"><span class="c">5</span><div><p class="qq">« Sur 10, ça vous embête à combien ? »</p><span class="x"><b>Noter</b>0 à 5 : pas important. 7 : neutre. 9 ou 10 : vrai problème.</span></div><span class="hy">P3</span></li>
+    <li class="blk">6 · Montrer la solution · samedi après-midi seulement</li>
+    <li><span class="c">6</span><div><p class="qq">« Qu'est-ce qui ferait que vous ne l'utiliseriez pas ? »</p></div></li>
+    <li><span class="c">6</span><div><p class="qq">« Si un voisin avait ce problème, vous lui recommanderiez ? »</p><span class="x"><b>Noter</b>Ne jamais demander « vous l'achèteriez ? » : tout le monde répond oui. Viser un engagement réel, filmé.</span></div></li>
+    <li class="blk">+ Le prix · ajout du 28/11 · en toute fin</li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Pour cet achat, qu'avez-vous payé en plus du prix : notaire, agence, diagnostics, expert ? »</p></div></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Un avis sur l'état du bien avant de faire une offre : vous auriez payé pour ça ? Combien ? »</p><span class="x"><b>Noter</b>Un oui poli ne compte pas : relancer par « combien ? ».</span></div><span class="hy">H32</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Qui devrait le payer, selon vous : vous, le vendeur, l'agence, l'assureur ? »</p><span class="x"><b>Noter</b>Qui dit oui, à quel montant, qui dit non.</span></div><span class="hy">H32</span></li>
+    <li class="blk">7 · Garder le contact · toujours finir par là</li>
+    <li><span class="c">7</span><div><p class="qq">« Souhaitez-vous être tenu informé de la suite du projet ? »</p></div></li>
+    <li><span class="c">7</span><div><p class="qq">« Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ? »</p><span class="x"><b>Noter</b>Mail et téléphone, avec le prénom et le profil. Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</span></div></li>
+  </ol>
+</details>
+<details class="script" id="script-V">
+  <summary><span class="k">V</span><span class="st">Propriétaire vendeur<small>Même ouverture · variante proposée, pas travaillée en atelier · 11 questions</small></span></summary>
+  <ol class="qs">
+    <li class="blk">1 · Situer · 30 secondes</li>
+    <li><span class="c">1</span><div><p class="qq">« Vous avez un projet d'achat ou de vente en ce moment ? »</p></div></li>
+    <li><span class="c">1</span><div><p class="qq">« Maison ou appartement ? »</p><span class="x"><b>Noter</b>Si la personne a du temps : premier achat ? Pour y vivre, louer ou revendre ?</span></div></li>
+    <li class="blk">Les questions du vendeur</li>
+    <li class="star"><span class="c">V</span><div><p class="qq">« Qu'avez-vous préparé pour vendre ? »</p></div><span class="hy">PV1</span></li>
+    <li class="star"><span class="c">V</span><div><p class="qq">« Que vous demandent les acheteurs pendant les visites ? »</p></div><span class="hy">PV2</span></li>
+    <li class="star"><span class="c">V</span><div><p class="qq">« Quels travaux avez-vous faits, et par qui ? »</p></div><span class="hy">PV1</span></li>
+    <li class="blk">5 · Mesurer · trier l'important du reste</li>
+    <li class="star"><span class="c">5</span><div><p class="qq">« Qu'est-ce qui vous embête le plus dans votre achat, ou votre vente ? »</p></div></li>
+    <li class="star"><span class="c">5</span><div><p class="qq">« Sur 10, ça vous embête à combien ? »</p><span class="x"><b>Noter</b>0 à 5 : pas important. 7 : neutre. 9 ou 10 : vrai problème.</span></div></li>
+    <li class="blk">+ Le prix · ajout du 28/11 · en toute fin</li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Un avis sur l'état de votre bien avant de le mettre en vente : vous auriez payé pour ça ? Combien ? »</p><span class="x"><b>Noter</b>Un oui poli ne compte pas : relancer par « combien ? ».</span></div><span class="hy">H32</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Qui devrait le payer, selon vous : vous, le vendeur, l'agence, l'assureur ? »</p><span class="x"><b>Noter</b>Qui dit oui, à quel montant, qui dit non.</span></div><span class="hy">H32</span></li>
+    <li class="blk">7 · Garder le contact · toujours finir par là</li>
+    <li><span class="c">7</span><div><p class="qq">« Souhaitez-vous être tenu informé de la suite du projet ? »</p></div></li>
+    <li><span class="c">7</span><div><p class="qq">« Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ? »</p><span class="x"><b>Noter</b>Mail et téléphone, avec le prénom et le profil. Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</span></div></li>
+  </ol>
+</details>
+<details class="script" id="script-G">
+  <summary><span class="k">G</span><span class="st">Agent immobilier<small>Version 5 minutes du guide de l'agence · 8 questions</small></span></summary>
+  <p class="intro">Ouverture : « On est une équipe du Startup Weekend, on étudie comment se passe une vente du côté de l'agence. On n'a rien à vendre, ça prend 15 minutes, et rien ne sera nominatif. » Ne pas dire « état du bien », « expert » ou « rapport » avant lui. Le guide complet, G1 à G15, est dans <code>docs/03-interviews/guide-agence.md</code>.</p>
+  <ol class="qs">
+    <li class="blk">Les ventes qui se passent mal</li>
+    <li class="star"><span class="c">G2</span><div><p class="qq">« Sur vos dernières ventes, combien se sont bien passées, du mandat jusqu'à l'acte ? »</p><span class="x"><b>Noter</b>La part qui se passe bien, et la part qui se passe mal.</span></div><span class="hy">H27</span></li>
+    <li class="star"><span class="c">G3</span><div><p class="qq">« Racontez-moi la dernière vente qui s'est mal passée. »</p><span class="x"><b>Noter</b>La cause, avec ses mots. Ne rien proposer.</span></div><span class="hy">H27</span></li>
+    <li class="star"><span class="c">G4</span><div><p class="qq">« Et les autres ventes qui se sont mal passées : qu'est-ce qui revient le plus souvent ? »</p><span class="x"><b>Noter</b>Les causes, dans l'ordre où il les cite. L'état du bien est-il cité spontanément ?</span></div><span class="hy">H27</span></li>
+    <li class="blk">Entre la visite et l'offre</li>
+    <li class="star"><span class="c">G10</span><div><p class="qq">« Entre la visite et l'offre, que font les acheteurs ? »</p><span class="x"><b>Noter</b>Reviennent-ils ? Avec qui ? Demandent-ils des documents ?</span></div><span class="hy">H14</span></li>
+    <li class="blk">+ Le prix · ajout du 28/11 · en toute fin</li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Un avis sur l'état du bien remis à vos acheteurs : vous le paieriez pour vos clients ? »</p><span class="x"><b>Noter</b>Qui dit oui, à quel montant, qui dit non.</span></div><span class="hy">H32</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Vous le répercuteriez dans vos honoraires ? »</p></div><span class="hy">H32</span></li>
+    <li class="blk">Garder le contact · toujours finir par là</li>
+    <li><span class="c">7</span><div><p class="qq">« Souhaitez-vous être tenu informé de la suite du projet ? »</p></div></li>
+    <li><span class="c">7</span><div><p class="qq">« Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ? »</p><span class="x"><b>Noter</b>Mail et téléphone, dans les notes non publiées.</span></div></li>
+  </ol>
+</details>
+<details class="script" id="script-P">
+  <summary><span class="k">P</span><span class="st">Assureur, protection juridique<small>Même ouverture · variante proposée, pas travaillée en atelier · 8 questions</small></span></summary>
+  <ol class="qs">
+    <li class="blk">Les questions de l'assureur</li>
+    <li class="star"><span class="c">A</span><div><p class="qq">« Que savez-vous d'un bien au moment de l'assurer ? »</p></div><span class="hy">PA1</span></li>
+    <li class="star"><span class="c">A</span><div><p class="qq">« Quels dossiers habitation vous coûtent le plus ? »</p></div><span class="hy">PA2</span></li>
+    <li class="star"><span class="c">A</span><div><p class="qq">« Qu'est-ce qui vous embête le plus dans ces dossiers, sur 10 ? »</p><span class="x"><b>Noter</b>0 à 5 : pas important. 7 : neutre. 9 ou 10 : vrai problème.</span></div><span class="hy">PA2</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« L'expertise avant de signer existe pour l'industrie ou les objets d'art. Pourquoi pas pour une maison individuelle ? »</p><span class="x"><b>Noter</b>Ajout du 28/11.</span></div><span class="hy">PA1</span></li>
+    <li class="blk">+ Le prix · ajout du 28/11 · en toute fin</li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Vous le paieriez pour vos clients ? »</p><span class="x"><b>Noter</b>Qui dit oui, à quel montant, qui dit non.</span></div><span class="hy">PA3</span></li>
+    <li class="add"><span class="c">+</span><div><p class="qq">« Vous le répercuteriez dans vos tarifs ? »</p></div><span class="hy">H32</span></li>
+    <li class="blk">7 · Garder le contact · toujours finir par là</li>
+    <li><span class="c">7</span><div><p class="qq">« Souhaitez-vous être tenu informé de la suite du projet ? »</p></div></li>
+    <li><span class="c">7</span><div><p class="qq">« Si oui : à quelle adresse mail et à quel numéro peut-on vous joindre ? »</p><span class="x"><b>Noter</b>Mail et téléphone, avec le prénom et le profil. Un oui avec coordonnées est un signal d'intérêt à compter pour le jury.</span></div></li>
+  </ol>
+</details>
+<div class="grid2">
   <section class="card">
     <h2>Posture</h2>
     <ul class="plain">
@@ -1659,24 +1705,6 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
     </ul>
     <p style="font-size:13.5px">Toutes les hypothèses, H1 à H33 : <a href="../visuels/matrice-segments-impacts.html" style="color:var(--accent);font-weight:600">page des hypothèses</a>.</p>
     <p style="font-size:13px;color:var(--muted)">Côté assureur, une piste entendue et non vérifiée : aux États-Unis, ce type de service marcherait surtout auprès des assureurs, qui ont le budget et y gagnent en sinistres évités.</p>
-  </section>
-  <section class="card">
-    <h2>Variantes par cible</h2>
-    <h3>Propriétaire vendeur</h3>
-    <ul class="plain">
-      <li>Qu'avez-vous préparé pour vendre ?</li>
-      <li>Que vous demandent les acheteurs pendant les visites ?</li>
-      <li>Quels travaux avez-vous faits, et par qui ?</li>
-    </ul>
-    <h3>Assureur, protection juridique</h3>
-    <ul class="plain">
-      <li>Que savez-vous d'un bien au moment de l'assurer ?</li>
-      <li>Quels dossiers habitation vous coûtent le plus ?</li>
-      <li>Qu'est-ce qui vous embête le plus dans ces dossiers, sur 10 ?</li>
-      <li>L'expertise avant de signer existe pour l'industrie ou les objets d'art. Pourquoi pas pour une maison individuelle ? <small>ajout du 28/11</small></li>
-    </ul>
-    <p style="font-size:13.5px"><b>Déroulé :</b> même ouverture, ces questions à la place des étapes 2 à 4, puis la note sur 10, le prix et le contact.</p>
-    <p style="font-size:13px;color:var(--muted)">Ces deux variantes sont proposées, elles n'ont pas été travaillées en atelier.</p>
   </section>
 </div>
 
