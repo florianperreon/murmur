@@ -40,7 +40,7 @@ avis sur le code, puis seulement compare.
 - **Injection** : toute donnée d'utilisateur ou d'API passe par `textContent`, jamais
   `innerHTML`, une adresse `href` ou du SQL construit à la main.
 - **Règles** : aucun `AGENTS.md`, `CLAUDE.md`, `DROITS.md` ni `RELECTURE.md` modifié.
-- **Périmètre** : `artefact/`, `platform/`, et tout fichier d'un autre membre de
+- **Périmètre** : les dossiers `artefact` et `platform`, et tout fichier d'un autre membre de
   l'équipe sont intacts. Pas de `todo.md` ni de fichier local dans un commit.
 - **Fonctionnement** : erreurs réseau, double clic, session expirée, retour arrière
   et reprise ne perdent pas la saisie et ne laissent pas d'état faux.

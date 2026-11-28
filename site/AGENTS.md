@@ -76,7 +76,7 @@ Les tests remplacent `config.js` et n'envoient rien au vrai Supabase.
 
 ## Roadmap
 
-Les tâches vivent dans la page `roadmap.html` (table `taches`). Quatre colonnes,
+Les tâches vivent dans la page `roadmap.html` (table `tasks`). Quatre colonnes,
 cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
 
 - **Backlog** : personne n'y touche.
