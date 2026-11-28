@@ -70,17 +70,17 @@ async function proposerRoadmap() {
   } catch (e) { console.error(e); }
 }
 
-const sujet = (d) => [BIENS[d.type_bien] ?? 'Logement', ...(d.doutes ?? []).map((x) => DOUTES[x] ?? x)].join(', ');
+const sujet = (d) => [BIENS[d.property_type] ?? 'Logement', ...(d.concerns ?? []).map((x) => DOUTES[x] ?? x)].join(', ');
 
 function ligne(d) {
   const li = el('li');
   const photos = d.photos?.length ?? 0;
-  const envoi = new Date(d.cree_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const details = [pret ? null : 'Exemple fictif', d.lieu, `envoyée le ${envoi}`, `${photos} photo${photos > 1 ? 's' : ''}`];
+  const envoi = new Date(d.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const details = [pret ? null : 'Exemple fictif', d.location, `envoyée le ${envoi}`, `${photos} photo${photos > 1 ? 's' : ''}`];
   const titre = el('h2', sujet(d));
   titre.id = `d-${d.id}`;
-  const publie = Boolean(d.publie_le && d.avis);
-  const etat = publie ? d.avis.charAt(0).toUpperCase() + d.avis.slice(1).replace("'", '’') : 'En attente de lecture par un expert';
+  const publie = Boolean(d.published_at && d.verdict);
+  const etat = publie ? d.verdict.charAt(0).toUpperCase() + d.verdict.slice(1).replace("'", '’') : 'En attente de lecture par un expert';
   const lien = el('a', publie ? 'Lire l’avis' : 'Ouvrir le lien de suivi');
   lien.href = `avis.html#${encodeURIComponent(d.id)}`;
   const effacer = el('button', 'Supprimer', 'discret');
@@ -89,7 +89,7 @@ function ligne(d) {
   for (const geste of [lien, effacer]) geste.setAttribute('aria-describedby', titre.id);
   const gestes = el('div', '', 'gestes');
   gestes.append(lien, effacer);
-  li.append(titre, el('p', details.filter(Boolean).join(' · '), 'note'), el('p', etat, `etat ${publie ? CLASSES[d.avis] ?? '' : 'attente'}`), gestes);
+  li.append(titre, el('p', details.filter(Boolean).join(' · '), 'note'), el('p', etat, `etat ${publie ? CLASSES[d.verdict] ?? '' : 'attente'}`), gestes);
   return li;
 }
 
