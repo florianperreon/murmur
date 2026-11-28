@@ -6,7 +6,11 @@ import { deconnecter, pret, supabase, surChangement, utilisateur } from './sessi
 
 const COLONNES = { backlog: 'Backlog', ready: 'Prêt', in_progress: 'En cours', done: 'Terminé' };
 const MOBILES = ['backlog', 'ready']; // seules colonnes où le site déplace une carte, la base applique la même règle
-const NOTES = { in_progress: 'Cartes déplacées par le coordinateur.', done: 'Cartes déplacées par le coordinateur.' };
+// Une icône par colonne, au même trait : boîte, drapeau, flèche circulaire, coche dans un cercle.
+const ICONES = {
+  backlog: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4', ready: 'M5 21V4h14l-3.5 4.5L19 13H5',
+  in_progress: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5', done: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16 9.5',
+};
 const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable', model: 'Modèle', effort: 'Effort' };
 // Agent lancé par le coordinateur : valeurs et défauts de schema.sql.
 const CHOIX = {
@@ -431,12 +435,13 @@ function placer(liste, indice) {
   return { position, decalees };
 }
 
+const reserve = (colonne) => `Seul le coordinateur place une carte dans ${COLONNES[colonne]}.`;
 // `indice` : rang voulu dans la colonne, la carte elle-même non comptée.
 function deplacer(id, colonne, indice) {
   const t = taches.get(id);
   if (!t) return;
   if (!MOBILES.includes(t.status)) return alerter(`« ${t.title} » : ${FIGEE.toLowerCase()}`);
-  if (!MOBILES.includes(colonne)) return dire(`Seul le coordinateur place une carte dans ${COLONNES[colonne]}.`);
+  if (!MOBILES.includes(colonne)) return dire(reserve(colonne));
   const liste = cartes(colonne).filter((x) => x.id !== id);
   const rang = Math.max(0, Math.min(indice, liste.length));
   if (t.status === colonne && cartes(colonne).indexOf(t) === rang) return;
@@ -471,27 +476,38 @@ function bouger(id, geste) {
 
 // ---------- Tableau ----------
 
+let refusee = null; // colonne survolée où le site ne pose pas de carte
 const zones = new Map(); // colonne -> { section, liste, nombre, vide }
 const noeuds = new Map(); // carte -> { li, signature } : une carte inchangée garde son élément
 
+function icone(trace) {
+  const [svg, path] = ['svg', 'path'].map((n) => document.createElementNS('http://www.w3.org/2000/svg', n));
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  path.setAttribute('d', trace);
+  svg.append(path);
+  return svg;
+}
 for (const [cle, nom] of Object.entries(COLONNES)) {
   const section = el('section', '', 'colonne');
   const h2 = el('h2', nom);
   h2.id = `c-${cle}`;
   section.setAttribute('aria-labelledby', h2.id);
   const nombre = el('span', '', 'nombre');
+  h2.prepend(icone(ICONES[cle]));
   h2.append(nombre);
   const liste = el('ol', '', 'cartes');
   liste.setAttribute('aria-labelledby', h2.id);
   const vide = el('p', 'Aucune carte.', 'vide');
-  section.append(h2, ...(NOTES[cle] ? [el('p', NOTES[cle], 'note')] : []), ...(cle === 'backlog' ? [$('#ajouter')] : []), liste, vide);
+  section.append(h2, ...(MOBILES.includes(cle) ? [] : [el('p', 'Cartes déplacées par le coordinateur.', 'lecteur')]), ...(cle === 'backlog' ? [$('#ajouter')] : []), liste, vide);
   $('#colonnes').append(section);
   zones.set(cle, { section, liste, nombre, vide });
   if (MOBILES.includes(cle)) {
     section.addEventListener('dragover', (e) => { if (glisse) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; viser(cle, e.clientY); } });
     section.addEventListener('drop', (e) => { if (glisse) { e.preventDefault(); lacher(cle); } });
-  } else section.addEventListener('dragover', () => { if (glisse) viserRien(); });
+  } else section.addEventListener('dragover', () => { if (glisse) { viserRien(); refusee = cle; } });
 }
+document.addEventListener('dragover', () => { refusee = null; }, true);
 
 function nomDe(id) {
   if (!personnes) return 'nom non chargé';
@@ -749,7 +765,11 @@ function lacher(colonne) {
   const suivante = bonneColonne ? apres.find((x) => liste.some((t) => t.id === x && (bloquee(taches.get(id)) || !bloquee(t)))) : undefined;
   deplacer(id, colonne, suivante ? liste.findIndex((t) => t.id === suivante) : liste.length);
 }
-document.addEventListener('dragend', finirGlisse);
+document.addEventListener('dragend', () => {
+  if (glisse && refusee) dire(reserve(refusee));
+  refusee = null;
+  finirGlisse();
+});
 
 // ---------- Détail ----------
 
