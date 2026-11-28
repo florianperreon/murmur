@@ -99,7 +99,7 @@ function montrerCatastrophes({ valeurs: { arretes: { liste, familles } } }) {
 function montrerEnergie({ valeurs: { etiquettes: { compte, total } } }) {
   if (!total) return [creer('p', '', `Aucun DPE publié à moins de ${RAYON_DPE} m depuis juillet 2021.`)];
   const max = Math.max(...Object.values(compte)), ici = bien.dpe?.etiquette;
-  const part = (n) => `${Math.round(n / total * 100)} %`;
+  const part = (n) => (n && n / total < 0.005 ? '< 1 %' : `${Math.round(n / total * 100)} %`);
   const t = tableau(`${nf.format(total)} DPE publié${s(total)} à moins de ${RAYON_DPE} m`, ['Étiquette', 'Part', 'Nombre'], Object.entries(compte).map(([e, n]) => [e, barre(n, max, part(n)), nf.format(n)]));
   if (ici) for (const tr of t.querySelectorAll('tbody tr')) if (tr.firstChild.textContent === ici) { tr.className = 'ici'; tr.firstChild.append(creer('span', 'note', ' ici')); }
   return [t,
