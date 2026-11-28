@@ -1,6 +1,6 @@
 import { compter } from './db.js';
 import { monter } from './compte-formulaire.js';
-import { deconnecter, mesDemandes, pret, supprimerDemande, surChangement, utilisateur } from './session.js';
+import { deconnecter, mesDemandes, pret, supabase, supprimerDemande, surChangement, utilisateur } from './session.js';
 
 const BIENS = { maison: 'Maison', appartement: 'Appartement' };
 const DOUTES = { fissures: 'fissures', humidite: 'humidité', electricite: 'électricité', toiture: 'toiture', autre: 'autre chose' };
@@ -29,6 +29,7 @@ function vider() {
   moi = null;
   dire();
   $('#email').textContent = '';
+  $('#admin').hidden = true;
   $('#liste').replaceChildren();
   $('#vide').hidden = true;
   if ($('#confirmer').open) $('#confirmer').close('');
@@ -56,6 +57,17 @@ function ouvrir(u) {
   $('#email').textContent = u.email;
   montrer('demandes');
   charger();
+  proposerRoadmap();
+}
+
+// Le lien n'est qu'un raccourci : c'est la base qui réserve la roadmap aux admins.
+async function proposerRoadmap() {
+  if (!pret) return;
+  const compte = moi;
+  try {
+    const { data } = await (await supabase()).rpc('is_admin');
+    if (moi === compte) $('#admin').hidden = data !== true;
+  } catch (e) { console.error(e); }
 }
 
 const sujet = (d) => [BIENS[d.property_type] ?? 'Logement', ...(d.concerns ?? []).map((x) => DOUTES[x] ?? x)].join(', ');
