@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Rapport d’un logement · Baraque O Pourquoi ?</title>
+  <meta name="theme-color" content="#f2f4f3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a1f' d='M16 2 1.5 14.5H5V30h22V14.5h3.5z'/%3E%3Cpath fill='%230c1222' d='m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="contexte.css">
+  <link rel="stylesheet" href="rapport.css">
+</head>
+<body class="page-rapport">
+  <div class="page">
+    <header class="entete">
+      <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="toit" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path class="fente" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg> Baraque O Pourquoi&nbsp;?</a>
+      <nav class="liens" aria-label="Compte et envoi"><a class="vers-photos" href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
+    </header>
+    <div class="cordeau"></div>
+  </div>
+
+  <main class="rapport">
+    <noscript><p class="bandeau">Le rapport a besoin de JavaScript.</p></noscript>
+    <div id="entete-rapport" class="titre-rapport">
+      <div>
+        <h1 id="titre" tabindex="-1">Quel logement regardez-vous&nbsp;?</h1>
+        <p id="meta" class="note"></p>
+      </div>
+      <div id="outils" class="outils" hidden>
+        <button type="button" id="copier" class="bouton sec petit">Copier le lien</button>
+        <button type="button" id="imprimer" class="bouton sec petit">Imprimer</button>
+      </div>
+    </div>
+    <div id="annonce" class="annonce" hidden></div>
+    <p id="imprecis" class="imprecis" hidden></p>
+
+    <details id="autre" class="autre" open>
+      <summary>Adresse ou lien d’annonce</summary>
+      <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
+      <form id="form-adresse" class="cherche" novalidate>
+        <div class="barre">
+          <div class="combo">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement ou lien d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1000" placeholder="Une adresse ou un lien d’annonce">
+            <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
+          </div>
+          <button type="submit" class="bouton">Analyser</button>
+        </div>
+        <p id="message-adresse" class="message" role="status"></p>
+        <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
+        <p id="vie-privee" class="note">Gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas.</p>
+      </form>
+    </details>
+
+    <div id="progression-bloc" class="progression" hidden>
+      <p id="progression-texte"></p>
+      <progress id="progression" max="1" value="0" aria-labelledby="progression-texte"></progress>
+    </div>
+    <p id="annonce-etat" class="hors-ecran" role="status"></p>
+
+    <div id="rapport" hidden>
+      <nav class="r-nav" aria-label="Parties du rapport">
+        <a href="#" data-vers="en-bref">En bref</a>
+        <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
+        <a href="#" data-vers="chapitre-par-chapitre">Chapitre par chapitre</a>
+        <a href="#" data-vers="sources">Sources</a>
+      </nav>
+
+      <section id="en-bref" class="partie" aria-labelledby="t-bref">
+        <h2 id="t-bref">En bref</h2>
+        <p id="bilan" class="bilan"></p>
+        <div id="pannes" class="pannes" hidden><p id="pannes-texte"></p><button type="button" id="reessayer" class="bouton sec petit">Réessayer ces sources</button></div>
+        <ol id="sommaire" class="sum"></ol>
+        <details class="legende">
+          <summary>Ce que veulent dire les niveaux</summary>
+          <dl>
+            <dt>Alerte, point de vigilance</dt><dd>Une source signale un fait à vérifier sur place. Ce n’est pas un défaut constaté.</dd>
+            <dt>Document à demander</dt><dd>Aucune donnée publique ne répond&nbsp;: c’est au vendeur de fournir le document.</dd>
+            <dt>Donnée indisponible</dt><dd>La source ne répond pas, ou ne renseigne pas cet endroit. On ne peut rien en conclure.</dd>
+            <dt>Sans vigilance</dt><dd>Rien de signalé par ces sources. Cela n’exclut pas un défaut.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section id="documents" class="partie"></section>
+
+      <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
+        <h2 id="t-chapitres">La maison, chapitre par chapitre</h2>
+        <div id="chapitres"></div>
+      </section>
+
+      <section class="suite-photos" aria-label="Photos">
+        <p><strong>Ces données parlent du lieu et de documents publics, pas de l’état du logement.</strong> Pour un défaut que vous voyez, il faut des photos&nbsp;: un expert du bâtiment les regarde.</p>
+        <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
+      </section>
+
+      <section id="sources" class="partie" aria-labelledby="t-sources">
+        <h2 id="t-sources">Sources et limites</h2>
+        <ul class="sources">
+          <li>Adresse&nbsp;: <a href="https://adresse.data.gouv.fr/">Base adresse nationale</a>, par le service de la Géoplateforme (IGN).</li>
+          <li>Risques, argiles, catastrophes naturelles, radon, séisme, sols pollués, installations classées, cavités, mouvements de terrain&nbsp;: <a href="https://www.georisques.gouv.fr/">Géorisques</a> (État, BRGM). <span id="rapport-officiel"></span></li>
+          <li>Forages et remontées de nappe&nbsp;: <a href="https://infoterre.brgm.fr/">BRGM</a>.</li>
+          <li>Bâtiment&nbsp;: <a href="https://bdnb.io/">Base de données nationale des bâtiments</a> (CSTB), version ouverte.</li>
+          <li>DPE&nbsp;: <a href="https://data.ademe.fr/datasets/dpe03existant">observatoire des DPE de l’ADEME</a>, logements existants, depuis juillet 2021.</li>
+          <li>Zones et servitudes d’urbanisme&nbsp;: <a href="https://www.geoportail-urbanisme.gouv.fr/">Géoportail de l’urbanisme</a>. Parcelle&nbsp;: cadastre (API Carto de l’IGN).</li>
+          <li>Documents obligatoires&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798">service-public.gouv.fr</a> (pages F10798, F1142, F742, F31685, F16096), lues le 28/11/2026.</li>
+        </ul>
+        <p class="note">Ce rapport assemble des données publiques. Il ne remplace ni les diagnostics obligatoires, ni la visite d’un professionnel. Les données peuvent être incomplètes&nbsp;: l’absence d’une information ne vaut pas absence de risque.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a></nav>
+    <p>Projet du Startup Weekend 2026.</p>
+  </footer>
+
+  <script type="module" src="rapport.js"></script>
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait la saisie et les documents lus. -->
+</body>
+</html>
