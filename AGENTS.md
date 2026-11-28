@@ -46,7 +46,7 @@ README), mettre à jour le site **dans le même commit** :
    | Problème, segments, impacts, brainstorming | `acteurs`, `impacts`, `mur` |
    | Étude de marché, concurrents, données | `cibles`, `concurrents`, `habiscope`, `sinistres`, `veille` |
    | Solution, business model, technique | `solution`, `business`, `moteur`, `sources` |
-   | Hypothèses, interviews, terrain | `terrain`, `interview`, `a-valider` |
+   | Hypothèses, interviews, terrain | `terrain`, `interview`, `comptes-rendus`, `a-valider` |
 
    Pas d'onglet adapté : en créer un dans le bon groupe (`data-group`) et
    l'ajouter à la navigation.
@@ -58,6 +58,14 @@ README), mettre à jour le site **dans le même commit** :
 
 Le `index.html` de la racine n'est qu'une page d'accueil : on n'y touche que
 pour tenir à jour les liens vers les dossiers (règle ci-dessus).
+
+**Comptes rendus d'interviews.** Chaque entretien a une section dans
+`docs/03-interviews/comptes-rendus.md` (modèle en tête du fichier) et un bloc
+dépliable dans l'onglet `comptes-rendus`, intitulés « Intervieweur : prénom ».
+Prénom seul : ni nom de famille, ni employeur, ni détail qui permette de
+reconnaître la personne. Dans nos mots, sans citation entre guillemets tirée
+d'une transcription. Les verdicts restent dans le compte rendu ; on ne les
+reporte dans `hypotheses.md` que lorsque plusieurs entretiens concordent.
 
 **Rafraîchissement automatique.** Toute page HTML publiée inclut
 `auto-refresh.js` (à la racine) juste avant `</body>`, y compris les pages

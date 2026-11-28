@@ -396,6 +396,13 @@ table.dv a,.cases a,.plain a.s{color:var(--accent);text-decoration:none}
 .script .intro,.script .then{margin:0 26px 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
 .script .intro{background:var(--surface2);border-radius:14px;padding:12px 14px;color:var(--ink)}
 .script .then{margin:0 26px 20px}
+.script .cr{padding:0 26px 24px;display:flex;flex-direction:column;gap:18px}
+.script .cr h3{margin-bottom:-6px}
+.cr .who{font-size:13.5px;color:var(--muted);line-height:1.45}
+.cr table.tc td:nth-child(2){width:180px;white-space:nowrap}
+.cr table.tc td:last-child{width:auto}
+.cr .steps4 .k{margin-bottom:6px}
+@media (max-width:620px){.script .cr{padding:0 14px 18px}}
 .script .qs{padding:0 16px 14px}
 ol.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .qs li{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:start;background:var(--surface2);border-radius:16px;padding:12px 14px}
@@ -467,12 +474,12 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
 
 <header class="top">
   <span class="t">Baraque O Pourquoi ? · Startup Weekend Nantes 2026</span>
-  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 11h55</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
+  <span class="hr"><span class="d">Vendredi 27 novembre au soir · à jour au samedi 28, 12h05</span><a class="drive" href="https://drive.google.com/drive/folders/1OUm0hvcKdyyNJNTPk4TJwQxpkUMr1L44" target="_blank" rel="noopener">Google Drive de l'équipe</a></span>
 </header>
 
 <div class="navwrap">
-<nav class="tabs" aria-label="Rubriques"><a href="#decision" data-group="projet">Projet<small>5</small></a><a href="#acteurs" data-group="probleme">Problème<small>3</small></a><a href="#cibles" data-group="marche">Marché<small>5</small></a><a href="#solution" data-group="solution">Solution<small>4</small></a><a href="#terrain" data-group="terrain">Terrain<small>2</small></a></nav>
-<nav class="subtabs" aria-label="Pages de la rubrique"><a href="#decision" data-group="projet">Décision</a><a href="#jury" data-group="projet">Jury</a><a href="#equipe" data-group="projet">Équipe</a><a href="#a-valider" data-group="projet">À valider</a><a href="#naming" data-group="projet">Naming</a><a href="#acteurs" data-group="probleme">Qui subit quoi</a><a href="#impacts" data-group="probleme">Zones de chaleur</a><a href="#mur" data-group="probleme">Mur de post-it</a><a href="#cibles" data-group="marche">Cibles</a><a href="#concurrents" data-group="marche">Concurrents</a><a href="#habiscope" data-group="marche">Habiscope à l'essai</a><a href="#veille" data-group="marche">Données et veille</a><a href="#sinistres" data-group="marche">Sinistralité</a><a href="#solution" data-group="solution">Modèle carVertical</a><a href="#business" data-group="solution">Business model</a><a href="#moteur" data-group="solution">Sous le capot</a><a href="#sources" data-group="solution">Sources de données</a><a href="#terrain" data-group="terrain">Plan du samedi</a><a href="#interview" data-group="terrain">Trame d'interview</a></nav>
+<nav class="tabs" aria-label="Rubriques"><a href="#decision" data-group="projet">Projet<small>5</small></a><a href="#acteurs" data-group="probleme">Problème<small>3</small></a><a href="#cibles" data-group="marche">Marché<small>5</small></a><a href="#solution" data-group="solution">Solution<small>4</small></a><a href="#terrain" data-group="terrain">Terrain<small>3</small></a></nav>
+<nav class="subtabs" aria-label="Pages de la rubrique"><a href="#decision" data-group="projet">Décision</a><a href="#jury" data-group="projet">Jury</a><a href="#equipe" data-group="projet">Équipe</a><a href="#a-valider" data-group="projet">À valider</a><a href="#naming" data-group="projet">Naming</a><a href="#acteurs" data-group="probleme">Qui subit quoi</a><a href="#impacts" data-group="probleme">Zones de chaleur</a><a href="#mur" data-group="probleme">Mur de post-it</a><a href="#cibles" data-group="marche">Cibles</a><a href="#concurrents" data-group="marche">Concurrents</a><a href="#habiscope" data-group="marche">Habiscope à l'essai</a><a href="#veille" data-group="marche">Données et veille</a><a href="#sinistres" data-group="marche">Sinistralité</a><a href="#solution" data-group="solution">Modèle carVertical</a><a href="#business" data-group="solution">Business model</a><a href="#moteur" data-group="solution">Sous le capot</a><a href="#sources" data-group="solution">Sources de données</a><a href="#terrain" data-group="terrain">Plan du samedi</a><a href="#interview" data-group="terrain">Trame d'interview</a><a href="#comptes-rendus" data-group="terrain">Comptes rendus</a></nav>
 </div>
 
 <section class="tab" data-tab="decision">
@@ -1717,6 +1724,55 @@ ul.chk.cols2{display:block;columns:2;column-gap:32px}
   </section>
 </div>
 
+</section>
+
+<section class="tab" data-tab="comptes-rendus">
+<div class="ttl"><h2>Comptes rendus d'interviews</h2><p>Un bloc par entretien, rangé « Intervieweur : prénom », avec ce qui compte pour nos hypothèses. Un seul entretien donne un signal, pas une validation. Le texte de référence est <code>docs/03-interviews/comptes-rendus.md</code>.</p></div>
+<section class="card">
+  <h2>Où on en est</h2>
+  <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+    <div class="kpi hot"><div class="v num">1</div><div class="l">entretien rendu</div></div>
+    <div class="kpi"><div class="v num">1</div><div class="l">agent immobilier</div></div>
+    <div class="kpi"><div class="v num">0</div><div class="l">acheteur, vendeur ou assureur pour l'instant</div></div>
+    <div class="kpi"><div class="v num">10</div><div class="l">interviews visées, objectif de vendredi soir</div></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted)">Pour ajouter le vôtre : un bloc ici et une section dans <code>comptes-rendus.md</code>, sur le même modèle. Page publique : prénom seul, pas de nom de famille ni de détail qui permette de reconnaître la personne.</p>
+</section>
+<details class="script" id="cr-florian-nicolas" open>
+  <summary><span class="k">F</span><span class="st">Florian : Nicolas<small>Agent immobilier · samedi 28/11 · 15 minutes par téléphone · trame agence en entonnoir</small></span></summary>
+  <div class="cr">
+    <p class="who">Sept ans de métier, une dizaine de ventes sur les douze derniers mois. <b>Biais à garder en tête :</b> il a une formation dans le bâtiment, donc plus d'aisance technique que la moyenne des agents, et c'est un contact personnel de Florian.</p>
+    <h3>À retenir</h3>
+    <div class="steps4">
+      <div><span class="k">1</span><b>L'état du bien ne fait pas capoter ses ventes</b>Neuf ventes sur dix se passent bien. Le reste tient à la mauvaise foi d'un vendeur ou d'un acquéreur, pas au bâtiment. Contredit H27.</div>
+      <div><span class="k">2</span><b>Le vendeur ne sait pas</b>Il ignore souvent l'état réel de son bien, et l'historique des sinistres n'est accessible à personne. Appuie PV1.</div>
+      <div><span class="k">3</span><b>Un devis chiffré coupe court à la négociation</b>Un défaut à 5 000 € en vaut 10 000 dans la bouche de l'acquéreur. Le vendeur fait les travaux ou fournit un devis. Appuie H9.</div>
+      <div><span class="k">4</span><b>Ce n'est pas son problème n°1</b>Sa difficulté du moment est le financement. Vérifier un bien ne lui coûte rien : les devis d'artisans sont gratuits. Mauvais signal pour H32.</div>
+    </div>
+    <h3>Ce qu'il a dit</h3>
+    <ul class="plain">
+      <li><b>Les questions des acheteurs en visite.</b> D'abord le quartier et le voisinage, puis les sinistres passés, puis la technique : l'âge de la toiture. <small>Derrière ces questions, une préoccupation : y a-t-il un budget à prévoir en plus du prix ?</small></li>
+      <li><b>Comment il trouve l'information.</b> Il fait passer un couvreur, va sonner chez les voisins, s'appuie sur sa formation. <small>Par conscience professionnelle ; selon lui, tous les agents ne le font pas, et certains taisent un défaut qu'ils connaissent.</small></li>
+      <li><b>Sa posture.</b> Dire les choses franchement à ses clients, même si ça déplaît. <small>Sa réputation est en jeu si un défaut connu est découvert après la vente.</small></li>
+      <li><b>Après la vente.</b> Des acheteurs sont revenus avec des découvertes, toujours pendant des travaux. <small>Rien ne permettait de le voir avant. Dans l'ancien, celui qui cherche finit par trouver.</small></li>
+      <li><b>Quand un défaut est repéré avant la vente.</b> Une toiture à 40 000 € non prévue dans l'estimation change le prix. <small>Certains vendeurs l'entendent, d'autres non.</small></li>
+    </ul>
+    <h3>Hypothèses</h3>
+    <div class="heatwrap"><table class="tc"><thead><tr><th>Hypothèse</th><th>Verdict</th><th>Pourquoi</th></tr></thead><tbody><tr><td>H27 · Ventes qui capotent à cause de l'état du bien</td><td><span class="pill b">Contredit</span></td><td>Les causes citées sont la mauvaise foi ; l'état du bien n'est pas venu spontanément.</td></tr><tr><td>H28 · Questions techniques sans réponse</td><td><span class="pill w">Nuance</span></td><td>Les acheteurs posent bien des questions techniques, mais il sait y répondre ou fait venir un artisan.</td></tr><tr><td>H29 · L'agent craint un rapport alarmant</td><td><span class="pill b">Contredit pour lui</span></td><td>Il défend la transparence ; il dit que d'autres agents se taisent.</td></tr><tr><td>H9 · Levier de négociation</td><td><span class="pill g">Confirme</span></td><td>Un défaut repéré fait baisser le prix, et l'acquéreur en gonfle le coût.</td></tr><tr><td>PV1 · Le vendeur ne connaît pas les risques de son bien</td><td><span class="pill g">Confirme</span></td><td>Vu par l'agent : vendeurs souvent ignorants de l'état réel, sinistres passés inconnus.</td></tr><tr><td>PV2 · Le vendeur veut savoir, pour se protéger</td><td><span class="pill w">Nuance</span></td><td>Le devis protège le vendeur, mais tous n'acceptent pas d'en tirer les conséquences sur le prix.</td></tr><tr><td>P2 · Confiance dans les professionnels</td><td><span class="pill w">Nuance</span></td><td>Tous les agents ne vérifient pas : la confiance de l'acheteur n'est pas toujours fondée.</td></tr><tr><td>H1 · Problème fréquent</td><td><span class="pill w">Nuance</span></td><td>Des découvertes après la vente existent, mais invisibles avant travaux.</td></tr><tr><td>H32 · Le payeur est le professionnel</td><td><span class="pill w">Rien, plutôt négatif</span></td><td>Il ne paie rien aujourd'hui ; question non posée.</td></tr></tbody></table></div>
+    <div class="ba">
+      <div class="aft"><b>POUR LA SOLUTION</b>L'historique des sinistres d'un logement est bien la donnée qui manque à tout le monde, y compris à l'agent.</div>
+      <div class="bef"><b>LIMITE À ASSUMER</b>Une lecture de photos ne montrera pas ce qui se cache derrière une cloison : la promesse reste « alerter », pas « tout voir ».</div>
+    </div>
+    <h3>Questions non posées</h3>
+    <p style="font-size:14px">G5, G10, G12, G15, le prix, et la note sur 10. À reprendre au prochain entretien avec un agent.</p>
+    <h3>À creuser</h3>
+    <ul class="plain">
+      <li>Un agent sans formation dans le bâtiment répond-il la même chose ?</li>
+      <li>Parmi ses ventes, combien ont été renégociées après un devis ou un diagnostic ?</li>
+      <li>Qui pourrait fournir l'historique des sinistres d'une adresse ?</li>
+    </ul>
+  </div>
+</details>
 </section>
 
 <section class="tab" data-tab="acteurs">
