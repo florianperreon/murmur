@@ -9,6 +9,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
 | `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et recherche d'une adresse |
 | `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
+| `annonce-collee.js`, `annonce-lecture.js`, `annonce-recherche.js` | Texte d'annonce collé : lu dans le navigateur, adresses probables par les DPE (ADEME) |
 | `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
