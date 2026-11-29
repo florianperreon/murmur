@@ -77,3 +77,17 @@ export function resumer(c, max = 160) {
   const t = c.constat[0] ?? NIVEAUX[c.niveau];
   return t.length > max ? `${t.slice(0, max - 1).replace(/\s+\S*$/, '')}…` : t;
 }
+
+const THEMES = [
+  ['Sol et eau', ['sol']], ['Structure', ['murs', 'toiture', 'fenetres']], ['Énergie', ['energie', 'chauffage']],
+  ['Air et santé', ['aeration', 'plomb-amiante']], ['Installations', ['electricite', 'eaux-usees']], ['Urbanisme', ['commune']],
+];
+/**
+ * Le rapport par thème, du plus grave au moins grave : [{ titre, chapitre, texte }]. `chapitre` : le plus grave du thème,
+ * dont la tuile prend le niveau et le premier constat. `liste` : les chapitres, déjà triés.
+ */
+export function themes(liste) {
+  return THEMES.map(([titre, cles]) => ({ titre, chapitre: liste.find((c) => cles.includes(c.cle)) }))
+    .filter((t) => t.chapitre).sort((a, b) => liste.indexOf(a.chapitre) - liste.indexOf(b.chapitre))
+    .map((t) => ({ ...t, texte: resumer(t.chapitre, 130) }));
+}
