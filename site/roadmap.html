@@ -51,18 +51,26 @@
 
   <dialog id="fiche" aria-labelledby="t-fiche">
     <form novalidate>
-      <div class="titre"><h2 id="t-fiche">Carte</h2><button type="button" class="discret" data-fermer>Fermer</button></div>
+      <div class="titre"><h2 id="t-fiche">Carte</h2><button type="button" class="croix" title="Fermer" aria-label="Fermer" data-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <label class="champ">Titre <input name="title" autocomplete="off" aria-describedby="j-title"></label>
       <p id="j-title" class="jauge"></p>
-      <label class="champ">Description <textarea name="description" rows="7" aria-describedby="j-description"></textarea></label>
-      <p id="j-description" class="jauge"></p>
+      <div data-lecture hidden>
+        <div class="titre"><h3>Description</h3><button type="button" class="discret" aria-label="Modifier la description" data-modifier>Modifier</button></div>
+        <div class="forme" data-description></div>
+      </div>
+      <div data-redaction>
+        <label class="champ">Description <textarea name="description" rows="7" aria-describedby="j-description f-description"></textarea></label>
+        <p id="j-description" class="jauge"></p>
+        <p id="f-description" class="jauge">Mise en forme&nbsp;: **gras**, - liste</p>
+      </div>
       <section class="discussion" aria-labelledby="t-discussion" data-discussion hidden>
         <p class="question" data-question></p>
         <h3 id="t-discussion">Discussion</h3>
         <p class="note" data-etat-fil></p>
         <ol class="fil" aria-labelledby="t-discussion" data-fil></ol>
-        <label class="champ">Écrire un commentaire <textarea name="commentaire" rows="2" aria-describedby="j-commentaire"></textarea></label>
+        <label class="champ">Écrire un commentaire <textarea name="commentaire" rows="2" aria-describedby="j-commentaire f-commentaire"></textarea></label>
         <p id="j-commentaire" class="jauge"></p>
+        <p id="f-commentaire" class="jauge">Mise en forme&nbsp;: **gras**, - liste</p>
         <p class="erreur" role="alert" data-erreur-commentaire></p>
         <div class="envoi"><p class="note" role="status" data-suivi></p><kbd class="note" aria-hidden="true"></kbd><button type="button" class="bouton petit" aria-keyshortcuts="Control+Enter Meta+Enter" data-envoyer>Envoyer</button></div>
       </section>
@@ -79,7 +87,7 @@
         <p id="d-choix" class="jauge">Sert à choisir l’agent lancé.</p>
       </div>
       <p data-agent></p>
-      <div data-rendu hidden><h3>Compte rendu</h3><p data-rendu-texte></p></div>
+      <div data-rendu hidden><h3>Compte rendu</h3><div class="forme" data-rendu-texte></div></div>
       <p class="note" data-dates></p>
       <p class="conflit" role="status" data-conflit></p>
       <p class="erreur" role="alert" data-erreur></p>
