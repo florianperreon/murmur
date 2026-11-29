@@ -38,18 +38,17 @@
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse du bien ou lien de l’annonce">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse du bien ou lien de l’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <button type="submit" class="bouton">Voir le bien</button>
         </div>
-        <p class="indice"><span>Essayer avec</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <span>ou</span> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
+        <p class="indice"><span>Essayer avec</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <span>ou</span> <button type="button" class="lien" data-lien="https://annonce.example/achat/maison/rezé-44/">une annonce d’exemple à Rezé</button></p>
         <p id="message-adresse" class="message" role="status"></p>
-        <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
       </form>
       <p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296">Baromètre Qualitel-Ipsos 2022</a><span class="note">, acquéreurs installés depuis moins de cinq ans</span>.</p>
-      <p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
       <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
+      <p class="note donnees"><a href="legal.html#confidentialite" target="_blank">Données personnelles</a></p>
       </div>
       <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
       <div id="lecteur" class="lecteur calme">
