@@ -2,9 +2,9 @@
 project_id = "previo"
 
 # Le visiteur doit présenter un jeton de compte ; la fonction le vérifie à nouveau.
-[functions.stripe-session]
+[functions.paypal-commande]
 verify_jwt = true
 
-# Stripe n'a pas de jeton : c'est la signature de l'envoi qui est vérifiée.
-[functions.stripe-webhook]
+# PayPal n'a pas de jeton : c'est la signature de l'envoi qui est vérifiée.
+[functions.paypal-webhook]
 verify_jwt = false

@@ -37,7 +37,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 | Qui | Rôle proposé | Pays | Ce qu'il traite | À confirmer |
 |---|---|---|---|---|
 | Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
-| GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
+| GitHub, Inc. (GitHub Pages, GitHub Actions) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
 | Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; l'adresse du logement, si elle clique sur la carte du bien (Google Maps) | Vérification de l'application chez Google |
 | Google (Gmail, société à confirmer) | Sous-traitant : boîte de contact ; à valider | États-Unis possibles | Les messages reçus et leurs réponses (fiche 11) | Adresse Gmail ordinaire : aucun accord de traitement signé ; qui lit la boîte, double authentification, lieux de traitement |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
@@ -66,8 +66,7 @@ contrat.
   fragment, que GitHub ne reçoit pas ; `no-referrer` ; rapport non indexé.
 - **Session** : jetons Google, nom et photo retirés de ce que le navigateur garde ;
   session de l'expert limitée à l'onglet.
-- HTTPS : Supabase et PostHog ; GitHub Pages aussi, dès que le certificat de previo.immo est en service
-  et « Enforce HTTPS » coché. D'ici là, les pages et le code arrivent en http : écart connu. Journaux d'accès aux données : [à confirmer].
+- HTTPS : Supabase, PostHog, et GitHub Pages, qui l'impose (http renvoie vers https). Journaux d'accès aux données : [à confirmer].
 
 ## Fiche 1. Comptes, par e-mail ou avec Google
 
@@ -281,7 +280,7 @@ appelés par votre navigateur » de la politique. L'adresse IP part toujours.
 | `data.ademe.fr` | ADEME | 7, 8 |
 | `dvf-api.data.gouv.fr` | API des DVF | 7 |
 
-Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouverte par
+Hors du code : GitHub (Actions : publication ; Pages : hébergement) et Google (fenêtre de connexion ouverte par
 Supabase).
 
 Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
@@ -289,9 +288,9 @@ l'adresse du logement), `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
-Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
-côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
-Textes prêts : [stripe.md](stripe.md).
+Préparé, **non activé**, jamais appelé aujourd'hui : paiement par PayPal (`www.sandbox.paypal.com` ou `www.paypal.com`, et
+`api-m.sandbox.paypal.com` côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchase_orders`, `purchases` et `purchase_reports`, absentes de la base.
+Textes prêts : [paypal.md](paypal.md).
 
 ## Quand mettre à jour
 
@@ -315,7 +314,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
 | `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
-| `stripe` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [stripe.md](stripe.md) à reprendre ici, CGV entières |
+| `paypal` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [paypal.md](paypal.md) à reprendre ici, CGV entières |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
 tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
@@ -330,9 +329,7 @@ relire à la main.
 5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes, messages reçus.
 6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google (Gmail compris), Anthropic.
 7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
-8. previo.immo en http tant que le certificat n'est pas émis et HTTPS imposé : pages modifiables en route,
-   mot de passe compris. Ne pas diffuser le lien avant.
-9. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
+8. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
    dépôt, comptes rendus publiés avec un prénom).
 
 ## À faire valider par un juriste
@@ -347,13 +344,15 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.44 | HTTPS imposé sur previo.immo, écart levé ; publication par GitHub Actions ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 11 : e-mails préparés (devis, mise en relation avec un expert, objets) ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.41 | Fiche 11 : adresse de contact ouverte (boîte Gmail), messages reçus ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
-| 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.31 | Paiement préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |

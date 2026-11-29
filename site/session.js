@@ -7,13 +7,6 @@
 import { config } from './config.js';
 
 export const pret = Boolean(config.supabaseUrl && config.supabaseKey);
-// Absent d'une page en http, le temps du certificat de previo.immo. À retirer une fois HTTPS imposé.
-crypto.randomUUID ??= () => {
-  const o = crypto.getRandomValues(new Uint8Array(16));
-  o[6] = (o[6] & 15) | 64;
-  o[8] = (o[8] & 63) | 128;
-  return [...o].map((x) => x.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-');
-};
 export const MDP_MIN = 8;
 const DELAI = 15000;
 

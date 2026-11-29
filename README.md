@@ -1,6 +1,4 @@
-# murmur
-
-Baraque O Pourquoi
+# Previo
 
 **Thématique** (Startup Weekend 2026) : beaucoup de gens rencontrent des problèmes
 liés à un bâtiment ou à un local, qu'ils les ignorent, les craignent ou les
@@ -51,6 +49,7 @@ Une ligne par décision, avec sa raison. On ne réécrit pas l'historique.
 | 29/11, 0 h 30 | Favicon de Previo tiré du symbole de la charte : la maison en isométrie (toit orange, murs clairs) sur un anneau bleu-vert, sur une tuile nuit pour rester visible sur un onglet clair ou sombre (`platform/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) | Demande de Jean-Yves : remplacer l'ancienne icône orange par le symbole de la charte |
 | 29/11, 10 h 30 | Bandeau « À savoir » dans la barre de Previo, entre le logo et les tarifs : sept chiffres publics qui défilent (crue de la Loire de février 2026, 26 communes de Loire-Atlantique en catastrophe naturelle, 61,5 % des maisons exposées aux fissures, 21 000 € par sinistre, environ 1 demande sur 2 refusée, environ 1 copropriété sur 3 en F ou G, logements G non louables depuis 2025), source au survol ([T36](docs/04-etude-marche/bibliographie.md) à T40, T09, T28). Un bouton « Vérifier un bien » devient « Débloquer le rapport » quand le rapport est en aperçu | Demande de Mark : un angle d'actualité (Nantes, eau l'hiver, sécheresse l'été, immeuble pour les appartements) qui pousse à l'achat, avec des faits sourcés plutôt que du catastrophisme |
 | 29/11, 10 h 35 | Dans la fiche du bien, un clic sur la carte ouvre le bien dans Google Maps (recherche par l'adresse) ; le bouton « Ouvrir dans Google Maps » est retiré, une petite pastille « Google Maps » apparaît au survol | Demande de Mark : un geste direct plutôt qu'un bouton de plus |
+| 29/11, 11 h 30 | Accueil de Previo ouvert aux propriétaires : titre « Ce que votre maison ne vous dit pas. » et une phrase pour ceux qui achètent, vendent ou s'inquiètent de la sécheresse. Le chiffre choc passe en grand : 68 % des acheteurs découvrent une mauvaise surprise après avoir emménagé, parce que 89 % signent en moins d'une semaine et 84 % n'ont visité qu'une ou deux fois ([A17](docs/04-etude-marche/bibliographie.md)). Navigation du rapport en cartes : L'état du bien, Vos documents, Ce qu'ils disent vraiment, Préparer la visite, Le quartier, chacune avec une ligne tirée du rapport (points à surveiller, points à cocher), la partie lue surlignée ; plus de « chapitre par chapitre » | Demande de Mark : viser aussi les propriétaires inquiets (sécheresse à Nantes), un chiffre qui frappe avec une notion de temps, et une navigation qui parle à l'utilisateur. Aucune source ne donne un délai du type « 3 mois après l'achat » : on s'en tient au délai de décision (une semaine) |
 
 ## Organisation du dépôt
 
