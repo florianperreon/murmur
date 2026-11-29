@@ -7,7 +7,7 @@ import { SOURCES_CONTRAT, RELU } from './documents-contrat-sources.js';
 import { LIMITES } from './documents-lecture.js';
 
 const CLASSE = { alerte: 'alerte', vigilance: 'vigilance', incertain: 'verifier', absent: 'verifier', lu: 'verifier' };
-const VISIBLES = 2; // extraits ouverts par thème dans le détail
+const VISIBLES = 2; // extraits ouverts au moins par thème ; ceux qui prouvent un propos le sont tous
 const phrase = (t) => (/[.?!]$/.test(t) ? t : `${t}.`);
 const nombre = (t) => { const s = t.replace(/[\s€%]/g, '').replace(',', '.'); const v = Number(s); return s && Number.isFinite(v) && v > 0 ? v : null; };
 let rang = 0;
@@ -24,11 +24,11 @@ function regle(cle) {
 const liste = (titre, l) => [el('h5', {}, titre), el('ul', {}, l.map((t) => el('li', {}, phrase(t))))];
 
 function detail(t, id) {
-  const reste = t.ext.slice(VISIBLES);
+  const ouverts = Math.max(VISIBLES, t.nPreuves), reste = t.ext.slice(ouverts);
   return el('article', { class: `doc-carte doc-bord-${CLASSE[t.niveau]}`, 'aria-labelledby': id },
     el('header', {}, el('h4', { id, tabindex: '-1' }, t.titre), el('span', { class: 'doc-pastilles' }, pastille(t.niveau), relire(t))),
     el('h5', {}, 'Ce qui est écrit dans le document'),
-    t.ext.length ? extraits(t.ext.slice(0, VISIBLES)) : el('p', {}, PAS_TROUVE),
+    t.ext.length ? extraits(t.ext.slice(0, ouverts)) : el('p', {}, PAS_TROUVE),
     reste.length ? el('details', {}, el('summary', {}, `${reste.length} autre${reste.length > 1 ? 's' : ''} passage${reste.length > 1 ? 's' : ''}`), extraits(reste)) : null,
     ...(t.sens.length ? liste('Ce que ça veut dire', t.sens) : []),
     ...(t.arrive ? [el('h5', {}, 'Ce qui peut arriver'), el('p', {}, t.arrive)] : []),
@@ -43,7 +43,7 @@ function tableau(r, base) {
     el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, ['Thème', 'Ce qui est lu', 'Résultat'].map((t) => el('th', { scope: 'col', role: 'columnheader' }, t)))),
     el('tbody', { role: 'rowgroup' }, r.themes.map((t) => el('tr', { role: 'row' },
       el('th', { scope: 'row', role: 'rowheader' }, t.titre),
-      el('td', { role: 'cell' }, el('p', {}, t.ext.length ? t.lu : PAS_TROUVE), t.ext.length ? extraits(t.ext.slice(0, 1)) : null,
+      el('td', { role: 'cell' }, el('p', {}, t.ext.length ? t.lu : PAS_TROUVE), t.ext.length ? extraits(t.ext.slice(0, t.nLu)) : null,
         t.repondre ? el('p', { class: 'doc-note' }, 'Répondez à la question pour préciser.') : null),
       el('td', { role: 'cell', class: 'doc-resultat' }, pastille(t.niveau), relire(t),
         t.detail ? el('button', { type: 'button', class: 'lien doc-voir', onclick: () => { const c = document.getElementById(`${base}-${t.cle}`); c?.scrollIntoView({ block: 'start' }); c?.focus({ preventScroll: true }); } }, 'Voir le détail', el('span', { class: 'doc-sr' }, ` : ${t.titre}`)) : null)))));
