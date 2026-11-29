@@ -72,7 +72,8 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 ## Avant de diffuser le lien
 
 - Remplir `contact` dans `config.js` : la mention RGPD l'affiche.
-- Valider la durée de conservation annoncée (trois mois) et s'y tenir.
+- Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
+  à trois mois (`pg_cron`, journal dans `erasures`), pas les fichiers.
 - Faire relire `VUES` et les trois niveaux d'avis par l'expert de l'équipe.
 - Choisir si un prix est affiché (`prix` dans `config.js`).
 - Le formulaire n'a pas de protection contre les robots : ajouter un captcha

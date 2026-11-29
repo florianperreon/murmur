@@ -70,7 +70,8 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Voir les photos | Non | Siennes | Toutes | Toutes | Fait |
 | Modifier une demande déposée | Non | Non | Non | Non | Fait |
 | Supprimer une demande et ses photos | Non | Siennes | Siennes | Toutes | Écart |
-| Effacement automatique des demandes et photos, trois mois après l'envoi (par la base, personne ne le déclenche) | – | – | – | – | En cours |
+| Effacement automatique des demandes et avis, trois mois après l'envoi (par la base, personne ne le déclenche) | – | – | – | – | Fait |
+| Effacement automatique des fichiers photo | – | – | – | – | Prévu (à la main : espace expert, « Photos sans demande ») |
 | Supprimer les photos sans demande | Non | Siennes | Siennes | Toutes | Écart |
 
 ### Avis
