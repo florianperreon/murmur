@@ -2,7 +2,7 @@
 // Aucun contenu de document ne sort, rien n'est gardé : tout vit dans cette page, jusqu'à sa fermeture.
 // Le numéro de DPE part vers l'ADEME seulement si la personne appuie sur le bouton.
 //
-//   const docs = monter(conteneur, { dossier, surAnalyse, titre }); // titre : un h2, facultatif
+//   const docs = monter(conteneur, { dossier, surAnalyse, titre, contrat }); // titre : un h2, facultatif ; contrat() : faux, le contrat de vente n'est pas lu
 //   docs.majDossier(dossier);   // quand le rapport change (rapport-dossier.js, surDossier)
 //   docs.demonter();
 //
@@ -23,7 +23,7 @@ import { el, bilan, tableau, carte, trier } from './documents-affichage.js';
 
 let compteur = 0;
 
-export function monter(conteneur, { dossier = null, surAnalyse = null, titre = null } = {}) {
+export function monter(conteneur, { dossier = null, surAnalyse = null, titre = null, contrat = () => true } = {}) {
   const fin = new AbortController();
   let bien = dossier, documents = [], arret = null, enCours = false;
 
@@ -38,14 +38,17 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
   const ademe = el('div', {});
   const contrats = monterContrats();
   const resultat = el('div', { class: 'doc-resultats' });
+  const note = el('p', { class: 'note' });
   const zone = el('div', { class: 'doc-depot' },
     el('div', { class: 'doc-tete' },
-      el('div', {}, el('h3', {}, 'Déposez vos documents'),
-        el('p', { class: 'note' }, 'En PDF, diagnostics du vendeur, compromis ou promesse de vente : glissez-les ici ou choisissez-les. Chaque fichier est reconnu et lu dans votre navigateur. Rien n’est envoyé, rien n’est gardé : fermez la page, tout disparaît.')),
+      el('div', {}, el('h3', {}, 'Déposez vos documents'), note),
       bouton, entree),
     etat, barre, stop, fichiers, effacer);
   const racine = el('div', { class: 'documents' }, titre && el('h2', {}, titre), zone, ademe, contrats.racine, resultat);
   conteneur.append(racine);
+
+  function presenter() { note.textContent = `En PDF, diagnostics du vendeur${contrat() ? ', compromis ou promesse de vente' : ''} : glissez-les ici ou choisissez-les. Chaque fichier est reconnu et lu dans votre navigateur. Rien n’est envoyé, rien n’est gardé : fermez la page, tout disparaît.`; }
+  presenter();
 
   // ---------- Dépôt ----------
   const ecoute = (cible, nom, fn) => cible.addEventListener(nom, fn, { signal: fin.signal });
@@ -199,14 +202,14 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
 
   function peindreFichiers() {
     fichiers.replaceChildren(...documents.map((d) => {
-      const types = d.pieces.map((p) => TITRES[p.type]).join(', ');
+      const types = d.pieces.map((p) => (p.type === 'contrat' && !contrat() ? 'contrat de vente, non lu pour un propriétaire' : TITRES[p.type])).join(', ');
       const scan = d.lecture?.pages.some((p) => p.etat === 'scan');
       const vide = d.etat === 'lu' && d.lecture.pages.every((p) => !p.lignes.length);
       const dit = { attente: 'en attente', lecture: 'lecture en cours…', erreur: MESSAGES[d.erreur] }[d.etat]
         ?? (vide ? 'Illisible, même comme scan. Lisez-le vous-même.' : types ? `${types}${scan ? ' (scan)' : ''}` : 'type non reconnu');
       const choix = d.etat === 'lu' && !vide && (!d.pieces.length || d.force) ? el('label', { class: 'doc-choix' }, 'Ce document est : ',
         el('select', { onchange: (e) => { d.force = e.target.value || null; d.pieces = reconnaitre(d.lecture, d.force); preparerDpe(d); peindre(); dire(`« ${d.nom} » : ${d.force ? TITRES[d.force] : 'type non reconnu'}.`); fichiers.querySelector(`[data-id="${d.id}"] select`)?.focus(); } },
-          el('option', { value: '' }, 'à choisir'), TYPES.map((t) => el('option', { value: t.cle, selected: d.force === t.cle }, t.titre)))) : null;
+          el('option', { value: '' }, 'à choisir'), TYPES.filter((t) => t.cle !== 'contrat' || d.force === t.cle || contrat()).map((t) => el('option', { value: t.cle, selected: d.force === t.cle }, t.titre)))) : null;
       return el('li', { 'data-id': d.id, class: d.etat === 'erreur' ? 'doc-rate' : null }, el('span', {}, el('b', {}, d.nom), ` : ${dit}`, choix),
         el('button', { type: 'button', class: 'lien', onclick: () => retirer(d) }, 'Retirer', el('span', { class: 'doc-sr' }, ` ${d.nom}`)));
     }));
@@ -217,7 +220,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
     peindreFichiers();
     peindreAdeme(focus);
     const l = diags(), liste = cartes();
-    contrats.peindre(lus().flatMap((d) => d.pieces.filter((p) => p.type === 'contrat').map((piece) => ({ nom: d.nom, piece, total: d.lecture.total }))));
+    contrats.peindre(!contrat() ? [] : lus().flatMap((d) => d.pieces.filter((p) => p.type === 'contrat').map((piece) => ({ nom: d.nom, piece, total: d.lecture.total }))));
     if (!l.length && !bien?.pret) resultat.replaceChildren();
     else {
       const plusieurs = (c) => liste.filter((x) => x.deposee && x.type === c.type).length > 1 || l.length > 1;
@@ -227,13 +230,13 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
         ...(details.length ? [el('h3', { class: 'doc-sous' }, 'Le détail'), ...details] : []),
         el('p', { class: 'note' }, 'Lecture automatique d’une liste fermée de points. Elle ne remplace ni la lecture des documents, ni un professionnel, et ne dit pas s’il faut acheter.'));
     }
-    try { surAnalyse?.({ lus: lus().filter((d) => d.lecture.pages.some((p) => p.lignes.length)).length, cartes: liste.map(({ type, titre, nom, niveau, raison, surprises, deposee, perime }) => ({ type, titre, nom, niveau, raison, deposee, perime: !!perime, surprises })) }); } catch { /* un abonné en panne ne gêne pas la lecture */ }
+    try { surAnalyse?.({ lus: (contrat() ? lus() : diags()).filter((d) => d.lecture.pages.some((p) => p.lignes.length)).length, cartes: liste.map(({ type, titre, nom, niveau, raison, surprises, deposee, perime }) => ({ type, titre, nom, niveau, raison, deposee, perime: !!perime, surprises })) }); } catch { /* un abonné en panne ne gêne pas la lecture */ }
   }
 
   if (bien?.pret) peindre();
 
   return {
-    majDossier(nouveau) { bien = nouveau; if (documents.length || bien?.pret) peindre(); else resultat.replaceChildren(); },
+    majDossier(nouveau) { bien = nouveau; presenter(); if (documents.length || bien?.pret) peindre(); else resultat.replaceChildren(); },
     demonter() { fin.abort(); arret?.abort(); documents.forEach((d) => d.dpe?.arret?.abort()); documents = []; contrats.peindre([]); racine.remove(); },
   };
 }
