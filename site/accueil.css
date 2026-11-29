@@ -172,16 +172,18 @@ footer.pied-nuit { isolation: isolate; display: grid; grid-template-columns: min
 .an-resultat li .bouton { margin-top: 10px; white-space: normal; text-align: center; }
 .an-bloc .an-differe { color: var(--attention); }
 
-main > section.limites, main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 18px clamp(28px, 5vw, 64px); align-items: start; }
-.limites ul { list-style: none; margin: 0; padding: 0; }
-.limites ul, .questions > div { border-top: 1px solid var(--encre); }
-.limites li { padding: 14px 0; border-bottom: 1px solid var(--trait); }
-.limites strong { display: block; font-weight: var(--gras); }
+main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 18px clamp(28px, 5vw, 64px); align-items: start; }
+.limites .encadre { padding-block: clamp(28px, 4vw, 52px); }
+.limites ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); margin: 24px 0 0; padding: 0; }
+.limites li { padding-top: 14px; border-top: 1px solid var(--encre); color: var(--doux); }
+.limites strong { display: block; margin-bottom: 6px; color: var(--encre); font: var(--gras) 1.08rem/1.25 var(--titres); }
+.questions > div { border-top: 1px solid var(--encre); }
 .questions details { border-bottom: 1px solid var(--trait); }
 .questions summary { padding: 14px 0; font-weight: var(--gras); cursor: pointer; }
 .questions details p { margin: 0 0 16px; max-width: 62ch; scroll-margin-top: 80px; }
 
 @media (max-width: 900px) {
+  .limites ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accroche { max-width: 640px; min-height: 0; padding-top: 36px; }
   .cadre { position: relative; margin: 4px 0; }
   .haut-accueil .cherche { margin-top: 0; }
@@ -206,7 +208,7 @@ main > section.limites, main > section.questions { display: grid; grid-template-
   .pied-nuit::after { background: linear-gradient(180deg, color-mix(in srgb, var(--nuit) 88%, transparent), color-mix(in srgb, var(--nuit) 70%, transparent)); }
   .pied-nuit .pied-liens { justify-items: start; text-align: left; }
   .pied-nuit .pied-liens > :is(a, button) { min-height: 44px; }
-  main > section.limites, main > section.questions { grid-template-columns: 1fr; }
+  main > section.questions { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .encadre .action { gap: 8px 16px; width: 100%; }
@@ -216,6 +218,7 @@ main > section.limites, main > section.questions { display: grid; grid-template-
   .marque { font-size: 1.25rem; gap: 7px; }
   .liens a.vers-photos:not(.bouton) { display: none; } /* le bouton est juste sous la recherche */
 }
+@media (max-width: 520px) { .limites ul { grid-template-columns: 1fr; } }
 @media (max-width: 370px) {
   .entete, .liens { gap: 2px; }
   .marque svg { height: 24px; }
