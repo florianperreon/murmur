@@ -79,6 +79,8 @@
 
 /* Navigation en cartes : une icône, un titre, une ligne tirée du rapport (rapport-nav.js, qui tient --h-nav). */
 :root:has(> .page-rapport[data-etat=pret]) { scroll-padding-top: calc(var(--h-barre) + var(--h-nav, 78px)); }
+/* Le focus dans une barre collée ne fait pas bouger la page. */
+:root:has(> .page-rapport :is(.entete, .r-nav) :focus-visible) { scroll-padding-top: 0; }
 .r-nav { position: sticky; top: var(--h-barre); z-index: 4; display: flex; gap: 8px; margin-top: 14px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; background: var(--fond); background: color-mix(in srgb, var(--fond) 88%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(14px); backdrop-filter: saturate(1.8) blur(14px); }
 .r-nav a { display: flex; align-items: center; gap: 11px; flex: 1 0 auto; min-height: 58px; padding: 10px 14px; border: 1px solid transparent; border-radius: var(--rayon-tuile); color: var(--doux); text-decoration: none; transition: background .2s, box-shadow .2s, border-color .2s; }
 .r-nav a:hover { background: color-mix(in srgb, var(--carte) 65%, transparent); }
