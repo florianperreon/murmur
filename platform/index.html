@@ -550,7 +550,7 @@ body.avec-rapport .sous-punch{display:none}
 .choc-points i{display:block;width:100%;height:3px;border-radius:2px;background:rgba(235,239,245,.2) linear-gradient(#fd7837,#fd7837) left/0% 100% no-repeat}
 .choc-points button.vu i{background-size:100% 100%}
 .choc-points button.actif i{animation:choc-progres var(--choc-duree,7s) linear forwards}
-.choc.diapo:hover .choc-points i,.choc.arret .choc-points i{animation-play-state:paused}
+.choc.arret .choc-points i{animation-play-state:paused}
 .choc.diapo:has(:focus-visible) .choc-points i{animation-play-state:paused} /* focus au clavier ; à part : un navigateur sans :has ignorerait toute la règle */
 @keyframes choc-progres{to{background-size:100% 100%}}
 .choc-pourquoi{margin:14px 0 0;padding-left:14px;border-left:2px solid rgba(253,120,55,.55);font-size:1rem;line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
@@ -2528,7 +2528,8 @@ else if(init){input.value=init;traiter(init)}
   if(barre&&'ResizeObserver'in window)new ResizeObserver(haut).observe(barre);mobile.addEventListener('change',haut);
 })();
 /* Chiffres choc de l'accueil en diaporama : un chiffre à la fois, qui compte de 0 à sa valeur.
-   La barre sous le chiffre sert de minuterie (animation CSS) : survol, focus ou bloc hors écran la mettent en pause.
+   La barre sous le chiffre sert de minuterie (animation CSS) : focus au clavier ou bloc hors écran la mettent en pause.
+   Pas de pause au survol : on regarde le bloc la souris posée dessus, il doit défiler quand même.
    « Mouvement réduit » demandé : rien ne bouge, les chiffres restent l'un sous l'autre. */
 (()=>{
   const bloc=$('#choc');if(!bloc||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
@@ -2556,8 +2557,9 @@ else if(init){input.value=init;traiter(init)}
     compter(diapos[i]);
   }
   points.addEventListener('animationend',e=>{if(e.animationName==='choc-progres')montrer((actif+1)%n)});
-  /* le premier chiffre compte quand le bloc apparaît (tout de suite sur ordinateur, au défilement sur téléphone) */
-  new IntersectionObserver(([e])=>{bloc.classList.toggle('arret',!e.isIntersecting);if(e.isIntersecting&&actif<0)montrer(0)},{threshold:.35}).observe(bloc);
+  /* le premier chiffre est affiché tout de suite (jamais de bloc vide) ; il recompte la première fois que le bloc entre à l'écran */
+  montrer(0);let dejaVu=false;
+  new IntersectionObserver(([e])=>{bloc.classList.toggle('arret',!e.isIntersecting);if(e.isIntersecting&&!dejaVu){dejaVu=true;compter(diapos[actif])}},{threshold:.15}).observe(bloc);
 })();
 }
 </script>
