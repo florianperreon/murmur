@@ -161,6 +161,9 @@
             <template data-nom="Secondaire, expert" data-css="expert" data-corps="expert"><button type="button" class="second">Copier le lien</button></template>
             <template data-nom="Secondaire, expert, survol" data-css="expert" data-corps="expert"><button type="button" class="second" data-force="hover">Copier le lien</button></template>
             <template data-nom="Secondaire, expert, inactif" data-css="expert" data-corps="expert"><button type="button" class="second" disabled>Envoyée</button></template>
+            <template data-nom="Croix de fenêtre, roadmap" data-css="roadmap" data-corps="roadmap"><div class="titre"><h2>Carte</h2><button type="button" class="croix" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></template>
+            <template data-nom="Croix de fenêtre, roadmap, survol" data-css="roadmap" data-corps="roadmap"><div class="titre"><h2>Carte</h2><button type="button" class="croix" title="Fermer" aria-label="Fermer" data-force="hover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></template>
+            <template data-nom="Croix de fenêtre, roadmap, focus" data-css="roadmap" data-corps="roadmap"><div class="titre"><h2>Carte</h2><button type="button" class="croix" title="Fermer" aria-label="Fermer" data-force="focus-visible"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></template>
             <template data-nom="Ajouter, roadmap" data-css="roadmap" data-corps="roadmap"><button type="button" id="ajouter" aria-label="Ajouter une carte">Ajouter</button></template>
             <template data-nom="Discret"><button type="button" class="discret">Retour</button></template>
             <template data-nom="Discret, focus clavier"><button type="button" class="discret" data-force="focus-visible">Retour</button></template>
@@ -407,6 +410,10 @@
             <template data-nom="Carte de roadmap" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: prévenir quand une photo est floue</a></h3><button type="button" class="envoi-carte" title="Envoyer dans Prêt" aria-label="Envoyer dans Prêt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div><p class="extrait">Avant l’envoi, sur le téléphone, sans bloquer la personne.</p><p class="qui">Responsable&nbsp;: <strong>camille</strong></p></li></ol></template>
             <template data-nom="Carte, survol" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte" data-force="hover"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
             <template data-nom="Carte, focus clavier" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button" data-force="focus-visible">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
+            <template data-nom="Carte rouge, question posée" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte bloquee"><p class="question"><strong>Question de l’agent w4 à vous</strong>, depuis 10:20</p><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: envoyer l’avis en PDF</a></h3></div><p class="extrait posee">Faut-il garder les photos&nbsp;?</p></li></ol></template>
+            <template data-nom="Carte jaune, réponse à lire" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte bloquee repondue"><p class="question"><strong>Réponse de camille</strong> à 10:35, l’agent va la lire</p><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: envoyer l’avis en PDF</a></h3></div><p class="extrait posee">Seulement les trois utiles.</p></li></ol></template>
+            <template data-nom="Bandeau de fiche, rouge et jaune" data-css="roadmap" data-corps="roadmap"><div class="discussion"><p class="question">Question de l’agent w4 à vous, depuis 10:20</p><p class="question repondue">Réponse de camille à 10:35, l’agent va la lire</p></div></template>
+            <template data-nom="Texte mis en forme, roadmap" data-css="roadmap" data-corps="roadmap"><div class="forme"><p>Exemple fictif&nbsp;: <strong>deux choix</strong>, voir <code>roadmap.css</code> et <a href="https://previo.immo/" target="_blank" rel="noopener noreferrer">le site</a>.</p><ul><li>une liste<ul><li>et sa suite</li></ul></li><li>un second point</li></ul><ol class="parenthese"><li>numérotée</li><li>comme elle est écrite</li></ol><div class="forme-tableau" tabindex="0" role="group" aria-label="Tableau"><table><thead><tr><th scope="col">Choix</th><th scope="col">Effet</th></tr></thead><tbody><tr><td>A</td><td>Le plus court</td></tr></tbody></table></div></div></template>
             <template data-nom="Colonnes" data-css="roadmap" data-corps="roadmap" data-large><div id="colonnes">
   <section class="colonne"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>Backlog<span class="nombre">1</span></h2><button type="button" id="ajouter" aria-label="Ajouter une carte">Ajouter</button><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: traduire l’accueil</a></h3></div></li></ol></section>
   <section class="colonne vise"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h14l-3.5 4.5L19 13H5"/></svg>Prêt<span class="nombre">0</span></h2><ol class="cartes"></ol><p class="vide">Aucune carte.</p></section>
@@ -419,7 +426,7 @@
 
         <section id="fenetres" data-composant>
           <h2>Fenêtres</h2>
-          <p>Une <code>&lt;dialog&gt;</code> native&nbsp;: Échap la ferme, le focus y reste, puis revient au bouton. Une confirmation place le focus sur le choix sans risque et nomme ce qui disparaît.</p>
+          <p>Une <code>&lt;dialog&gt;</code> native&nbsp;: Échap la ferme, un appui dehors aussi dans la roadmap (sur une question, c’est le choix sans risque), le focus y reste, puis revient au bouton. Une confirmation place le focus sur le choix sans risque et nomme ce qui disparaît.</p>
           <div class="ds-variantes">
             <template data-nom="Confirmation, compte" data-css="compte" data-corps="parcours compte"><dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
   <form method="dialog">
@@ -437,7 +444,7 @@
 </dialog></template>
             <template data-nom="Fiche de saisie, roadmap" data-css="roadmap" data-corps="roadmap"><dialog id="fiche" aria-labelledby="t-fiche">
   <form novalidate>
-    <div class="titre"><h2 id="t-fiche">Nouvelle carte</h2></div>
+    <div class="titre"><h2 id="t-fiche">Nouvelle carte</h2><button type="button" class="croix" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <label class="champ">Titre <input name="title" autocomplete="off"></label>
     <label class="champ">Description <textarea name="description" rows="4"></textarea></label>
     <div class="deux"><label class="champ">Colonne <select name="status"><option>Backlog</option></select></label><label class="champ">Responsable <select name="assignee_id"><option>Personne</option></select></label></div>

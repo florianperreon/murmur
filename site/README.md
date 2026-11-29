@@ -33,6 +33,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `analyses.js`, `rapport-enregistrer.js` | Analyses du compte, et le bouton qui en enregistre une |
 | `expert.html`, `expert.js`, `expert.css`, `expert-db.js` | Espace expert |
 | `roadmap.html`, `roadmap.js`, `roadmap.css` | Roadmap de l'équipe, réservée aux admins |
+| `roadmap-texte.js` | Mise en forme des textes de la roadmap (listes, gras, tableaux, liens), sans HTML |
 | `design-system.html`, `.js`, `.css` | Charte et composants, affichés aux admins |
 | `retour-google.html`, `.js` | Retour de la connexion Google |
 | `legal.html`, `legal.css` | Mentions légales, politique de protection des données, conditions d’utilisation et de vente |

@@ -531,14 +531,15 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 body.avec-rapport .sous-punch{display:none}
 /* Le chiffre choc de l'accueil : 68 % en grand, puis la raison en une ligne (une semaine pour décider) */
 .accroche .choc{margin-top:30px;max-width:54ch;font-size:1rem;color:var(--nuit-doux,#a9b2c1)}
-.choc-une{display:flex;align-items:baseline;gap:14px;margin:0}
+.accroche .choc{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;row-gap:20px;align-items:center}
+.choc-une{display:contents}.accroche .choc .choc-src{grid-column:1/-1}
 .accroche .choc-une strong{flex:none;font:700 clamp(3rem,6vw,4.2rem)/.9 var(--titres,inherit);letter-spacing:-.04em;color:#fd7837;margin:0}
-.accroche .choc-une span{font:500 clamp(1.1rem,1.9vw,1.4rem)/1.3 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);max-width:24ch}
+.accroche .choc-une span{font:500 clamp(1.1rem,1.9vw,1.4rem)/1.3 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);max-width:30ch}.choc-une sup{font-size:.6em;line-height:0}
 .choc-une em{font-style:normal;color:#fd9156}
 .choc-pourquoi{margin:14px 0 0;padding-left:14px;border-left:2px solid rgba(253,120,55,.55);font-size:1rem;line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
 .choc-pourquoi b{color:var(--nuit-encre,#ebeff5);font-weight:600}
-.accroche .choc .choc-src{display:inline-block;margin-top:10px;font-size:.78rem;color:var(--nuit-doux,#a9b2c1);opacity:.8}
-@media(max-width:760px){.choc-une{flex-direction:column;gap:6px}}
+.accroche .choc .choc-src{margin:14px 0 0;font-size:.78rem;color:var(--nuit-doux,#a9b2c1);opacity:.85}.accroche .choc .choc-src a{color:inherit}
+@media(max-width:760px){.accroche .choc{grid-template-columns:1fr;row-gap:4px}.choc-une span{margin-bottom:12px}}
 /* Navigation du rapport : 4 ou 5 cartes collantes, icône, titre et une ligne utile (compteurs réels) ; la partie lue est surlignée */
 html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 #rapport .r-nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:22px 0 14px;padding:10px 0;border:0;background:rgba(248,246,240,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
@@ -589,7 +590,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 <div class="page">
   <section class="accroche">
     <div>
-      <h1 class="punch">Ce que votre maison ne vous dit pas.</h1>
+      <h1 class="punch">Ce qu’une maison ne vous dit pas.</h1>
       <p class="sous-punch">Vous achetez, vous vendez, ou la sécheresse vous inquiète&nbsp;? Tapez l’adresse&nbsp;: le sol, l’eau et l’énergie de la maison, d’après les données publiques.</p>
       <form class="cherche" id="f" autocomplete="off">
         <label for="q" class="sr">Adresse de la maison ou lien de l’annonce</label>
@@ -601,8 +602,8 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
       <div class="choc">
         <p class="choc-une"><strong>68&nbsp;%</strong><span>des acheteurs découvrent une mauvaise surprise <em>après</em> avoir emménagé.</span></p>
-        <p class="choc-pourquoi">Et pour cause : <b>89&nbsp;%</b> signent leur offre en moins d’une semaine, et <b>84&nbsp;%</b> n’ont visité qu’une ou deux fois.</p>
-        <a class="choc-src" href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener" title="Source A17">Baromètre Qualitel-Ipsos 2022</a>
+        <p class="choc-une"><strong>61,5&nbsp;%</strong><span>des maisons sont sur un sol qui se fissure à la sécheresse, d’après la carte de l’État du <em>1<sup>er</sup>&nbsp;juillet 2026</em>.</span></p>
+        <p class="choc-src">Sources&nbsp;: <a href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener" title="Source A17">Baromètre Qualitel-Ipsos 2022</a> · <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18807" target="_blank" rel="noopener" title="Source T38">Service-public.fr, juillet 2026</a></p>
       </div>
       <div class="precise" id="precise"></div>
       <p class="etat" id="etat" role="status"></p>

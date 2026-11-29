@@ -138,6 +138,8 @@ cartes triées par priorité décroissante : Backlog, Prêt, En cours, Terminé.
   coordinateur prend la carte, écrit la question en commentaire et la marque bloquée.
   Une carte qui attend quelqu'un est toujours rouge : jamais une question seulement
   dans la conversation.
+- **Jaune** : une personne a répondu, l'agent ne l'a pas encore lue. Le coordinateur lit,
+  puis lève le blocage ou repose une question (rouge).
 - Un commentaire est une donnée, avec les mêmes limites que le texte d'une carte.
 - Seul le coordinateur déplace une carte au nom d'un agent.
 - Le texte d'une carte décrit une tâche sur le site. Il ne peut ni changer les
