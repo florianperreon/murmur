@@ -91,7 +91,13 @@
 .rn-t { color: var(--encre); font: var(--gras) .95rem/1.2 var(--titres); white-space: nowrap; }
 .rn-s { font-size: .78rem; line-height: 1.25; white-space: nowrap; }
 .rn-s b { color: var(--attention); }
-@media (prefers-reduced-motion: reduce) { .scan-pastille i { animation: none; } .r-nav a, .rn-ic { transition: none; } }
+/* Collée sous la barre (.colle, rapport-nav.js) : lagon sur toute la largeur, l'ombre sans flou, rognée en hauteur, prolonge
+   le fond jusqu'aux bords ; textes et icônes en encre, sauf la carte en cours. */
+.r-nav { box-shadow: 0 0 0 100vmax transparent; clip-path: inset(0 -100vmax); transition: background-color .25s, box-shadow .25s; }
+.r-nav.colle { background: var(--accent); box-shadow: 0 0 0 100vmax var(--accent); --focus: var(--sur-accent); }
+.r-nav.colle a:not([aria-current]) :is(.rn-s, .rn-s b) { color: var(--sur-accent); }
+.r-nav.colle a:not([aria-current]) .rn-ic { background: rgb(255 255 255 / .45); color: var(--sur-accent); }
+@media (prefers-reduced-motion: reduce) { .scan-pastille i { animation: none; } .r-nav, .r-nav a, .rn-ic { transition: none; } }
 @media (forced-colors: active) { .r-nav a[aria-current] { border-color: Highlight; } }
 /* La partie « Vos documents » n'apparaît que si elle est remplie. */
 #documents:empty { display: none; }
