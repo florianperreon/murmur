@@ -19,7 +19,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-visite.js`, `rapport-visite.css` | Liste de visite à cocher ; `documentsLus` y ajoute les documents |
 | `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
 | `rapport-synthese.js`, `rapport-icones.js` | Pastilles du bien, synthèse et résumés, sans DOM ; icônes |
-| `rapport-scan.js`, `animation-scan.html` | Scan de la maison pendant la lecture, au rythme des sources reçues |
+| `scan-depart.js`, `rapport-scan.js`, `animation-scan.html` | Scan de la maison pendant la lecture, dès le premier affichage, au rythme des sources reçues |
 | `rapport-vue.js` | Vue 3D du bien (MapLibre, données IGN) ; plan en images sinon |
 | `documents.*`, `documents-*.js` | Dépôt et lecture des PDF dans le navigateur : diagnostics du vendeur |
 | `documents-contrat*.js`, `.css` | Compromis ou promesse de vente : 15 thèmes, lecture factuelle ; textes officiels relus dans `documents-contrat-sources.js` |

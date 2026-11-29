@@ -74,10 +74,11 @@
 .recherche p:has(> button[hidden]) { display: none !important; }
 
 /* Le scan, pendant la lecture : thème Nuit, plein écran. */
-.scan { --encre: var(--nuit-encre); --doux: var(--nuit-doux); --focus: var(--nuit-attention); width: 100%; height: 100%; max-width: none; max-height: none; padding: 24px var(--marge); border: 0; border-radius: 0; background: var(--nuit); color: var(--encre); text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
-.scan[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 18px); opacity: 1; pointer-events: auto; }
-@starting-style { .scan[open] { opacity: 0; } }
-body:has(.scan[open]) { overflow: hidden; }
+.scan { position: fixed; z-index: 100; inset: 0; margin: 0; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 18px); --encre: var(--nuit-encre); --doux: var(--nuit-doux); --focus: var(--nuit-attention); width: 100%; height: 100%; max-width: none; max-height: none; padding: 24px var(--marge); border: 0; border-radius: 0; background: var(--nuit); color: var(--encre); text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
+:root[data-scan=demande] .scan, .scan[open] { display: flex; opacity: 1; pointer-events: auto; }
+body:has(.scan[open]), :root[data-scan=demande] body { overflow: hidden; }
+/* Avant les modules (scan-depart.js), le scan n'est pas encore une fenêtre : ce qu'il couvre ne prend ni focus ni lecture. */
+:root[data-scan=demande] body > :not(.scan) { visibility: hidden; }
 .scan p { margin: 0; }
 .scan-sur { color: var(--nuit-attention); font: 500 .82rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .scan-lieu { max-width: 100%; font: var(--gras) clamp(1.25rem, 2.4vw, 1.9rem)/1.2 var(--titres); letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -87,7 +88,10 @@ body:has(.scan[open]) { overflow: hidden; }
 .scan-sources { min-height: 1.4em; color: var(--doux); font-size: .88rem; font-variant-numeric: tabular-nums; }
 @keyframes pouls { 50% { opacity: .25; } }
 .scan-scene { position: relative; flex: 0 1 380px; width: min(560px, 100%); min-height: 120px; }
-.scan-scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: normal; }
+.scan-scene :is(iframe, img) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: normal; }
+/* Cadrée comme l'animation (7 % de marge) : l'une remplace l'autre sans bouger. */
+.scan-scene img { object-fit: contain; }
+.scan-scene.anime img, .scan-scene:not(.anime) iframe { visibility: hidden; }
 .scan button { min-height: 44px; padding: 0 22px; border: 1px solid var(--nuit-contour); border-radius: var(--rayon); background: none; color: var(--encre); font: var(--gras) 1rem/1 var(--titres); cursor: pointer; }
 .scan button:hover { background: var(--nuit-creux); }
 
