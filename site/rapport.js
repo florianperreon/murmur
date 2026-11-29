@@ -7,9 +7,10 @@ import { estLien, lireLien } from './rapport-lien.js';
 import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.js';
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
-import { afficherAnnonce, afficherChapitres, afficherTitre, avancement } from './rapport-affichage.js';
+import { afficherAnnonce, afficherChapitres, afficherIdentite, afficherTitre, avancement } from './rapport-affichage.js';
 import { monter as monterEnregistrement } from './rapport-enregistrer.js';
 import { verrouiller } from './rapport-verrou.js';
+import { cacherVue, montrerVue } from './rapport-vue.js';
 import './rapport-visite.js';
 import './rapport-autour.js';
 
@@ -51,8 +52,9 @@ function versPartie(id) {
 function montrerPartie(id) {
   const cible = $(id);
   if (!cible) return;
-  const titre = cible.querySelector('h2, h3') ?? cible;
-  if (!titre.hasAttribute('tabindex')) titre.tabIndex = -1;
+  if (cible.matches('details')) cible.open = true;
+  const titre = cible.matches('details') ? cible.firstElementChild : cible.querySelector('h2, h3') ?? cible;
+  if (titre.tabIndex < 0) titre.tabIndex = -1;
   titre.focus({ preventScroll: true });
   cible.scrollIntoView({ block: 'start', behavior: doux() });
 }
@@ -74,6 +76,8 @@ function vider(titre, meta = '') {
   $('imprecis').hidden = true;
   $('reprendre').hidden = true;
   afficherAnnonce(null);
+  afficherIdentite();
+  cacherVue();
 }
 
 function echouer(message, { titre = 'Adresse à préciser', reprendre = false } = {}) {
@@ -145,6 +149,7 @@ async function analyser(viser) {
   }
 
   afficherTitre(bien);
+  montrerVue(bien);
   if (viser) { $('titre').focus({ preventScroll: true }); $('entete-rapport').scrollIntoView({ block: 'start', behavior: doux() }); }
   await lireEtAfficher(moi.signal);
   if (moi.signal.aborted) return;
@@ -152,13 +157,16 @@ async function analyser(viser) {
 }
 
 async function lireEtAfficher(signal) {
+  let deja;
   try {
     const lus = await lireSources(bien, { signal, surAvance: avancement, deja: resultats });
+    deja = Boolean(resultats);
     resultats = lus;
   } catch { return; } // annulée : une autre analyse a pris la suite
   const liste = chapitres(bien, resultats);
-  afficherChapitres(liste, resultats, versPartie);
-  for (const a of document.querySelectorAll('.r-nav a')) a.href = versPartie(a.dataset.vers);
+  afficherChapitres(liste, resultats, deja);
+  afficherIdentite(bien, resultats);
+  for (const a of document.querySelectorAll('#rapport a[data-vers]')) a.href = versPartie(a.dataset.vers);
   etat('pret');
   const { annee, type, dernier, certain } = identifier(bien, resultats);
   publierDossier({
