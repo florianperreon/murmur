@@ -15,7 +15,7 @@
     6 à 6,6 s   validation : le volume lu s'éclaire une fois (jamais plus de 3 éclats par seconde, WCAG 2.3.1)
     6,6 à 7,6 s le sol disparaît
     7,6 à 9,3 s la maison tourne, rétrécit et disparaît
-  Aucune ressource externe. La page le pilote par window.scan : demarrer(surFin), arreter(), ou().
+  Aucune ressource externe. La page le pilote par window.scan : demarrer(surFin, attente), suivre(surFin), arreter(), ou().
   Réglage : ?fond=transparent.
 -->
 <style>
@@ -456,10 +456,14 @@
     FLASH = x >= T1 && x < T2 ? Math.pow(Math.sin(Math.PI * (x - T1) / (T2 - T1)), 2) : 0;
     SOL_PARTI = Math.min(1, Math.max(0, (x - T2) / (T3 - T2)));
   }
+  // en attente de la page : le plan monte de plus en plus lentement, sans dépasser ATTENTE (en s)
+  const ATTENTE = 2;
+  let enAttente = false;
   let xCourant = 0, depart = 0, marche = false, avant = -1e9, image, finir = null;
   function boucle(now) {
     if (!marche) return;
-    xCourant = Math.max(0, (now - depart) / 1000);
+    const t = Math.max(0, (now - depart) / 1000);
+    xCourant = enAttente ? ATTENTE * (1 - Math.exp(-t / ATTENTE)) : t;
     const finie = xCourant >= T4;
     if (finie || now - avant >= 1000 / IPS - 4) { avant = now; etatScan(xCourant); dessiner(); }
     if (!finie) { image = requestAnimationFrame(boucle); return; }
@@ -468,9 +472,11 @@
   }
   addEventListener("resize", () => { redimensionner(); etatScan(xCourant); dessiner(); });
   window.scan = {
-    demarrer(surFin) { cancelAnimationFrame(image); finir = surFin; marche = true; depart = performance.now(); avant = -1e9; etatScan(0); dessiner(); image = requestAnimationFrame(boucle); },
-    arreter() { marche = false; cancelAnimationFrame(image); },
-    ou: () => ({ x: xCourant, progres, marche }),
+    // attente : ms déjà passées à attendre la page, qui prendra la suite avec suivre()
+    demarrer(surFin, attente) { cancelAnimationFrame(image); finir = surFin; marche = true; enAttente = attente !== undefined; depart = performance.now() - (attente ?? 0); avant = -1e9; redimensionner(); boucle(performance.now()); image = requestAnimationFrame(boucle); },
+    suivre(surFin) { finir = surFin; enAttente = false; depart = performance.now() - xCourant * 1000; },
+    arreter() { marche = enAttente = false; cancelAnimationFrame(image); },
+    ou: () => ({ x: xCourant, progres, marche, attente: enAttente }),
   };
   etatScan(0);
   dessiner();
