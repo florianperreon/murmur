@@ -45,8 +45,6 @@
     </section>
   </main>
 
-  <div id="menu" popover role="group" aria-label="Déplacer la carte"></div>
-
   <dialog id="fiche" aria-labelledby="t-fiche">
     <form novalidate>
       <div class="titre"><h2 id="t-fiche">Carte</h2><button type="button" class="discret" data-fermer>Fermer</button></div>
@@ -68,6 +66,7 @@
         <div data-colonne><label class="champ">Colonne <select name="status" aria-describedby="fige"></select></label><p id="fige" class="jauge"></p></div>
         <label class="champ">Responsable <select name="assignee_id"></select></label>
       </div>
+      <div class="place" data-place hidden><p class="note" role="status" data-place-texte></p><button type="button" class="discret" data-bouger="monter">Monter</button><button type="button" class="discret" data-bouger="descendre">Descendre</button></div>
       <div data-choix>
         <div class="deux serre">
           <label class="champ">Modèle <select name="model" aria-describedby="d-choix"></select></label>
