@@ -23,7 +23,10 @@ main > section.entree:not(.doc-page-seule) { padding-block: clamp(32px, 5vw, 72p
 
 /* Haut de l'accueil : la recherche à gauche, la maison animée à droite (accueil-maison.js), les trois risques dessous.
    Le bouton pause est à gauche des trois risques ; sur un petit écran, sur la maison. */
-main > section.entree.haut-accueil { position: relative; padding-block: 0 28px; }
+/* Les trois risques finissent au bord droit du dessin : celui de .scene, moins la marge de 7 % que garde l'animation.
+   100cqw : la largeur sans la barre de défilement, celle de la marge de la section. */
+main:has(> .haut-accueil) { container-type: inline-size; }
+main > section.entree.haut-accueil { --dessin-droite: calc(max(0px, (100vw - var(--page)) / 2 - 6vw) + min(50vw, 860px) * .07); --decale-lecteur: calc(var(--dessin-droite) - max(var(--marge), (100cqw - var(--page)) / 2 + var(--marge))); position: relative; padding-block: 0 28px; }
 .haut-accueil > :not(.accroche), .accroche > :not(.cadre) { position: relative; z-index: 1; }
 .accroche { display: flex; flex-direction: column; justify-content: center; max-width: min(560px, 52%); min-height: min(calc(100svh - 190px), 640px); padding-block: clamp(40px, 6vw, 88px) clamp(40px, 5.5vw, 80px); }
 .sous-punch { max-width: 46ch; margin: 22px 0 0; color: var(--doux); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; }
@@ -71,7 +74,7 @@ main > section.entree.haut-accueil { position: relative; padding-block: 0 28px; 
   .choc-points { position: absolute; bottom: 0; left: 0; }
 }
 .haut-accueil .an-bloc { width: 100%; margin-block: 8px 28px; }
-.lecteur { max-width: 722px; margin-left: auto; }
+.lecteur { max-width: 722px; margin: 0 var(--decale-lecteur) 0 auto; }
 .lecteur ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .lecteur li { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 56px; padding: 8px 12px 10px; color: var(--nuit-contour); overflow: hidden; }
 .lecteur .nom { font: var(--gras) .94rem/1.25 var(--titres); }
@@ -84,7 +87,7 @@ main > section.entree.haut-accueil { position: relative; padding-block: 0 28px; 
 .lecteur.calme li { color: var(--doux); }
 .lecteur.calme i { display: none; }
 .sol { --c: var(--nuit-soleil); } .chaleur { --c: var(--nuit-balise); } .eau { --c: var(--nuit-ok); }
-.pause { position: absolute; z-index: 2; bottom: 28px; right: calc(max(var(--marge), (100% - var(--page)) / 2 + var(--marge)) + 728px); width: 52px; height: 56px; border: 0; border-radius: var(--rayon); background: none; color: var(--doux); cursor: pointer; }
+.pause { position: absolute; z-index: 2; bottom: 28px; right: calc(max(var(--marge), (100% - var(--page)) / 2 + var(--marge)) + var(--decale-lecteur, 0px) + 728px); width: 52px; height: 56px; border: 0; border-radius: var(--rayon); background: none; color: var(--doux); cursor: pointer; }
 .pause:hover { background: var(--creux); color: var(--encre); }
 .pause svg { width: 18px; height: 18px; vertical-align: middle; }
 
@@ -187,6 +190,7 @@ main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap:
   .pied-tete p { max-width: 22em; }
   .limites ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accroche { max-width: 640px; min-height: 0; padding-top: 36px; }
+  .lecteur { margin-right: 0; }
   .cadre { position: relative; margin: 4px 0; }
   .haut-accueil .cherche { margin-top: 0; }
   .scene { position: relative; inset: auto; width: auto; height: min(74vw, 340px); -webkit-mask-image: none; mask-image: none; }
