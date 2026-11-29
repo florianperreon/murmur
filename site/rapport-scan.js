@@ -4,13 +4,12 @@
 // Rien n'est annoncé à chaque pas au lecteur d'écran.
 const $ = (id) => document.getElementById(id);
 const boite = $('scan');
-const PLAN = 6000;    // ms de montée du plan, dans l'animation : le compte des sources monte avec lui
 const MONTEE = 7000;  // ms de montée du compte des données
 const GARDE = 15000;  // ms : l'animation ne répond pas
 const LENTE = 5000;   // ms sans nouvelle source
 
 const racine = document.documentElement;
-let cadre = null, lenteur, garde, echec, image, debut = 0, recu = null, montre = 0, vues = 0, liberer = null;
+let cadre = null, lenteur, garde, echec, image, debut = 0, recu = null, montre = 0, liberer = null;
 const scene = $('scan-scene');
 const scan = () => (cadre?.contentDocument ? cadre.contentWindow.scan : null); // page d'erreur du navigateur : illisible
 // Page d'erreur comprise ; le cadre passe par about:blank avant.
@@ -49,10 +48,10 @@ export function ouvrirScan(lieu) {
   const passe = racine.dataset.scan === 'passe';
   arreter();
   recu = null;
-  montre = vues = 0;
+  montre = 0;
   $('scan-lieu').textContent = lieu;
-  $('scan-compte').textContent = 'Recherche de l’adresse…';
-  $('scan-sources').textContent = '';
+  ecrire(0);
+  $('scan-dit').textContent = '';
   $('scan-pastille').classList.remove('fini');
   if (boite.open) { lancer(); return; }
   if (passe || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
@@ -69,16 +68,21 @@ function lancer() {
   image = requestAnimationFrame(compter);
 }
 
-// Les données : lentes au début, de plus en plus vite. Les sources : avec le plan. Jamais plus que reçu, jamais en arrière.
+function ecrire(k) {
+  $('scan-n').textContent = k.toLocaleString('fr-FR');
+  $('scan-mot').textContent = k === 1 ? 'donnée publique analysée' : 'données publiques analysées';
+}
+
+// Lent au début, de plus en plus vite ; jamais plus que reçu, jamais en arrière. Le point est vert, et la fin dite une seule
+// fois, quand toutes les sources ont répondu ou échoué et que le vrai nombre est affiché ; les pannes sont dans le rapport.
 function compter() {
   image = requestAnimationFrame(compter);
   if (!recu) return;
-  const t = performance.now() - debut, f = Math.min(1, t / MONTEE), n = (k, mot) => `${k.toLocaleString('fr-FR')} ${mot.replace(/%/g, k > 1 ? 's' : '')}`;
+  const t = performance.now() - debut, f = Math.min(1, t / MONTEE);
   montre = Math.max(montre, Math.floor(recu.lus * f ** 2.4));
-  $('scan-compte').textContent = n(montre, 'donnée% publique% analysée%');
-  vues = Math.max(vues, Math.min(recu.faites, Math.floor(recu.total * Math.min(1, t / PLAN))));
-  $('scan-sources').textContent = `${n(vues, 'source%')} sur ${recu.total}`;
-  $('scan-pastille').classList.toggle('fini', f === 1 && recu.faites === recu.total && recu.lus > 0);
+  ecrire(montre);
+  const fini = f === 1 && recu.faites === recu.total && recu.lus > 0;
+  if ($('scan-pastille').classList.toggle('fini', fini) && !$('scan-dit').textContent) $('scan-dit').textContent = `Analyse terminée : ${$('scan-n').textContent} ${$('scan-mot').textContent}.`;
 }
 
 function surveiller() {
