@@ -89,7 +89,7 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
         (re.compile(r'sb_secret_[A-Za-z0-9_-]{6,}'), 'clé secrète'),
         (re.compile(r'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}'), 'jeton JWT'),
         (re.compile(r'service_role\w*["\x27]?\s*[:=]\s*["\x27]?[A-Za-z0-9_-]{6,}', re.I), 'clé service_role'),
-        (re.compile(r'xkeysib-[A-Za-z0-9]{8,}'), 'clé Brevo'),
+        (re.compile(r'(?:\b[sr]k_(?:test|live)_|whsec_|xkeysib-)[A-Za-z0-9]{8,}'), 'clé Stripe ou Brevo'),
         # Identifiant (A…) et secret (E…) PayPal : 80 caractères.
         (re.compile(r'(?<![\w+/-])[AE][A-Za-z0-9_-]{79}(?![\w+/=-])|PAYPAL_(?:CLIENT_ID|CLIENT_SECRET|WEBHOOK_ID)["\x27]?\s*[:=]\s*["\x27]?[A-Za-z0-9_-]{8,}'), 'clé PayPal'),
         (re.compile(r'platform/'), 'mention de platform/'),
