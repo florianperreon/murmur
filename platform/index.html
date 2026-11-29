@@ -506,7 +506,9 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 
 .scan-analyse:focus{outline:none}
 /* Bandeau « À savoir » entre le logo et les tarifs : des chiffres publics qui défilent, sourcés au survol */
-.choc-defil{flex:1 1 auto;min-width:0;max-width:700px;margin:0 8px;display:flex;align-items:center;gap:10px;height:36px;padding:0 4px 0 12px;border:1px solid rgba(235,239,245,.12);border-radius:999px;background:rgba(235,239,245,.04);font-family:var(--titres,inherit)}
+/* Le bandeau prend la place libre (base 0, sinon sa piste très longue écrase le reste) ; le logo et le menu du compte ne rétrécissent jamais */
+.nuit.barre .haut>.marque,.nuit.barre .haut>#compte,.nuit.barre .marque svg{flex:none}
+.choc-defil{flex:1 1 0;min-width:0;max-width:700px;margin:0 8px;display:flex;align-items:center;gap:10px;height:36px;padding:0 4px 0 12px;border:1px solid rgba(235,239,245,.12);border-radius:999px;background:rgba(235,239,245,.04);font-family:var(--titres,inherit)}
 .cd-label{display:inline-flex;align-items:center;gap:7px;flex:none;font:600 12px/1 var(--titres,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fd9156}
 .cd-label i{width:7px;height:7px;border-radius:50%;background:#fd7837;box-shadow:0 0 0 3px rgba(253,120,55,.18);animation:cd-pouls 1.6s ease-in-out infinite}
 @keyframes cd-pouls{50%{box-shadow:0 0 0 6px rgba(253,120,55,0)}}
