@@ -1357,7 +1357,7 @@ function creerScene3(CANVAS) {
   // ---------------------------------------------------------------- remplissage en ronds
   // un second front descend du toit jusqu'au pied de la colline : les ronds grandissent à son passage,
   // puis s'effacent de haut en bas quand l'eau se retire (même front que les lignes)
-  const ZH = DATA.zmax + 0.2, ZBAS = -0.2, BANDE_RONDS = 0.16;
+  const ZH = DATA.zmax + 0.2, ZBAS = -0.2, BANDE_RONDS = 0.09;
   let zr = ZH, uCourant = 0;
   function frontRonds(t) {
     const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
@@ -1367,21 +1367,15 @@ function creerScene3(CANVAS) {
   const irrRonds = (x, y) => 0.06 * (0.6 * Math.sin(6.3 * x - 0.9) * Math.sin(4.7 * y + 1.7) + 0.4 * Math.cos(15.1 * (0.7 * x + 0.7 * y) + 0.5));
   function remplissage(x, y, z, r) {
     // r = [retard, vitesse, taille] tirés au hasard une fois pour toutes
-    const retard = r ? (r[0] - 0.5) * 0.22 : 0, bande = r ? 0.07 + r[1] * 0.15 : BANDE_RONDS;
-    let f, g = 0;
+    const retard = r ? (r[0] - 0.5) * 0.22 : 0, bande = r ? 0.035 + r[1] * 0.11 : BANDE_RONDS;
+    let f;
     if (REMP_BAS) f = 1 - smooth(zf + irregulier(x, y) + retard - bande, zf + irregulier(x, y) + retard + 0.01, z);
     else {
       f = smooth(zr - bande, zr + bande, z + irrRonds(x, y) + retard);
-      // dégradé : la couleur monte sur une large bande au-dessus du front (FONDU), le bas du remplissage se fond dans le fond
-      g = smooth(zr - 0.04, zr + FONDU, z + irrRonds(x, y) + retard * 0.4);
-      if (uCourant >= 0.74) { const k = smooth(0, 0.6 + (r ? r[1] * 0.4 : 0), mouille(x, y, z + retard * 0.5)); f *= k; g *= k; } // retrait, lui aussi irrégulier
+      if (uCourant >= 0.74) f *= smooth(0, 0.6 + (r ? r[1] * 0.4 : 0), mouille(x, y, z + retard * 0.5)); // retrait, lui aussi irrégulier
     }
-    PROG = REMP_BAS ? f : g;
-    // les ronds atteignent vite leur taille : l'aplat reste plein, c'est sa couleur qui fait le dégradé
-    return smooth(0, 0.3, f) * (r ? 0.75 + r[2] * 0.6 : 1);
+    return f * (r ? 0.75 + r[2] * 0.6 : 1);
   }
-  let PROG = 0; // avancée de l'eau au dernier rond calculé (0 à 1), pour le dégradé
-  const FONDU = 0.34;  // hauteur du dégradé, au-dessus du front qui descend
   // hasard figé : mêmes ronds à chaque boucle
   let graine = 20261128;
   const hasard = () => { graine |= 0; graine = (graine + 0x6d2b79f5) | 0; let t = Math.imul(graine ^ (graine >>> 15), 1 | graine); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -1463,37 +1457,34 @@ function creerScene3(CANVAS) {
     return d;
   }
   // ronds d'une liste, rognés à une zone, en couleur pleine (pas de surimpression : l'aplat reste uni)
-  // dégradé du remplissage : chaque rond prend une couleur entre le fond et l'eau selon l'avancée de l'eau
-  // à sa place (5 paliers, couleurs pleines sans surimpression) ; le bas du remplissage se fond dans le fond
-  const PALIERS = 9;
-  const versRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  function couleursPaliers() {
-    const a = versRgb(pal.aplat), f = versRgb(pal.fond);
-    return Array.from({ length: PALIERS }, (_, i) => { const t = (i + 1) / PALIERS; return `rgb(${f.map((c, j) => Math.round(c + (a[j] - c) * t)).join(",")})`; });
-  }
+  // ronds d'une liste, rognés à une zone, en couleur pleine : un seul tracé pour tous les ronds, l'aplat reste uni
   function ronds(points, rmax) {
-    const chemins = Array.from({ length: PALIERS }, () => new Path2D());
+    const p = new Path2D();
     let n = 0;
     for (const pt of points) {
       const [x, y, z] = pt;
-      const r = rmax * Math.min(1.2, 1.25 * remplissage(x, y, z, pt.r || pt[3]));
-      if (r < 0.35 || PROG < 0.03) continue;
-      const i = Math.min(PALIERS - 1, Math.floor(PROG * PALIERS));
+      const r = rmax * remplissage(x, y, z, pt.r || pt[3]);
+      if (r < 0.35) continue;
       const [u, v] = proj(x, y, z);
       const sx = ox + u * ech, sy = oy + v * ech;
-      chemins[i].moveTo(sx + r, sy);
-      chemins[i].arc(sx, sy, r, 0, 2 * Math.PI);
+      p.moveTo(sx + r, sy);
+      p.arc(sx, sy, r, 0, 2 * Math.PI);
       n++;
     }
-    return n ? chemins : null;
+    return n ? p : null;
   }
-  function remplirDans(zone, points, rmax, regle = "evenodd") {
-    const ch = ronds(points, rmax);
-    if (!ch) return;
-    const cols = couleursPaliers();
+  // l'aplat entier d'une terrasse (ou d'une bande de mur) reçoit une seule opacité : le dégradé vient de la hauteur,
+  // transparent au pied de la colline, opaque à la base de la maison (jamais rond par rond)
+  const opaciteEau = (z) => smooth(0, B, z);
+  function remplirDans(zone, points, rmax, regle = "evenodd", opacite = 1) {
+    if (opacite <= 0.01) return;
+    const p = ronds(points, rmax);
+    if (!p) return;
     ctx.save();
     ctx.clip(zone, regle);
-    for (let i = 0; i < PALIERS; i++) { ctx.fillStyle = cols[i]; ctx.fill(ch[i], "nonzero"); }
+    ctx.globalAlpha = opacite;
+    ctx.fillStyle = pal.aplat;
+    ctx.fill(p, "nonzero");
     ctx.restore();
   }
   function tracerAplatFaces(k) {
@@ -1852,8 +1843,8 @@ function creerScene3(CANVAS) {
       if (voisins.length) {
         const zone = new Path2D();
         for (const dv of balayage) zone.addPath(s.remplir, new DOMMatrix().translate(0, dv));
-        if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero"); ctx.restore(); }
-        else remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero");
+        if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero", opaciteEau(z)); ctx.restore(); }
+        else remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero", opaciteEau(z));
       }
       const largeur = (k + 1) % 5 === 0 ? trait * 2 : trait;
       if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); tracerEtats(s.traits, largeur); ctx.restore(); }
