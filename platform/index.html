@@ -1148,11 +1148,20 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 })();
 </script>
 <style>
-/* Encart Expert sur Previo : seulement quand un rapport est affiché, jamais pendant le scan ;
+/* Encart Expert sur Previo : sur l'accueil et sur le rapport, jamais pendant le scan ;
    le pied de page garde de la place pour qu'aucun lien ne reste caché sous l'encart. */
-body:not(.avec-rapport) .bop-cta,body.scan-en-cours .bop-cta{display:none}
-body.avec-rapport .pied-nuit .pied-contenu{padding-bottom:calc(var(--bop-cta-hauteur,0px) + 36px)}
+body.scan-en-cours .bop-cta{display:none}
+.pied-nuit .pied-contenu{padding-bottom:calc(var(--bop-cta-hauteur,0px) + 36px)}
+/* Accueil sur mobile : l'encart attend que le champ de recherche soit dépassé, pour ne pas cacher « Voir le bien » */
+@media (max-width:640px){body.cherche-visible:not(.avec-rapport) .bop-cta{display:none}}
 </style>
+<script>
+(function(){
+ var f=document.querySelector('form.cherche');
+ if(!f||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(e){document.body.classList.toggle('cherche-visible',e[0].isIntersecting);}).observe(f);
+})();
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="charte-baraque.js?v=20261129-10" defer></script>
 <script type="module" src="pied-3d.js?v=20261129-1"></script>
