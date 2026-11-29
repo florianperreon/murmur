@@ -37,7 +37,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 |---|---|---|---|---|
 | Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
 | GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
-| Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; la position du logement, si elle clique sur « Ouvrir dans Google Maps » | Vérification de l'application chez Google |
+| Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; l'adresse du logement, si elle clique sur la carte du bien (Google Maps) | Vérification de l'application chez Google |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
 | PostHog (société à confirmer dans l'accord) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | Accord de traitement : à signer ; sous-traitants ultérieurs, transferts |
@@ -265,13 +265,12 @@ appelés par votre navigateur » de la politique. L'adresse IP part toujours.
 Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouverte par
 Supabase).
 
-Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
-la position du logement), `aida.ineris.fr`,
 Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
 côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
 Textes prêts : [stripe.md](stripe.md).
 
-Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
+Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
+l'adresse du logement), `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
@@ -329,6 +328,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.41 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
