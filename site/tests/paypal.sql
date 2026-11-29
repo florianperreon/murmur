@@ -91,9 +91,9 @@ select essai_w('en attente en retard','select public.set_purchase_refund(''ORDER
 select essai('un échec ne s''efface pas','post','V:select etat(''ORDER000A1'')','refund_failed 1 none true');
 select essai_w('pas d''e-mail après un échec', 'select email from public.claim_purchase_email(''ORDER000A1'')', null);
 select essai_w('nouvelle demande','select public.set_purchase_refund(''ORDER000A1'',''refund_requested'')','true');
-select essai_w('échec du premier, rejoué pendant le second','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'')','later');
+select essai_w('échec du premier, rejoué pendant le second','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'',false)','later');
 select essai_w('en attente','select public.set_purchase_refund(''ORDER000A1'',''refund_pending'',''REFUND02'')','true');
-select essai_w('échec du premier, rejoué après','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'')','ok');
+select essai_w('échec du premier, rejoué après','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'',false)','ok');
 select essai_w('demandé en retard','select public.set_purchase_refund(''ORDER000A1'',''refund_requested'')','true');
 select essai('reste en attente','post','V:select etat(''ORDER000A1'')','refund_pending 1 none true');
 -- E-mail : une seule réservation, à l'adresse du compte
@@ -109,24 +109,32 @@ select essai_w('abouti','select public.set_purchase_refund(''ORDER000A1'',''refu
 select essai_w('en attente en retard','select public.set_purchase_refund(''ORDER000A1'',''refund_pending'')','true');
 select essai('abouti','post','V:select etat(''ORDER000A1'')','refunded 1 sent false');
 select essai_w('échec en retard','select public.set_purchase_refund(''ORDER000A1'',''refund_failed'')','true');
-select essai_w('échec rejoué du premier remboursement','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'')','ok');
-select essai_w('échec rejoué du second','select public.fail_purchase_refund(''ORDER000A1'',''REFUND02'')','ok');
-select essai('abouti ne retombe pas','post','V:select etat(''ORDER000A1'')','refunded 1 sent false');
+select essai_w('échec rejoué du premier remboursement','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'',false)','ok');
+select essai('l''échec du premier ne fait pas retomber','post','V:select etat(''ORDER000A1'')','refunded 1 sent false');
+select essai_w('échec du premier, et PayPal dit non remboursé','select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'',true)','ok');
+select essai('doute : état gardé, équipe prévenue','post','V:select etat(''ORDER000A1'')','refunded 1 sent true');
+select essai_w('échec du dernier, même abouti','select public.fail_purchase_refund(''ORDER000A1'',''REFUND02'',false)','ok');
+select essai('retombé : à traiter','post','V:select etat(''ORDER000A1'')','refund_failed 2 sent true');
+select essai_w('échec du dernier, répété','select public.fail_purchase_refund(''ORDER000A1'',''REFUND02'',true)','ok');
+select essai('compté une fois','post','V:select etat(''ORDER000A1'')||refund_doubt from public.purchases where order_id=''ORDER000A1''','refund_failed 2 sent truetrue');
+select essai_w('redemandé','select public.set_purchase_refund(''ORDER000A1'',''refund_requested'')','true');
+select essai_w('abouti, numéro','select public.set_purchase_refund(''ORDER000A1'',''refund_pending'',''REFUND03'')','true');
+select essai_w('abouti, numéro gardé','select public.set_purchase_refund(''ORDER000A1'',''refunded'')','true');
+select essai('numéro gardé, doute levé','post','V:select refund_id||refund_doubt||status from public.purchases where order_id=''ORDER000A1''','REFUND03falserefunded');
 select essai_w('b en attente','select public.set_purchase_refund(''ORDER000B1'',''refund_pending'',''REFUND09'')','true');
-select essai_w('b, échec du dernier','select public.fail_purchase_refund(''ORDER000B1'',''REFUND09'')','ok');
+select essai_w('b, échec du dernier','select public.fail_purchase_refund(''ORDER000B1'',''REFUND09'',false)','ok');
 select essai('b échoué','post','V:select etat(''ORDER000B1'')','refund_failed 1 none true');
 select essai_w('b redemandé','select public.set_purchase_refund(''ORDER000B1'',''refund_requested'')','true');
 select essai('numéro effacé','post','V:select (refund_id is null)::text from public.purchases where order_id=''ORDER000B1''','true');
 select essai_w('b en attente, numéro perdu','select public.set_purchase_refund(''ORDER000B1'',''refund_pending'')','true');
-select essai_w('b, échec sans numéro connu','select public.fail_purchase_refund(''ORDER000B1'',''REFUND10'')','ok');
-select essai('b échoué encore','post','V:select etat(''ORDER000B1'')','refund_failed 2 none true');
-select essai_w('échec, commande inconnue','select public.fail_purchase_refund(''ORDER000ZZ'',''REFUND10'')','unknown');
-select essai_w('b redemandé','select public.set_purchase_refund(''ORDER000B1'',''refund_requested'')','true');
+select essai_w('b, échec ancien, numéro perdu','select public.fail_purchase_refund(''ORDER000B1'',''REFUND09'',true)','ok');
+select essai('b pas retombé, équipe prévenue','post','V:select status||refund_doubt from public.purchases where order_id=''ORDER000B1''','refund_pendingtrue');
+select essai_w('échec, commande inconnue','select public.fail_purchase_refund(''ORDER000ZZ'',''REFUND10'',false)','unknown');
 select essai_w('b remboursé','select public.set_purchase_refund(''ORDER000B1'',''refunded'')','true');
 select essai_w('b réservé','select email from public.claim_purchase_email(''ORDER000B1'')','b@example.org');
 select essai_w('b sans réponse claire','select public.set_purchase_email(''ORDER000B1'',''unknown'')','');
 select essai_w('b jamais renvoyé seul','select email from public.claim_purchase_email(''ORDER000B1'')',null);
-select essai('b à traiter','post','V:select etat(''ORDER000B1'')','refunded 2 unknown true');
+select essai('b à traiter','post','V:select etat(''ORDER000B1'')','refunded 1 unknown true');
 select essai_w('état d''e-mail inconnu','select public.set_purchase_email(''ORDER000B1'',''none'')','22023');
 select essai('refusé : rien à traiter','post','V:select etat(''ORDER000B2'')','declined 0 none false');
 select essai_w('pas d''e-mail pour un refus','select email from public.claim_purchase_email(''ORDER000B2'')',null);
@@ -134,6 +142,9 @@ select essai_w('pas d''e-mail pour un refus','select email from public.claim_pur
 select essai_w('anomalie remboursée','select public.set_purchase_refund(''ORDER000A2'',''refunded'')','true');
 select essai_w('anomalie sans e-mail','select email from public.claim_purchase_email(''ORDER000A2'')',null);
 select essai('anomalie à regarder','post','V:select etat(''ORDER000A2'')','refunded 0 none true');
+select essai_w('page A4',page('A4',:'A',1,3299,true,:'R2'),'');
+select essai_w('anomalie refusée', achat('A4',1,'declined'),'declined0anomalie');
+select essai('anomalie refusée : à regarder','post','V:select etat(''ORDER000A4'')','declined 0 none true');
 -- Litige
 select essai_w('litige, commande inconnue','select public.set_purchase_dispute(''ORDER000ZZ'',''open'')','false');
 select essai_w('litige, état inconnu','select public.set_purchase_dispute(''ORDER000K1'',''none'')','22023');
@@ -144,21 +155,28 @@ select essai('litige clos','post','V:select dispute from public.purchases where 
 select essai_w('repris','select public.set_purchase_dispute(''ORDER000A1'',''reversed'')','true');
 select essai_w('clos en retard','select public.set_purchase_dispute(''ORDER000A1'',''resolved'')','true');
 select essai('repris, à traiter','post','V:select dispute||needs_action from public.purchases where order_id=''ORDER000A1''','reversedtrue');
--- Compte supprimé entre-temps : l'achat reste, sans compte ; rien à envoyer
+-- Compte supprimé entre-temps : l'achat reste, sans compte ni bien ; rien à envoyer
+select essai_w('K, page pas encore payée',page('K2',:'K',1,3299,false,:'R2'),'');
+select essai('un bien sans compte est refusé','post','insert into public.purchase_orders values (''ORDER000KX'',null,1,1,''VENDEUR01'',repeat(''a'',64),true)','23514');
+select essai('une page sans bien est refusée','post','update public.purchase_orders set report_ref=null where order_id=''ORDER000K2''','23514');
 \o
 delete from auth.users where id=:'K';
 \o /dev/null
 select essai('achat gardé sans compte','post','V:select (user_id is null)::text from public.purchases where order_id=''ORDER000K1''','true');
+select essai('K : pages sans compte ni bien, rapports partis','post','V:select string_agg(order_id||coalesce(user_id::text,'' nul'')||coalesce(report_ref,'' nul''),'','' order by order_id) from public.purchase_orders where order_id like ''ORDER000K%''','ORDER000K1 nul nul,ORDER000K2 nul nul');
+select essai_w('K payé après la suppression', achat('K2',3299,'paid'),'paid0');
+select essai('K : rien d''ouvert, aucun compte','post','V:select (user_id is null)||'' ''||(select count(*) from public.purchase_reports r where r.purchase_id=p.id) from public.purchases p where order_id=''ORDER000K2''','true 0');
+select essai('rien ne garde le bien de K','post','V:select count(*) from public.purchase_orders where report_ref is not null and user_id is null','0');
 select essai_w('k remboursé','select public.set_purchase_refund(''ORDER000K1'',''refunded'')','true');
 select essai_w('k sans e-mail','select email from public.claim_purchase_email(''ORDER000K1'')',null);
 select essai('k noté','post','V:select etat(''ORDER000K1'')','refunded 0 no_account false');
 -- Lecture : chacun les siens, l'admin tout, le reste rien
 select essai('lit ses achats',w,'V:select coalesce(string_agg(order_id,'','' order by order_id),''rien'') from public.purchases',a) from (values
- ('A','ORDER000A1,ORDER000A2'),('B','ORDER000B1,ORDER000B2,ORDER000B3,ORDER000B4'),('M','rien'),('X','rien'),('vide','rien'),('D','ORDER000A1,ORDER000A2,ORDER000B1,ORDER000B2,ORDER000B3,ORDER000B4,ORDER000D1,ORDER000K1'),('F','rien')) v(w,a);
+ ('A','ORDER000A1,ORDER000A2,ORDER000A4'),('B','ORDER000B1,ORDER000B2,ORDER000B3,ORDER000B4'),('M','rien'),('X','rien'),('vide','rien'),('D','ORDER000A1,ORDER000A2,ORDER000A4,ORDER000B1,ORDER000B2,ORDER000B3,ORDER000B4,ORDER000D1,ORDER000K1,ORDER000K2'),('F','rien')) v(w,a);
 select essai(w||' '||q,w,q,'42501') from (values ('anon'),('A'),('M'),('D')) u(w), (values
  ('insert into public.purchases(user_id,reports,amount_cents,test_mode,order_id,capture_id) values (null,1,1,true,''ORDER000Z'',''CAPTURE0Z'')'),('update public.purchases set status=''refunded'''),('update public.purchases set reports=3'),('delete from public.purchases'),('truncate public.purchases'),
  ('select 1 from public.purchase_reports'),('insert into public.purchase_reports select user_id,repeat(''a'',64),id from public.purchases'),('delete from public.purchase_reports'),
- ('select * from public.record_purchase(''ORDER000A1'',''CAPTURE0Z'',''paid'',1,false)'),('select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'')'),('select * from public.purchase_order(order_ref => ''ORDER000A1'')'),
+ ('select * from public.record_purchase(''ORDER000A1'',''CAPTURE0Z'',''paid'',1,false)'),('select public.fail_purchase_refund(''ORDER000A1'',''REFUND01'',false)'),('select * from public.purchase_order(order_ref => ''ORDER000A1'')'),
  (format('select public.open_purchase(''ORDER000Z'',%L,1,1,''VENDEUR01'',repeat(''a'',64),true)','aaaaaaaa-0000-4000-8000-000000000001')),('select 1 from public.purchase_orders'),('delete from public.purchase_orders'),('insert into public.purchase_orders select order_id||''Z'',user_id,100,1,payee,report_ref,test_mode from public.purchase_orders'),('select public.set_purchase_refund(''ORDER000A1'',''refunded'')'),('select public.set_purchase_dispute(''ORDER000A1'',''open'')'),('select * from public.claim_purchase_email(''ORDER000A1'')'),('select public.set_purchase_email(''ORDER000A1'',''sent'')')) t(q);
 select essai('anon '||q,'anon',q,'42501') from (values ('select 1 from public.purchases'),(format('select public.unlock_report(%L)',:'R1')),(format('select * from public.report_state(%L)',:'R1'))) t(q);
 -- Ouverture d'un rapport : offert, remboursé ou non ; un achat de test n'ouvre rien hors admin
@@ -175,7 +193,7 @@ select essai('D toujours en contrôle','post','V:select etat(''ORDER000D1'')','p
 select essai_w('D payé', achat('D1',3299,'paid'),'paid0');
 select essai_w('D remboursé','select public.set_purchase_refund(''ORDER000D1'',''refunded'')','true');
 select essai('remboursé : le rapport reste','D',format('V:select unlocked||'' ''||remaining from public.report_state(%L)',:'R1'),'true 0');
-select essai_w('A, encaissement rejoué : rien de plus', achat('A1',4398,'paid'),'refunded1');
+select essai_w('A, encaissement rejoué : rien de plus', achat('A1',4398,'paid'),'refunded2');
 select essai('rien pour '||w,w,format('V:select public.unlock_report(%L)',:'R1'),'false') from (values ('B'),('M'),('X')) v(w);
 select essai('achats d''un autre, '||w,w,format('V:select unlocked||'' ''||remaining from public.report_state(%L)',:'R1'),'false 0') from (values ('B'),('M'),('vide')) v(w);
 select essai('jeton sans identité','vide',format('V:select public.unlock_report(%L)',:'R1'),'42501 compte_requis');
@@ -190,4 +208,4 @@ end $$;
 \t on
 select count(*) || ' contrôles sur les achats, tous bons.' from public.resultats;
 -- Retrait, tel qu'écrit en tête de supabase/paypal.sql : rien ne reste.
-drop function public.open_purchase, public.purchase_order, public.record_purchase, public.set_purchase_refund, public.fail_purchase_refund, public.set_purchase_dispute, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases, public.purchase_orders;
+drop function public.open_purchase, public.purchase_order, public.record_purchase, public.set_purchase_refund, public.fail_purchase_refund, public.set_purchase_dispute, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases, public.purchase_orders; drop function public.forget_purchase_report;
