@@ -1,18 +1,18 @@
 // E-mail de remerciement, envoyé par Brevo. Aucun lien ni image : rien à suivre. L'adresse du compte n'est ni gardée ni journalisée.
-import { CONTACT, cleBrevo } from '../_shared/stripe.ts';
+import { CONTACT, cleBrevo } from './paypal.ts';
 
-type Achat = { cle: string; cents: number; offre: number; reel: boolean };
+type Achat = { cle: string; cents: number; rapports: number; reel: boolean };
 
-export function message({ cents, offre, reel }: Omit<Achat, 'cle'>) {
+export function message({ cents, rapports, reel }: Omit<Achat, 'cle'>) {
   const montant = `${(cents / 100).toFixed(2).replace('.', ',')} €`;
-  const rapports = offre > 1 ? `Vos ${offre} rapports vous sont offerts` : 'Votre rapport vous est offert';
+  const offerts = rapports > 1 ? `Vos ${rapports} rapports vous sont offerts` : 'Votre rapport vous est offert';
   const paragraphes = [
-    ...(reel ? [] : ['[Test] Cet e-mail vient d’un essai : aucune vraie carte n’a été débitée et aucune somme ne circule.']),
+    ...(reel ? [] : ['[Test] Cet e-mail vient d’un essai : aucun vrai compte n’a été débité et aucune somme ne circule.']),
     'Bonjour,',
     'Merci pour votre engagement : en allant jusqu’au paiement, vous nous aidez à savoir si Previo est utile.',
-    `Previo est encore en test. Pour l’instant, il est donc offert : nous avons demandé le remboursement total de votre paiement de ${montant}, sur la carte utilisée, et Stripe, notre prestataire de paiement, l’a accepté. Vous n’avez rien à faire.`,
-    'Le délai dépend de votre banque : souvent de 5 à 10 jours ouvrés, parfois plus. Le paiement peut aussi disparaître simplement de votre relevé.',
-    `${rapports}.`,
+    `Previo est encore en test. Pour l’instant, il est donc offert : nous avons demandé le remboursement total de votre paiement de ${montant}, vers le moyen de paiement utilisé, et PayPal, notre prestataire de paiement, l’a accepté. Vous n’avez rien à faire.`,
+    'Le délai dépend de votre moyen de paiement et de votre banque : le jour même sur un solde PayPal, souvent 5 jours ouvrés sur une carte ou un compte bancaire, parfois 30 jours.',
+    `${offerts}.`,
     'Une question, ou un remboursement qui n’arrive pas ? Répondez à cet e-mail.',
     'L’équipe Previo',
   ];
