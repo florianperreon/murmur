@@ -93,6 +93,8 @@ body.avec-rapport .scene-anim{display:none}
 .nuit .accroche{grid-template-columns:minmax(0,560px) minmax(0,1fr);min-height:min(calc(100svh - 190px),640px);padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,5.5vw,80px)} /* de l'air au-dessus du titre et sous les chiffres */
 body.avec-rapport .nuit .accroche{min-height:0}
 .lecteur-page{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-bottom:28px}
+/* les trois risques finissent au bord droit du dessin : celui de l'animation (.scene-anim iframe), moins la marge de 7 % que garde animation-trois-risques.html */
+@media(min-width:761px){.lecteur-page{max-width:none;padding-right:calc(max(0px,(100% - 1120px) / 2 - 6vw) + min(50%,860px) * .07)}}
 .lecteur{display:flex;align-items:stretch;gap:6px;width:100%;max-width:780px}
 .lecteur ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;margin:0;padding:0;list-style:none}
 .lecteur .scene,.lecteur .pause{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px 10px;border:0;border-radius:var(--rayon-bouton);background:rgba(11,20,35,.55);color:var(--nuit-gris);font:inherit;text-align:left;overflow:hidden}
