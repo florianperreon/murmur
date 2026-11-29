@@ -171,17 +171,17 @@ export function decouper(piece) {
   return { phrases, titre, deux };
 }
 
-/** L'extrait exact à montrer, autour de ce que `motif` a trouvé. */
+/** L'extrait exact à montrer, autour de ce que `motif` a trouvé, ou de la place `motif` si c'est un nombre. d, f : ses bornes. */
 export function extrait(x, motif = null, max = 420) {
   let d = 0, f = x.t.length;
   if (f > max) {
-    const i = Math.max(0, motif ? x.n.search(motif) : 0);
+    const i = typeof motif === 'number' ? motif : Math.max(0, motif ? x.n.search(motif) : 0);
     d = Math.max(0, Math.min(i - 120, f - max)); f = d + max;
     if (d) d = x.t.indexOf(' ', d) + 1;
     if (f < x.t.length) f = x.t.lastIndexOf(' ', f);
   }
   const pages = [x.pos.filter(([a]) => a <= d).at(-1)?.[1] ?? x.pos[0][1], x.pos.filter(([a]) => a < f).at(-1)[1]];
-  return { t: `${d ? '[…] ' : ''}${x.t.slice(d, f)}${f < x.t.length ? ' […]' : ''}`, p: pages[0], p2: pages[1] === pages[0] ? null : pages[1], art: x.art, doute: x.doute };
+  return { t: `${d ? '[…] ' : ''}${x.t.slice(d, f)}${f < x.t.length ? ' […]' : ''}`, p: pages[0], p2: pages[1] === pages[0] ? null : pages[1], art: x.art, doute: x.doute, d, f };
 }
 
 // ---------- Montants, taux, durées, dates ----------
