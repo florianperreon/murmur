@@ -78,10 +78,10 @@ export function monterContrats() {
     return el('div', {}, el('label', { for: `${id}-${cle}` }, `${libelle} (${unite})`), entree);
   };
   const pret = el('div', { class: 'doc-ct-pret', hidden: true }, champ('montant', 'Montant dont vous avez besoin', '€'), champ('taux', 'Taux annoncé par votre banque', '%'));
-  const questions = el('form', { class: 'doc-ademe doc-ct-questions', autocomplete: 'off', novalidate: true, onsubmit: (e) => e.preventDefault() },
+  const questions = el('form', { class: 'doc-ct-questions', autocomplete: 'off', novalidate: true, onsubmit: (e) => e.preventDefault() },
     el('h4', {}, 'Trois questions pour lire ce contrat'),
     el('p', { class: 'note', id: `${id}-note` }, 'Facultatif. Vos réponses restent dans cette page : rien n’est envoyé, rien n’est gardé.'),
-    el('div', { class: 'doc-ct-grille' }, el('div', {}, choix('pret', 'Empruntez-vous pour cet achat ?'), pret), choix('vendre', 'Avez-vous un logement à vendre ?'), choix('habiter', 'Voulez-vous habiter ce logement ?')));
+    el('div', { class: 'doc-ct-grille' }, el('div', {}, choix('pret', 'Empruntez-vous pour cet achat ?'), pret), choix('vendre', 'Avez-vous un logement à vendre ?'), choix('habiter', 'Voulez-vous habiter ce logement ?')));
   const racine = el('section', { class: 'doc-resultats doc-contrat', hidden: true, 'aria-labelledby': `${id}-titre` },
     el('h3', { id: `${id}-titre` }, 'Le compromis ou la promesse de vente'),
     el('p', { class: 'doc-ct-avis' }, 'Lecture automatique : elle peut se tromper ou manquer un passage. Elle ne remplace ni le notaire, ni un avocat.'),
