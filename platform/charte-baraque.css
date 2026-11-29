@@ -254,7 +254,7 @@ body.scan-en-cours{overflow:hidden}
 .precise input,#dlg input,.google,.jur-q .champ input,.deux-voies textarea{border-color:var(--donnee-publique)}
 
 /* aperçu gratuit et mentions « Offert » */
-.apercu .deblocage{background:var(--balise-pale);border-color:#fcc3a9}
+.apercu .deblocage{background:none;border:0}
 .apercu .chap.offert header h3::before{background:var(--lagon);color:var(--encre-fixe)}
 .credits{background:var(--soleil);color:var(--encre-fixe)}
 
