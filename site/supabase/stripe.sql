@@ -4,7 +4,8 @@
 --   drop function public.record_purchase, public.set_purchase_refund, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases;
 
 -- Un paiement reçu, remboursé aussitôt. Ni carte, ni nom, ni adresse, ni e-mail : ils restent chez Stripe.
--- Un compte supprimé laisse l'achat, sans lien avec lui : c'est une pièce comptable.
+-- Un compte supprimé laisse l'achat, sans lien avec lui chez nous : c'est une pièce comptable. Stripe garde le numéro du
+-- compte (client_reference_id) avec la session, dont `session_id` reste ici : durée à décider.
 create table if not exists public.purchases (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid references auth.users (id) on delete set null,
