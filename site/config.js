@@ -6,4 +6,5 @@ export const config = {
   contact: '',       // adresse e-mail de l'équipe, affichée dans la mention RGPD
   prix: null,        // ex. 29 pour afficher « 29 € » ; null : aucun prix affiché
   posthogKey: 'phc_mTB7WQhtLN6SmLSomVGoEveZYhskBxXMuWxhvU4RUoNo', // clé publique PostHog, région UE ; vide : aucune mesure, aucune requête
+  stripe: false,     // paiement : false, éteint ; 'test', essai réservé aux admins, par un lien à part (README.md)
 };

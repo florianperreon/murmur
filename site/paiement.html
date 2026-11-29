@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js; connect-src https://sizikpzfgymyysgbeqdr.supabase.co; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src data:; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Paiement · Previo</title>
+  <meta name="theme-color" content="#0b1423">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1423'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='16.0' cy='19.56' rx='12.4' ry='7.16' stroke='%231ec8b4' stroke-width='2'/%3E%3Cpath fill='%230b1423' stroke='%230b1423' stroke-width='3.2' d='M10.56 5.28L21.44 11.56L24.94 14.6L24.94 20.67L17.93 24.72L7.06 18.44L7.06 12.37Z'/%3E%3Cpath stroke='%23ebeff5' stroke-width='2' d='M7.06 12.37L7.06 18.44L17.93 24.72L24.94 20.67L24.94 14.6M17.93 24.72L17.93 18.65'/%3E%3Cpath stroke='%23fd7837' stroke-width='2.3' d='M7.06 12.37L17.93 18.65L21.44 11.56L10.56 5.28ZM21.44 11.56L24.94 14.6'/%3E%3C/g%3E%3C/svg%3E">
+  <script src="fraicheur.js" async></script>
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|space-grotesk:500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="guichet.css">
+</head>
+<body class="guichet">
+  <div class="page">
+    <header class="entete">
+      <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg> Previo</a>
+      <nav class="liens" aria-label="Compte"><a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
+    </header>
+  </div>
+
+  <main class="etroit">
+    <noscript><p class="bandeau">Cette page a besoin de JavaScript. Rien n’est débité.</p></noscript>
+    <h1 id="titre" tabindex="-1">Paiement</h1>
+    <p id="mode" class="fait-dit" hidden>Mode test&nbsp;: aucune carte n’est débitée. N’utilisez jamais une vraie carte. Le produit est en test&nbsp;: un paiement est remboursé en totalité, automatiquement.</p>
+    <dl id="recap" class="recap" hidden>
+      <div><dt>Bien</dt><dd id="r-bien"></dd></div>
+      <div><dt>Offre</dt><dd id="r-offre"></dd></div>
+      <div class="somme"><dt>Total</dt><dd id="r-total"></dd></div>
+    </dl>
+    <div id="texte" role="status"></div>
+    <p id="erreur" class="erreur" role="alert"></p>
+    <p id="actions"></p>
+  </main>
+
+  <footer>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="tarifs.html">Tarifs</a> <a href="compte.html">Mon compte</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a> <a href="legal.html#cgv" target="_blank">Conditions de vente</a></nav>
+    <p>Projet du Startup Weekend 2026.</p>
+  </footer>
+
+  <script type="module" src="paiement.js"></script>
+  <!-- Pas d'auto-refresh.js ici : un rechargement ferait perdre l'étape en cours. -->
+</body>
+</html>
