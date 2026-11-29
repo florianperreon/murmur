@@ -1,23 +1,25 @@
 /* Aperçu du rapport, tarifs et commande : s'ajoute à style.css et accueil.css. */
 /* Aperçu : simple affichage, rien n'est protégé. */
 .verrou { display: none; }
-.apercu .chap:not(.offert) .corps > :not(.verrou), .apercu #tout-deplier, .apercu #visite > :not(h2, .verrou), .apercu #autour > :not(h2, .verrou) { display: none !important; }
-.apercu .verrou { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
-.apercu .partie > .verrou { padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
-.verrou p { flex: 1 1 26ch; margin: 0; }
-.verrou > .icone { width: 24px; height: 24px; color: var(--doux); }
-.apercu .partie > .verrou-tout { margin: 14px 0 4px; padding: 18px 22px; border-radius: var(--rayon-carte); border-color: transparent; background: var(--attention-pale); }
-.verrou-tout strong { display: block; font: var(--gras) 1.15rem/1.3 var(--titres); }
+.apercu .chap:not(.offert) .corps, .apercu #tout-deplier, .apercu #visite > :not(h2, .verrou), .apercu #autour > :not(h2, .verrou) { display: none !important; }
+.apercu .verrou { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--doux); }
+.verrou > .icone { width: 24px; height: 24px; }
+/* Le bouton mord sur le bas du chapitre du dessus, flouté, et s'arrête avant le titre du suivant. */
+.apercu .verrou-bouton { position: relative; z-index: 2; top: 10px; justify-content: center; align-items: flex-end; height: 0; pointer-events: none; }
+.verrou-bouton .bouton { min-height: 52px; padding: 10px 26px; border: 3px solid var(--carte); border-radius: var(--rayon-rond); box-shadow: var(--ombre-tuile), 0 8px 24px rgb(11 20 35 / .25); pointer-events: auto; }
+.apercu .chap:not(.offert) > summary::after { display: none; }
+.apercu .chap:not(.offert) > summary:hover { background: none; }
 .offert-mot, .ico > .icone + .icone { display: none; }
 .apercu .offert-mot { display: inline-block; margin-right: 4px; padding: 3px 8px; border-radius: var(--rayon); background: var(--ok); color: var(--carte); font: var(--gras) .78rem/1.2 var(--police); vertical-align: .12em; }
 .apercu .chap:not(.offert) :is(.resume, .niv) { filter: blur(5px); user-select: none; pointer-events: none; }
 .apercu .chap:not(.offert) .ico { background: var(--fond); color: var(--doux); }
 .apercu .chap:not(.offert) .ico > .icone + .icone { display: block; }
-.gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 22px; padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
-.gate > div { flex: 1 1 30ch; }
+.gate { margin-top: 18px; padding: 16px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
 .gate h2 { font-size: 1.3rem; }
+.gate h2:focus { outline: none; }
 .gate p { margin: 4px 0 0; }
-.gate .gate-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.gate .gate-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.gate .lien { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Tarifs et commande */
 .guichet main { max-width: calc(1000px + 2 * var(--marge)); margin: 0 auto; padding: clamp(24px, 4vw, 40px) var(--marge) 32px; }
@@ -59,11 +61,11 @@
 
 @media (max-width: 760px) {
   .offres, .guichet main > .pourquoi { grid-template-columns: 1fr; gap: 14px; }
-  .gate .gate-actions, .gate .bouton, .apercu .verrou .bouton, .pro .bouton { width: 100%; }
-  .apercu .partie > .verrou { padding: 16px; }
+  .pro .bouton { width: 100%; }
+  .gate { padding: 14px 16px; }
 }
 @media print {
-  .gate-actions, .verrou { display: none !important; }
+  #gate-compte, .verrou-bouton { display: none !important; }
   .apercu .chap:not(.offert) .niv { display: none; }
   .apercu .chap:not(.offert) .masque { position: static; width: auto; height: auto; margin: 0; clip-path: none; display: block; color: var(--doux); }
   .gate { padding: 10pt 12pt; background: none; break-inside: avoid; }
