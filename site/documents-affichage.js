@@ -48,7 +48,7 @@ export function bilan(cartes, nb) {
   const suite = [[n('alerte'), 'avec une alerte', 'avec une alerte'], [n('vigilance'), 'avec un point de vigilance', 'avec un point de vigilance'], [n('adresse'), 'à une autre adresse', 'à une autre adresse'],
     [cartes.filter((c) => c.perime).length, 'périmé'], [n('manquant'), 'manquant'], [n('verifier'), 'à vérifier vous-même', 'à vérifier vous-même'], [n('illisible'), 'illisible']]
     .filter(([x], i) => x || (i === 0 && nb)).map(([x, mot, plur]) => pluriel(x, mot, plur));
-  return `${nb ? `${pluriel(nb, 'fichier lu', 'fichiers lus')} : ` : 'Aucun fichier lu : '}${suite.join(', ')}.`;
+  return `${nb ? `${pluriel(nb, 'fichier lu', 'fichiers lus')} : ` : 'Aucun diagnostic lu : '}${suite.join(', ')}.`;
 }
 
 export function tableau(cartes, { plusieurs }) {
