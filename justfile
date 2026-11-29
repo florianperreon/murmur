@@ -208,9 +208,12 @@ sql: (_besoin "docker")
       [ $base != neuve ] || attendue=$structure
       diff <(echo "$attendue") <(echo "$structure") || { echo "La base migrée diffère d'une base neuve." >&2; exit 1; }
       jouer $base < site/tests/droits.sql
-      # Proposé, pas encore dans schema.sql.
-      for fois in 1 2; do jouer $base < site/supabase/stripe.sql; done
-      jouer $base < site/tests/stripe.sql
+      # Hors de schema.sql : chaque site/supabase/*.sql, avec ses contrôles du même nom dans site/tests/.
+      for f in site/supabase/*.sql; do
+        [ -f "$f" ] && [ -f "site/tests/${f##*/}" ] || { echo "Introuvable : $f, ou site/tests/${f##*/}. Rien n'a été contrôlé hors de schema.sql." >&2; exit 1; }
+        for fois in 1 2; do jouer $base < "$f"; done
+        jouer $base < "site/tests/${f##*/}"
+      done
     done
     echo "schema.sql passe, se relance sans erreur, et migre les anciens noms sans rien perdre."
 
