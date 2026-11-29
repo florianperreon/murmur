@@ -1,22 +1,40 @@
 -- PAYPAL : achats, remboursement, e-mail. PROPOSÉ, PAS APPLIQUÉ. À coller après schema.sql, une fois les droits
 -- des crédits accordés (ceux des achats sont dans DROITS.md). Peut être relancé sans risque. Testé par `just sql` (tests/paypal.sql).
 -- Retrait, qui efface les achats enregistrés :
---   drop function public.record_purchase, public.set_purchase_refund, public.set_purchase_dispute, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases;
+--   drop function public.open_purchase, public.purchase_order, public.record_purchase, public.set_purchase_refund, public.fail_purchase_refund, public.set_purchase_dispute, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases, public.purchase_orders;
+
+-- Une page de paiement ouverte par notre serveur : le compte, l'offre, le prix, le vendeur et le bien, fixés à ce moment-là.
+-- Un paiement sans cette ligne n'est pas à nous, quoi qu'en dise PayPal. Lue par le serveur de paiement seul.
+-- Sans paiement, elle part au bout de 30 jours.
+create table if not exists public.purchase_orders (
+  order_id    text primary key check (order_id ~ '^[A-Z0-9]{8,20}$'),
+  user_id     uuid references auth.users (id) on delete set null,
+  reports     integer not null check (reports between 1 and 100),
+  cents       integer not null check (cents > 0),
+  payee       text not null check (payee ~ '^[A-Z0-9]{5,20}$'),  -- numéro PayPal du vendeur : nous
+  report_ref  text not null check (report_ref ~ '^[0-9a-f]{64}$'), -- le bien de CE paiement : une empreinte, jamais l'adresse
+  test_mode   boolean not null,
+  created_at  timestamptz not null default now()
+);
+create index if not exists purchase_orders_user_id on public.purchase_orders (user_id);
 
 -- Un paiement reçu, remboursé aussitôt. Ni moyen de paiement, ni nom, ni adresse, ni e-mail : ils restent chez PayPal.
--- Un compte supprimé laisse l'achat, sans lien avec lui chez nous : c'est une pièce comptable. PayPal garde le numéro du
--- compte (custom_id) avec la commande, dont `order_id` et `capture_id` restent ici : durée à décider.
+-- Un compte supprimé laisse l'achat, sans lien avec lui chez nous : c'est une pièce comptable. PayPal ne reçoit pas le
+-- numéro du compte, mais connaît l'acheteur ; `order_id` et `capture_id` restent ici : durée à décider.
 create table if not exists public.purchases (
   id            uuid primary key default gen_random_uuid(),
   user_id       uuid references auth.users (id) on delete set null,
   reports       integer not null check (reports between 1 and 100), -- nombre de rapports, donc de crédits
-  amount_cents  integer not null check (amount_cents > 0),          -- en euros, montant encaissé par PayPal
+  amount_cents  integer not null check (amount_cents > 0),          -- montant encaissé par PayPal, en euros sauf anomalie
   test_mode     boolean not null,
   order_id      text not null unique check (order_id ~ '^[A-Z0-9]{8,20}$'),
   capture_id    text not null unique check (capture_id ~ '^[A-Z0-9]{8,20}$'),
   -- en contrôle chez PayPal ; refusé ; payé ; remboursement demandé, sans réponse ; accepté, en attente ; abouti ; échoué.
   status        text not null default 'paid' check (status in ('pending', 'declined', 'paid', 'refund_requested', 'refund_pending', 'refunded', 'refund_failed')),
   refund_failures integer not null default 0,
+  refund_id     text check (refund_id ~ '^[A-Z0-9]{8,20}$'), -- le dernier remboursement
+  -- Encaissé autrement que notre serveur ne l'avait écrit : ni crédit ni e-mail, remboursé, à regarder.
+  anomaly       boolean not null default false,
   -- Litige ouvert ou clos, ou paiement repris par PayPal : pour l'équipe, sans effet sur les crédits.
   dispute       text not null default 'none' check (dispute in ('none', 'open', 'resolved', 'reversed')),
   -- unknown : Brevo n'a pas répondu clairement, l'e-mail n'est jamais renvoyé seul.
@@ -39,10 +57,11 @@ create table if not exists public.purchase_reports (
 );
 create index if not exists purchase_reports_purchase_id on public.purchase_reports (purchase_id);
 
+alter table public.purchase_orders  enable row level security;
 alter table public.purchases        enable row level security;
 alter table public.purchase_reports enable row level security;
--- Personne n'écrit directement, pas même la clé secrète : elle passe par les cinq fonctions du serveur de paiement.
-revoke all on public.purchases, public.purchase_reports from public, anon, authenticated, service_role;
+-- Personne n'écrit directement, pas même la clé secrète : elle passe par les fonctions du serveur de paiement.
+revoke all on public.purchase_orders, public.purchases, public.purchase_reports from public, anon, authenticated, service_role;
 grant select on public.purchases to authenticated;
 
 drop policy if exists "purchases select own" on public.purchases;
@@ -54,40 +73,99 @@ create policy "purchases select admins" on public.purchases for select to authen
 
 -- ---------- Le serveur de paiement (clé secrète) seul ----------
 
--- Enregistre un paiement : 'paid', 'pending' ou 'declined'. Une commande déjà enregistrée ne change que si elle était en
--- contrôle ou refusée : le retour de l'acheteur et le webhook peuvent arriver ensemble, ou se répéter.
-create or replace function public.record_purchase(order_ref text, capture_ref text, buyer uuid, reports_count integer, cents integer,
-                                                  live boolean, outcome text, out status text, out refund_failures integer)
+-- Note une page de paiement, avant de la montrer. La même demande répétée ne change rien ; une autre est refusée.
+create or replace function public.open_purchase(order_ref text, buyer uuid, reports_count integer, amount integer, payee_ref text, report text, live boolean)
+returns void
 language plpgsql volatile security definer set search_path = ''
 as $$
+begin
+  delete from public.purchase_orders o where o.created_at < now() - interval '30 days'
+    and not exists (select 1 from public.purchases p where p.order_id = o.order_id);
+  insert into public.purchase_orders (order_id, user_id, reports, cents, payee, report_ref, test_mode)
+  values (order_ref, buyer, reports_count, amount, payee_ref, report, not live)
+  on conflict (order_id) do nothing;
+  if not exists (select 1 from public.purchase_orders o where o.order_id = order_ref and o.user_id = buyer and o.reports = reports_count
+                 and o.cents = amount and o.payee = payee_ref and o.report_ref = report and o.test_mode = not live) then
+    raise exception 'commande_differente' using errcode = '23514';
+  end if;
+end $$;
+
+-- Ce que notre serveur avait écrit, par la commande ou par son encaissement. Aucune ligne : pas à nous.
+create or replace function public.purchase_order(order_ref text default null, capture_ref text default null)
+returns table (order_id text, user_id uuid, reports integer, cents integer, payee text)
+language sql stable security definer set search_path = ''
+as $$
+  select o.order_id, o.user_id, o.reports, o.cents, o.payee from public.purchase_orders o
+  where o.order_id = order_ref or o.order_id = (select p.order_id from public.purchases p where p.capture_id = capture_ref)
+$$;
+
+-- Enregistre un paiement : 'paid', 'pending' ou 'declined'. Le compte, l'offre et le bien viennent de purchase_orders, jamais
+-- de PayPal ; un montant différent est une anomalie. Payé : le bien de ce paiement s'ouvre, et aucun autre.
+-- Un achat enregistré ne change que s'il était en contrôle ou refusé : le retour et le webhook peuvent arriver ensemble, ou se répéter.
+create or replace function public.record_purchase(order_ref text, capture_ref text, outcome text, captured_cents integer, anomalous boolean,
+                                                  out status text, out refund_failures integer, out is_anomaly boolean)
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare
+  o public.purchase_orders;
+  p public.purchases;
 begin
   if outcome not in ('paid', 'pending', 'declined') or outcome is null then
     raise exception 'etat_inconnu' using errcode = '22023';
   end if;
-  insert into public.purchases as p (user_id, reports, amount_cents, test_mode, order_id, capture_id, status)
-  values ((select u.id from auth.users u where u.id = buyer), reports_count, cents, not live, order_ref, capture_ref, outcome)
-  on conflict (order_id) do update set status = excluded.status, capture_id = excluded.capture_id, updated_at = now()
-    where p.status in ('pending', 'declined') and excluded.status <> p.status and not (p.status = 'declined' and excluded.status = 'pending');
-  select p.status, p.refund_failures into status, refund_failures from public.purchases p where p.order_id = order_ref;
+  select * into o from public.purchase_orders x where x.order_id = order_ref;
+  if not found then
+    raise exception 'commande_inconnue' using errcode = '23503';
+  end if;
+  perform pg_advisory_xact_lock(hashtextextended('public.purchases ' || coalesce(o.user_id::text, ''), 0));
+  insert into public.purchases as x (user_id, reports, amount_cents, test_mode, order_id, capture_id, status, anomaly)
+  values (o.user_id, o.reports, captured_cents, o.test_mode, order_ref, capture_ref, outcome, anomalous or captured_cents <> o.cents)
+  on conflict (order_id) do update set status = excluded.status, capture_id = excluded.capture_id, amount_cents = excluded.amount_cents,
+                                       anomaly = excluded.anomaly, updated_at = now()
+    where x.status in ('pending', 'declined') and excluded.status <> x.status and not (x.status = 'declined' and excluded.status = 'pending');
+  select * into p from public.purchases x where x.order_id = order_ref;
+  if outcome = 'paid' and p.user_id is not null and not p.anomaly
+     and (select count(*) from public.purchase_reports r where r.purchase_id = p.id) < p.reports then
+    insert into public.purchase_reports (user_id, ref, purchase_id) values (p.user_id, o.report_ref, p.id) on conflict (user_id, ref) do nothing;
+  end if;
+  status := p.status; refund_failures := p.refund_failures; is_anomaly := p.anomaly;
 end $$;
 
--- État du remboursement. Une réponse en retard ne recule jamais : demandé < en attente < abouti. Un échec peut suivre
--- tout état payé ; seule une nouvelle demande en sort. Faux : commande inconnue.
-create or replace function public.set_purchase_refund(order_ref text, outcome text) returns boolean
+-- État du remboursement. Une réponse en retard ne recule jamais : demandé < en attente < abouti, et abouti ne retombe pas.
+-- Seule une nouvelle demande sort d'un échec. `refund` : numéro de ce remboursement. Faux : commande inconnue.
+create or replace function public.set_purchase_refund(order_ref text, outcome text, refund text default null) returns boolean
 language plpgsql volatile security definer set search_path = ''
 as $$
 begin
   if outcome not in ('refund_requested', 'refund_pending', 'refunded', 'refund_failed') or outcome is null then
     raise exception 'etat_inconnu' using errcode = '22023';
   end if;
-  update public.purchases p set status = outcome, updated_at = now(),
+  update public.purchases p set status = outcome, updated_at = now(), refund_id = refund,
          refund_failures = p.refund_failures + (outcome = 'refund_failed')::integer
   where p.order_id = order_ref and case outcome
     when 'refund_requested' then p.status in ('paid', 'refund_failed')
     when 'refund_pending'   then p.status in ('paid', 'refund_requested')
-    when 'refunded'         then p.status in ('paid', 'refund_requested', 'refund_pending')
-    else p.status not in ('refund_failed', 'pending', 'declined') end;
+    else p.status in ('paid', 'refund_requested', 'refund_pending') end;
   return exists (select 1 from public.purchases p where p.order_id = order_ref);
+end $$;
+
+-- Échec annoncé après coup : accepté seulement pour le dernier remboursement, encore en attente. L'échec d'un premier
+-- remboursement, répété pendant ou après le second, ne change rien. 'later' : une demande est en vol, à répéter. 'unknown'.
+create or replace function public.fail_purchase_refund(order_ref text, refund text) returns text
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare
+  p public.purchases;
+begin
+  select * into p from public.purchases x where x.order_id = order_ref for update;
+  if not found then
+    return 'unknown';
+  elsif p.status = 'refund_requested' then
+    return 'later';
+  elsif p.status = 'refund_pending' and coalesce(p.refund_id, refund) = refund then
+    update public.purchases x set status = 'refund_failed', refund_failures = x.refund_failures + 1, updated_at = now() where x.id = p.id;
+  end if;
+  return 'ok';
 end $$;
 
 -- Litige. Un paiement repris par PayPal le reste. Faux : commande inconnue.
@@ -112,12 +190,12 @@ begin
   return query
     update public.purchases p set email_status = 'sending', updated_at = now()
     from auth.users u
-    where p.order_id = order_ref and p.status in ('refund_pending', 'refunded') and p.email_status in ('none', 'failed')
+    where p.order_id = order_ref and p.status in ('refund_pending', 'refunded') and not p.anomaly and p.email_status in ('none', 'failed')
       and u.id = p.user_id and u.email <> ''
     returning p.id, u.email::text;
   if not found then
     update public.purchases p set email_status = 'no_account', updated_at = now()
-    where p.order_id = order_ref and p.status in ('refund_pending', 'refunded') and p.email_status in ('none', 'failed')
+    where p.order_id = order_ref and p.status in ('refund_pending', 'refunded') and not p.anomaly and p.email_status in ('none', 'failed')
       and not exists (select 1 from auth.users u where u.id = p.user_id and u.email <> '');
   end if;
 end $$;
@@ -133,16 +211,20 @@ begin
   where p.order_id = order_ref and p.email_status = 'sending';
 end $$;
 
-revoke all on function public.record_purchase(text, text, uuid, integer, integer, boolean, text), public.set_purchase_refund(text, text), public.set_purchase_dispute(text, text),
-  public.claim_purchase_email(text), public.set_purchase_email(text, text) from public, anon, authenticated;
-grant execute on function public.record_purchase(text, text, uuid, integer, integer, boolean, text), public.set_purchase_refund(text, text), public.set_purchase_dispute(text, text),
-  public.claim_purchase_email(text), public.set_purchase_email(text, text) to service_role;
+revoke all on function public.open_purchase(text, uuid, integer, integer, text, text, boolean), public.purchase_order(text, text),
+  public.record_purchase(text, text, text, integer, boolean), public.set_purchase_refund(text, text, text), public.fail_purchase_refund(text, text),
+  public.set_purchase_dispute(text, text), public.claim_purchase_email(text), public.set_purchase_email(text, text)
+  from public, anon, authenticated;
+grant execute on function public.open_purchase(text, uuid, integer, integer, text, text, boolean), public.purchase_order(text, text),
+  public.record_purchase(text, text, text, integer, boolean), public.set_purchase_refund(text, text, text), public.fail_purchase_refund(text, text),
+  public.set_purchase_dispute(text, text), public.claim_purchase_email(text), public.set_purchase_email(text, text)
+  to service_role;
 
 -- ---------- Le compte connecté, pour lui-même ----------
 -- CRÉDITS : un achat de N rapports donne N crédits, sans autre compteur : `reports`, moins les lignes de purchase_reports.
 -- Un crédit ouvre un bien, une fois par compte, sans date de fin. Le rapport ouvert le reste. Un remboursement, abouti ou
 -- non, ou un litige, ne reprend ni crédit ni rapport : le produit est offert. Seul un paiement encaissé en donne (jamais en
--- contrôle ou refusé) : ni un compte, ni un admin. Supprimer son compte les efface.
+-- contrôle, refusé ou anormal) : ni un compte, ni un admin. Supprimer son compte les efface.
 
 -- Ce rapport est-il déjà ouvert, et combien de rapports reste-t-il à l'appelant ? Remboursé ou non : il est offert.
 -- Un achat de test n'ouvre rien, sauf à un admin : les comptes de test sont gratuits.
@@ -151,7 +233,7 @@ language sql stable security definer set search_path = ''
 as $$
   with mine as (
     select p.id, p.reports from public.purchases p
-    where p.user_id = auth.uid() and p.status not in ('pending', 'declined') and (not p.test_mode or public.is_admin())
+    where p.user_id = auth.uid() and p.status not in ('pending', 'declined') and not p.anomaly and (not p.test_mode or public.is_admin())
   )
   select exists (select 1 from public.purchase_reports r join mine m on m.id = r.purchase_id
                  where r.user_id = auth.uid() and r.ref = report),
@@ -176,7 +258,7 @@ begin
     return true;
   end if;
   select p.id into source from public.purchases p
-  where p.user_id = me and p.status not in ('pending', 'declined') and (not p.test_mode or public.is_admin())
+  where p.user_id = me and p.status not in ('pending', 'declined') and not p.anomaly and (not p.test_mode or public.is_admin())
     and (select count(*) from public.purchase_reports r where r.purchase_id = p.id) < p.reports
   order by p.created_at, p.id limit 1;
   if source is null then
