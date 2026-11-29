@@ -1,0 +1,2007 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La maison et ses trois risques</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="robots" content="noindex">
+<!--
+  La maison de l'accueil (version 37 de la maquette), dans un cadre : voir accueil-maison.js.
+  1. le sol bouge, la maison se disloque (14 s) ; 2. la chaleur s'échappe (16 s) ; 3. l'eau s'installe (16 s).
+  Entre 1 et 2, et entre 3 et 1, une métamorphose de 2,6 s. La boucle dure 51,2 s. Aucune ressource externe.
+  Réglages : ?fond=transparent, ?theme=nuit ou papier, ?pause=1 (image fixe).
+  La page pilote la lecture par window.maison : jouer(), arreter(), temps().
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: var(--fond, #0b1423); overflow: hidden; }
+  #intro { position: absolute; inset: 0; transform-origin: 50% 46%; will-change: transform, opacity; }
+  canvas.scene { position: absolute; inset: 0; width: 100vw; height: 100vh; display: block; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="intro">
+<canvas class="scene" role="img" aria-label="Une maison sur sa colline : le sol bouge et la maison se disloque en se fissurant."></canvas>
+<canvas class="scene" role="img" aria-label="La même maison : des taches de chaleur montrent la chaleur qui s'échappe."></canvas>
+<canvas class="scene" role="img" aria-label="La même maison : l'eau imbibe la colline et les murs, le salpêtre et les moisissures apparaissent."></canvas>
+</div>
+<script>// Licence ISC (d3-array et d3-contour). Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+// d3-array v3.2.4 Copyright 2010-2023 Mike Bostock
+!function(t,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports):"function"==typeof define&&define.amd?define(["exports"],n):n((t="undefined"!=typeof globalThis?globalThis:t||self).d3=t.d3||{})}(this,(function(t){"use strict";function n(t,n){return null==t||null==n?NaN:t<n?-1:t>n?1:t>=n?0:NaN}function r(t,n){return null==t||null==n?NaN:n<t?-1:n>t?1:n>=t?0:NaN}function e(t){let e,f,i;function u(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<0?r=e+1:o=e}while(r<o)}return r}return 2!==t.length?(e=n,f=(r,e)=>n(t(r),e),i=(n,r)=>t(n)-r):(e=t===n||t===r?t:o,f=t,i=t),{left:u,center:function(t,n,r=0,e=t.length){const o=u(t,n,r,e-1);return o>r&&i(t[o-1],n)>-i(t[o],n)?o-1:o},right:function(t,n,r=0,o=t.length){if(r<o){if(0!==e(n,n))return o;do{const e=r+o>>>1;f(t[e],n)<=0?r=e+1:o=e}while(r<o)}return r}}}function o(){return 0}function f(t){return null===t?NaN:+t}const i=e(n),u=i.right,l=i.left,c=e(f).center;var s=u;const a=d(m),h=d((function(t){const n=m(t);return(t,r,e,o,f)=>{n(t,r,(e<<=2)+0,(o<<=2)+0,f<<=2),n(t,r,e+1,o+1,f),n(t,r,e+2,o+2,f),n(t,r,e+3,o+3,f)}}));function d(t){return function(n,r,e=r){if(!((r=+r)>=0))throw new RangeError("invalid rx");if(!((e=+e)>=0))throw new RangeError("invalid ry");let{data:o,width:f,height:i}=n;if(!((f=Math.floor(f))>=0))throw new RangeError("invalid width");if(!((i=Math.floor(void 0!==i?i:o.length/f))>=0))throw new RangeError("invalid height");if(!f||!i||!r&&!e)return n;const u=r&&t(r),l=e&&t(e),c=o.slice();return u&&l?(p(u,c,o,f,i),p(u,o,c,f,i),p(u,c,o,f,i),y(l,o,c,f,i),y(l,c,o,f,i),y(l,o,c,f,i)):u?(p(u,o,c,f,i),p(u,c,o,f,i),p(u,o,c,f,i)):l&&(y(l,o,c,f,i),y(l,c,o,f,i),y(l,o,c,f,i)),n}}function p(t,n,r,e,o){for(let f=0,i=e*o;f<i;)t(n,r,f,f+=e,1)}function y(t,n,r,e,o){for(let f=0,i=e*o;f<e;++f)t(n,r,f,f+i,e)}function m(t){const n=Math.floor(t);if(n===t)return function(t){const n=2*t+1;return(r,e,o,f,i)=>{if(!((f-=i)>=o))return;let u=t*e[o];const l=i*t;for(let t=o,n=o+l;t<n;t+=i)u+=e[Math.min(f,t)];for(let t=o,c=f;t<=c;t+=i)u+=e[Math.min(f,t+l)],r[t]=u/n,u-=e[Math.max(o,t-l)]}}(t);const r=t-n,e=2*t+1;return(t,o,f,i,u)=>{if(!((i-=u)>=f))return;let l=n*o[f];const c=u*n,s=c+u;for(let t=f,n=f+c;t<n;t+=u)l+=o[Math.min(i,t)];for(let n=f,a=i;n<=a;n+=u)l+=o[Math.min(i,n+c)],t[n]=(l+r*(o[Math.max(f,n-s)]+o[Math.min(i,n+s)]))/e,l-=o[Math.max(f,n-c)]}}function g(t,n){let r=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&++r;else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(o=+o)>=o&&++r}return r}function v(t){return 0|t.length}function M(t){return!(t>0)}function w(t){return"object"!=typeof t||"length"in t?t:Array.from(t)}function b(t,n){let r,e=0,o=0,f=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(r=n-o,o+=r/++e,f+=r*(n-o));else{let i=-1;for(let u of t)null!=(u=n(u,++i,t))&&(u=+u)>=u&&(r=u-o,o+=r/++e,f+=r*(u-o))}if(e>1)return f/(e-1)}function A(t,n){const r=b(t,n);return r?Math.sqrt(r):r}function x(t,n){let r,e;if(void 0===n)for(const n of t)null!=n&&(void 0===r?n>=n&&(r=e=n):(r>n&&(r=n),e<n&&(e=n)));else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(void 0===r?f>=f&&(r=e=f):(r>f&&(r=f),e<f&&(e=f)))}return[r,e]}class N{constructor(){this._partials=new Float64Array(32),this._n=0}add(t){const n=this._partials;let r=0;for(let e=0;e<this._n&&e<32;e++){const o=n[e],f=t+o,i=Math.abs(t)<Math.abs(o)?t-(f-o):o-(f-t);i&&(n[r++]=i),t=f}return n[r]=t,this._n=r+1,this}valueOf(){const t=this._partials;let n,r,e,o=this._n,f=0;if(o>0){for(f=t[--o];o>0&&(n=f,r=t[--o],f=n+r,e=r-(f-n),!e););o>0&&(e<0&&t[o-1]<0||e>0&&t[o-1]>0)&&(r=2*e,n=f+r,r==n-f&&(f=n))}return f}}class InternMap extends Map{constructor(t,n=k){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const[n,r]of t)this.set(n,r)}get(t){return super.get(E(this,t))}has(t){return super.has(E(this,t))}set(t,n){return super.set(_(this,t),n)}delete(t){return super.delete(S(this,t))}}class InternSet extends Set{constructor(t,n=k){if(super(),Object.defineProperties(this,{_intern:{value:new Map},_key:{value:n}}),null!=t)for(const n of t)this.add(n)}has(t){return super.has(E(this,t))}add(t){return super.add(_(this,t))}delete(t){return super.delete(S(this,t))}}function E({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):r}function _({_intern:t,_key:n},r){const e=n(r);return t.has(e)?t.get(e):(t.set(e,r),r)}function S({_intern:t,_key:n},r){const e=n(r);return t.has(e)&&(r=t.get(e),t.delete(e)),r}function k(t){return null!==t&&"object"==typeof t?t.valueOf():t}function T(t){return t}function F(t,...n){return U(t,T,T,n)}function I(t,...n){return U(t,Array.from,T,n)}function j(t,n){for(let r=1,e=n.length;r<e;++r)t=t.flatMap((t=>t.pop().map((([n,r])=>[...t,n,r]))));return t}function q(t,n,...r){return U(t,T,n,r)}function R(t,n,...r){return U(t,Array.from,n,r)}function O(t){if(1!==t.length)throw new Error("duplicate key");return t[0]}function U(t,n,r,e){return function t(o,f){if(f>=e.length)return r(o);const i=new InternMap,u=e[f++];let l=-1;for(const t of o){const n=u(t,++l,o),r=i.get(n);r?r.push(t):i.set(n,[t])}for(const[n,r]of i)i.set(n,t(r,f));return n(i)}(t,0)}function L(t,n){return Array.from(n,(n=>t[n]))}function P(t,...n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");t=Array.from(t);let[r]=n;if(r&&2!==r.length||n.length>1){const e=Uint32Array.from(t,((t,n)=>n));return n.length>1?(n=n.map((n=>t.map(n))),e.sort(((t,r)=>{for(const e of n){const n=C(e[t],e[r]);if(n)return n}}))):(r=t.map(r),e.sort(((t,n)=>C(r[t],r[n])))),L(t,e)}return t.sort(z(r))}function z(t=n){if(t===n)return C;if("function"!=typeof t)throw new TypeError("compare is not a function");return(n,r)=>{const e=t(n,r);return e||0===e?e:(0===t(r,r))-(0===t(n,n))}}function C(t,n){return(null==t||!(t>=t))-(null==n||!(n>=n))||(t<n?-1:t>n?1:0)}var D=Array.prototype.slice;function G(t){return()=>t}const B=Math.sqrt(50),H=Math.sqrt(10),J=Math.sqrt(2);function K(t,n,r){const e=(n-t)/Math.max(0,r),o=Math.floor(Math.log10(e)),f=e/Math.pow(10,o),i=f>=B?10:f>=H?5:f>=J?2:1;let u,l,c;return o<0?(c=Math.pow(10,-o)/i,u=Math.round(t*c),l=Math.round(n*c),u/c<t&&++u,l/c>n&&--l,c=-c):(c=Math.pow(10,o)*i,u=Math.round(t/c),l=Math.round(n/c),u*c<t&&++u,l*c>n&&--l),l<u&&.5<=r&&r<2?K(t,n,2*r):[u,l,c]}function Q(t,n,r){if(!((r=+r)>0))return[];if((t=+t)===(n=+n))return[t];const e=n<t,[o,f,i]=e?K(n,t,r):K(t,n,r);if(!(f>=o))return[];const u=f-o+1,l=new Array(u);if(e)if(i<0)for(let t=0;t<u;++t)l[t]=(f-t)/-i;else for(let t=0;t<u;++t)l[t]=(f-t)*i;else if(i<0)for(let t=0;t<u;++t)l[t]=(o+t)/-i;else for(let t=0;t<u;++t)l[t]=(o+t)*i;return l}function V(t,n,r){return K(t=+t,n=+n,r=+r)[2]}function W(t,n,r){let e;for(;;){const o=V(t,n,r);if(o===e||0===o||!isFinite(o))return[t,n];o>0?(t=Math.floor(t/o)*o,n=Math.ceil(n/o)*o):o<0&&(t=Math.ceil(t*o)/o,n=Math.floor(n*o)/o),e=o}}function X(t){return Math.max(1,Math.ceil(Math.log(g(t))/Math.LN2)+1)}function Y(){var t=T,n=x,r=X;function e(e){Array.isArray(e)||(e=Array.from(e));var o,f,i,u=e.length,l=new Array(u);for(o=0;o<u;++o)l[o]=t(e[o],o,e);var c=n(l),a=c[0],h=c[1],d=r(l,a,h);if(!Array.isArray(d)){const t=h,r=+d;if(n===x&&([a,h]=W(a,h,r)),(d=Q(a,h,r))[0]<=a&&(i=V(a,h,r)),d[d.length-1]>=h)if(t>=h&&n===x){const t=V(a,h,r);isFinite(t)&&(t>0?h=(Math.floor(h/t)+1)*t:t<0&&(h=(Math.ceil(h*-t)+1)/-t))}else d.pop()}for(var p=d.length,y=0,m=p;d[y]<=a;)++y;for(;d[m-1]>h;)--m;(y||m<p)&&(d=d.slice(y,m),p=m-y);var g,v=new Array(p+1);for(o=0;o<=p;++o)(g=v[o]=[]).x0=o>0?d[o-1]:a,g.x1=o<p?d[o]:h;if(isFinite(i)){if(i>0)for(o=0;o<u;++o)null!=(f=l[o])&&a<=f&&f<=h&&v[Math.min(p,Math.floor((f-a)/i))].push(e[o]);else if(i<0)for(o=0;o<u;++o)if(null!=(f=l[o])&&a<=f&&f<=h){const t=Math.floor((a-f)*i);v[Math.min(p,t+(d[t]<=f))].push(e[o])}}else for(o=0;o<u;++o)null!=(f=l[o])&&a<=f&&f<=h&&v[s(d,f,0,p)].push(e[o]);return v}return e.value=function(n){return arguments.length?(t="function"==typeof n?n:G(n),e):t},e.domain=function(t){return arguments.length?(n="function"==typeof t?t:G([t[0],t[1]]),e):n},e.thresholds=function(t){return arguments.length?(r="function"==typeof t?t:G(Array.isArray(t)?D.call(t):t),e):r},e}function Z(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r<n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r<o||void 0===r&&o>=o)&&(r=o)}return r}function $(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r<n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r<f||void 0===r&&f>=f)&&(r=f,e=o);return e}function tt(t,n){let r;if(void 0===n)for(const n of t)null!=n&&(r>n||void 0===r&&n>=n)&&(r=n);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&(r>o||void 0===r&&o>=o)&&(r=o)}return r}function nt(t,n){let r,e=-1,o=-1;if(void 0===n)for(const n of t)++o,null!=n&&(r>n||void 0===r&&n>=n)&&(r=n,e=o);else for(let f of t)null!=(f=n(f,++o,t))&&(r>f||void 0===r&&f>=f)&&(r=f,e=o);return e}function rt(t,n,r=0,e=1/0,o){if(n=Math.floor(n),r=Math.floor(Math.max(0,r)),e=Math.floor(Math.min(t.length-1,e)),!(r<=n&&n<=e))return t;for(o=void 0===o?C:z(o);e>r;){if(e-r>600){const f=e-r+1,i=n-r+1,u=Math.log(f),l=.5*Math.exp(2*u/3),c=.5*Math.sqrt(u*l*(f-l)/f)*(i-f/2<0?-1:1);rt(t,n,Math.max(r,Math.floor(n-i*l/f+c)),Math.min(e,Math.floor(n+(f-i)*l/f+c)),o)}const f=t[n];let i=r,u=e;for(et(t,r,n),o(t[e],f)>0&&et(t,r,e);i<u;){for(et(t,i,u),++i,--u;o(t[i],f)<0;)++i;for(;o(t[u],f)>0;)--u}0===o(t[r],f)?et(t,r,u):(++u,et(t,u,e)),u<=n&&(r=u+1),n<=u&&(e=u-1)}return t}function et(t,n,r){const e=t[n];t[n]=t[r],t[r]=e}function ot(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)>0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)>0:0===r(n,n))&&(e=n,o=!0);return e}function ft(t,n,r){if(t=Float64Array.from(function*(t,n){if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(yield n);else{let r=-1;for(let e of t)null!=(e=n(e,++r,t))&&(e=+e)>=e&&(yield e)}}(t,r)),(e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return tt(t);if(n>=1)return Z(t);var e,o=(e-1)*n,f=Math.floor(o),i=Z(rt(t,f).subarray(0,f+1));return i+(tt(t.subarray(f+1))-i)*(o-f)}}function it(t,n,r=f){if(!isNaN(n=+n)){if(e=Float64Array.from(t,((n,e)=>f(r(t[e],e,t)))),n<=0)return nt(e);if(n>=1)return $(e);var e,o=Uint32Array.from(t,((t,n)=>n)),i=e.length-1,u=Math.floor(i*n);return rt(o,u,0,i,((t,n)=>C(e[t],e[n]))),(u=ot(o.subarray(0,u+1),(t=>e[t])))>=0?u:-1}}function ut(t,n){return[t,n]}function lt(t,r=n){if(1===r.length)return nt(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)<0)&&(e=n,o=f);return o}var ct=st(Math.random);function st(t){return function(n,r=0,e=n.length){let o=e-(r=+r);for(;o;){const e=t()*o--|0,f=n[o+r];n[o+r]=n[e+r],n[e+r]=f}return n}}function at(t){if(!(o=t.length))return[];for(var n=-1,r=tt(t,ht),e=new Array(r);++n<r;)for(var o,f=-1,i=e[n]=new Array(o);++f<o;)i[f]=t[f][n];return e}function ht(t){return t.length}function dt(t){return t instanceof InternSet?t:new InternSet(t)}function pt(t,n){const r=t[Symbol.iterator](),e=new Set;for(const t of n){const n=yt(t);if(e.has(n))continue;let o,f;for(;({value:o,done:f}=r.next());){if(f)return!1;const t=yt(o);if(e.add(t),Object.is(n,t))break}}return!0}function yt(t){return null!==t&&"object"==typeof t?t.valueOf():t}t.Adder=N,t.InternMap=InternMap,t.InternSet=InternSet,t.ascending=n,t.bin=Y,t.bisect=s,t.bisectCenter=c,t.bisectLeft=l,t.bisectRight=u,t.bisector=e,t.blur=function(t,n){if(!((n=+n)>=0))throw new RangeError("invalid r");let r=t.length;if(!((r=Math.floor(r))>=0))throw new RangeError("invalid length");if(!r||!n)return t;const e=m(n),o=t.slice();return e(t,o,0,r,1),e(o,t,0,r,1),e(t,o,0,r,1),t},t.blur2=a,t.blurImage=h,t.count=g,t.cross=function(...t){const n="function"==typeof t[t.length-1]&&function(t){return n=>t(...n)}(t.pop()),r=(t=t.map(w)).map(v),e=t.length-1,o=new Array(e+1).fill(0),f=[];if(e<0||r.some(M))return f;for(;;){f.push(o.map(((n,r)=>t[r][n])));let i=e;for(;++o[i]===r[i];){if(0===i)return n?f.map(n):f;o[i--]=0}}},t.cumsum=function(t,n){var r=0,e=0;return Float64Array.from(t,void 0===n?t=>r+=+t||0:o=>r+=+n(o,e++,t)||0)},t.descending=r,t.deviation=A,t.difference=function(t,...n){t=new InternSet(t);for(const r of n)for(const n of r)t.delete(n);return t},t.disjoint=function(t,n){const r=n[Symbol.iterator](),e=new InternSet;for(const n of t){if(e.has(n))return!1;let t,o;for(;({value:t,done:o}=r.next())&&!o;){if(Object.is(n,t))return!1;e.add(t)}}return!0},t.every=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(!n(e,++r,t))return!1;return!0},t.extent=x,t.fcumsum=function(t,n){const r=new N;let e=-1;return Float64Array.from(t,void 0===n?t=>r.add(+t||0):o=>r.add(+n(o,++e,t)||0))},t.filter=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");const r=[];let e=-1;for(const o of t)n(o,++e,t)&&r.push(o);return r},t.flatGroup=function(t,...n){return j(I(t,...n),n)},t.flatRollup=function(t,n,...r){return j(R(t,n,...r),r)},t.fsum=function(t,n){const r=new N;if(void 0===n)for(let n of t)(n=+n)&&r.add(n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&r.add(o)}return+r},t.greatest=ot,t.greatestIndex=function(t,r=n){if(1===r.length)return $(t,r);let e,o=-1,f=-1;for(const n of t)++f,(o<0?0===r(n,n):r(n,e)>0)&&(e=n,o=f);return o},t.group=F,t.groupSort=function(t,r,e){return(2!==r.length?P(q(t,r,e),(([t,r],[e,o])=>n(r,o)||n(t,e))):P(F(t,e),(([t,e],[o,f])=>r(e,f)||n(t,o)))).map((([t])=>t))},t.groups=I,t.histogram=Y,t.index=function(t,...n){return U(t,T,O,n)},t.indexes=function(t,...n){return U(t,Array.from,O,n)},t.intersection=function(t,...n){t=new InternSet(t),n=n.map(dt);t:for(const r of t)for(const e of n)if(!e.has(r)){t.delete(r);continue t}return t},t.least=function(t,r=n){let e,o=!1;if(1===r.length){let f;for(const i of t){const t=r(i);(o?n(t,f)<0:0===n(t,t))&&(e=i,f=t,o=!0)}}else for(const n of t)(o?r(n,e)<0:0===r(n,n))&&(e=n,o=!0);return e},t.leastIndex=lt,t.map=function(t,n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");if("function"!=typeof n)throw new TypeError("mapper is not a function");return Array.from(t,((r,e)=>n(r,e,t)))},t.max=Z,t.maxIndex=$,t.mean=function(t,n){let r=0,e=0;if(void 0===n)for(let n of t)null!=n&&(n=+n)>=n&&(++r,e+=n);else{let o=-1;for(let f of t)null!=(f=n(f,++o,t))&&(f=+f)>=f&&(++r,e+=f)}if(r)return e/r},t.median=function(t,n){return ft(t,.5,n)},t.medianIndex=function(t,n){return it(t,.5,n)},t.merge=function(t){return Array.from(function*(t){for(const n of t)yield*n}(t))},t.min=tt,t.minIndex=nt,t.mode=function(t,n){const r=new InternMap;if(void 0===n)for(let n of t)null!=n&&n>=n&&r.set(n,(r.get(n)||0)+1);else{let e=-1;for(let o of t)null!=(o=n(o,++e,t))&&o>=o&&r.set(o,(r.get(o)||0)+1)}let e,o=0;for(const[t,n]of r)n>o&&(o=n,e=t);return e},t.nice=W,t.pairs=function(t,n=ut){const r=[];let e,o=!1;for(const f of t)o&&r.push(n(e,f)),e=f,o=!0;return r},t.permute=L,t.quantile=ft,t.quantileIndex=it,t.quantileSorted=function(t,n,r=f){if((e=t.length)&&!isNaN(n=+n)){if(n<=0||e<2)return+r(t[0],0,t);if(n>=1)return+r(t[e-1],e-1,t);var e,o=(e-1)*n,i=Math.floor(o),u=+r(t[i],i,t);return u+(+r(t[i+1],i+1,t)-u)*(o-i)}},t.quickselect=rt,t.range=function(t,n,r){t=+t,n=+n,r=(o=arguments.length)<2?(n=t,t=0,1):o<3?1:+r;for(var e=-1,o=0|Math.max(0,Math.ceil((n-t)/r)),f=new Array(o);++e<o;)f[e]=t+e*r;return f},t.rank=function(t,r=n){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");let e=Array.from(t);const o=new Float64Array(e.length);2!==r.length&&(e=e.map(r),r=n);const f=(t,n)=>r(e[t],e[n]);let i,u;return(t=Uint32Array.from(e,((t,n)=>n))).sort(r===n?(t,n)=>C(e[t],e[n]):z(f)),t.forEach(((t,n)=>{const r=f(t,void 0===i?t:i);r>=0?((void 0===i||r>0)&&(i=t,u=n),o[t]=u):o[t]=NaN})),o},t.reduce=function(t,n,r){if("function"!=typeof n)throw new TypeError("reducer is not a function");const e=t[Symbol.iterator]();let o,f,i=-1;if(arguments.length<3){if(({done:o,value:r}=e.next()),o)return;++i}for(;({done:o,value:f}=e.next()),!o;)r=n(r,f,++i,t);return r},t.reverse=function(t){if("function"!=typeof t[Symbol.iterator])throw new TypeError("values is not iterable");return Array.from(t).reverse()},t.rollup=q,t.rollups=R,t.scan=function(t,n){const r=lt(t,n);return r<0?void 0:r},t.shuffle=ct,t.shuffler=st,t.some=function(t,n){if("function"!=typeof n)throw new TypeError("test is not a function");let r=-1;for(const e of t)if(n(e,++r,t))return!0;return!1},t.sort=P,t.subset=function(t,n){return pt(n,t)},t.sum=function(t,n){let r=0;if(void 0===n)for(let n of t)(n=+n)&&(r+=n);else{let e=-1;for(let o of t)(o=+n(o,++e,t))&&(r+=o)}return r},t.superset=pt,t.thresholdFreedmanDiaconis=function(t,n,r){const e=g(t),o=ft(t,.75)-ft(t,.25);return e&&o?Math.ceil((r-n)/(2*o*Math.pow(e,-1/3))):1},t.thresholdScott=function(t,n,r){const e=g(t),o=A(t);return e&&o?Math.ceil((r-n)*Math.cbrt(e)/(3.49*o)):1},t.thresholdSturges=X,t.tickIncrement=V,t.tickStep=function(t,n,r){r=+r;const e=(n=+n)<(t=+t),o=e?V(n,t,r):V(t,n,r);return(e?-1:1)*(o<0?1/-o:o)},t.ticks=Q,t.transpose=at,t.union=function(...t){const n=new InternSet;for(const r of t)for(const t of r)n.add(t);return n},t.variance=b,t.zip=function(){return at(arguments)}}));
+</script>
+<script>// d3-contour v4.0.2 Copyright 2012-2023 Mike Bostock
+!function(r,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports,require("d3-array")):"function"==typeof define&&define.amd?define(["exports","d3-array"],n):n((r="undefined"!=typeof globalThis?globalThis:r||self).d3=r.d3||{},r.d3)}(this,(function(r,n){"use strict";var t=Array.prototype.slice;function e(r,n){return r-n}var o=r=>()=>r;function i(r,n){for(var t,e=-1,o=n.length;++e<o;)if(t=u(r,n[e]))return t;return 0}function u(r,n){for(var t=n[0],e=n[1],o=-1,i=0,u=r.length,f=u-1;i<u;f=i++){var c=r[i],h=c[0],s=c[1],l=r[f],d=l[0],g=l[1];if(a(c,l,n))return 0;s>e!=g>e&&t<(d-h)*(e-s)/(g-s)+h&&(o=-o)}return o}function a(r,n,t){var e,o,i,u;return function(r,n,t){return(n[0]-r[0])*(t[1]-r[1])==(t[0]-r[0])*(n[1]-r[1])}(r,n,t)&&(o=r[e=+(r[0]===n[0])],i=t[e],u=n[e],o<=i&&i<=u||u<=i&&i<=o)}function f(){}var c=[[],[[[1,1.5],[.5,1]]],[[[1.5,1],[1,1.5]]],[[[1.5,1],[.5,1]]],[[[1,.5],[1.5,1]]],[[[1,1.5],[.5,1]],[[1,.5],[1.5,1]]],[[[1,.5],[1,1.5]]],[[[1,.5],[.5,1]]],[[[.5,1],[1,.5]]],[[[1,1.5],[1,.5]]],[[[.5,1],[1,.5]],[[1.5,1],[1,1.5]]],[[[1.5,1],[1,.5]]],[[[.5,1],[1.5,1]]],[[[1,1.5],[1.5,1]]],[[[.5,1],[1,1.5]]],[]];function h(){var r=1,u=1,a=n.thresholdSturges,h=w;function v(r){var t=a(r);if(Array.isArray(t))t=t.slice().sort(e);else{const e=n.extent(r,s);for(t=n.ticks(...n.nice(e[0],e[1],t),t);t[t.length-1]>=e[1];)t.pop();for(;t[1]<e[0];)t.shift()}return t.map((n=>p(r,n)))}function p(n,t){const e=null==t?NaN:+t;if(isNaN(e))throw new Error(`invalid value: ${t}`);var o=[],a=[];return function(n,t,e){var o,i,a,f,h,s,d=new Array,g=new Array;o=i=-1,f=l(n[0],t),c[f<<1].forEach(v);for(;++o<r-1;)a=f,f=l(n[o+1],t),c[a|f<<1].forEach(v);c[f<<0].forEach(v);for(;++i<u-1;){for(o=-1,f=l(n[i*r+r],t),h=l(n[i*r],t),c[f<<1|h<<2].forEach(v);++o<r-1;)a=f,f=l(n[i*r+r+o+1],t),s=h,h=l(n[i*r+o+1],t),c[a|f<<1|h<<2|s<<3].forEach(v);c[f|h<<3].forEach(v)}o=-1,h=n[i*r]>=t,c[h<<2].forEach(v);for(;++o<r-1;)s=h,h=l(n[i*r+o+1],t),c[h<<2|s<<3].forEach(v);function v(r){var n,t,u=[r[0][0]+o,r[0][1]+i],a=[r[1][0]+o,r[1][1]+i],f=y(u),c=y(a);(n=g[f])?(t=d[c])?(delete g[n.end],delete d[t.start],n===t?(n.ring.push(a),e(n.ring)):d[n.start]=g[t.end]={start:n.start,end:t.end,ring:n.ring.concat(t.ring)}):(delete g[n.end],n.ring.push(a),g[n.end=c]=n):(n=d[c])?(t=g[f])?(delete d[n.start],delete g[t.end],n===t?(n.ring.push(a),e(n.ring)):d[t.start]=g[n.end]={start:t.start,end:n.end,ring:t.ring.concat(n.ring)}):(delete d[n.start],n.ring.unshift(u),d[n.start=f]=n):d[f]=g[c]={start:f,end:c,ring:[u,a]}}c[h<<3].forEach(v)}(n,e,(function(r){h(r,n,e),function(r){for(var n=0,t=r.length,e=r[t-1][1]*r[0][0]-r[t-1][0]*r[0][1];++n<t;)e+=r[n-1][1]*r[n][0]-r[n-1][0]*r[n][1];return e}(r)>0?o.push([r]):a.push(r)})),a.forEach((function(r){for(var n,t=0,e=o.length;t<e;++t)if(-1!==i((n=o[t])[0],r))return void n.push(r)})),{type:"MultiPolygon",value:t,coordinates:o}}function y(n){return 2*n[0]+n[1]*(r+1)*4}function w(n,t,e){n.forEach((function(n){var o=n[0],i=n[1],a=0|o,f=0|i,c=d(t[f*r+a]);o>0&&o<r&&a===o&&(n[0]=g(o,d(t[f*r+a-1]),c,e)),i>0&&i<u&&f===i&&(n[1]=g(i,d(t[(f-1)*r+a]),c,e))}))}return v.contour=p,v.size=function(n){if(!arguments.length)return[r,u];var t=Math.floor(n[0]),e=Math.floor(n[1]);if(!(t>=0&&e>=0))throw new Error("invalid size");return r=t,u=e,v},v.thresholds=function(r){return arguments.length?(a="function"==typeof r?r:Array.isArray(r)?o(t.call(r)):o(r),v):a},v.smooth=function(r){return arguments.length?(h=r?w:f,v):h===w},v}function s(r){return isFinite(r)?r:NaN}function l(r,n){return null!=r&&+r>=n}function d(r){return null==r||isNaN(r=+r)?-1/0:r}function g(r,n,t,e){const o=e-n,i=t-n,u=isFinite(o)||isFinite(i)?o/i:Math.sign(o)/Math.sign(i);return isNaN(u)?r:r+u-.5}function v(r){return r[0]}function p(r){return r[1]}function y(){return 1}r.contourDensity=function(){var r=v,e=p,i=y,u=960,a=500,f=20,c=2,s=3*f,l=u+2*s>>c,d=a+2*s>>c,g=o(20);function w(t){var o=new Float32Array(l*d),u=Math.pow(2,-c),a=-1;for(const n of t){var h=(r(n,++a,t)+s)*u,g=(e(n,a,t)+s)*u,v=+i(n,a,t);if(v&&h>=0&&h<l&&g>=0&&g<d){var p=Math.floor(h),y=Math.floor(g),w=h-p-.5,E=g-y-.5;o[p+y*l]+=(1-w)*(1-E)*v,o[p+1+y*l]+=w*(1-E)*v,o[p+1+(y+1)*l]+=w*E*v,o[p+(y+1)*l]+=(1-w)*E*v}}return n.blur2({data:o,width:l,height:d},f*u),o}function E(r){var t=w(r),e=g(t),o=Math.pow(2,2*c);return Array.isArray(e)||(e=n.ticks(Number.MIN_VALUE,n.max(t)/o,e)),h().size([l,d]).thresholds(e.map((r=>r*o)))(t).map(((r,n)=>(r.value=+e[n],M(r))))}function M(r){return r.coordinates.forEach(A),r}function A(r){r.forEach(N)}function N(r){r.forEach(m)}function m(r){r[0]=r[0]*Math.pow(2,c)-s,r[1]=r[1]*Math.pow(2,c)-s}function b(){return l=u+2*(s=3*f)>>c,d=a+2*s>>c,E}return E.contours=function(r){var t=w(r),e=h().size([l,d]),o=Math.pow(2,2*c),i=r=>{r=+r;var n=M(e.contour(t,r*o));return n.value=r,n};return Object.defineProperty(i,"max",{get:()=>n.max(t)/o}),i},E.x=function(n){return arguments.length?(r="function"==typeof n?n:o(+n),E):r},E.y=function(r){return arguments.length?(e="function"==typeof r?r:o(+r),E):e},E.weight=function(r){return arguments.length?(i="function"==typeof r?r:o(+r),E):i},E.size=function(r){if(!arguments.length)return[u,a];var n=+r[0],t=+r[1];if(!(n>=0&&t>=0))throw new Error("invalid size");return u=n,a=t,b()},E.cellSize=function(r){if(!arguments.length)return 1<<c;if(!((r=+r)>=1))throw new Error("invalid cell size");return c=Math.floor(Math.log(r)/Math.LN2),b()},E.thresholds=function(r){return arguments.length?(g="function"==typeof r?r:Array.isArray(r)?o(t.call(r)):o(r),E):g},E.bandwidth=function(r){if(!arguments.length)return Math.sqrt(f*(f+1));if(!((r=+r)>=0))throw new Error("invalid bandwidth");return f=(Math.sqrt(4*r*r+1)-1)/2,b()},E},r.contours=h}));
+</script>
+<script>
+function creerScene1(CANVAS) {
+  let MORPH = null;
+  const DATA = {"B":0.23,"dz":0.03,"zmax":0.74,"niveaux":[0.015,0.045,0.075,0.105,0.135,0.165,0.195,0.225,0.255,0.285,0.315,0.345,0.375,0.405,0.435,0.465,0.495,0.525,0.555,0.585,0.615,0.645,0.675,0.705,0.735],"maison":[[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.2317],[-0.09,0.2317],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.1435],[0.02,-0.1435],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.1817],[-0.09,0.1817],[-0.09,0.14],[0.02,0.14],[0.02,0.0435],[0.26,0.0435],[0.26,-0.1435]]],[[[0.26,0.0105],[0.26,-0.1105],[0.02,-0.1105],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,0.0105],[0.26,0.0105]]],[[[0.26,-0.0225],[0.26,-0.0775],[0.02,-0.0775],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.0225],[0.26,-0.0225]]],[[[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.16],[-0.3,-0.16]]],[[[-0.3,-0.1562],[-0.3,0.1363],[0.02,0.1363],[0.02,-0.1562],[-0.3,-0.1562]]],[[[-0.3,-0.1338],[-0.3,0.1138],[0.02,0.1138],[0.02,-0.1338],[-0.3,-0.1338]]],[[[-0.3,-0.1112],[-0.3,0.0912],[0.02,0.0912],[0.02,-0.1112],[-0.3,-0.1112]]],[[[-0.3,-0.0888],[-0.3,0.0688],[0.02,0.0688],[0.02,-0.0888],[-0.3,-0.0888]]],[[[-0.3,-0.0663],[-0.3,0.0463],[0.02,0.0463],[0.02,-0.0663],[-0.3,-0.0663]]],[[[0.02,0.0238],[0.02,-0.0438],[-0.3,-0.0438],[-0.3,0.0238],[-0.235,0.0238],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0238],[0.02,0.0238]]],[[[0.02,0.0013],[0.02,-0.0213],[-0.3,-0.0213],[-0.3,0.0013],[-0.235,0.0013],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0013],[0.02,0.0013]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]]],"faces":[{"p":[[-0.3,0.14,0.11],[-0.3,0.14,0.49],[0.02,0.14,0.49],[0.02,0.14,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4],[-0.24,0.14,0.4],[-0.24,0.14,0.11]],"n":[0.0,1.0,0.0],"vol":0},{"p":[[0.02,-0.16,0.49],[0.02,-0.01,0.69],[0.02,0.14,0.49],[0.02,0.14,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.16,0.36]],"n":[1.0,0.0,0.0],"vol":0},{"p":[[0.0195,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[0.0195,0.14,0.49]],"n":[0.0,0.8,0.6],"vol":0},{"p":[[-0.1905,-0.0002,0.677],[-0.2347,0.0005,0.676],[-0.234,0.0447,0.617],[-0.1897,0.044,0.618]],"n":[0.0,0.8,0.6],"vol":3},{"p":[[-0.24,0.24,0.11],[-0.09,0.24,0.11],[-0.09,0.24,0.34],[-0.24,0.24,0.34]],"n":[0.0,1.0,0.0],"vol":1},{"p":[[-0.09,0.24,0.34],[-0.09,0.24,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4]],"n":[1.0,0.0,0.0],"vol":1},{"p":[[-0.09,0.1408,0.3996],[-0.24,0.1415,0.3991],[-0.24,0.2397,0.3402],[-0.24,0.2398,0.3401],[-0.09,0.2398,0.3401]],"n":[0.0,0.5145,0.8575],"vol":1},{"p":[[0.26,0.06,0.36],[0.26,0.06,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36]],"n":[0.0,1.0,0.0],"vol":2},{"p":[[0.26,-0.16,0.11],[0.26,0.06,0.11],[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],"n":[1.0,0.0,0.0],"vol":2},{"p":[[0.26,-0.05,0.46],[0.26,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.26,0.06,0.36],[0.26,0.06,0.36]],"n":[0.0,0.6727,0.7399],"vol":2},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.235,0.045,0.6167],[-0.235,0.045,0.74]],"n":[0.0,1.0,0.0],"vol":3},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.19,0.0,0.6767],[-0.19,0.0,0.74]],"n":[1.0,0.0,0.0],"vol":3},{"p":[[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,0.0,0.74]],"n":[0.0,0.0,1.0],"vol":3}],"toit":[[[-0.3,0.14,0.49],[0.02,0.14,0.49]],[[0.005,-0.16,0.49],[0.02,-0.16,0.49]],[[-0.3,-0.01,0.69],[-0.288,-0.01,0.69]],[[-0.1983,-0.01,0.69],[0.02,-0.01,0.69]],[[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[-0.3,-0.0225,0.6733]],[[0.02,0.14,0.49],[0.02,-0.01,0.69],[0.02,-0.16,0.49]],[[-0.24,0.14,0.4],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.09,0.14,0.4]],[[0.02,0.06,0.36],[0.26,0.06,0.36]],[[0.182,-0.16,0.36],[0.26,-0.16,0.36]],[[0.02,-0.05,0.46],[0.26,-0.05,0.46]],[[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.1248,0.392]],[[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],[[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.0,0.74]],[[-0.19,0.045,0.74],[-0.19,0.045,0.602]],[[-0.235,0.045,0.74],[-0.235,0.045,0.602]],[[-0.19,0.0,0.74],[-0.19,0.0,0.662]]],"centre":[-0.02,0.04],"demi":[0.4,0.32],"toitVol":[0,0,0,0,0,0,1,2,2,2,2,2,3,3,3,3],"volumes":[{"verts":[[-0.3,-0.16,0.0],[0.02,-0.16,0.0],[0.02,0.14,0.0],[-0.3,0.14,0.0],[-0.3,-0.16,0.49],[0.02,-0.16,0.49],[0.02,0.14,0.49],[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[0.02,-0.01,0.69]],"pivot":[-0.14,-0.01,0.23],"dir":[0.19611613513818402,0.9805806756909201],"ang":0.05,"sink":0.045,"parent":-1},{"verts":[[-0.24,0.14,0.0],[-0.09,0.14,0.0],[-0.09,0.24,0.0],[-0.24,0.24,0.0],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.24,0.14,0.4],[-0.09,0.14,0.4]],"pivot":[-0.165,0.14,0.23],"dir":[0.24253562503633297,0.9701425001453319],"ang":0.13,"sink":0.03,"parent":-1},{"verts":[[0.02,-0.16,0.0],[0.26,-0.16,0.0],[0.26,0.06,0.0],[0.02,0.06,0.0],[0.02,-0.16,0.36],[0.26,-0.16,0.36],[0.26,0.06,0.36],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.26,-0.05,0.46]],"pivot":[0.14,-0.05,0.23],"dir":[0.9438583563660174,-0.33035042472810605],"ang":0.11,"sink":0.065,"parent":-1},{"verts":[[-0.235,0.0,0.49],[-0.19,0.0,0.49],[-0.19,0.045,0.49],[-0.235,0.045,0.49],[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74]],"pivot":[-0.2125,0.0225,0.6467],"dir":[-0.9284766908852594,-0.3713906763541038],"ang":0.16,"sink":0.0,"parent":0}],"themes":{"nuit":{"fond":"#0b1423","balise":"#fd7837","alerte":"#ef6567","niveaux":["#20aab9","#20aab9","#1eb8b4","#1eb8b4","#28c6ac","#28c6ac","#63d094","#63d094","#8ad977","#8ad977","#b8d964","#b8d964","#e3d657","#e3d657","#ffcc4d","#ffcc4d","#ffb84f","#ffb84f","#ffa34c","#ffa34c","#ffa34c","#ff9046","#ff9046","#ff7b3d","#ff7b3d"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#788190","grisFort":"#a9b2c1","eau":"#40b8ee","humide":"#699aba","reflet":"#c9efff","alphaRonds":0.55,"moisi1":"#8fae62","moisi2":"#c4d88a","salpetre":"#eef3f4","moisiCoeur":"rgba(150,184,98,0.95)","moisiMilieu":"rgba(120,156,80,0.55)","moisiBord":"rgba(120,156,80,0)","salpetreFond":"rgba(238,243,244,0.22)","salpetreLigne":"#eef3f4","aplat":"#1f4965","baliseTexte":"#fd9156","scanVif":"#ffd2ad","scanCoeur":"#fff4ea"},"papier":{"fond":"#f8f6f0","balise":"#f86927","alerte":"#c52a38","niveaux":["#008789","#008789","#008c7c","#008c7c","#0f906e","#0f906e","#449358","#449358","#61953c","#61953c","#859027","#859027","#a58617","#a58617","#bd7b00","#bd7b00","#ca7300","#ca7300","#d66a00","#d66a00","#d66a00","#d55b08","#d55b08","#d34a0f","#d34a0f"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#808693","grisFort":"#535e72","eau":"#006cb5","humide":"#577ca4","reflet":"#84c9e5","alphaRonds":0.38,"moisi1":"#56692f","moisi2":"#2f3c1a","salpetre":"#ffffff","salpetreBord":"#8b939c","moisiCoeur":"rgba(74,94,40,0.85)","moisiMilieu":"rgba(86,105,47,0.45)","moisiBord":"rgba(86,105,47,0)","salpetreFond":"rgba(255,255,255,0.55)","salpetreLigne":"#8b939c","aplat":"#ccdae6","baliseTexte":"#bf4306","scanVif":"#f86927","scanCoeur":"#fff8f2"}}};
+
+  // ---------------------------------------------------------------- réglages
+  const Q = new URLSearchParams(location.search);
+  const TRANSPARENT = Q.get("fond") === "transparent";
+  const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 14);
+  const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
+  let pal;
+  function choisirTheme() {
+    const q = Q.get("theme"), dt = document.documentElement.dataset.theme;
+    const nom = q === "papier" || q === "nuit" ? q : dt === "light" ? "papier" : "nuit";
+    pal = DATA.themes[nom];
+    document.documentElement.style.setProperty("--fond", TRANSPARENT ? "transparent" : pal.fond);
+  }
+  choisirTheme();
+  new MutationObserver(() => choisirTheme())
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------------------------------------------------------------- géométrie
+  const C45 = Math.SQRT1_2, SIN_EL = 0.5, COS_EL = Math.cos(Math.PI / 6);
+  const proj = (x, y, z) => [(x - y) * C45, (x + y) * C45 * SIN_EL - z * COS_EL];
+
+  const N = 150, EXT = 1.15, CELL = (2 * EXT) / N;
+  const { B, dz, niveaux, maison, toit, centre, demi, faces } = DATA;
+  const [cx, cy] = centre;
+
+  // grandeurs fixes par point de grille (distance au plateau, angle)
+  const D0 = new Float64Array(N * N), ANG = new Float64Array(N * N);
+  const GX = new Float64Array(N * N), GY = new Float64Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const k = i + j * N;
+    const x = -EXT + (i + 0.5) * CELL, y = -EXT + (j + 0.5) * CELL;
+    GX[k] = x; GY[k] = y;
+    const p = 2.6;
+    D0[k] = Math.pow(Math.pow(Math.abs(x - cx) / demi[0], p) + Math.pow(Math.abs(y - cy) / demi[1], p), 1 / p);
+    ANG[k] = Math.atan2(y - cy, x - cx);
+  }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // le sol : plateau + bord qui ondule + bosses et affaissements qui passent sous la maison
+  // toutes les fonctions du temps ont la période PERIODE : la boucle est parfaite
+  const VAL = new Float64Array(N * N);
+  function sol(t) {
+    const a = (2 * Math.PI * t) / PERIODE;
+    // une bosse et un affaissement qui suivent des trajectoires en huit passant sous la maison
+    const b1x = cx + 0.58 * Math.sin(a), b1y = cy + 0.36 * Math.sin(2 * a);
+    const b2x = cx - 0.55 * Math.sin(a + 1.9), b2y = cy + 0.38 * Math.sin(2 * a + 0.6);
+    const b3x = cx + 0.50 * Math.cos(a), b3y = cy - 0.40 * Math.sin(a);
+    let vmax = 0;
+    for (let k = 0; k < N * N; k++) {
+      const x = GX[k], y = GY[k], d = D0[k], an = ANG[k];
+      const bord = 0.10 * Math.sin(3 * an + 0.7 + a) + 0.06 * Math.sin(5 * an + 2.1 - 2 * a) + 0.035 * Math.sin(8 * an + 0.3 + 3 * a);
+      const base = B * (1 - smooth(1.0, 1.95, d + bord));
+      const r1 = (x - b1x) ** 2 + (y - b1y) ** 2;
+      const r2 = (x - b2x) ** 2 + (y - b2y) ** 2;
+      const r3 = (x - b3x) ** 2 + (y - b3y) ** 2;
+      const houle = 0.009 * Math.sin(9.5 * (0.78 * x + 0.62 * y) - 2 * a);
+      const pert = 0.05 * Math.exp(-r1 / 0.05) - 0.05 * Math.exp(-r2 / 0.045) + 0.03 * Math.exp(-r3 / 0.03) + houle;
+      const v = base + pert * (1 - smooth(1.3, 1.9, d));
+      VAL[k] = v;
+      if (v > vmax) vmax = v;
+    }
+    return vmax;
+  }
+
+  // ---------------------------------------------------------------- enfoncement
+  // la maison descend lentement (tassement), marque le pas, puis remonte quand le sol regonfle
+  const ENFONCE_MAX = 0.06;
+  let enf = 0, uBoucle = 0;
+  // bascule rapide (accélère puis se pose avec un petit rebond), tenue, puis retour en fin de boucle
+  const T0 = 0.06, T1 = 0.3;
+  function enfoncement(t) {
+    uBoucle = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    if (uBoucle < T0) return 0;
+    if (uBoucle < T1) { const x = (uBoucle - T0) / (T1 - T0); return ENFONCE_MAX * Math.pow(x, 1.6); }
+    if (uBoucle < 0.8) { const x = (uBoucle - T1) / 0.12; return ENFONCE_MAX * (1 + (x < 1 ? 0.07 * Math.sin(Math.PI * x) * (1 - x) : 0)); }
+    return ENFONCE_MAX * (1 - smooth(0.8, 0.96, uBoucle));
+  }
+  // chaque partie bascule autour d'un axe horizontal passant par sa base, dans son propre sens, et s'enfonce
+  const VOLS = DATA.volumes;
+  // chaque volume commence au niveau du sol (B) : la maison est posée sur le plateau, sans fondations dessinées
+  VOLS.forEach((v) => { v.verts = v.verts.map((p) => [p[0], p[1], Math.max(p[2], B)]); });
+  // version accentuée : corps, entrée, garage, cheminée
+  [[0.12, 0.055], [0.27, 0.04], [0.25, 0.085], [0.32, 0]].forEach(([ang, sink], i) => { VOLS[i].ang = ang; VOLS[i].sink = sink; });
+  function transformeur(i, s) {
+    const v = VOLS[i], a = v.ang * s, c = Math.cos(a), sn = Math.sin(a);
+    const kx = -v.dir[1], ky = v.dir[0]; // axe = z × direction de bascule
+    const parent = v.parent >= 0 ? transformeur(v.parent, s) : null;
+    return (p) => {
+      const x = p[0] - v.pivot[0], y = p[1] - v.pivot[1], z = p[2] - v.pivot[2];
+      const kv = kx * x + ky * y;
+      const X = x * c + ky * z * sn + kx * kv * (1 - c);
+      const Y = y * c - kx * z * sn + ky * kv * (1 - c);
+      const Z = z * c + (kx * y - ky * x) * sn;
+      const q = [X + v.pivot[0], Y + v.pivot[1], Z + v.pivot[2] - v.sink * s];
+      return parent ? parent(q) : q;
+    };
+  }
+  let TV = VOLS.map((_, i) => transformeur(i, 0));
+  // coupe horizontale d'un polyèdre convexe donné par ses sommets : enveloppe des intersections
+  function coupe(pts, z) {
+    const c = [];
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j];
+      if ((a[2] - z) * (b[2] - z) > 0 || a[2] === b[2]) continue;
+      const u = (z - a[2]) / (b[2] - a[2]);
+      c.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+    }
+    if (c.length < 3) return null;
+    c.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const croix = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const bas = [], haut = [];
+    for (const p of c) { while (bas.length >= 2 && croix(bas[bas.length - 2], bas[bas.length - 1], p) <= 0) bas.pop(); bas.push(p); }
+    for (let i = c.length - 1; i >= 0; i--) { const p = c[i]; while (haut.length >= 2 && croix(haut[haut.length - 2], haut[haut.length - 1], p) <= 0) haut.pop(); haut.push(p); }
+    const h = bas.slice(0, -1).concat(haut.slice(0, -1));
+    return h.length >= 3 ? h : null;
+  }
+
+  // ---------------------------------------------------------------- hachures de la maison
+  // une famille de plans inclinés n.p = c qui glisse : la maison ne bouge pas, les traits la balaient
+  const NH = (() => { const v = [0.596, 0.596, 0.537], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ECART = 0.04, CYCLES = 8; // écart entre hachures, nombre d'écarts parcourus par boucle
+  const dot = (p) => p[0] * NH[0] + p[1] * NH[1] + p[2] * NH[2];
+  let cMin = Infinity, cMax = -Infinity;
+  for (const f of faces) for (const p of f.p) { const c = dot(p); cMin = Math.min(cMin, c); cMax = Math.max(cMax, c); }
+  // direction des hachures sur chaque face : perpendiculaire à la fois à NH et à la normale de la face
+  for (const f of faces) {
+    const n = f.n;
+    f.dir = [NH[1] * n[2] - NH[2] * n[1], NH[2] * n[0] - NH[0] * n[2], NH[0] * n[1] - NH[1] * n[0]];
+  }
+  const bande = (z) => Math.max(0, Math.ceil((z - niveaux[0]) / dz - 1e-9));
+  function ajouter(bandes, p, q) {
+    if (p[2] > q[2]) [p, q] = [q, p];
+    let deb = p;
+    for (let k = bande(p[2]); k < niveaux.length && niveaux[k] < q[2]; k++) {
+      const z = niveaux[k];
+      if (z <= deb[2]) continue;
+      const u = (z - p[2]) / (q[2] - p[2]);
+      const m = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, z];
+      bandes[k].push([deb, m]);
+      deb = m;
+    }
+    bandes[Math.min(bande(q[2]), niveaux.length)].push([deb, q]);
+  }
+  // segments 3D de hachure découpés par bande de niveau : bandes[k] = [[p0, p1], ...]
+  // les faces peuvent être concaves : on trie les intersections le long de la hachure et on les apparie
+  // masque du sol : ce qui de la maison passe sous le plateau (z < B, après bascule et enfoncement) n'est pas dessiné ;
+  // la limite d'enfoncement est donc une coupe nette, horizontale, au niveau du sol
+  const rogneSol = (a, b) => {
+    if (a[2] >= B && b[2] >= B) return [a, b];
+    if (a[2] < B && b[2] < B) return null;
+    const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]);
+    return [[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B], q];
+  };
+  function hachures(t) {
+    const bandes = Array.from({ length: niveaux.length + 1 }, () => []);
+    const phase = ((t / PERIODE) * CYCLES * ECART) % ECART;
+    for (let c = cMin - ECART + phase; c <= cMax; c += ECART) {
+      for (const f of faces) {
+        const P = f.p, pts = [];
+        for (let i = 0; i < P.length; i++) {
+          const a = P[i], b = P[(i + 1) % P.length];
+          const da = dot(a) - c, db = dot(b) - c;
+          if ((da < 0) !== (db < 0)) {
+            const u = da / (da - db);
+            const m = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+            m.s = m[0] * f.dir[0] + m[1] * f.dir[1] + m[2] * f.dir[2];
+            pts.push(m);
+          }
+        }
+        pts.sort((a, b) => a.s - b.s);
+        for (let i = 0; i + 1 < pts.length; i += 2) {
+          // hachure rognée au niveau du sol, avant la bascule de sa partie
+          let a = pts[i], b = pts[i + 1];
+          if (a[2] < B && b[2] < B) continue;
+          if (a[2] < B || b[2] < B) { const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]); a = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B]; b = q; }
+          const r = rogneSol(TV[f.vol](a), TV[f.vol](b));
+          if (r) ajouter(bandes, r[0], r[1]);
+        }
+      }
+    }
+    return bandes;
+  }
+
+
+  // ---------------------------------------------------------------- lumière : un côté de la maison en légère surbrillance
+  // la lumière vient de la gauche et d'en haut : les murs et pans de toit tournés vers elle reçoivent un voile clair
+  // (fond sombre) ; sur fond clair, ce sont les faces à l'ombre qui reçoivent un voile d'encre, à peine visible
+  const LUMIERE = (() => { const v = [-0.15, 1, 0.55], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ALPHA_LUMIERE = 0.18, ALPHA_OMBRE = 0.08;
+  const fondSombre = () => { const h = pal.fond; return parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16) < 240; };
+  const coupeZ = (poly, z, garderDessus) => {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const ina = garderDessus ? a[2] >= z : a[2] <= z, inb = garderDessus ? b[2] >= z : b[2] <= z;
+      if (ina) out.push(a);
+      if (ina !== inb) { const u = (z - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, z]); }
+    }
+    return out;
+  };
+  function voileFace(f) {
+    const n = f.n, e = Math.max(0, n[0] * LUMIERE[0] + n[1] * LUMIERE[1] + n[2] * LUMIERE[2]);
+    const toit = Math.abs(n[2]) > 0.3 ? 0.5 : 1; // le toit, déjà souligné par ses arêtes, en reçoit moins
+    if (fondSombre()) { const a = ALPHA_LUMIERE * toit * smooth(0.35, 0.85, e); return a > 0.004 ? `rgba(235,239,245,${a.toFixed(3)})` : null; }
+    const a = ALPHA_OMBRE * (1 - smooth(0.2, 0.6, e)); return a > 0.004 ? `rgba(22,33,55,${a.toFixed(3)})` : null;
+  }
+  // voiles découpés par bande de niveau, comme les hachures, pour que les tranches plus hautes les cachent au besoin
+  function voilesParBande(T) {
+    const out = Array.from({ length: niveaux.length + 1 }, () => []);
+    for (const f of faces) {
+      const coul = voileFace(f);
+      if (!coul) continue;
+      // seulement la partie hors sol de la face (au-dessus du plateau), pour ne pas éclairer les fondations
+      const hors = coupeZ(f.p, B, true);
+      if (hors.length < 3) continue;
+      const P = T ? coupeZ(hors.map(T(f)), B, true) : hors;
+      if (P.length < 3) continue;
+      for (let k = 0; k <= niveaux.length; k++) {
+        const lo = k === 0 ? -Infinity : niveaux[k - 1], hi = k === niveaux.length ? Infinity : niveaux[k];
+        let poly = P;
+        if (lo > -Infinity) poly = coupeZ(poly, lo, true);
+        if (poly.length >= 3 && hi < Infinity) poly = coupeZ(poly, hi, false);
+        if (poly.length < 3) continue;
+        const p = new Path2D();
+        poly.forEach(([x, y, z], i) => { const [u, v] = proj(x, y, z); i ? p.lineTo(ox + u * ech, oy + v * ech) : p.moveTo(ox + u * ech, oy + v * ech); });
+        p.closePath();
+        out[k].push([p, coul]);
+      }
+    }
+    return out;
+  }
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
+
+  // ---------------------------------------------------------------- fissures
+  let graine = 4413;
+  const hasard = () => { graine |= 0; graine = (graine + 0x6d2b79f5) | 0; let t = Math.imul(graine ^ (graine >>> 15), 1 | graine); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const dansQ = (q, u, v) => {
+    let dedans = false;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const [ui, vi] = q[i], [uj, vj] = q[j];
+      if ((vi > v) !== (vj > v) && u < ((uj - ui) * (v - vi)) / (vj - vi) + ui) dedans = !dedans;
+    }
+    return dedans;
+  };
+  const fissures = []; // { pts: [[x,y,z],...] (repère maison), debut, branche }
+  {
+    // murs : faces verticales assez grandes
+    const murs = faces.filter((f) => Math.abs(f.n[2]) < 0.05).map((f) => {
+      const e1 = [-f.n[1], f.n[0], 0], l = Math.hypot(e1[0], e1[1]); e1[0] /= l; e1[1] /= l;
+      const o = f.p[0];
+      const q = f.p.map((p) => [(p[0] - o[0]) * e1[0] + (p[1] - o[1]) * e1[1], p[2]]);
+      const us = q.map((c) => c[0]), vs = q.map((c) => c[1]);
+      return { f, e1, o, q, u0: Math.min(...us), u1: Math.max(...us), v1: Math.max(...vs), larg: Math.max(...us) - Math.min(...us), vol: f.vol };
+    }).filter((m) => m.larg > 0.1);
+    const pousser = (m, u, v, sens, longueur, debut, profondeur) => {
+      // fissure en escalier : petits pas tantôt horizontaux (sens), tantôt verticaux (vers le haut)
+      const pts = [[u, v]];
+      let parcouru = 0, n = 0;
+      while (parcouru < longueur) {
+        const pas = 0.011 + hasard() * 0.012;
+        const horizontal = hasard() < 0.5;
+        let nu = u + (horizontal ? sens * pas : (hasard() - 0.5) * 0.003);
+        let nv = v + (horizontal ? (hasard() - 0.5) * 0.003 : pas);
+        if (!dansQ(m.q, nu, nv)) {
+          // contre un bord : on tente l'autre direction avant d'abandonner
+          nu = u + (horizontal ? (hasard() - 0.5) * 0.003 : sens * pas);
+          nv = v + (horizontal ? pas : (hasard() - 0.5) * 0.003);
+          if (!dansQ(m.q, nu, nv)) break;
+        }
+        u = nu; v = nv; parcouru += pas; n++;
+        pts.push([u, v]);
+        if (profondeur === 0 && n === 6 + Math.floor(hasard() * 4)) pousser(m, u, v, -sens, longueur * 0.45, debut + 0.1, 1);
+      }
+      if (pts.length > 2) fissures.push({ pts: pts.map(([uu, vv]) => [m.o[0] + uu * m.e1[0], m.o[1] + uu * m.e1[1], vv]), debut, branche: profondeur > 0, vol: m.vol });
+    };
+    murs.forEach((m, i) => {
+      const n = m.larg > 0.25 ? 2 : 1; // une ou deux grandes fissures par mur
+      for (let j = 0; j < n; j++) {
+        // point de départ : au-dessus du sol une fois la maison enfoncée, à l'intérieur du mur
+        let u = 0, v = 0, ok = false;
+        for (let essai = 0; essai < 60 && !ok; essai++) {
+          u = m.u0 + m.larg * (0.15 + 0.7 * ((j + hasard()) / n));
+          v = B + 0.085 + hasard() * (0.04 + essai * 0.004);
+          ok = dansQ(m.q, u, v) && dansQ(m.q, u, v + 0.03);
+        }
+        if (!ok) continue;
+        const sens = hasard() < 0.5 ? 1 : -1;
+        pousser(m, u, v, sens, 0.22 + hasard() * 0.12, 0.1 + 0.05 * i + hasard() * 0.12, 0);
+      }
+    });
+  }
+  // part visible d'une fissure (elle pousse avec l'enfoncement, se referme quand la maison remonte)
+  const croissance = (fi) => uBoucle < 0.8 ? smooth(T0 + 0.4 * (fi.debut - 0.1), T0 + 0.4 * (fi.debut - 0.1) + 0.2, uBoucle) : 1 - smooth(0.8, 0.93, uBoucle);
+  function fissuresParBande() {
+    const bandesF = Array.from({ length: niveaux.length + 1 }, () => []);
+    for (const fi of fissures) {
+      const g = croissance(fi);
+      if (g <= 0) continue;
+      const pts = fi.pts.map(TV[fi.vol]);
+      // longueur visible
+      let total = 0;
+      for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+      let reste = total * g;
+      for (let i = 1; i < pts.length && reste > 0; i++) {
+        const a = pts[i - 1];
+        let b = pts[i];
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+        if (l > reste) { const r = reste / l; b = [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r, a[2] + (b[2] - a[2]) * r]; }
+        reste -= l;
+        // découpe aux lignes de niveau traversées, comme les hachures, pour ne pas être gommée à moitié
+        const r = rogneSol(a, b);
+        if (!r) continue;
+        let [p, q] = r;
+        if (p[2] > q[2]) [p, q] = [q, p];
+        let deb = p;
+        for (let k = bande(p[2]); k < niveaux.length && niveaux[k] < q[2]; k++) {
+          const z = niveaux[k];
+          if (z <= deb[2]) continue;
+          const r = (z - p[2]) / (q[2] - p[2]);
+          const m = [p[0] + (q[0] - p[0]) * r, p[1] + (q[1] - p[1]) * r, z];
+          bandesF[k].push([deb, m, fi.branche, g]);
+          deb = m;
+        }
+        bandesF[Math.min(bande(q[2]), niveaux.length)].push([deb, q, fi.branche, g]);
+      }
+    }
+    return bandesF;
+  }
+  function tracerFissures(segs) {
+    if (!segs.length) return;
+    // largeur : la fissure s'ouvre à mesure que la maison bouge ; les branches sont un peu plus fines
+    const groupes = [[], [], [], []];
+    for (const sg of segs) groupes[Math.min(3, Math.floor(sg[3] * 3.99)) + 0].push(sg);
+    groupes.forEach((liste, gi) => {
+      if (!liste.length) return;
+      const pr = new Path2D(), pb = new Path2D();
+      for (const [a, b, branche] of liste) {
+        const [u0, v0] = proj(a[0], a[1], a[2]), [u1, v1] = proj(b[0], b[1], b[2]);
+        const p = branche ? pb : pr;
+        p.moveTo(ox + u0 * ech, oy + v0 * ech);
+        p.lineTo(ox + u1 * ech, oy + v1 * ech);
+      }
+      const l = trait * (1.6 + 0.75 * gi);
+      ctx.save();
+      // un liseré gommé autour, pour que la fissure coupe nettement les hachures
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "butt"; ctx.lineJoin = "miter"; // le liseré ne déborde pas sur le morceau voisin
+      ctx.lineWidth = l * 2.4; ctx.stroke(pr);
+      ctx.lineWidth = l * 1.9; ctx.stroke(pb);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = pal.alerte;
+      ctx.lineCap = "square"; ctx.lineJoin = "miter";
+      ctx.lineWidth = l; ctx.stroke(pr);
+      ctx.lineWidth = l * 0.7; ctx.stroke(pb);
+      ctx.restore();
+    });
+  }
+
+  // ---------------------------------------------------------------- dessin
+  const canvas = CANVAS;
+  const ctx = canvas.getContext("2d");
+  const contours = d3.contours().size([N, N]).smooth(true);
+  let W = 0, H = 0, dpr = 1, ech = 1, ox = 0, oy = 0, trait = 1;
+  let cadre = null, cheminsMaison = [], cheminToit = null;
+
+  // cadrage fixe calculé une fois sur toute la boucle (pas de saut d'échelle)
+  function calculerCadre() {
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    const prendre = (x, y, z) => { const [u, v] = proj(x, y, z); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); };
+    for (let s = 0; s < 16; s++) {
+      sol((s / 16) * PERIODE);
+      const mp = contours.contour(VAL, niveaux[0]);
+      for (const poly of mp.coordinates) for (const ring of poly) for (const [gx, gy] of ring) prendre(-EXT + gx * CELL, -EXT + gy * CELL, niveaux[0]);
+    }
+    for (const seg of toit) for (const [x, y, z] of seg) prendre(x, y, z);
+    return { u0, u1, v0, v1 };
+  }
+
+  function chemin(rings, z) {
+    const p = new Path2D();
+    for (const ring of rings) {
+      ring.forEach(([x, y], i) => {
+        const [u, v] = proj(x, y, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+      });
+      p.closePath();
+    }
+    return p;
+  }
+
+  function cheminSol(mp, z) {
+    const p = new Path2D();
+    for (const poly of mp.coordinates) for (const ring of poly) {
+      ring.forEach(([gx, gy], i) => {
+        const [u, v] = proj(-EXT + gx * CELL, -EXT + gy * CELL, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+      });
+      p.closePath();
+    }
+    return p;
+  }
+
+  function dehors(p) {
+    const q = new Path2D();
+    q.rect(-1e5, -1e5, 2e5, 2e5);
+    q.addPath(p);
+    return q;
+  }
+
+  function redimensionner() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const marge = 0.07;
+    const lu = cadre.u1 - cadre.u0, lv = cadre.v1 - cadre.v0;
+    ech = Math.min((W * (1 - 2 * marge)) / lu, (H * (1 - 2 * marge)) / lv);
+    ox = (W - lu * ech) / 2 - cadre.u0 * ech;
+    oy = (H - lv * ech) / 2 - cadre.v0 * ech;
+    trait = Math.min(2.2, Math.max(0.9, ech / 520));
+    cheminsMaison = maison.map((rings, k) => (rings.length ? chemin(rings, niveaux[k]) : null));
+    cheminToit = new Path2D(); // recalculé à chaque image (la maison s'enfonce)
+    for (const seg of toit) seg.forEach(([x, y, z], i) => {
+      const [u, v] = proj(x, y, z);
+      i ? cheminToit.lineTo(ox + u * ech, oy + v * ech) : cheminToit.moveTo(ox + u * ech, oy + v * ech);
+    });
+  }
+
+  function tracerBande(segs, couleur) {
+    if (!segs.length) return;
+    const p = new Path2D();
+    for (const [a, b] of segs) {
+      const [u0, v0] = proj(a[0], a[1], a[2]), [u1, v1] = proj(b[0], b[1], b[2]);
+      p.moveTo(ox + u0 * ech, oy + v0 * ech);
+      p.lineTo(ox + u1 * ech, oy + v1 * ech);
+    }
+    ctx.strokeStyle = couleur;
+    ctx.lineWidth = trait * 1.05;
+    ctx.stroke(p);
+  }
+
+  function dessiner(t) {
+    const vmax = sol(t);
+    enf = enfoncement(t);
+    const s01 = enf / ENFONCE_MAX;
+    TV = VOLS.map((_, i) => transformeur(i, s01));
+    const sommets = VOLS.map((v, i) => v.verts.map(TV[i]));
+    const bandes = hachures(t);
+    const bandesF = fissuresParBande();
+    const voiles = voilesParBande((f) => TV[f.vol]);
+    // pour chaque niveau : un chemin par partie (on garde la liste pour découper le sol hors de chacune)
+    const basesParts = sommets.map((pts) => Math.min(...pts.map((p) => p[2])));
+    const partsMaison = niveaux.map((z) => sommets.map((pts, i) => {
+      const poly = coupe(pts, z);
+      if (!poly) return null;
+      const p = new Path2D();
+      poly.forEach(([x, y], j) => { const [u, v] = proj(x, y, z); j ? p.lineTo(ox + u * ech, oy + v * ech) : p.moveTo(ox + u * ech, oy + v * ech); });
+      p.closePath();
+      p.base = basesParts[i];
+      return p;
+    }).filter(Boolean));
+    cheminToit = new Path2D();
+    toit.forEach((seg, j) => seg.forEach((pt, i) => {
+      const [x, y, z] = TV[DATA.toitVol[j]](pt);
+      const [u, v] = proj(x, y, z);
+      i ? cheminToit.lineTo(ox + u * ech, oy + v * ech) : cheminToit.moveTo(ox + u * ech, oy + v * ech);
+    }));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const pas = dz * COS_EL * ech;           // décalage vertical entre deux niveaux, à l'écran
+    const balayage = [0, 0.31 * pas, 0.62 * pas, 0.93 * pas];
+    // f < 1 : balayage raccourci, pour que la tranche la plus basse de la maison ne gomme rien sous le niveau du sol
+    const gommer = (chemin, f = 1) => {
+      ctx.globalCompositeOperation = "destination-out";
+      for (const dv of balayage) { ctx.translate(0, dv * f); ctx.fill(chemin, "evenodd"); ctx.translate(0, -dv * f); }
+      ctx.globalCompositeOperation = "source-over";
+    };
+    // hachures rognées au niveau du sol (B) : la maison est posée sur le plateau, rien d'elle en dessous
+    const auDessusDuSol = (segs) => segs.flatMap(([a, b]) => {
+      if (a[2] >= B && b[2] >= B) return [[a, b]];
+      if (a[2] < B && b[2] < B) return [];
+      const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]);
+      return [[[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B], q]];
+    });
+    // 1. tout le sol d'abord, du pied de la colline au sommet : chaque tranche cache ce qu'elle recouvre
+    for (let k = 0; k < niveaux.length; k++) {
+      const z = niveaux[k];
+      const parts = partsMaison[k];
+      const m = parts.length ? parts : null;
+      const s = z < vmax ? cheminSol(contours.contour(VAL, z), z) : null;
+      if (!s) continue;
+      gommer(s);
+      ctx.strokeStyle = pal.niveaux[k];
+      ctx.lineWidth = (k + 1) % 5 === 0 ? trait * 2 : trait;
+      if (m) { ctx.save(); for (const p of parts) ctx.clip(dehors(p), "evenodd"); ctx.stroke(s); ctx.restore(); } else ctx.stroke(s);
+    }
+    // 2. la maison par-dessus le sol : les tranches de chaque partie cachent le sol derrière elle,
+    //    la plus basse sans rien gommer sous la base de sa partie
+    for (let k = 0; k <= niveaux.length; k++) {
+      if (k < niveaux.length && niveaux[k] >= B) for (const p of partsMaison[k]) gommer(p, Math.min(1, Math.max(0, (niveaux[k] - Math.max(p.base, B)) / dz)));
+      tracerVoiles(voiles[k]);
+      tracerBande(bandes[k], pal.niveaux[Math.min(k, niveaux.length - 1)]);
+      tracerFissures(bandesF[k]);
+    }
+    // 3. arêtes du toit en balise
+    ctx.strokeStyle = pal.balise;
+    ctx.lineWidth = trait * 1.7;
+    ctx.stroke(cheminToit);
+  }
+
+  // ---------------------------------------------------------------- interface de scène
+  return {
+    periode: PERIODE,
+    cadre: () => calculerCadre(),
+    preparer(c) { cadre = c; redimensionner(); },
+    dessiner,
+    champ(t) { const m = MORPH; MORPH = null; sol(t); MORPH = m; return VAL.slice(); },
+    couleurs: () => ({ niveaux: pal.niveaux, toit: pal.balise, gris: pal.gris, grisFort: pal.grisFort }),
+    morph(o) { MORPH = o; },
+  };
+}
+function creerScene2(CANVAS) {
+  let MORPH = null;
+  const DATA = {"B":0.23,"dz":0.03,"zmax":0.74,"niveaux":[0.015,0.045,0.075,0.105,0.135,0.165,0.195,0.225,0.255,0.285,0.315,0.345,0.375,0.405,0.435,0.465,0.495,0.525,0.555,0.585,0.615,0.645,0.675,0.705,0.735],"maison":[[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.2317],[-0.09,0.2317],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.1435],[0.02,-0.1435],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.1817],[-0.09,0.1817],[-0.09,0.14],[0.02,0.14],[0.02,0.0435],[0.26,0.0435],[0.26,-0.1435]]],[[[0.26,0.0105],[0.26,-0.1105],[0.02,-0.1105],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,0.0105],[0.26,0.0105]]],[[[0.26,-0.0225],[0.26,-0.0775],[0.02,-0.0775],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.0225],[0.26,-0.0225]]],[[[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.16],[-0.3,-0.16]]],[[[-0.3,-0.1562],[-0.3,0.1363],[0.02,0.1363],[0.02,-0.1562],[-0.3,-0.1562]]],[[[-0.3,-0.1338],[-0.3,0.1138],[0.02,0.1138],[0.02,-0.1338],[-0.3,-0.1338]]],[[[-0.3,-0.1112],[-0.3,0.0912],[0.02,0.0912],[0.02,-0.1112],[-0.3,-0.1112]]],[[[-0.3,-0.0888],[-0.3,0.0688],[0.02,0.0688],[0.02,-0.0888],[-0.3,-0.0888]]],[[[-0.3,-0.0663],[-0.3,0.0463],[0.02,0.0463],[0.02,-0.0663],[-0.3,-0.0663]]],[[[0.02,0.0238],[0.02,-0.0438],[-0.3,-0.0438],[-0.3,0.0238],[-0.235,0.0238],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0238],[0.02,0.0238]]],[[[0.02,0.0013],[0.02,-0.0213],[-0.3,-0.0213],[-0.3,0.0013],[-0.235,0.0013],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0013],[0.02,0.0013]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]]],"faces":[{"p":[[-0.3,0.14,0.11],[-0.3,0.14,0.49],[0.02,0.14,0.49],[0.02,0.14,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4],[-0.24,0.14,0.4],[-0.24,0.14,0.11]],"n":[0.0,1.0,0.0]},{"p":[[0.02,-0.16,0.49],[0.02,-0.01,0.69],[0.02,0.14,0.49],[0.02,0.14,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.16,0.36]],"n":[1.0,0.0,0.0]},{"p":[[0.0195,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[0.0195,0.14,0.49]],"n":[0.0,0.8,0.6]},{"p":[[-0.1905,-0.0002,0.677],[-0.2347,0.0005,0.676],[-0.234,0.0447,0.617],[-0.1897,0.044,0.618]],"n":[0.0,0.8,0.6]},{"p":[[-0.24,0.24,0.11],[-0.09,0.24,0.11],[-0.09,0.24,0.34],[-0.24,0.24,0.34]],"n":[0.0,1.0,0.0]},{"p":[[-0.09,0.24,0.34],[-0.09,0.24,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4]],"n":[1.0,0.0,0.0]},{"p":[[-0.09,0.1408,0.3996],[-0.24,0.1415,0.3991],[-0.24,0.2397,0.3402],[-0.24,0.2398,0.3401],[-0.09,0.2398,0.3401]],"n":[0.0,0.5145,0.8575]},{"p":[[0.26,0.06,0.36],[0.26,0.06,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36]],"n":[0.0,1.0,0.0]},{"p":[[0.26,-0.16,0.11],[0.26,0.06,0.11],[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],"n":[1.0,0.0,0.0]},{"p":[[0.26,-0.05,0.46],[0.26,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.26,0.06,0.36],[0.26,0.06,0.36]],"n":[0.0,0.6727,0.7399]},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.235,0.045,0.6167],[-0.235,0.045,0.74]],"n":[0.0,1.0,0.0]},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.19,0.0,0.6767],[-0.19,0.0,0.74]],"n":[1.0,0.0,0.0]},{"p":[[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,0.0,0.74]],"n":[0.0,0.0,1.0]}],"toit":[[[-0.3,0.14,0.49],[0.02,0.14,0.49]],[[0.005,-0.16,0.49],[0.02,-0.16,0.49]],[[-0.3,-0.01,0.69],[-0.288,-0.01,0.69]],[[-0.1983,-0.01,0.69],[0.02,-0.01,0.69]],[[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[-0.3,-0.0225,0.6733]],[[0.02,0.14,0.49],[0.02,-0.01,0.69],[0.02,-0.16,0.49]],[[-0.24,0.14,0.4],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.09,0.14,0.4]],[[0.02,0.06,0.36],[0.26,0.06,0.36]],[[0.182,-0.16,0.36],[0.26,-0.16,0.36]],[[0.02,-0.05,0.46],[0.26,-0.05,0.46]],[[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.1248,0.392]],[[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],[[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.0,0.74]],[[-0.19,0.045,0.74],[-0.19,0.045,0.602]],[[-0.235,0.045,0.74],[-0.235,0.045,0.602]],[[-0.19,0.0,0.74],[-0.19,0.0,0.662]]],"centre":[-0.02,0.04],"demi":[0.4,0.32],"themes":{"nuit":{"fond":"#0b1423","balise":"#fd7837","alerte":"#ef6567","niveaux":["#20aab9","#20aab9","#1eb8b4","#1eb8b4","#28c6ac","#28c6ac","#63d094","#63d094","#8ad977","#8ad977","#b8d964","#b8d964","#e3d657","#e3d657","#ffcc4d","#ffcc4d","#ffb84f","#ffb84f","#ffa34c","#ffa34c","#ffa34c","#ff9046","#ff9046","#ff7b3d","#ff7b3d"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#788190","grisFort":"#a9b2c1","eau":"#40b8ee","humide":"#699aba","reflet":"#c9efff","alphaRonds":0.55,"moisi1":"#8fae62","moisi2":"#c4d88a","salpetre":"#eef3f4","moisiCoeur":"rgba(150,184,98,0.95)","moisiMilieu":"rgba(120,156,80,0.55)","moisiBord":"rgba(120,156,80,0)","salpetreFond":"rgba(238,243,244,0.22)","salpetreLigne":"#eef3f4","aplat":"#1f4965","baliseTexte":"#fd9156","scanVif":"#ffd2ad","scanCoeur":"#fff4ea"},"papier":{"fond":"#f8f6f0","balise":"#f86927","alerte":"#c52a38","niveaux":["#008789","#008789","#008c7c","#008c7c","#0f906e","#0f906e","#449358","#449358","#61953c","#61953c","#859027","#859027","#a58617","#a58617","#bd7b00","#bd7b00","#ca7300","#ca7300","#d66a00","#d66a00","#d66a00","#d55b08","#d55b08","#d34a0f","#d34a0f"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#808693","grisFort":"#535e72","eau":"#006cb5","humide":"#577ca4","reflet":"#84c9e5","alphaRonds":0.38,"moisi1":"#56692f","moisi2":"#2f3c1a","salpetre":"#ffffff","salpetreBord":"#8b939c","moisiCoeur":"rgba(74,94,40,0.85)","moisiMilieu":"rgba(86,105,47,0.45)","moisiBord":"rgba(86,105,47,0)","salpetreFond":"rgba(255,255,255,0.55)","salpetreLigne":"#8b939c","aplat":"#ccdae6","baliseTexte":"#bf4306","scanVif":"#f86927","scanCoeur":"#fff8f2"}}};
+
+  // ---------------------------------------------------------------- réglages
+  const Q = new URLSearchParams(location.search);
+  const TRANSPARENT = Q.get("fond") === "transparent";
+  const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 16);
+  const HACH_FIXES = Q.get("hachures") === "fixes";
+  const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
+  let pal;
+  function choisirTheme() {
+    const q = Q.get("theme"), dt = document.documentElement.dataset.theme;
+    const nom = q === "papier" || q === "nuit" ? q : dt === "light" ? "papier" : "nuit";
+    pal = DATA.themes[nom];
+    document.documentElement.style.setProperty("--fond", TRANSPARENT ? "transparent" : pal.fond);
+  }
+  choisirTheme();
+  new MutationObserver(() => choisirTheme())
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------------------------------------------------------------- géométrie
+  const C45 = Math.SQRT1_2, SIN_EL = 0.5, COS_EL = Math.cos(Math.PI / 6);
+  const proj = (x, y, z) => [(x - y) * C45, (x + y) * C45 * SIN_EL - z * COS_EL];
+
+  const N = 150, EXT = 1.15, CELL = (2 * EXT) / N;
+  const { B, dz, niveaux, maison, toit, centre, demi, faces } = DATA;
+  const [cx, cy] = centre;
+
+  // grandeurs fixes par point de grille (distance au plateau, angle)
+  const D0 = new Float64Array(N * N), ANG = new Float64Array(N * N);
+  const GX = new Float64Array(N * N), GY = new Float64Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const k = i + j * N;
+    const x = -EXT + (i + 0.5) * CELL, y = -EXT + (j + 0.5) * CELL;
+    GX[k] = x; GY[k] = y;
+    const p = 2.6;
+    D0[k] = Math.pow(Math.pow(Math.abs(x - cx) / demi[0], p) + Math.pow(Math.abs(y - cy) / demi[1], p), 1 / p);
+    ANG[k] = Math.atan2(y - cy, x - cx);
+  }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // l'eau : un front qui monte par le bas de la colline, marque un temps au pied des murs,
+  // remonte jusqu'au toit, s'y tient, puis redescend. Fonction périodique : la boucle est parfaite.
+  const Z0 = -0.14, Z1 = DATA.zmax + 0.14, PIED = B + 0.012;
+  function front(t) {
+    return Z0; // pas d'eau dans cette version : toutes les lignes restent grises
+    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    if (u < 0.32) return Z0 + (PIED - Z0) * smooth(0, 0.32, u);        // la colline s'imbibe
+    if (u < 0.66) return PIED + (Z1 - PIED) * smooth(0.32, 0.66, u);   // puis la maison
+    if (u < 0.74) return Z1;                                           // tout est mouillé
+    return Z1 + (Z0 - Z1) * smooth(0.74, 1, u);                        // l'eau redescend
+  }
+  // irrégularité du front : l'eau s'infiltre plus vite par endroits (champ fixe et lisse)
+  // plus une légère pente : l'eau arrive d'abord par l'avant gauche (côté aval)
+  const irregulier = (x, y) => 0.075 * (0.55 * Math.sin(7.1 * x + 1.3) * Math.cos(5.3 * y - 0.4)
+    + 0.30 * Math.sin(13.7 * (0.6 * x - 0.8 * y) + 2.2) + 0.15 * Math.cos(21.3 * (0.9 * x + 0.4 * y)))
+    + 0.05 * (y - cy) - 0.02 * (x - cx);
+  let zf = Z0;
+  const BANDE_FRONT = 0.028;
+  const mouille = (x, y, z) => 1 - smooth(zf + irregulier(x, y) - BANDE_FRONT, zf + irregulier(x, y) + BANDE_FRONT, z);
+  const etat = (x, y, z) => { const w = mouille(x, y, z); return w > 0.6 ? 2 : w > 0.15 ? 1 : 0; };
+
+  // la colline : même forme que les autres versions, immobile, qui gonfle un peu en s'imbibant
+  const BASE = new Float64Array(N * N);
+  for (let k = 0; k < N * N; k++) {
+    const an = ANG[k];
+    const bord = 0.10 * Math.sin(3 * an + 0.7) + 0.06 * Math.sin(5 * an + 2.1) + 0.035 * Math.sin(8 * an + 0.3);
+    BASE[k] = B * (1 - smooth(1.0, 1.95, D0[k] + bord));
+  }
+  const VAL = new Float64Array(N * N);
+  const GONFLEMENT = 0.016;
+  function sol(t) {
+    zf = front(t);
+    let vmax = 0;
+    for (let k = 0; k < N * N; k++) {
+      const b = BASE[k];
+      const v = b > 0.002 ? b + GONFLEMENT * mouille(GX[k], GY[k], b) * smooth(0, 0.05, b) : b;
+      VAL[k] = v;
+      if (v > vmax) vmax = v;
+    }
+    if (MORPH && MORPH.champ) { vmax = 0; for (let k = 0; k < N * N; k++) { VAL[k] = MORPH.champ[k]; if (VAL[k] > vmax) vmax = VAL[k]; } }
+    return vmax;
+  }
+
+  // ---------------------------------------------------------------- hachures de la maison
+  // une famille de plans inclinés n.p = c qui glisse : la maison ne bouge pas, les traits la balaient
+  const NH = (() => { const v = [0.596, 0.596, 0.537], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ECART = 0.04, CYCLES = 8; // écart entre hachures, nombre d'écarts parcourus par boucle
+  const dot = (p) => p[0] * NH[0] + p[1] * NH[1] + p[2] * NH[2];
+  let cMin = Infinity, cMax = -Infinity;
+  for (const f of faces) for (const p of f.p) { const c = dot(p); cMin = Math.min(cMin, c); cMax = Math.max(cMax, c); }
+  // direction des hachures sur chaque face : perpendiculaire à la fois à NH et à la normale de la face
+  for (const f of faces) {
+    const n = f.n;
+    f.dir = [NH[1] * n[2] - NH[2] * n[1], NH[2] * n[0] - NH[0] * n[2], NH[0] * n[1] - NH[1] * n[0]];
+  }
+  const bande = (z) => Math.max(0, Math.ceil((z - niveaux[0]) / dz - 1e-9));
+  function ajouter(bandes, p, q) {
+    if (p[2] > q[2]) [p, q] = [q, p];
+    let deb = p;
+    for (let k = bande(p[2]); k < niveaux.length && niveaux[k] < q[2]; k++) {
+      const z = niveaux[k];
+      if (z <= deb[2]) continue;
+      const u = (z - p[2]) / (q[2] - p[2]);
+      const m = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, z];
+      bandes[k].push([deb, m]);
+      deb = m;
+    }
+    bandes[Math.min(bande(q[2]), niveaux.length)].push([deb, q]);
+  }
+  // segments 3D de hachure découpés par bande de niveau : bandes[k] = [[p0, p1], ...]
+  // les faces peuvent être concaves : on trie les intersections le long de la hachure et on les apparie
+  function hachures(t) {
+    const bandes = Array.from({ length: niveaux.length + 1 }, () => []);
+    const phase = MORPH && MORPH.phase != null ? MORPH.phase : HACH_FIXES ? 0 : ((t / PERIODE) * CYCLES * ECART) % ECART;
+    for (let c = cMin - ECART + phase; c <= cMax; c += ECART) {
+      for (const f of faces) {
+        const P = f.p, pts = [];
+        for (let i = 0; i < P.length; i++) {
+          const a = P[i], b = P[(i + 1) % P.length];
+          const da = dot(a) - c, db = dot(b) - c;
+          if ((da < 0) !== (db < 0)) {
+            const u = da / (da - db);
+            const m = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+            m.s = m[0] * f.dir[0] + m[1] * f.dir[1] + m[2] * f.dir[2];
+            pts.push(m);
+          }
+        }
+        pts.sort((a, b) => a.s - b.s);
+        for (let i = 0; i + 1 < pts.length; i += 2) ajouter(bandes, pts[i], pts[i + 1]);
+      }
+    }
+    return bandes;
+  }
+
+
+  // ---------------------------------------------------------------- lumière : un côté de la maison en légère surbrillance
+  // la lumière vient de la gauche et d'en haut : les murs et pans de toit tournés vers elle reçoivent un voile clair
+  // (fond sombre) ; sur fond clair, ce sont les faces à l'ombre qui reçoivent un voile d'encre, à peine visible
+  const LUMIERE = (() => { const v = [-0.15, 1, 0.55], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ALPHA_LUMIERE = 0.12, ALPHA_OMBRE = 0.07; // plus léger ici : la carte thermique reste lisible sous le voile
+  const fondSombre = () => { const h = pal.fond; return parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16) < 240; };
+  const coupeZ = (poly, z, garderDessus) => {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const ina = garderDessus ? a[2] >= z : a[2] <= z, inb = garderDessus ? b[2] >= z : b[2] <= z;
+      if (ina) out.push(a);
+      if (ina !== inb) { const u = (z - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, z]); }
+    }
+    return out;
+  };
+  function voileFace(f) {
+    const n = f.n, e = Math.max(0, n[0] * LUMIERE[0] + n[1] * LUMIERE[1] + n[2] * LUMIERE[2]);
+    const toit = Math.abs(n[2]) > 0.3 ? 0.5 : 1; // le toit, déjà souligné par ses arêtes, en reçoit moins
+    if (fondSombre()) { const a = ALPHA_LUMIERE * toit * smooth(0.35, 0.85, e); return a > 0.004 ? `rgba(235,239,245,${a.toFixed(3)})` : null; }
+    const a = ALPHA_OMBRE * (1 - smooth(0.2, 0.6, e)); return a > 0.004 ? `rgba(22,33,55,${a.toFixed(3)})` : null;
+  }
+  // voiles découpés par bande de niveau, comme les hachures, pour que les tranches plus hautes les cachent au besoin
+  function voilesParBande(T) {
+    const out = Array.from({ length: niveaux.length + 1 }, () => []);
+    for (const f of faces) {
+      const coul = voileFace(f);
+      if (!coul) continue;
+      // seulement la partie hors sol de la face (au-dessus du plateau), pour ne pas éclairer les fondations
+      const hors = coupeZ(f.p, B, true);
+      if (hors.length < 3) continue;
+      const P = T ? hors.map(T(f)) : hors;
+      for (let k = 0; k <= niveaux.length; k++) {
+        const lo = k === 0 ? -Infinity : niveaux[k - 1], hi = k === niveaux.length ? Infinity : niveaux[k];
+        let poly = P;
+        if (lo > -Infinity) poly = coupeZ(poly, lo, true);
+        if (poly.length >= 3 && hi < Infinity) poly = coupeZ(poly, hi, false);
+        if (poly.length < 3) continue;
+        const p = new Path2D();
+        poly.forEach(([x, y, z], i) => { const [u, v] = proj(x, y, z); i ? p.lineTo(ox + u * ech, oy + v * ech) : p.moveTo(ox + u * ech, oy + v * ech); });
+        p.closePath();
+        out[k].push([p, coul]);
+      }
+    }
+    return out;
+  }
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
+
+  // ---------------------------------------------------------------- carte thermique
+  // tuiles carrées posées sur les faces visibles, rangées par bande de niveau (par leur point le plus haut)
+  const PAS_T = 0.024, DEMI_T = PAS_T * 0.4;
+  const GARAGE_X = 0.021, CHEM = [-0.235, -0.19, 0.0, 0.045], E_CORPS = B + 0.26;
+  const dansPoly = (q, u, v) => {
+    let dedans = false;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const [ui, vi] = q[i], [uj, vj] = q[j];
+      if ((vi > v) !== (vj > v) && u < ((uj - ui) * (v - vi)) / (vj - vi) + ui) dedans = !dedans;
+    }
+    return dedans;
+  };
+  const distBord = (q, u, v) => {
+    let d = Infinity;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const [ax, ay] = q[j], [bx, by] = q[i];
+      const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12;
+      const t = Math.max(0, Math.min(1, ((u - ax) * dx + (v - ay) * dy) / l2));
+      d = Math.min(d, Math.hypot(u - ax - t * dx, v - ay - t * dy));
+    }
+    return d;
+  };
+  function chaleurBase(p, toitFace, bord) {
+    const [x, y, z] = p;
+    if (z < B - 0.005) return 0.08;                                           // fondations, enterrées
+    if (x >= CHEM[0] && x <= CHEM[1] && y >= CHEM[2] && y <= CHEM[3]) return 0.97; // cheminée
+    let c = toitFace ? 0.5 + 0.25 * smooth(E_CORPS, E_CORPS + 0.2, z)         // combles mal isolés
+                     : 0.26 + 0.24 * smooth(B, E_CORPS, z);                   // l'air chaud monte
+    c += 0.2 * Math.exp(-((bord / 0.03) ** 2));                               // ponts thermiques aux arêtes
+    if (!toitFace) c += 0.16 * Math.exp(-(((z - E_CORPS) / 0.035) ** 2));     // jonction mur et toit
+    if (x > GARAGE_X) c *= 0.38;                                              // garage non chauffé
+    return Math.min(1, c);
+  }
+  // ronds de chaleur : position 3D (pour les placer sur la maison), rayon (unités du plan), intensité,
+  // moment d'apparition dans la boucle, et rythme de respiration
+  const RONDS_CHALEUR = [
+    // corps de maison : façade avant
+    { p: [-0.27, 0.14, B + 0.09], r: 0.065, i: 0.55, u: 0.04, m: 1 },
+    { p: [-0.05, 0.14, B + 0.19], r: 0.07, i: 0.62, u: 0.2, m: 2 },
+    { p: [-0.17, 0.14, B + 0.15], r: 0.07, i: 0.42, u: 0.12, m: 1 },
+    { p: [-0.13, 0.14, B + 0.255], r: 0.085, i: 0.55, u: 0.28, m: 2 },
+    // corps de maison : pignon, au-dessus du garage
+    { p: [0.02, -0.04, B + 0.33], r: 0.08, i: 0.5, u: 0.16, m: 1 },
+    { p: [0.02, 0.1, B + 0.14], r: 0.06, i: 0.42, u: 0.32, m: 2 },
+    // toit du corps
+    { p: [-0.07, 0.05, B + 0.37], r: 0.1, i: 0.58, u: 0.08, m: 1 },
+    { p: [-0.24, 0.03, B + 0.39], r: 0.09, i: 0.48, u: 0.24, m: 2 },
+    // cheminée : discrète
+    { p: [-0.212, 0.022, B + 0.5], r: 0.045, i: 0.38, u: 0.36, m: 1 },
+    // entrée : porte et petit toit
+    { p: [-0.165, 0.24, B + 0.05], r: 0.065, i: 0.6, u: 0.14, m: 2 },
+    { p: [-0.165, 0.19, B + 0.15], r: 0.055, i: 0.38, u: 0.3, m: 1 },
+    // garage : façade, pignon, toit (autant de variations que le reste)
+    { p: [0.08, 0.06, B + 0.06], r: 0.07, i: 0.58, u: 0.06, m: 2 },
+    { p: [0.2, 0.06, B + 0.08], r: 0.07, i: 0.62, u: 0.22, m: 1 },
+    { p: [0.26, -0.06, B + 0.09], r: 0.07, i: 0.5, u: 0.1, m: 2 },
+    { p: [0.14, -0.03, B + 0.19], r: 0.085, i: 0.52, u: 0.26, m: 1 },
+    { p: [0.26, -0.13, B + 0.17], r: 0.055, i: 0.36, u: 0.34, m: 2 },
+  ];
+  for (const rd of RONDS_CHALEUR) { rd.r *= 1.7; rd.i *= 0.9; } // grands ronds doux qui se mêlent
+  // repère 2D de chaque face (pour la distance aux arêtes) et plan de la face (pour retrouver le point 3D)
+  const VUE = [Math.SQRT1_2 * COS_EL, Math.SQRT1_2 * COS_EL, SIN_EL];
+  const facesT = faces.map((f) => {
+    const P = f.p, n = f.n, o = P[0];
+    let a = 1;
+    while (a < P.length - 1 && Math.hypot(P[a][0] - o[0], P[a][1] - o[1], P[a][2] - o[2]) < 1e-6) a++;
+    let e1 = [P[a][0] - o[0], P[a][1] - o[1], P[a][2] - o[2]];
+    const l1 = Math.hypot(...e1); e1 = e1.map((c) => c / l1);
+    const e2 = [n[1] * e1[2] - n[2] * e1[1], n[2] * e1[0] - n[0] * e1[2], n[0] * e1[1] - n[1] * e1[0]];
+    const q = P.map((p) => { const d = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [d[0] * e1[0] + d[1] * e1[1] + d[2] * e1[2], d[0] * e2[0] + d[1] * e2[1] + d[2] * e2[2]]; });
+    return { P, n, o, e1, e2, q, d: n[0] * o[0] + n[1] * o[1] + n[2] * o[2], toit: Math.abs(n[2]) > 0.1 };
+  });
+  // image de chaleur : un point tous les PIX pixels sur l'emprise de la maison à l'écran
+  const PIX = 2;
+  let carte = null; // { x0, y0, w, h, idx: Int32Array (n° de point ou -1), X, Y, Z, C0, img, toile, silhouette }
+  function preparerFaces() {
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    const ecranF = facesT.map((f) => f.P.map(([x, y, z]) => { const [u, v] = proj(x, y, z); const sx = ox + u * ech, sy = oy + v * ech; a0 = Math.min(a0, sx); a1 = Math.max(a1, sx); b0 = Math.min(b0, sy); b1 = Math.max(b1, sy); return [sx, sy]; }));
+    const w = Math.ceil((a1 - a0) / PIX) + 2, h = Math.ceil((b1 - b0) / PIX) + 2;
+    const x0 = a0 - PIX, y0 = b0 - PIX;
+    const idx = new Int32Array(w * h).fill(-1), X = [], Y = [], Z = [], C0 = [];
+    const silhouette = new Path2D();
+    for (const poly0 of ecranF) {
+      // même sens de parcours pour toutes les faces, sinon des recouvrements s'annulent dans la découpe
+      let aire = 0;
+      for (let i = 0, j = poly0.length - 1; i < poly0.length; j = i++) aire += (poly0[j][0] - poly0[i][0]) * (poly0[j][1] + poly0[i][1]);
+      const poly = aire < 0 ? poly0.slice().reverse() : poly0;
+      poly.forEach(([sx, sy], i) => (i ? silhouette.lineTo(sx, sy) : silhouette.moveTo(sx, sy)));
+      silhouette.closePath();
+    }
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const sx = x0 + (i + 0.5) * PIX, sy = y0 + (j + 0.5) * PIX;
+      // retour écran vers monde : x - y = a, (x + y) * C45 * SIN_EL - z * COS_EL = b, et le plan de la face
+      const A = (sx - ox) / (ech * C45), Bv = (sy - oy) / ech;
+      let meilleur = -1, prof = -Infinity, pt = null;
+      for (let k = 0; k < facesT.length; k++) {
+        if (!dansPoly(ecranF[k], sx, sy)) continue;
+        const f = facesT[k], [nx, ny, nz] = f.n;
+        // x = y + A ; z = ((2y + A) * C45 * SIN_EL - Bv) / COS_EL ; nx x + ny y + nz z = d
+        const kz = 2 * C45 * SIN_EL / COS_EL, cz = (A * C45 * SIN_EL - Bv) / COS_EL;
+        const den = nx + ny + nz * kz;
+        if (Math.abs(den) < 1e-9) continue;
+        const y = (f.d - nx * A - nz * cz) / den, x = y + A, z = kz * y + cz;
+        const p3 = x * VUE[0] + y * VUE[1] + z * VUE[2];
+        if (p3 > prof) { prof = p3; meilleur = k; pt = [x, y, z]; }
+      }
+      if (meilleur < 0 || pt[2] < B - 0.004) continue; // pied des murs sous le sol : caché
+      const f = facesT[meilleur], d = [pt[0] - f.o[0], pt[1] - f.o[1], pt[2] - f.o[2]];
+      const u = d[0] * f.e1[0] + d[1] * f.e1[1] + d[2] * f.e1[2], v = d[0] * f.e2[0] + d[1] * f.e2[1] + d[2] * f.e2[2];
+      idx[i + j * w] = X.length;
+      X.push(pt[0]); Y.push(pt[1]); Z.push(pt[2]); C0.push(distBord(f.q, u, v)); // distance à l'arête la plus proche
+    }
+    // deux passes de dilatation : comble les joints entre faces et évite un liseré sombre au bord
+    for (let passe = 0; passe < 2; passe++) {
+      const copie = idx.slice();
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const k = i + j * w;
+        if (copie[k] >= 0) continue;
+        const v = (i > 0 && copie[k - 1] >= 0 && copie[k - 1]) || (i < w - 1 && copie[k + 1] >= 0 && copie[k + 1])
+          || (j > 0 && copie[k - w] >= 0 && copie[k - w]) || (j < h - 1 && copie[k + w] >= 0 && copie[k + w]);
+        if (v) idx[k] = v;
+      }
+    }
+    const toile = document.createElement("canvas");
+    toile.width = w; toile.height = h;
+    const tctx = toile.getContext("2d");
+    carte = { x0, y0, w, h, idx, X, Y, Z, C0, toile, tctx, img: tctx.createImageData(w, h), silhouette };
+  }
+  let pinceau = null; // toile basse définition où s'accumulent les ronds
+  const ECH_P = 0.5;  // une case de la toile pour deux pixels
+  function preparerCarte() {
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const rd of RONDS_CHALEUR) {
+      const [u, v] = proj(...rd.p), sx = ox + u * ech, sy = oy + v * ech, R = rd.r * ech * 1.25;
+      a0 = Math.min(a0, sx - R); a1 = Math.max(a1, sx + R); b0 = Math.min(b0, sy - R * 1.75); b1 = Math.max(b1, sy + R);
+    }
+    const w = Math.ceil((a1 - a0) * ECH_P) + 2, h = Math.ceil((b1 - b0) * ECH_P) + 2;
+    const toile = document.createElement("canvas");
+    toile.width = w; toile.height = h;
+    const tctx = toile.getContext("2d", { willReadFrequently: true });
+    pinceau = { x0: a0 - 1 / ECH_P, y0: b0 - 1 / ECH_P, w, h, toile, tctx };
+    preparerFaces();
+  }
+  const LUT = DATA.themes.nuit.thermiqueLUT.map((hx) => [parseInt(hx.slice(1, 3), 16), parseInt(hx.slice(3, 5), 16), parseInt(hx.slice(5, 7), 16)]);
+  // carte thermique sur les faces : la chaleur des ronds, mesurée en 3D sur les murs et le toit
+  function peindreFaces(u, a) {
+    const presence = smooth(0.02, 0.22, u) * alphaThermo;
+    if (!carte || presence <= 0) return;
+    const actifs = [];
+    for (const rd of RONDS_CHALEUR) {
+      const vie = smooth(rd.u, rd.u + 0.14, u);
+      if (vie <= 0) continue;
+      const souffle = 1 + 0.1 * Math.sin(rd.m * a + rd.u * 20);
+      const op = rd.i * vie * (0.92 + 0.08 * Math.sin(rd.m * a + 1 + rd.u * 13));
+      const sg = rd.r * 0.42 * (0.55 + 0.45 * vie) * souffle;
+      actifs.push([rd.p[0], rd.p[1], rd.p[2], 1 / (2 * sg * sg), op]);
+    }
+    const { w, h, idx, X, Y, Z, C0, img } = carte, d = img.data;
+    for (let k = 0; k < w * h; k++) {
+      const n = idx[k], o = k * 4;
+      if (n < 0) { d[o + 3] = 0; continue; }
+      let H = 0;
+      for (const [cx, cy, cz, inv, op] of actifs) {
+        const dx = X[n] - cx, dy = Y[n] - cy, dzz = Z[n] - cz;
+        H += op * Math.exp(-(dx * dx + dy * dy + dzz * dzz) * inv);
+      }
+      H += presence * (0.12 * Math.exp(-((C0[n] / 0.025) ** 2)) + 0.08 * smooth(B, DATA.zmax, Z[n]));
+      const col = LUT[Math.min(LUT.length - 1, Math.floor(Math.min(0.999, H * 0.9) * LUT.length))];
+      d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2];
+      d[o + 3] = Math.round(255 * presence * (0.3 + 0.62 * smooth(0.04, 0.42, H)));
+    }
+    carte.tctx.putImageData(img, 0, 0);
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.clip(carte.silhouette, "nonzero");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(carte.toile, carte.x0, carte.y0, carte.w * PIX, carte.h * PIX);
+    ctx.restore();
+  }
+  function peindreCarte() {
+    if (!pinceau || alphaThermo <= 0) return;
+    const { w, h, toile, tctx } = pinceau;
+    const u = (((tThermo % PERIODE) + PERIODE) % PERIODE) / PERIODE, a = 2 * Math.PI * u;
+    peindreFaces(u, a); // sous les lignes ; le halo passera dessous
+    tctx.setTransform(1, 0, 0, 1, 0, 0);
+    tctx.clearRect(0, 0, w, h);
+    tctx.globalCompositeOperation = "source-over";
+    // 1. chaque rond est peint en noir plus ou moins opaque, bord très doux : les opacités s'additionnent
+    for (const rd of RONDS_CHALEUR) {
+      const vie = smooth(rd.u, rd.u + 0.14, u);
+      if (vie <= 0) continue;
+      const souffle = 1 + 0.1 * Math.sin(rd.m * a + rd.u * 20);
+      const [pu, pv] = proj(...rd.p);
+      const cx = (ox + pu * ech - pinceau.x0) * ECH_P, cy = (oy + pv * ech - pinceau.y0) * ECH_P;
+      const R = rd.r * ech * ECH_P * 1.2 * (0.55 + 0.45 * vie) * souffle;
+      tctx.save();
+      tctx.translate(cx, cy - 0.25 * R);
+      tctx.scale(1, 1.3); // la chaleur monte : halo un peu étiré vers le haut
+      const g = tctx.createRadialGradient(0, 0, 0, 0, 0, R);
+      const op = rd.i * vie * (0.92 + 0.08 * Math.sin(rd.m * a + 1 + rd.u * 13));
+      g.addColorStop(0, `rgba(0,0,0,${op})`);
+      g.addColorStop(0.45, `rgba(0,0,0,${op * 0.62})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      tctx.fillStyle = g;
+      tctx.beginPath();
+      tctx.arc(0, 0, R, 0, 2 * Math.PI);
+      tctx.fill();
+      tctx.restore();
+    }
+    // 2. l'opacité cumulée devient une couleur de la palette thermique
+    const img = tctx.getImageData(0, 0, w, h), d = img.data;
+    for (let k = 0; k < d.length; k += 4) {
+      const v = d[k + 3] / 255;
+      if (v < 0.01) { d[k + 3] = 0; continue; }
+      const col = LUT[Math.min(LUT.length - 1, Math.floor(Math.min(1, v * 1.08) * LUT.length))];
+      d[k] = col[0]; d[k + 1] = col[1]; d[k + 2] = col[2];
+      d[k + 3] = Math.round(255 * Math.min(1, v * 1.7) * 0.6 * alphaThermo);
+    }
+    tctx.putImageData(img, 0, 0);
+    // 3. sous les lignes, sans découpe : la chaleur déborde de la maison
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(toile, pinceau.x0, pinceau.y0, w / ECH_P, h / ECH_P);
+    ctx.restore();
+  }
+  // apparition (balayage de bas en haut), vie, effacement : périodique sur la boucle
+  let tThermo = 0, hBalayage = 0, alphaThermo = 0;
+  function etatThermo(t) {
+    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    tThermo = t;
+    hBalayage = DATA.zmax + 1;
+    alphaThermo = 1 - smooth(0.84, 0.98, u);
+  }
+  function chaleur(tu) {
+    const [x, y, z] = tu.p;
+    const a = (2 * Math.PI * tThermo) / PERIODE;
+    // vagues de chaleur qui montent (3 vagues par boucle) et deux points de fuite qui se déplacent
+    let c = tu.c0 + 0.11 * Math.sin(2 * Math.PI * (z * 7) - 3 * a + 4 * x + 2 * y);
+    const f1x = -0.14 + 0.13 * Math.sin(a), f1z = B + 0.17 + 0.05 * Math.sin(2 * a + 1);
+    const f2x = -0.08 + 0.1 * Math.cos(a + 0.8), f2y = 0.06 + 0.05 * Math.sin(a);
+    c += 0.32 * Math.exp(-(((x - f1x) ** 2) + ((z - f1z) ** 2) * 2 + ((y - 0.14) ** 2) * 6) / 0.004); // façade
+    c += 0.28 * Math.exp(-(((x - f2x) ** 2) + ((y - f2y) ** 2)) / 0.004) * (z > E_CORPS ? 1 : 0);      // toit
+    if (x > GARAGE_X && !(x >= CHEM[0] && x <= CHEM[1])) c = Math.min(c, 0.45);
+    return Math.max(0, Math.min(0.999, c));
+  }
+  // ligne de balayage de la caméra thermique, le temps qu'elle monte
+  function tracerBalayage() {
+    if (hBalayage >= DATA.zmax + 0.07 || hBalayage <= B - 0.02) return;
+    const p = new Path2D();
+    for (const rings of [maison[0]]) for (const r of rings) r.forEach(([x, y], i) => {
+      const [u, v] = proj(x, y, hBalayage);
+      i ? p.lineTo(ox + u * ech, oy + v * ech) : p.moveTo(ox + u * ech, oy + v * ech);
+    });
+    ctx.save();
+    ctx.strokeStyle = pal.thermique[pal.thermique.length - 2];
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = trait;
+    ctx.setLineDash([2, 6]);
+    ctx.stroke(p);
+    ctx.restore();
+  }
+
+  // ---------------------------------------------------------------- dessin
+  const canvas = CANVAS;
+  const ctx = canvas.getContext("2d");
+  const contours = d3.contours().size([N, N]).smooth(true);
+  let W = 0, H = 0, dpr = 1, ech = 1, ox = 0, oy = 0, trait = 1;
+  let cadre = null, cheminsMaison = [], cheminToit = null;
+
+  // cadrage fixe calculé une fois sur toute la boucle (pas de saut d'échelle)
+  function calculerCadre() {
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    const prendre = (x, y, z) => { const [u, v] = proj(x, y, z); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); };
+    for (let s = 0; s < 16; s++) {
+      sol((s / 16) * PERIODE);
+      const mp = contours.contour(VAL, niveaux[0]);
+      for (const poly of mp.coordinates) for (const ring of poly) for (const [gx, gy] of ring) prendre(-EXT + gx * CELL, -EXT + gy * CELL, niveaux[0]);
+    }
+    for (const seg of toit) for (const [x, y, z] of seg) prendre(x, y, z);
+    return { u0, u1, v0, v1 };
+  }
+
+  function chemin(rings, z) {
+    const p = new Path2D();
+    for (const ring of rings) {
+      ring.forEach(([x, y], i) => {
+        const [u, v] = proj(x, y, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+      });
+      p.closePath();
+    }
+    return p;
+  }
+
+  // un tracé par état (gris, humide, eau) : on coupe les lignes là où l'état change
+  function traceur() {
+    const traits = [new Path2D(), new Path2D(), new Path2D()];
+    let prec = -1, px = 0, py = 0;
+    return {
+      traits,
+      point(sx, sy, e, debut) {
+        if (debut || e !== prec) {
+          traits[e].moveTo(debut ? sx : px, debut ? sy : py);
+          if (!debut) traits[e].lineTo(sx, sy);
+        } else traits[e].lineTo(sx, sy);
+        prec = e; px = sx; py = sy;
+      },
+    };
+  }
+
+  function cheminSol(mp, z) {
+    const p = new Path2D(), tr = traceur();
+    for (const poly of mp.coordinates) for (const ring of poly) {
+      ring.forEach(([gx, gy], i) => {
+        const x = -EXT + gx * CELL, y = -EXT + gy * CELL;
+        const [u, v] = proj(x, y, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+        tr.point(sx, sy, etat(x, y, z), i === 0);
+      });
+      p.closePath();
+    }
+    return { remplir: p, traits: tr.traits };
+  }
+
+  function dehors(p) {
+    const q = new Path2D();
+    q.rect(-1e5, -1e5, 2e5, 2e5);
+    q.addPath(p);
+    return q;
+  }
+
+  const TOIT_FIN = toit.map((seg) => {
+    const out = [seg[0]];
+    for (let i = 1; i < seg.length; i++) {
+      const a = seg[i - 1], b = seg[i];
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 0.008));
+      for (let j = 1; j <= n; j++) out.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n, a[2] + (b[2] - a[2]) * j / n]);
+    }
+    return out;
+  });
+
+  function redimensionner() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const marge = 0.07;
+    const lu = cadre.u1 - cadre.u0, lv = cadre.v1 - cadre.v0;
+    ech = Math.min((W * (1 - 2 * marge)) / lu, (H * (1 - 2 * marge)) / lv);
+    ox = (W - lu * ech) / 2 - cadre.u0 * ech;
+    oy = (H - lv * ech) / 2 - cadre.v0 * ech;
+    trait = Math.min(2.2, Math.max(0.9, ech / 520));
+    cheminsMaison = maison.map((rings, k) => (rings.length ? chemin(rings, niveaux[k]) : null));
+    cheminToit = null; // recalculé à chaque image selon l'eau
+    preparerCarte();
+  }
+
+  let reflet = 0;
+  function tracerEtats(traits, largeur) {
+    const couleurs = [pal.gris, pal.humide, pal.eau];
+    for (let e = 0; e < 3; e++) {
+      ctx.strokeStyle = couleurs[e];
+      ctx.lineWidth = largeur;
+      ctx.stroke(traits[e]);
+    }
+    // reflet qui coule le long des lignes mouillées
+    ctx.save();
+    ctx.setLineDash([3, 13]);
+    ctx.lineDashOffset = -reflet;
+    ctx.strokeStyle = pal.reflet;
+    ctx.lineWidth = largeur;
+    ctx.stroke(traits[2]);
+    ctx.restore();
+  }
+
+  function tracerBande(segs, largeur) {
+    if (!segs.length) return;
+    const traits = [new Path2D(), new Path2D(), new Path2D()];
+    for (const [a, b] of segs) {
+      const e = etat((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+      const [u0, v0] = proj(a[0], a[1], a[2]), [u1, v1] = proj(b[0], b[1], b[2]);
+      traits[e].moveTo(ox + u0 * ech, oy + v0 * ech);
+      traits[e].lineTo(ox + u1 * ech, oy + v1 * ech);
+    }
+    tracerEtats(traits, largeur);
+  }
+
+  function dessiner(t) {
+    const vmax = sol(t);
+    etatThermo(t);
+    const bandes = hachures(t);
+    const voiles = voilesParBande(null);
+    reflet = ((t / PERIODE) * 16 * 14) % 16; // 14 motifs de pointillés par boucle
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const pas = dz * COS_EL * ech;           // décalage vertical entre deux niveaux, à l'écran
+    const balayage = [0, 0.31 * pas, 0.62 * pas, 0.93 * pas];
+    // f < 1 : balayage raccourci, pour que la tranche la plus basse de la maison ne gomme rien sous le niveau du sol
+    const gommer = (chemin, f = 1) => {
+      ctx.globalCompositeOperation = "destination-out";
+      for (const dv of balayage) { ctx.translate(0, dv * f); ctx.fill(chemin, "evenodd"); ctx.translate(0, -dv * f); }
+      ctx.globalCompositeOperation = "source-over";
+    };
+    // hachures rognées au niveau du sol (B) : la maison est posée sur le plateau, rien d'elle en dessous
+    const auDessusDuSol = (segs) => segs.flatMap(([a, b]) => {
+      if (a[2] >= B && b[2] >= B) return [[a, b]];
+      if (a[2] < B && b[2] < B) return [];
+      const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]);
+      return [[[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B], q]];
+    });
+    const teinteNiveau = (k) => { if (typeof MORPH !== "undefined" && MORPH && MORPH.teintes) pal.gris = MORPH.teintes[k]; };
+    // 1. tout le sol d'abord, du pied de la colline au plateau : chaque tranche cache ce qu'elle recouvre
+    const GRIS_ORIG = pal.gris;
+    for (let k = 0; k < niveaux.length; k++) {
+      const z = niveaux[k];
+      if (MORPH && MORPH.teintes) pal.gris = MORPH.teintes[k];
+      const m = cheminsMaison[k];
+      const s = z < vmax ? cheminSol(contours.contour(VAL, z), z) : null;
+      if (!s) continue;
+      gommer(s.remplir);
+      const largeur = (k + 1) % 5 === 0 ? trait * 2 : trait;
+      if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); tracerEtats(s.traits, largeur); ctx.restore(); }
+      else tracerEtats(s.traits, largeur);
+    }
+    // 2. la maison par-dessus le sol, posée sur le plateau : ses tranches cachent le sol derrière elle
+    for (let k = 0; k < niveaux.length; k++) {
+      const z = niveaux[k];
+      if (z <= B) continue;
+      teinteNiveau(k);
+      const m = cheminsMaison[k];
+      if (m) gommer(m, Math.min(1, (z - B) / dz));
+      tracerVoiles(voiles[k]);
+      tracerBande(niveaux[k - 1] < B ? auDessusDuSol(bandes[k]) : bandes[k], trait * 1.05);
+    }
+    tracerVoiles(voiles[niveaux.length]);
+    if (MORPH && MORPH.teintes) pal.gris = MORPH.teintes[niveaux.length - 1];
+    tracerBande(bandes[niveaux.length], trait * 1.05);
+    // 3. arêtes du toit, un gris plus soutenu, bleues quand l'eau les atteint
+    const tr = traceur();
+    for (const seg of TOIT_FIN) seg.forEach(([x, y, z], i) => {
+      const [u, v] = proj(x, y, z);
+      tr.point(ox + u * ech, oy + v * ech, etat(x, y, z), i === 0);
+    });
+    pal.gris = MORPH && MORPH.toit ? MORPH.toit : pal.grisFort;
+    tracerEtats(tr.traits, trait * (MORPH && MORPH.largeurToit ? MORPH.largeurToit : 1.5));
+    pal.gris = GRIS_ORIG;
+    peindreCarte();
+  }
+
+  // ---------------------------------------------------------------- interface de scène
+  return {
+    periode: PERIODE,
+    cadre: () => calculerCadre(),
+    preparer(c) { cadre = c; redimensionner(); },
+    dessiner,
+    champ(t) { const m = MORPH; MORPH = null; sol(t); MORPH = m; return VAL.slice(); },
+    couleurs: () => ({ niveaux: pal.niveaux, toit: pal.balise, gris: pal.gris, grisFort: pal.grisFort }),
+    morph(o) { MORPH = o; },
+  };
+}
+function creerScene3(CANVAS) {
+  let MORPH = null;
+  const DATA = {"B":0.23,"dz":0.03,"zmax":0.74,"niveaux":[0.015,0.045,0.075,0.105,0.135,0.165,0.195,0.225,0.255,0.285,0.315,0.345,0.375,0.405,0.435,0.465,0.495,0.525,0.555,0.585,0.615,0.645,0.675,0.705,0.735],"maison":[[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.2317],[-0.09,0.2317],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.1435],[0.02,-0.1435],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.1817],[-0.09,0.1817],[-0.09,0.14],[0.02,0.14],[0.02,0.0435],[0.26,0.0435],[0.26,-0.1435]]],[[[0.26,0.0105],[0.26,-0.1105],[0.02,-0.1105],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,0.0105],[0.26,0.0105]]],[[[0.26,-0.0225],[0.26,-0.0775],[0.02,-0.0775],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.0225],[0.26,-0.0225]]],[[[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.16],[-0.3,-0.16]]],[[[-0.3,-0.1562],[-0.3,0.1363],[0.02,0.1363],[0.02,-0.1562],[-0.3,-0.1562]]],[[[-0.3,-0.1338],[-0.3,0.1138],[0.02,0.1138],[0.02,-0.1338],[-0.3,-0.1338]]],[[[-0.3,-0.1112],[-0.3,0.0912],[0.02,0.0912],[0.02,-0.1112],[-0.3,-0.1112]]],[[[-0.3,-0.0888],[-0.3,0.0688],[0.02,0.0688],[0.02,-0.0888],[-0.3,-0.0888]]],[[[-0.3,-0.0663],[-0.3,0.0463],[0.02,0.0463],[0.02,-0.0663],[-0.3,-0.0663]]],[[[0.02,0.0238],[0.02,-0.0438],[-0.3,-0.0438],[-0.3,0.0238],[-0.235,0.0238],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0238],[0.02,0.0238]]],[[[0.02,0.0013],[0.02,-0.0213],[-0.3,-0.0213],[-0.3,0.0013],[-0.235,0.0013],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0013],[0.02,0.0013]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]]],"faces":[{"p":[[-0.3,0.14,0.11],[-0.3,0.14,0.49],[0.02,0.14,0.49],[0.02,0.14,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4],[-0.24,0.14,0.4],[-0.24,0.14,0.11]],"n":[0.0,1.0,0.0]},{"p":[[0.02,-0.16,0.49],[0.02,-0.01,0.69],[0.02,0.14,0.49],[0.02,0.14,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.16,0.36]],"n":[1.0,0.0,0.0]},{"p":[[0.0195,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[0.0195,0.14,0.49]],"n":[0.0,0.8,0.6]},{"p":[[-0.1905,-0.0002,0.677],[-0.2347,0.0005,0.676],[-0.234,0.0447,0.617],[-0.1897,0.044,0.618]],"n":[0.0,0.8,0.6]},{"p":[[-0.24,0.24,0.11],[-0.09,0.24,0.11],[-0.09,0.24,0.34],[-0.24,0.24,0.34]],"n":[0.0,1.0,0.0]},{"p":[[-0.09,0.24,0.34],[-0.09,0.24,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4]],"n":[1.0,0.0,0.0]},{"p":[[-0.09,0.1408,0.3996],[-0.24,0.1415,0.3991],[-0.24,0.2397,0.3402],[-0.24,0.2398,0.3401],[-0.09,0.2398,0.3401]],"n":[0.0,0.5145,0.8575]},{"p":[[0.26,0.06,0.36],[0.26,0.06,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36]],"n":[0.0,1.0,0.0]},{"p":[[0.26,-0.16,0.11],[0.26,0.06,0.11],[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],"n":[1.0,0.0,0.0]},{"p":[[0.26,-0.05,0.46],[0.26,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.26,0.06,0.36],[0.26,0.06,0.36]],"n":[0.0,0.6727,0.7399]},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.235,0.045,0.6167],[-0.235,0.045,0.74]],"n":[0.0,1.0,0.0]},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.19,0.0,0.6767],[-0.19,0.0,0.74]],"n":[1.0,0.0,0.0]},{"p":[[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,0.0,0.74]],"n":[0.0,0.0,1.0]}],"toit":[[[-0.3,0.14,0.49],[0.02,0.14,0.49]],[[0.005,-0.16,0.49],[0.02,-0.16,0.49]],[[-0.3,-0.01,0.69],[-0.288,-0.01,0.69]],[[-0.1983,-0.01,0.69],[0.02,-0.01,0.69]],[[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[-0.3,-0.0225,0.6733]],[[0.02,0.14,0.49],[0.02,-0.01,0.69],[0.02,-0.16,0.49]],[[-0.24,0.14,0.4],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.09,0.14,0.4]],[[0.02,0.06,0.36],[0.26,0.06,0.36]],[[0.182,-0.16,0.36],[0.26,-0.16,0.36]],[[0.02,-0.05,0.46],[0.26,-0.05,0.46]],[[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.1248,0.392]],[[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],[[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.0,0.74]],[[-0.19,0.045,0.74],[-0.19,0.045,0.602]],[[-0.235,0.045,0.74],[-0.235,0.045,0.602]],[[-0.19,0.0,0.74],[-0.19,0.0,0.662]]],"centre":[-0.02,0.04],"demi":[0.4,0.32],"themes":{"nuit":{"fond":"#0b1423","balise":"#fd7837","alerte":"#ef6567","niveaux":["#20aab9","#20aab9","#1eb8b4","#1eb8b4","#28c6ac","#28c6ac","#63d094","#63d094","#8ad977","#8ad977","#b8d964","#b8d964","#e3d657","#e3d657","#ffcc4d","#ffcc4d","#ffb84f","#ffb84f","#ffa34c","#ffa34c","#ffa34c","#ff9046","#ff9046","#ff7b3d","#ff7b3d"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#788190","grisFort":"#a9b2c1","eau":"#40b8ee","humide":"#699aba","reflet":"#c9efff","alphaRonds":0.55,"moisi1":"#8fae62","moisi2":"#c4d88a","salpetre":"#eef3f4","moisiCoeur":"rgba(150,184,98,0.95)","moisiMilieu":"rgba(120,156,80,0.55)","moisiBord":"rgba(120,156,80,0)","salpetreFond":"rgba(238,243,244,0.22)","salpetreLigne":"#eef3f4","aplat":"#1f4965","baliseTexte":"#fd9156","scanVif":"#ffd2ad","scanCoeur":"#fff4ea"},"papier":{"fond":"#f8f6f0","balise":"#f86927","alerte":"#c52a38","niveaux":["#008789","#008789","#008c7c","#008c7c","#0f906e","#0f906e","#449358","#449358","#61953c","#61953c","#859027","#859027","#a58617","#a58617","#bd7b00","#bd7b00","#ca7300","#ca7300","#d66a00","#d66a00","#d66a00","#d55b08","#d55b08","#d34a0f","#d34a0f"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#808693","grisFort":"#535e72","eau":"#006cb5","humide":"#577ca4","reflet":"#84c9e5","alphaRonds":0.38,"moisi1":"#56692f","moisi2":"#2f3c1a","salpetre":"#ffffff","salpetreBord":"#8b939c","moisiCoeur":"rgba(74,94,40,0.85)","moisiMilieu":"rgba(86,105,47,0.45)","moisiBord":"rgba(86,105,47,0)","salpetreFond":"rgba(255,255,255,0.55)","salpetreLigne":"#8b939c","aplat":"#ccdae6","baliseTexte":"#bf4306","scanVif":"#f86927","scanCoeur":"#fff8f2"}}};
+
+  // ---------------------------------------------------------------- réglages
+  const Q = new URLSearchParams(location.search);
+  const TRANSPARENT = Q.get("fond") === "transparent";
+  const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 16);
+  const HACH_FIXES = Q.get("hachures") === "fixes";
+  const REMP_BAS = Q.get("remplissage") === "bas";
+  const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
+  let pal;
+  function choisirTheme() {
+    const q = Q.get("theme"), dt = document.documentElement.dataset.theme;
+    const nom = q === "papier" || q === "nuit" ? q : dt === "light" ? "papier" : "nuit";
+    pal = DATA.themes[nom];
+    document.documentElement.style.setProperty("--fond", TRANSPARENT ? "transparent" : pal.fond);
+  }
+  choisirTheme();
+  new MutationObserver(() => choisirTheme())
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------------------------------------------------------------- géométrie
+  const C45 = Math.SQRT1_2, SIN_EL = 0.5, COS_EL = Math.cos(Math.PI / 6);
+  const proj = (x, y, z) => [(x - y) * C45, (x + y) * C45 * SIN_EL - z * COS_EL];
+
+  const N = 150, EXT = 1.15, CELL = (2 * EXT) / N;
+  const { B, dz, niveaux, maison, toit, centre, demi, faces } = DATA;
+  const [cx, cy] = centre;
+
+  // grandeurs fixes par point de grille (distance au plateau, angle)
+  const D0 = new Float64Array(N * N), ANG = new Float64Array(N * N);
+  const GX = new Float64Array(N * N), GY = new Float64Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const k = i + j * N;
+    const x = -EXT + (i + 0.5) * CELL, y = -EXT + (j + 0.5) * CELL;
+    GX[k] = x; GY[k] = y;
+    const p = 2.6;
+    D0[k] = Math.pow(Math.pow(Math.abs(x - cx) / demi[0], p) + Math.pow(Math.abs(y - cy) / demi[1], p), 1 / p);
+    ANG[k] = Math.atan2(y - cy, x - cx);
+  }
+  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+  // l'eau : un front qui monte par le bas de la colline, marque un temps au pied des murs,
+  // remonte jusqu'au toit, s'y tient, puis redescend. Fonction périodique : la boucle est parfaite.
+  const Z0 = -0.14, Z1 = DATA.zmax + 0.14, PIED = B + 0.012;
+  function front(t) {
+    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    if (u < 0.32) return Z0 + (PIED - Z0) * smooth(0, 0.32, u);        // la colline s'imbibe
+    if (u < 0.66) return PIED + (Z1 - PIED) * smooth(0.32, 0.66, u);   // puis la maison
+    if (u < 0.74) return Z1;                                           // tout est mouillé
+    return Z1 + (Z0 - Z1) * smooth(0.74, 1, u);                        // l'eau redescend
+  }
+  // irrégularité du front : l'eau s'infiltre plus vite par endroits (champ fixe et lisse)
+  // plus une légère pente : l'eau arrive d'abord par l'avant gauche (côté aval)
+  const irregulier = (x, y) => 0.075 * (0.55 * Math.sin(7.1 * x + 1.3) * Math.cos(5.3 * y - 0.4)
+    + 0.30 * Math.sin(13.7 * (0.6 * x - 0.8 * y) + 2.2) + 0.15 * Math.cos(21.3 * (0.9 * x + 0.4 * y)))
+    + 0.05 * (y - cy) - 0.02 * (x - cx);
+  let zf = Z0;
+  const BANDE_FRONT = 0.028;
+  const mouille = (x, y, z) => 1 - smooth(zf + irregulier(x, y) - BANDE_FRONT, zf + irregulier(x, y) + BANDE_FRONT, z);
+  const etat = (x, y, z) => { const w = mouille(x, y, z); return w > 0.6 ? 2 : w > 0.15 ? 1 : 0; };
+
+  // la colline : même forme que les autres versions, immobile, qui gonfle un peu en s'imbibant
+  const BASE = new Float64Array(N * N);
+  for (let k = 0; k < N * N; k++) {
+    const an = ANG[k];
+    const bord = 0.10 * Math.sin(3 * an + 0.7) + 0.06 * Math.sin(5 * an + 2.1) + 0.035 * Math.sin(8 * an + 0.3);
+    BASE[k] = B * (1 - smooth(1.0, 1.95, D0[k] + bord));
+  }
+  const VAL = new Float64Array(N * N);
+  const GONFLEMENT = 0.016;
+  function sol(t) {
+    zf = front(t);
+    let vmax = 0;
+    for (let k = 0; k < N * N; k++) {
+      const b = BASE[k];
+      const v = b > 0.002 ? b + GONFLEMENT * mouille(GX[k], GY[k], b) * smooth(0, 0.05, b) : b;
+      VAL[k] = v;
+      if (v > vmax) vmax = v;
+    }
+    if (MORPH && MORPH.champ) { vmax = 0; for (let k = 0; k < N * N; k++) { VAL[k] = MORPH.champ[k]; if (VAL[k] > vmax) vmax = VAL[k]; } }
+    return vmax;
+  }
+
+  // ---------------------------------------------------------------- hachures de la maison
+  // une famille de plans inclinés n.p = c qui glisse : la maison ne bouge pas, les traits la balaient
+  const NH = (() => { const v = [0.596, 0.596, 0.537], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ECART = 0.04, CYCLES = 8; // écart entre hachures, nombre d'écarts parcourus par boucle
+  const dot = (p) => p[0] * NH[0] + p[1] * NH[1] + p[2] * NH[2];
+  let cMin = Infinity, cMax = -Infinity;
+  for (const f of faces) for (const p of f.p) { const c = dot(p); cMin = Math.min(cMin, c); cMax = Math.max(cMax, c); }
+  // direction des hachures sur chaque face : perpendiculaire à la fois à NH et à la normale de la face
+  for (const f of faces) {
+    const n = f.n;
+    f.dir = [NH[1] * n[2] - NH[2] * n[1], NH[2] * n[0] - NH[0] * n[2], NH[0] * n[1] - NH[1] * n[0]];
+  }
+  const bande = (z) => Math.max(0, Math.ceil((z - niveaux[0]) / dz - 1e-9));
+  function ajouter(bandes, p, q) {
+    if (p[2] > q[2]) [p, q] = [q, p];
+    let deb = p;
+    for (let k = bande(p[2]); k < niveaux.length && niveaux[k] < q[2]; k++) {
+      const z = niveaux[k];
+      if (z <= deb[2]) continue;
+      const u = (z - p[2]) / (q[2] - p[2]);
+      const m = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, z];
+      bandes[k].push([deb, m]);
+      deb = m;
+    }
+    bandes[Math.min(bande(q[2]), niveaux.length)].push([deb, q]);
+  }
+  // segments 3D de hachure découpés par bande de niveau : bandes[k] = [[p0, p1], ...]
+  // les faces peuvent être concaves : on trie les intersections le long de la hachure et on les apparie
+  function hachures(t) {
+    const bandes = Array.from({ length: niveaux.length + 1 }, () => []);
+    const phase = MORPH && MORPH.phase != null ? MORPH.phase : HACH_FIXES ? 0 : ((t / PERIODE) * CYCLES * ECART) % ECART;
+    for (let c = cMin - ECART + phase; c <= cMax; c += ECART) {
+      for (const f of faces) {
+        const P = f.p, pts = [];
+        for (let i = 0; i < P.length; i++) {
+          const a = P[i], b = P[(i + 1) % P.length];
+          const da = dot(a) - c, db = dot(b) - c;
+          if ((da < 0) !== (db < 0)) {
+            const u = da / (da - db);
+            const m = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+            m.s = m[0] * f.dir[0] + m[1] * f.dir[1] + m[2] * f.dir[2];
+            pts.push(m);
+          }
+        }
+        pts.sort((a, b) => a.s - b.s);
+        for (let i = 0; i + 1 < pts.length; i += 2) ajouter(bandes, pts[i], pts[i + 1]);
+      }
+    }
+    return bandes;
+  }
+
+  // ---------------------------------------------------------------- remplissage en ronds
+  // un second front descend du toit jusqu'au pied de la colline : les ronds grandissent à son passage,
+  // puis s'effacent de haut en bas quand l'eau se retire (même front que les lignes)
+  const ZH = DATA.zmax + 0.2, ZBAS = -0.2, BANDE_RONDS = 0.09;
+  let zr = ZH, uCourant = 0;
+  function frontRonds(t) {
+    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    uCourant = u;
+    return ZH + (ZBAS - ZH) * smooth(0.2, 0.7, u);
+  }
+  const irrRonds = (x, y) => 0.06 * (0.6 * Math.sin(6.3 * x - 0.9) * Math.sin(4.7 * y + 1.7) + 0.4 * Math.cos(15.1 * (0.7 * x + 0.7 * y) + 0.5));
+  function remplissage(x, y, z, r) {
+    // r = [retard, vitesse, taille] tirés au hasard une fois pour toutes
+    const retard = r ? (r[0] - 0.5) * 0.22 : 0, bande = r ? 0.035 + r[1] * 0.11 : BANDE_RONDS;
+    let f;
+    if (REMP_BAS) f = 1 - smooth(zf + irregulier(x, y) + retard - bande, zf + irregulier(x, y) + retard + 0.01, z);
+    else {
+      f = smooth(zr - bande, zr + bande, z + irrRonds(x, y) + retard);
+      if (uCourant >= 0.74) f *= smooth(0, 0.6 + (r ? r[1] * 0.4 : 0), mouille(x, y, z + retard * 0.5)); // retrait, lui aussi irrégulier
+    }
+    return f * (r ? 0.75 + r[2] * 0.6 : 1);
+  }
+  // hasard figé : mêmes ronds à chaque boucle
+  let graine = 20261128;
+  const hasard = () => { graine |= 0; graine = (graine + 0x6d2b79f5) | 0; let t = Math.imul(graine ^ (graine >>> 15), 1 | graine); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const alea = () => [hasard(), hasard(), hasard()]; // retard, vitesse, taille
+  const PAS_RONDS = 0.062;
+  const dansAnneaux = (rings, x, y) => {
+    let dedans = false;
+    for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [xi, yi] = r[i], [xj, yj] = r[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dedans = !dedans;
+    }
+    return dedans;
+  };
+  // points du sol (réseau en quinconce), hors emprise de la maison
+  const pointsSol = [];
+  for (let r = 0, y = -EXT; y < EXT; r++, y += PAS_RONDS * 0.866) {
+    for (let x = -EXT + (r % 2) * PAS_RONDS / 2; x < EXT; x += PAS_RONDS) {
+      const i = Math.floor((x + EXT) / CELL), j = Math.floor((y + EXT) / CELL);
+      if (i < 0 || j < 0 || i >= N || j >= N) continue;
+      const jx = x + (hasard() - 0.5) * 0.7 * PAS_RONDS, jy = y + (hasard() - 0.5) * 0.7 * PAS_RONDS;
+      const ii = Math.floor((jx + EXT) / CELL), jj = Math.floor((jy + EXT) / CELL);
+      if (ii < 0 || jj < 0 || ii >= N || jj >= N) continue;
+      if (BASE[ii + jj * N] < 0.006 || dansAnneaux(maison[0], jx, jy)) continue;
+      pointsSol.push([jx, jy, ii + jj * N, alea()]);
+    }
+  }
+  // pour chaque face : réseau de ronds, et découpe en bandes de niveau (le rond est rogné à sa bande
+  // pour que l'aplat passe sous les hachures sans recouvrir celles des bandes voisines)
+  const R_MONDE = 0.78 * PAS_RONDS;
+  const couper = (poly, z, garderDessus) => {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const ina = garderDessus ? a[2] >= z : a[2] <= z, inb = garderDessus ? b[2] >= z : b[2] <= z;
+      if (ina) out.push(a);
+      if (ina !== inb) { const u = (z - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, z]); }
+    }
+    return out;
+  };
+  const bandesFaces = Array.from({ length: niveaux.length + 1 }, () => []);
+  for (const f of faces) {
+    const P = f.p, n = f.n, o = P[0];
+    let a = 1;
+    while (a < P.length - 1 && Math.hypot(P[a][0] - o[0], P[a][1] - o[1], P[a][2] - o[2]) < 1e-6) a++;
+    let e1 = [P[a][0] - o[0], P[a][1] - o[1], P[a][2] - o[2]];
+    const l1 = Math.hypot(...e1); e1 = e1.map((c) => c / l1);
+    const e2 = [n[1] * e1[2] - n[2] * e1[1], n[2] * e1[0] - n[0] * e1[2], n[0] * e1[1] - n[1] * e1[0]];
+    const q = P.map((p) => { const d = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; return [d[0] * e1[0] + d[1] * e1[1] + d[2] * e1[2], d[0] * e2[0] + d[1] * e2[1] + d[2] * e2[2]]; });
+    const u0 = Math.min(...q.map((c) => c[0])), u1 = Math.max(...q.map((c) => c[0]));
+    const v0 = Math.min(...q.map((c) => c[1])), v1 = Math.max(...q.map((c) => c[1]));
+    const points = [];
+    for (let r = 0, v = v0 - PAS_RONDS / 2; v < v1 + PAS_RONDS; r++, v += PAS_RONDS * 0.866) {
+      for (let u = u0 - PAS_RONDS / 2 + (r % 2) * PAS_RONDS / 2; u < u1 + PAS_RONDS; u += PAS_RONDS) {
+        const uj = u + (hasard() - 0.5) * 0.7 * PAS_RONDS, vj = v + (hasard() - 0.5) * 0.7 * PAS_RONDS;
+        if (!dansAnneaux([q], uj, vj) && distRing(q, uj, vj) > R_MONDE) continue;
+        const pt = [o[0] + uj * e1[0] + vj * e2[0], o[1] + uj * e1[1] + vj * e2[1], o[2] + uj * e1[2] + vj * e2[2]];
+        pt.r = alea();
+        points.push(pt);
+      }
+    }
+    for (let k = 0; k <= niveaux.length; k++) {
+      const lo = k === 0 ? -Infinity : niveaux[k - 1], hi = k === niveaux.length ? Infinity : niveaux[k];
+      let poly = P;
+      if (lo > -Infinity) poly = couper(poly, lo, true);
+      if (poly.length >= 3 && hi < Infinity) poly = couper(poly, hi, false);
+      if (poly.length < 3) continue;
+      const pts = points.filter((p) => p[2] >= lo - 1.4 * R_MONDE && p[2] <= hi + 1.4 * R_MONDE);
+      bandesFaces[k].push({ poly, pts, f });
+    }
+  }
+  function distRing(q, u, v) {
+    let d = Infinity;
+    for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+      const [ax, ay] = q[j], [bx, by] = q[i];
+      const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12;
+      const t = Math.max(0, Math.min(1, ((u - ax) * dx + (v - ay) * dy) / l2));
+      d = Math.min(d, Math.hypot(u - ax - t * dx, v - ay - t * dy));
+    }
+    return d;
+  }
+  // ronds d'une liste, rognés à une zone, en couleur pleine (pas de surimpression : l'aplat reste uni)
+  // ronds d'une liste, rognés à une zone, en couleur pleine : un seul tracé pour tous les ronds, l'aplat reste uni
+  function ronds(points, rmax) {
+    const p = new Path2D();
+    let n = 0;
+    for (const pt of points) {
+      const [x, y, z] = pt;
+      const r = rmax * remplissage(x, y, z, pt.r || pt[3]);
+      if (r < 0.35) continue;
+      const [u, v] = proj(x, y, z);
+      const sx = ox + u * ech, sy = oy + v * ech;
+      p.moveTo(sx + r, sy);
+      p.arc(sx, sy, r, 0, 2 * Math.PI);
+      n++;
+    }
+    return n ? p : null;
+  }
+  // l'aplat entier d'une terrasse (ou d'une bande de mur) reçoit une seule opacité : le dégradé vient de la hauteur,
+  // transparent au pied de la colline, opaque à la base de la maison (jamais rond par rond)
+  const opaciteEau = (z) => smooth(0, B, z);
+  function remplirDans(zone, points, rmax, regle = "evenodd", opacite = 1) {
+    if (opacite <= 0.01) return;
+    const p = ronds(points, rmax);
+    if (!p) return;
+    ctx.save();
+    ctx.clip(zone, regle);
+    ctx.globalAlpha = opacite;
+    ctx.fillStyle = pal.aplat;
+    ctx.fill(p, "nonzero");
+    ctx.restore();
+  }
+  function tracerAplatFaces(k) {
+    for (const { poly, pts } of bandesFaces[k]) {
+      if (!pts.length) continue;
+      const zone = new Path2D();
+      poly.forEach(([x, y, z], i) => {
+        const [u, v] = proj(x, y, z);
+        i ? zone.lineTo(ox + u * ech, oy + v * ech) : zone.moveTo(ox + u * ech, oy + v * ech);
+      });
+      zone.closePath();
+      remplirDans(zone, pts, R_MONDE * ech * 1.05);
+    }
+  }
+
+
+  // ---------------------------------------------------------------- lumière : un côté de la maison en légère surbrillance
+  // la lumière vient de la gauche et d'en haut : les murs et pans de toit tournés vers elle reçoivent un voile clair
+  // (fond sombre) ; sur fond clair, ce sont les faces à l'ombre qui reçoivent un voile d'encre, à peine visible
+  const LUMIERE = (() => { const v = [-0.15, 1, 0.55], l = Math.hypot(...v); return v.map((c) => c / l); })();
+  const ALPHA_LUMIERE = 0.18, ALPHA_OMBRE = 0.08;
+  const fondSombre = () => { const h = pal.fond; return parseInt(h.slice(1, 3), 16) + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16) < 240; };
+  const coupeZ = (poly, z, garderDessus) => {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const ina = garderDessus ? a[2] >= z : a[2] <= z, inb = garderDessus ? b[2] >= z : b[2] <= z;
+      if (ina) out.push(a);
+      if (ina !== inb) { const u = (z - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, z]); }
+    }
+    return out;
+  };
+  function voileFace(f) {
+    const n = f.n, e = Math.max(0, n[0] * LUMIERE[0] + n[1] * LUMIERE[1] + n[2] * LUMIERE[2]);
+    const toit = Math.abs(n[2]) > 0.3 ? 0.5 : 1; // le toit, déjà souligné par ses arêtes, en reçoit moins
+    if (fondSombre()) { const a = ALPHA_LUMIERE * toit * smooth(0.35, 0.85, e); return a > 0.004 ? `rgba(235,239,245,${a.toFixed(3)})` : null; }
+    const a = ALPHA_OMBRE * (1 - smooth(0.2, 0.6, e)); return a > 0.004 ? `rgba(22,33,55,${a.toFixed(3)})` : null;
+  }
+  // voiles découpés par bande de niveau, comme les hachures, pour que les tranches plus hautes les cachent au besoin
+  function voilesParBande(T) {
+    const out = Array.from({ length: niveaux.length + 1 }, () => []);
+    for (const f of faces) {
+      const coul = voileFace(f);
+      if (!coul) continue;
+      // seulement la partie hors sol de la face (au-dessus du plateau), pour ne pas éclairer les fondations
+      const hors = coupeZ(f.p, B, true);
+      if (hors.length < 3) continue;
+      const P = T ? hors.map(T(f)) : hors;
+      for (let k = 0; k <= niveaux.length; k++) {
+        const lo = k === 0 ? -Infinity : niveaux[k - 1], hi = k === niveaux.length ? Infinity : niveaux[k];
+        let poly = P;
+        if (lo > -Infinity) poly = coupeZ(poly, lo, true);
+        if (poly.length >= 3 && hi < Infinity) poly = coupeZ(poly, hi, false);
+        if (poly.length < 3) continue;
+        const p = new Path2D();
+        poly.forEach(([x, y, z], i) => { const [u, v] = proj(x, y, z); i ? p.lineTo(ox + u * ech, oy + v * ech) : p.moveTo(ox + u * ech, oy + v * ech); });
+        p.closePath();
+        out[k].push([p, coul]);
+      }
+    }
+    return out;
+  }
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
+
+  // ---------------------------------------------------------------- moisissures et salpêtre, épurés
+  let graine2 = 9031;
+  const h2 = () => { graine2 |= 0; graine2 = (graine2 + 0x6d2b79f5) | 0; let t = Math.imul(graine2 ^ (graine2 >>> 15), 1 | graine2); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const SOL_MAISON = B + 0.012;
+  let graine3 = 5531;
+  const h3 = () => { graine3 |= 0; graine3 = (graine3 + 0x6d2b79f5) | 0; let t = Math.imul(graine3 ^ (graine3 >>> 15), 1 | graine3); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const estMur = (f) => Math.abs(f.n[2]) < 0.05 && Math.min(...f.p.map((p) => p[2])) < B + 0.3;
+  for (const f of faces) {
+    if (!estMur(f)) continue;
+    const e1 = [-f.n[1], f.n[0], 0], o = f.p[0];
+    const q = f.p.map((p) => [(p[0] - o[0]) * e1[0] + (p[1] - o[1]) * e1[1], p[2]]);
+    const u0 = Math.min(...q.map((c) => c[0])), u1 = Math.max(...q.map((c) => c[0]));
+    const zh = Math.max(...q.map((c) => c[1]));
+    f.mur = { e1, o, u0, u1, ph: h2() * 6.3 };
+    // colonies de moisissure : peu de points, plutôt en bas des murs, dans les angles et sous l'égout
+    const L = u1 - u0, nCol = L > 0.25 ? 3 : L > 0.12 ? 2 : 1;
+    const gauss = () => { let a = 0; for (let i = 0; i < 4; i++) a += h2(); return (a - 2) / 0.58; };
+    const dansMur = (u, z) => {
+      let dedans = false;
+      for (let i = 0, j = q.length - 1; i < q.length; j = i++) {
+        const [ui, vi] = q[i], [uj, vj] = q[j];
+        if ((vi > z) !== (vj > z) && u < ((uj - ui) * (z - vi)) / (vj - vi) + ui) dedans = !dedans;
+      }
+      return dedans;
+    };
+    // quelques cristaux de salpêtre : position le long du mur, profondeur sous la ligne (plus serrés près d'elle)
+    f.cristaux = [];
+    if (Math.min(...q.map((c) => c[1])) < SOL_MAISON) {
+      const nC = Math.round((u1 - u0) * 55);
+      for (let i = 0; i < nC; i++) f.cristaux.push({ u: u0 + 0.004 + h3() * (L - 0.008), prof: 0.004 + Math.pow(h3(), 1.7) * 0.06, r: 0.0013 + h3() * 0.0016, seuil: h3() });
+    }
+    f.points = [];
+    for (let c = 0; c < nCol; c++) {
+      const cu = u0 + L * ((c + 0.2 + h2() * 0.6) / nCol);
+      const cz = h2() < 0.6 ? SOL_MAISON + 0.08 + h2() * 0.06 : Math.min(zh, B + 0.26) - 0.035 - h2() * 0.04;
+      if (!dansMur(cu, cz)) continue;
+      const R = 0.028 + h2() * 0.02, nd = 12 + Math.floor(h2() * 8), retard = h2() * 0.2;
+      for (let i = 0; i < nd; i++) {
+        const du = gauss() * R * 0.5, dzz = gauss() * R * 0.42, u = cu + du, z = cz + dzz;
+        if (!dansMur(u, z)) continue;
+        const d = Math.min(1, Math.hypot(du, dzz) / R);
+        f.points.push({ p: [o[0] + u * e1[0], o[1] + u * e1[1], z], r: (0.0017 + h2() * 0.0021) * (1.2 - d * 0.5),
+          seuil: d * 0.7 + h2() * 0.3, retard, ton: h2() < 0.3 ? 1 : 0 });
+      }
+    }
+  }
+  let vieSalp = 0, vieMoisi = 0, fondu = 1;
+  function etatTaches(t) {
+    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    vieSalp = smooth(0.38, 0.6, u);
+    vieMoisi = smooth(0.46, 0.8, u);
+    fondu = 1 - smooth(0.88, 0.98, u);
+  }
+  const ecran = (p) => { const [u, v] = proj(p[0], p[1], p[2]); return [ox + u * ech, oy + v * ech]; };
+  function tracerTaches(k) {
+    if (fondu <= 0 || (vieSalp <= 0 && vieMoisi <= 0)) return;
+    for (const { poly, f } of bandesFaces[k]) {
+      if (!f.mur) continue;
+      const zone = new Path2D();
+      poly.forEach((p, i) => { const [sx, sy] = ecran(p); i ? zone.lineTo(sx, sy) : zone.moveTo(sx, sy); });
+      zone.closePath();
+      ctx.save();
+      ctx.clip(zone);
+      ctx.globalAlpha = fondu;
+      // salpêtre : bande douce sous une ligne ondulée qui monte avec l'humidité
+      if (vieSalp > 0) {
+        const m = f.mur, haut = [];
+        for (let u = m.u0; u <= m.u1 + 1e-9; u += 0.006) {
+          const z = SOL_MAISON - 0.02 + (0.075 + 0.014 * Math.sin(u * 34 + m.ph) + 0.007 * Math.sin(u * 83 + 2 * m.ph)) * vieSalp;
+          haut.push([m.o[0] + u * m.e1[0], m.o[1] + u * m.e1[1], z]);
+        }
+        const bas = haut.slice().reverse().map((p) => [p[0], p[1], B - 0.12]);
+        const bandeP = new Path2D(), ligne = new Path2D();
+        haut.concat(bas).forEach((p, i) => { const [sx, sy] = ecran(p); i ? bandeP.lineTo(sx, sy) : bandeP.moveTo(sx, sy); });
+        bandeP.closePath();
+        haut.forEach((p, i) => { const [sx, sy] = ecran(p); i ? ligne.lineTo(sx, sy) : ligne.moveTo(sx, sy); });
+        ctx.globalAlpha = fondu;
+        ctx.fillStyle = pal.salpetreFond;
+        ctx.fill(bandeP);
+        ctx.strokeStyle = pal.salpetreLigne;
+        ctx.lineWidth = trait * 1.4;
+        ctx.stroke(ligne);
+      }
+      // cristaux de salpêtre, peu nombreux, sous la ligne
+      if (vieSalp > 0 && f.cristaux.length) {
+        const m = f.mur, cr = new Path2D();
+        for (const c of f.cristaux) {
+          const g = smooth(c.seuil * 0.7, c.seuil * 0.7 + 0.3, vieSalp);
+          if (g <= 0) continue;
+          const zl = SOL_MAISON - 0.02 + (0.075 + 0.014 * Math.sin(c.u * 34 + m.ph) + 0.007 * Math.sin(c.u * 83 + 2 * m.ph)) * vieSalp;
+          const z = zl - c.prof;
+          if (z < SOL_MAISON - 0.02) continue;
+          const [cx, cy] = ecran([m.o[0] + c.u * m.e1[0], m.o[1] + c.u * m.e1[1], z]), r = Math.max(0.7, c.r * ech * g);
+          cr.moveTo(cx + r, cy); cr.arc(cx, cy, r, 0, 2 * Math.PI);
+        }
+        ctx.globalAlpha = fondu;
+        ctx.fillStyle = pal.salpetre; ctx.fill(cr);
+        if (pal.salpetreBord) { ctx.strokeStyle = pal.salpetreBord; ctx.lineWidth = 0.6; ctx.stroke(cr); }
+      }
+      // moisissures : points en deux tons, le centre de la colonie d'abord
+      if (vieMoisi > 0 && f.points.length) {
+        const tons = [new Path2D(), new Path2D()];
+        for (const e of f.points) {
+          const g = smooth(e.seuil * 0.6 + e.retard, e.seuil * 0.6 + e.retard + 0.2, vieMoisi);
+          if (g <= 0) continue;
+          const [cx, cy] = ecran(e.p), r = e.r * ech * g;
+          if (r < 0.3) continue;
+          tons[e.ton].moveTo(cx + r, cy); tons[e.ton].arc(cx, cy, r, 0, 2 * Math.PI);
+        }
+        ctx.globalAlpha = fondu;
+        ctx.fillStyle = pal.moisi1; ctx.fill(tons[0]);
+        ctx.fillStyle = pal.moisi2; ctx.fill(tons[1]);
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---------------------------------------------------------------- dessin
+  const canvas = CANVAS;
+  const ctx = canvas.getContext("2d");
+  const contours = d3.contours().size([N, N]).smooth(true);
+  let W = 0, H = 0, dpr = 1, ech = 1, ox = 0, oy = 0, trait = 1;
+  let cadre = null, cheminsMaison = [], cheminToit = null;
+
+  // cadrage fixe calculé une fois sur toute la boucle (pas de saut d'échelle)
+  function calculerCadre() {
+    let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
+    const prendre = (x, y, z) => { const [u, v] = proj(x, y, z); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); };
+    for (let s = 0; s < 16; s++) {
+      sol((s / 16) * PERIODE);
+      const mp = contours.contour(VAL, niveaux[0]);
+      for (const poly of mp.coordinates) for (const ring of poly) for (const [gx, gy] of ring) prendre(-EXT + gx * CELL, -EXT + gy * CELL, niveaux[0]);
+    }
+    for (const seg of toit) for (const [x, y, z] of seg) prendre(x, y, z);
+    return { u0, u1, v0, v1 };
+  }
+
+  function chemin(rings, z) {
+    const p = new Path2D();
+    for (const ring of rings) {
+      ring.forEach(([x, y], i) => {
+        const [u, v] = proj(x, y, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+      });
+      p.closePath();
+    }
+    return p;
+  }
+
+  // un tracé par état (gris, humide, eau) : on coupe les lignes là où l'état change
+  function traceur() {
+    const traits = [new Path2D(), new Path2D(), new Path2D()];
+    let prec = -1, px = 0, py = 0;
+    return {
+      traits,
+      point(sx, sy, e, debut) {
+        if (debut || e !== prec) {
+          traits[e].moveTo(debut ? sx : px, debut ? sy : py);
+          if (!debut) traits[e].lineTo(sx, sy);
+        } else traits[e].lineTo(sx, sy);
+        prec = e; px = sx; py = sy;
+      },
+    };
+  }
+
+  function cheminSol(mp, z) {
+    const p = new Path2D(), tr = traceur();
+    for (const poly of mp.coordinates) for (const ring of poly) {
+      ring.forEach(([gx, gy], i) => {
+        const x = -EXT + gx * CELL, y = -EXT + gy * CELL;
+        const [u, v] = proj(x, y, z);
+        const sx = ox + u * ech, sy = oy + v * ech;
+        i ? p.lineTo(sx, sy) : p.moveTo(sx, sy);
+        tr.point(sx, sy, etat(x, y, z), i === 0);
+      });
+      p.closePath();
+    }
+    return { remplir: p, traits: tr.traits };
+  }
+
+  function dehors(p) {
+    const q = new Path2D();
+    q.rect(-1e5, -1e5, 2e5, 2e5);
+    q.addPath(p);
+    return q;
+  }
+
+  const TOIT_FIN = toit.map((seg) => {
+    const out = [seg[0]];
+    for (let i = 1; i < seg.length; i++) {
+      const a = seg[i - 1], b = seg[i];
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 0.008));
+      for (let j = 1; j <= n; j++) out.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n, a[2] + (b[2] - a[2]) * j / n]);
+    }
+    return out;
+  });
+
+  function redimensionner() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    const marge = 0.07;
+    const lu = cadre.u1 - cadre.u0, lv = cadre.v1 - cadre.v0;
+    ech = Math.min((W * (1 - 2 * marge)) / lu, (H * (1 - 2 * marge)) / lv);
+    ox = (W - lu * ech) / 2 - cadre.u0 * ech;
+    oy = (H - lv * ech) / 2 - cadre.v0 * ech;
+    trait = Math.min(2.2, Math.max(0.9, ech / 520));
+    cheminsMaison = maison.map((rings, k) => (rings.length ? chemin(rings, niveaux[k]) : null));
+    cheminToit = null; // recalculé à chaque image selon l'eau
+  }
+
+  let reflet = 0;
+  function tracerEtats(traits, largeur) {
+    const couleurs = [pal.gris, pal.humide, pal.eau];
+    for (let e = 0; e < 3; e++) {
+      ctx.strokeStyle = couleurs[e];
+      ctx.lineWidth = largeur;
+      ctx.stroke(traits[e]);
+    }
+    // reflet qui coule le long des lignes mouillées
+    ctx.save();
+    ctx.setLineDash([3, 13]);
+    ctx.lineDashOffset = -reflet;
+    ctx.strokeStyle = pal.reflet;
+    ctx.lineWidth = largeur;
+    ctx.stroke(traits[2]);
+    ctx.restore();
+  }
+
+  function tracerBande(segs, largeur) {
+    if (!segs.length) return;
+    const traits = [new Path2D(), new Path2D(), new Path2D()];
+    for (const [a, b] of segs) {
+      const e = etat((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+      const [u0, v0] = proj(a[0], a[1], a[2]), [u1, v1] = proj(b[0], b[1], b[2]);
+      traits[e].moveTo(ox + u0 * ech, oy + v0 * ech);
+      traits[e].lineTo(ox + u1 * ech, oy + v1 * ech);
+    }
+    tracerEtats(traits, largeur);
+  }
+
+  function dessiner(t) {
+    const vmax = sol(t);
+    zr = frontRonds(t);
+    etatTaches(t);
+    // ronds du sol rangés par terrasse (le niveau juste en dessous de leur hauteur)
+    const terrasses = Array.from({ length: niveaux.length }, () => []);
+    for (const [x, y, k, r] of pointsSol) {
+      const h = VAL[k];
+      const j = Math.floor((h - niveaux[0]) / dz);
+      if (j < 0 || j >= niveaux.length) continue;
+      terrasses[j].push([x, y, niveaux[j], r]);
+    }
+    const bandes = hachures(t);
+    const voiles = voilesParBande(null);
+    reflet = ((t / PERIODE) * 16 * 14) % 16; // 14 motifs de pointillés par boucle
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const pas = dz * COS_EL * ech;           // décalage vertical entre deux niveaux, à l'écran
+    const balayage = [0, 0.31 * pas, 0.62 * pas, 0.93 * pas];
+    // f < 1 : balayage raccourci, pour que la tranche la plus basse de la maison ne gomme rien sous le niveau du sol
+    const gommer = (chemin, f = 1) => {
+      ctx.globalCompositeOperation = "destination-out";
+      for (const dv of balayage) { ctx.translate(0, dv * f); ctx.fill(chemin, "evenodd"); ctx.translate(0, -dv * f); }
+      ctx.globalCompositeOperation = "source-over";
+    };
+    // hachures rognées au niveau du sol (B) : la maison est posée sur le plateau, rien d'elle en dessous
+    const auDessusDuSol = (segs) => segs.flatMap(([a, b]) => {
+      if (a[2] >= B && b[2] >= B) return [[a, b]];
+      if (a[2] < B && b[2] < B) return [];
+      const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]);
+      return [[[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B], q]];
+    });
+    const teinteNiveau = (k) => { if (typeof MORPH !== "undefined" && MORPH && MORPH.teintes) pal.gris = MORPH.teintes[k]; };
+    // 1. tout le sol d'abord, du pied de la colline au plateau : chaque tranche cache ce qu'elle recouvre
+    const GRIS_ORIG = pal.gris;
+    for (let k = 0; k < niveaux.length; k++) {
+      const z = niveaux[k];
+      if (MORPH && MORPH.teintes) pal.gris = MORPH.teintes[k];
+      const m = cheminsMaison[k];
+      const s = z < vmax ? cheminSol(contours.contour(VAL, z), z) : null;
+      if (!s) continue;
+      gommer(s.remplir);
+      // l'aplat de la terrasse, sous sa ligne de niveau, rogné au sol de ce niveau et à sa pente (hors maison)
+      // ronds de cette terrasse et des deux voisines, ramenés à ce niveau : sur les pentes raides,
+      // les terrasses sont étroites et un rond voisin comble les trous de l'aplat
+      const voisins = [];
+      for (let d = -1; d <= 1; d++) for (const p of terrasses[k + d] || []) { const q = [p[0], p[1], z, p[3]]; voisins.push(q); }
+      if (voisins.length) {
+        const zone = new Path2D();
+        for (const dv of balayage) zone.addPath(s.remplir, new DOMMatrix().translate(0, dv));
+        if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero", opaciteEau(z)); ctx.restore(); }
+        else remplirDans(zone, voisins, PAS_RONDS * ech * 1.6, "nonzero", opaciteEau(z));
+      }
+      const largeur = (k + 1) % 5 === 0 ? trait * 2 : trait;
+      if (m) { ctx.save(); ctx.clip(dehors(m), "evenodd"); tracerEtats(s.traits, largeur); ctx.restore(); }
+      else tracerEtats(s.traits, largeur);
+    }
+    // 2. la maison par-dessus le sol, posée sur le plateau : ses tranches cachent le sol derrière elle
+    for (let k = 0; k < niveaux.length; k++) {
+      const z = niveaux[k];
+      if (z <= B) continue;
+      teinteNiveau(k);
+      const m = cheminsMaison[k];
+      if (m) gommer(m, Math.min(1, (z - B) / dz));
+      tracerAplatFaces(k);
+      tracerVoiles(voiles[k]);
+      tracerTaches(k);
+      tracerBande(niveaux[k - 1] < B ? auDessusDuSol(bandes[k]) : bandes[k], trait * 1.05);
+    }
+    tracerAplatFaces(niveaux.length);
+    tracerVoiles(voiles[niveaux.length]);
+    tracerTaches(niveaux.length);
+    if (MORPH && MORPH.teintes) pal.gris = MORPH.teintes[niveaux.length - 1];
+    tracerBande(bandes[niveaux.length], trait * 1.05);
+    // 3. arêtes du toit, un gris plus soutenu, bleues quand l'eau les atteint
+    const tr = traceur();
+    for (const seg of TOIT_FIN) seg.forEach(([x, y, z], i) => {
+      const [u, v] = proj(x, y, z);
+      tr.point(ox + u * ech, oy + v * ech, etat(x, y, z), i === 0);
+    });
+    pal.gris = MORPH && MORPH.toit ? MORPH.toit : pal.grisFort;
+    tracerEtats(tr.traits, trait * (MORPH && MORPH.largeurToit ? MORPH.largeurToit : 1.5));
+    pal.gris = GRIS_ORIG;
+  }
+
+  // ---------------------------------------------------------------- interface de scène
+  return {
+    periode: PERIODE,
+    cadre: () => calculerCadre(),
+    preparer(c) { cadre = c; redimensionner(); },
+    dessiner,
+    champ(t) { const m = MORPH; MORPH = null; sol(t); MORPH = m; return VAL.slice(); },
+    couleurs: () => ({ niveaux: pal.niveaux, toit: pal.balise, gris: pal.gris, grisFort: pal.grisFort }),
+    morph(o) { MORPH = o; },
+  };
+}
+
+(() => {
+  // ---------------------------------------------------------------- chef d'orchestre
+  const Q = new URLSearchParams(location.search);
+  const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const MORPHE = 2.6;         // durée d'une métamorphose, en secondes
+  const ECART = 0.04;         // écart des hachures (identique dans les trois scènes)
+  const toiles = [...document.querySelectorAll("canvas.scene")];
+  const scenes = [creerScene1(toiles[0]), creerScene2(toiles[1]), creerScene3(toiles[2])];
+  const P = scenes.map((s) => s.periode);
+  // déroulé : scène 1, métamorphose 1 vers 2, scène 2, scène 3 (même image au repos : enchaînement direct),
+  // métamorphose 3 vers 1, puis on reboucle
+  const SEG = [
+    { type: "scene", k: 0, d: P[0] },
+    { type: "morph", de: 0, vers: 1, d: MORPHE },
+    { type: "scene", k: 1, d: P[1] },
+    { type: "scene", k: 2, d: P[2] },
+    { type: "morph", de: 2, vers: 0, d: MORPHE },
+  ];
+  const TOTAL = SEG.reduce((a, s) => a + s.d, 0);
+  const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+  const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const melange = (a, b, m) => { const A = hex(a), B = hex(b); return "#" + A.map((c, i) => Math.round(c + (B[i] - c) * m).toString(16).padStart(2, "0")).join(""); };
+  const champ = new Float64Array(scenes[0].champ(0).length);
+  // cadrage commun : l'union des cadrages des trois scènes
+  function cadreCommun() {
+    const c = scenes.map((s) => s.cadre());
+    return { u0: Math.min(...c.map((x) => x.u0)), u1: Math.max(...c.map((x) => x.u1)),
+             v0: Math.min(...c.map((x) => x.v0)), v1: Math.max(...c.map((x) => x.v1)) };
+  }
+  const CADRE = cadreCommun();
+  const preparer = () => scenes.forEach((s) => s.preparer(CADRE));
+  preparer();
+
+  let tCourant = 0;
+  function montrer(i) { toiles.forEach((c, j) => (c.style.opacity = j === i ? 1 : 0)); }
+  function dessiner(T) {
+    tCourant = T;
+    T = ((T % TOTAL) + TOTAL) % TOTAL;
+    let i = 0, x = T;
+    while (i < SEG.length - 1 && x >= SEG[i].d) { x -= SEG[i].d; i++; }
+    const sg = SEG[i];
+    if (sg.type === "scene") {
+      scenes[sg.k].morph(null);
+      scenes[sg.k].dessiner(x);
+      montrer(sg.k);
+    } else {
+      // la métamorphose se dessine avec le moteur gris (scène 2 ou 3), en lui imposant :
+      // un sol qui passe d'une forme à l'autre, des teintes qui glissent, le toit qui change de couleur
+      const m = smooth(x / sg.d);
+      const moteur = sg.de === 0 ? 1 : 2;               // scène grise utilisée pour dessiner
+      const colore = scenes[0].couleurs(), gris = scenes[moteur].couleurs();
+      let A, Bc, cA, cB, tA, tB, lA, lB;
+      if (sg.de === 0) {                                  // couleurs vers gris, sol mouvant vers sol posé
+        A = scenes[0].champ(P[0] + x); Bc = scenes[1].champ(0);
+        cA = colore.niveaux; cB = colore.niveaux.map(() => gris.gris);
+        tA = colore.toit; tB = gris.grisFort; lA = 1.7; lB = 1.5;
+      } else {                                           // gris vers couleurs, sol posé vers sol mouvant
+        A = scenes[2].champ(0); Bc = scenes[0].champ(x - sg.d);
+        cA = colore.niveaux.map(() => gris.gris); cB = colore.niveaux;
+        tA = gris.grisFort; tB = colore.toit; lA = 1.5; lB = 1.7;
+      }
+      for (let k = 0; k < champ.length; k++) champ[k] = A[k] + (Bc[k] - A[k]) * m;
+      scenes[moteur].morph({
+        champ,
+        teintes: cA.map((c, k) => melange(c, cB[k], m)),
+        toit: melange(tA, tB, m),
+        largeurToit: lA + (lB - lA) * m,
+        phase: (ECART * x / sg.d) % ECART,               // les hachures défilent sans à-coup
+      });
+      scenes[moteur].dessiner(0);
+      scenes[moteur].morph(null);
+      montrer(moteur);
+    }
+  }
+
+  addEventListener("resize", () => { preparer(); dessiner(tCourant); });
+  new MutationObserver(() => { dessiner(tCourant); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  if (FIXE) { dessiner(0.5 * P[0]); return; }
+  let pause = false, avant = null, temps = 0;
+  // introduction, une seule fois à l'ouverture : la scène grandit en tournant légèrement, le déroulé
+  // continue dessous (le temps de la boucle n'est pas décalé)
+  const INTRO = 1.6, calqueIntro = document.getElementById("intro");
+  let debutIntro = null, introFinie = false;
+  const sortieDouce = (x) => 1 - Math.pow(1 - x, 3);
+  const rebond = (x) => { const c = 1.25; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  function intro(now) {
+    if (introFinie) return;
+    if (debutIntro === null) debutIntro = now;
+    const x = Math.min(1, (now - debutIntro) / 1000 / INTRO);
+    if (x >= 1) { calqueIntro.style.transform = ""; calqueIntro.style.opacity = ""; introFinie = true; return; }
+    const ech = 0.1 + 0.9 * rebond(x), angle = -9 * (1 - sortieDouce(x));
+    calqueIntro.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${ech.toFixed(4)})`;
+    calqueIntro.style.opacity = Math.min(1, x / 0.35).toFixed(3);
+  }
+  // 30 images par seconde au plus, moins si l'appareil est lent : le dessin prend au plus un tiers du temps
+  let pas = 30;
+  function boucle(now) {
+    if (pause) return;
+    requestAnimationFrame(boucle);
+    if (avant !== null && now - avant < pas) return;
+    if (avant !== null) temps = (temps + Math.min(0.2, (now - avant) / 1000)) % TOTAL;
+    avant = now;
+    intro(now);
+    const debut = performance.now();
+    dessiner(temps);
+    pas += (Math.min(150, Math.max(30, 3 * (performance.now() - debut))) - pas) / 8;
+  }
+  window.maison = {
+    temps: () => temps,
+    arreter() { pause = true; },
+    jouer() { if (pause) { pause = false; avant = null; requestAnimationFrame(boucle); } },
+  };
+  requestAnimationFrame(boucle);
+})();
+</script>
+</body>
+</html>
