@@ -107,7 +107,7 @@ Une commande que notre serveur n'a pas ouverte ne vaut rien. Une erreur inattend
 | `status` : `declined` | Refusé, rien de débité | Rien |
 | `status` : `refund_failed` | PayPal a refusé ou rendu une partie | Renvoyer l'événement du paiement ; sinon rembourser dans PayPal (180 jours), puis le renvoyer |
 | `status` : `paid`, `refund_requested` qui durent | Panne | Renvoyer l'événement du paiement |
-| `refund_doubt` | PayPal annonce l'échec d'un remboursement inconnu, et l'encaissement n'est pas remboursé | Regarder dans PayPal ; renvoyer l'événement du paiement |
+| `refund_doubt` | PayPal annonce l'échec d'un remboursement inconnu, et l'encaissement n'est pas remboursé | Renvoyer l'événement ne change rien : rembourser dans PayPal, puis lever le doute dans SQL Editor (`update public.purchases set refund_doubt = false where order_id = '…'`) |
 | `anomaly` | Encaissé, mais pas comme la page notée (montant, devise, vendeur…) : ni crédit ni e-mail, remboursé | Comprendre pourquoi ; rembourser dans PayPal si `refund_failed` |
 | `dispute` : `open`, `reversed` | Litige, ou paiement repris par PayPal ; les crédits restent | Répondre dans PayPal |
 | `email_status` : `failed` | Brevo a refusé (clé, expéditeur) | Corriger, puis renvoyer l'événement : un seul e-mail part |
