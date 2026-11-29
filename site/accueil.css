@@ -134,8 +134,9 @@ main > section.avec-encadre { padding-top: clamp(8px, 1.5vw, 16px); }
 #expert:is(.en-pause, .hors-vue) .bop-icone * { animation-play-state: paused !important; }
 
 /* Pied de page sur la vue aérienne */
-footer.pied-nuit { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 24px 48px; min-height: clamp(280px, 26vw, 360px); padding-block: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 36px); overflow: clip; }
-.pied-fond { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.75) saturate(1.2); }
+footer.pied-nuit { isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(clamp(150px, 13vw, 190px), 1fr) auto; gap: 24px 48px; min-height: clamp(280px, 26vw, 360px); padding-block: clamp(40px, 5vw, 64px) clamp(24px, 3vw, 36px); overflow: clip; }
+/* La vue (image, puis canvas) s’arrête au-dessus de la note et s’y fond. */
+.pied-fond { position: absolute; z-index: -2; grid-row: auto / -2; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.75) saturate(1.2); mask-image: linear-gradient(#000 80%, transparent); }
 .pied-nuit::after { content: ''; position: absolute; z-index: -1; inset: 0; --v: var(--nuit); background: linear-gradient(90deg, var(--v) 0, color-mix(in srgb, var(--v) 82%, transparent) 30%, color-mix(in srgb, var(--v) 35%, transparent) 58%, color-mix(in srgb, var(--v) 70%, transparent) 100%), linear-gradient(180deg, color-mix(in srgb, var(--v) 60%, transparent) 0, transparent 28%, transparent 70%, color-mix(in srgb, var(--v) 70%, transparent) 100%); }
 .pied-nuit .marque { gap: .24em; color: var(--encre); font-size: clamp(2.1rem, 3.6vw, 2.9rem); letter-spacing: -.04em; }
 .pied-nuit .marque svg { height: .78em; }
@@ -183,6 +184,7 @@ main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap:
 .questions details p { margin: 0 0 16px; max-width: 62ch; scroll-margin-top: 80px; }
 
 @media (max-width: 900px) {
+  .pied-tete p { max-width: 22em; }
   .limites ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accroche { max-width: 640px; min-height: 0; padding-top: 36px; }
   .cadre { position: relative; margin: 4px 0; }
@@ -204,7 +206,9 @@ main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap:
   main > section.sous-accroche { grid-template-columns: 1fr; }
   .lecteur li { padding-inline: 8px; justify-content: start; }
   .lecteur .src { display: none; }
-  footer.pied-nuit { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
+  footer.pied-nuit { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: 0; }
+  /* Plus bas que la phrase, à côté des liens. */
+  .pied-fond { translate: 0 40px; mask-image: linear-gradient(transparent, #000 15%, #000 80%, transparent); }
   .pied-nuit::after { background: linear-gradient(180deg, color-mix(in srgb, var(--nuit) 88%, transparent), color-mix(in srgb, var(--nuit) 70%, transparent)); }
   .pied-nuit .pied-liens { justify-items: start; text-align: left; }
   .pied-nuit .pied-liens > :is(a, button) { min-height: 44px; }
@@ -227,7 +231,7 @@ main > section.questions { display: grid; grid-template-columns: 1fr 1.7fr; gap:
 }
 @media print {
   .cadre, .lecteur, .pied-fond, .pied-nuit::after { display: none !important; }
-  footer.pied-nuit { min-height: 0; }
+  footer.pied-nuit { grid-template-rows: auto; min-height: 0; }
   :root { scroll-behavior: auto; }
   .page:has(> .entete) { position: static; padding-inline: 0; border-color: currentColor; }
 }
