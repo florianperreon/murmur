@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<title>Previo</title>
+<rect width="32" height="32" rx="7" fill="#0b1423"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="16.0" cy="19.56" rx="12.4" ry="7.16" stroke="#1ec8b4" stroke-width="2"/>
+<path fill="#0b1423" stroke="#0b1423" stroke-width="3.2" d="M10.56 5.28L21.44 11.56L24.94 14.6L24.94 20.67L17.93 24.72L7.06 18.44L7.06 12.37Z"/>
+<path stroke="#ebeff5" stroke-width="2" d="M7.06 12.37L7.06 18.44L17.93 24.72L24.94 20.67L24.94 14.6M17.93 24.72L17.93 18.65"/>
+<path stroke="#fd7837" stroke-width="2.3" d="M7.06 12.37L17.93 18.65L21.44 11.56L10.56 5.28ZM21.44 11.56L24.94 14.6"/>
+</g></svg>
