@@ -189,12 +189,14 @@
   </aside>
 
   <dialog id="scan" class="scan" aria-labelledby="scan-titre" aria-describedby="scan-lieu">
-    <p id="scan-titre" class="scan-sur">Analyse du bien</p>
-    <p id="scan-lieu" class="scan-lieu"></p>
-    <p id="scan-pastille" class="scan-pastille"><i aria-hidden="true"></i><span id="scan-compte"></span></p>
-    <p id="scan-sources" class="scan-sources"></p>
+    <div class="scan-tete">
+      <p id="scan-titre" class="scan-sur">Analyse du bien</p>
+      <p id="scan-lieu" class="scan-lieu"></p>
+      <p id="scan-pastille" class="scan-pastille"><i aria-hidden="true"></i><strong id="scan-n">0</strong> <span id="scan-mot">données publiques analysées</span></p>
+      <p id="scan-dit" class="hors-ecran" role="status"></p>
+    </div>
     <div id="scan-scene" class="scan-scene"></div>
-    <p id="scan-lent" hidden>Une source tarde. Le rapport s’ouvrira même sans elle.</p>
+    <p id="scan-lent" role="status" hidden>Une source tarde. Le rapport s’ouvrira même sans elle.</p>
     <button type="button" id="scan-passer" autofocus>Passer</button>
   </dialog>
 
