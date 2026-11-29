@@ -39,8 +39,12 @@ esac
 FAUX
 cat > "$RACINE/bin/curl" <<'FAUX'
 #!/usr/bin/env bash
-while [ $# -gt 0 ]; do case $1 in -o) sortie=$2; shift 2 ;; -w|-H|--max-time) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done
+# Fichiers : sans-certificat (https refusé, http ouvert), https-coupe (panne), ancienne-adresse (301).
+while [ $# -gt 0 ]; do case $1 in -k|--insecure|-L|--location) exit 99 ;; -o) sortie=$2; shift 2 ;; -w|-H|--max-time) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done
 echo "$url" >> "$FIX/curl.log"
+[ -e "$FIX/ancienne-adresse" ] && { printf 301; exit 0; }
+[ -e "$FIX/sans-certificat" ] && { [[ $url != https:* ]] || exit 60; url=https:${url#http:}; }
+[ -e "$FIX/https-coupe" ] && { [[ $url != https:* ]] || exit 7; url=https:${url#http:}; }
 [[ $url == https://prod.invalid/site/* ]] || exit 6
 [ -e "$FIX/tuer-curl" ] && { rm "$FIX/tuer-curl"; pkill -9 -f "$FIX/murmur/site/scripts/livrer.sh"; }
 chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b' "${chemin//%/\\x}")
@@ -48,6 +52,10 @@ chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b'
 [ -e "$FIX/pages-casse" ] && [[ $chemin == *.html ]] && { printf 404; exit 0; }
 [ -e "$FIX/config-autre" ] && [[ $chemin == */config.js ]] && { echo autre > "$sortie"; printf 200; exit 0; }
 "$VRAI_GIT" -C "$FIX/origin.git" show "main:$chemin" > "$sortie" 2>/dev/null && printf 200 || printf 404
+FAUX
+cat > "$RACINE/bin/date" <<'FAUX'
+#!/usr/bin/env bash
+if [ "$*" = +%F ] && [ -s "$FIX/date" ]; then cat "$FIX/date"; else exec /usr/bin/date "$@"; fi
 FAUX
 chmod +x "$RACINE"/bin/*
 export PATH="$RACINE/bin:$PATH"
@@ -69,6 +77,7 @@ monter() { # [--schema] : note le schéma comme appliqué
   ecrire "$m/site/schema.sql" 'select 1;'
   local t; for t in "$SOURCE"/site/tests/*.sql; do ecrire "$m/site/tests/${t##*/}" 'select 2;'; done # ceux que lit just sql
   ecrire "$m/site/AGENTS.md" '@DROITS.md'; ecrire "$m/site/DROITS.md" 'Droits'; ecrire "$m/site/RELECTURE.md" 'Relecture'
+  ecrire "$m/site/legal.html" '<p>Mentions</p>'; ecrire "$m/site/rgpd/registre.md" 'Registre'; ecrire "$m/site/supabase/stripe.sql" 'select 3;'
   ecrire "$m/todo.md" 'à faire'
   commit "$m" "Départ"
   git -C "$m" remote add origin "$FIX/origin.git"
@@ -398,6 +407,29 @@ e_prod_incorrecte() {
   monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/pages-casse"
   livrer w1 "$r"; code 26; dit 'compte.html : HTTP 404'; dit 'just rollback'; rm "$FIX/pages-casse"; : > "$FIX/config-autre"
   livrer w1 "$r"; code 26; dit 'config.js'; rm "$FIX/config-autre"; livrer w1 "$r"; livre 0.1.0; versions 1
+}
+e_certificat_absent() {
+  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/sans-certificat"; echo 2026-12-12 > "$FIX/date"
+  livrer w1 "$r"; code 0; dit 'ATTENTION : certificat HTTPS refusé, vérification en http'
+  [[ ${SORTIE##*$'\n'} =~ ^LIVRE\ version=0.1.0\ sha=[0-9a-f]{40}\ url=http://prod.invalid/site/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
+  # La vérification reste entière en http.
+  : > "$FIX/config-autre"; livrer w1 "$r"; code 26; dit 'config.js'; rm "$FIX/config-autre"
+  : > "$FIX/pages-fige"; livrer w1 "$r"; code 25; dit 'Pas encore en ligne'; rm "$FIX/pages-fige"
+  # Passé la date : refus. Certificat valable : https de nouveau, sans rien dire.
+  echo 2026-12-13 > "$FIX/date"; livrer w1 "$r"; code 25; dit 'n’est plus admise'; propre
+  rm "$FIX/sans-certificat"; : > "$FIX/curl.log"; livrer w1 "$r"; livre 0.1.0; versions 1
+  ! grep -q ATTENTION <<< "$SORTIE" || rate "http annoncé"; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
+}
+e_https_en_panne() { # panne sans rapport avec le certificat : jamais de http
+  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/https-coupe"; echo 2026-12-01 > "$FIX/date"
+  livrer w1 "$r"; code 25; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
+  rm "$FIX/https-coupe"; livrer w1 "$r"; livre 0.1.0; versions 1
+}
+e_changement_adresse() { # main vérifie à une adresse qui redirige ; la branche apporte la nouvelle
+  monter; sed -i 's/^PAUSE=10$/PAUSE=10 # nouveau/' "$FIX/murmur-w1/site/scripts/livrer.sh"; commit "$FIX/murmur-w1" "Nouvelle adresse"; local r; r=$(sha w1); : > "$FIX/ancienne-adresse"
+  livrer w1 "$r"; code 25; dit 'HTTP 301'; dit 'elle reprend à l’attente'
+  rm "$FIX/ancienne-adresse"; livrer w1 "$r"; livre 0.1.0; versions 1
+  grep -q '# nouveau' "$FIX/murmur/site/scripts/livrer.sh" || rate "nouveau script pas en place"
 }
 e_deux_livraisons() {
   monter; travail w1 site/app.js 'export const a = 2;'; travail w2 site/b.js 'export const b = 2;'; : > "$FIX/docker-lent"
