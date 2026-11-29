@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Previo · Ce que le vendeur ne vous dira pas</title>
-  <meta name="description" content="Entrez une adresse ou une annonce : un rapport sur le sol, l’eau, le bâtiment et l’énergie d’un bien, d’après les données publiques.">
+  <title>Previo · Ce qu’une maison ne vous dit pas</title>
+  <meta name="description" content="Vous achetez, vous vendez, ou la sécheresse vous inquiète ? Tapez l’adresse : le sol, l’eau et l’énergie de la maison, d’après les données publiques.">
   <meta name="theme-color" content="#0b1423">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Previo">
-  <meta property="og:title" content="Ce que le vendeur ne vous dira pas.">
-  <meta property="og:description" content="Entrez une adresse ou une annonce : un rapport sur le sol, l’eau, le bâtiment et l’énergie d’un bien, d’après les données publiques.">
+  <meta property="og:title" content="Ce qu’une maison ne vous dit pas.">
+  <meta property="og:description" content="Vous achetez, vous vendez, ou la sécheresse vous inquiète ? Tapez l’adresse : le sol, l’eau et l’énergie de la maison, d’après les données publiques.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -37,14 +37,15 @@
   <main>
     <section class="entree haut-accueil">
       <div class="accroche">
-      <h1>Ce que le vendeur ne vous dira pas.</h1>
+      <h1>Ce qu’une maison ne vous dit pas.</h1>
       <div class="cadre"><div id="maison" class="scene" aria-hidden="true"><noscript><img src="maison.webp" width="750" height="540" alt=""></noscript></div><button hidden id="pause" class="pause" type="button" aria-label="Mettre l’animation en pause"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3v12H4zM11 3h3v12h-3z" fill="currentColor"/></svg></button></div>
+      <p class="sous-punch">Vous achetez, vous vendez, ou la sécheresse vous inquiète&nbsp;? Tapez l’adresse&nbsp;: le sol, l’eau et l’énergie de la maison, d’après les données publiques.</p>
       <noscript><p class="bandeau">La recherche par adresse a besoin de JavaScript.</p></noscript>
       <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse du bien ou lien de l’annonce">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse de la maison ou lien de l’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse de la maison ou lien de l’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
           <button type="submit" class="bouton">Voir le bien</button>
