@@ -527,6 +527,35 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   .nuit.barre header.haut{height:auto;flex-wrap:wrap;row-gap:6px;padding:8px 14px 10px} /* plus précis que la charte, chargée après */
   .choc-defil{order:3;flex:1 0 100%;max-width:none;margin:0;height:32px}.cd-cta{height:24px;font-size:12.5px}
 }
+.sous-punch{margin:-6px 0 22px;max-width:46ch;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
+body.avec-rapport .sous-punch{display:none}
+/* Le chiffre choc de l'accueil : 68 % en grand, puis la raison en une ligne (une semaine pour décider) */
+.accroche .choc{margin-top:30px;max-width:54ch;font-size:1rem;color:var(--nuit-doux,#a9b2c1)}
+.choc-une{display:flex;align-items:baseline;gap:14px;margin:0}
+.accroche .choc-une strong{flex:none;font:700 clamp(3rem,6vw,4.2rem)/.9 var(--titres,inherit);letter-spacing:-.04em;color:#fd7837;margin:0}
+.accroche .choc-une span{font:500 clamp(1.1rem,1.9vw,1.4rem)/1.3 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);max-width:24ch}
+.choc-une em{font-style:normal;color:#fd9156}
+.choc-pourquoi{margin:14px 0 0;padding-left:14px;border-left:2px solid rgba(253,120,55,.55);font-size:1rem;line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
+.choc-pourquoi b{color:var(--nuit-encre,#ebeff5);font-weight:600}
+.accroche .choc .choc-src{display:inline-block;margin-top:10px;font-size:.78rem;color:var(--nuit-doux,#a9b2c1);opacity:.8}
+@media(max-width:760px){.choc-une{flex-direction:column;gap:6px}}
+/* Navigation du rapport : 4 ou 5 cartes collantes, icône, titre et une ligne utile (compteurs réels) ; la partie lue est surlignée */
+html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
+#rapport .r-nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:22px 0 14px;padding:10px 0;border:0;background:rgba(248,246,240,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
+#rapport .r-nav::-webkit-scrollbar{display:none}
+#rapport .r-nav a{flex:1 1 0;min-width:150px;display:flex;align-items:center;gap:11px;padding:10px 14px;border-radius:14px;border:1px solid transparent;color:var(--doux);text-decoration:none;transition:background .2s,box-shadow .2s,border-color .2s}
+#rapport .r-nav a[hidden]{display:none}
+#rapport .r-nav a:hover{background:rgba(255,255,255,.65);text-decoration:none}
+#rapport .r-nav a[aria-current="true"]{background:#fff;border-color:#e7e3d9;box-shadow:0 1px 2px rgba(12,18,34,.05),0 6px 18px rgba(12,18,34,.07)}
+.rn-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#efece4;color:#535e72;transition:background .2s,color .2s}
+.rn-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rapport .r-nav a[aria-current="true"] .rn-ic{background:#162137;color:#fff}
+.rn-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rn-t{font:600 .95rem/1.2 var(--titres,inherit);color:var(--encre);white-space:nowrap}
+.rn-s{font-size:.78rem;line-height:1.25;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn-s b{color:#bf4306;font-weight:600}
+@media(max-width:760px){#rapport .r-nav{gap:6px;margin:16px -14px 10px;padding:8px 14px;scroll-snap-type:x mandatory}#rapport .r-nav a{min-width:0;flex:none;scroll-snap-align:start;padding:8px 12px 8px 8px}.rn-ic{width:30px;height:30px;border-radius:9px}.rn-s{display:none}}
+@media(prefers-reduced-motion:reduce){#rapport .r-nav a,.rn-ic{transition:none}}
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
 .scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
 .scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
@@ -560,16 +589,21 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <div class="page">
   <section class="accroche">
     <div>
-      <h1 class="punch">Ce que le vendeur ne vous dira pas.</h1>
+      <h1 class="punch">Ce que votre maison ne vous dit pas.</h1>
+      <p class="sous-punch">Vous achetez, vous vendez, ou la sécheresse vous inquiète&nbsp;? Tapez l’adresse&nbsp;: le sol, l’eau et l’énergie de la maison, d’après les données publiques.</p>
       <form class="cherche" id="f" autocomplete="off">
-        <label for="q" class="sr">Adresse du bien ou lien de l’annonce</label>
+        <label for="q" class="sr">Adresse de la maison ou lien de l’annonce</label>
         <div class="saisie">
-          <div class="combo"><input id="q" type="text" placeholder="Adresse du bien ou lien de l’annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
+          <div class="combo"><input id="q" type="text" placeholder="Adresse de la maison ou lien de l’annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
           <button class="btn" type="submit">Voir le bien</button>
         </div>
       </form>
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
-      <p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener">Baromètre Qualitel-Ipsos 2022</a></p>
+      <div class="choc">
+        <p class="choc-une"><strong>68&nbsp;%</strong><span>des acheteurs découvrent une mauvaise surprise <em>après</em> avoir emménagé.</span></p>
+        <p class="choc-pourquoi">Et pour cause : <b>89&nbsp;%</b> signent leur offre en moins d’une semaine, et <b>84&nbsp;%</b> n’ont visité qu’une ou deux fois.</p>
+        <a class="choc-src" href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener" title="Source A17">Baromètre Qualitel-Ipsos 2022</a>
+      </div>
       <div class="precise" id="precise"></div>
       <p class="etat" id="etat" role="status"></p>
     </div>
@@ -666,7 +700,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <div class="id-texte"><h1 id="r-titre"></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta"></p><p id="r-enr" hidden></p>
     <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button></div></div>
   </div>
-  <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
+  <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg></span><span class="rn-tx"><span class="rn-t">L’état du bien</span><span class="rn-s" id="rn-chap">Analyse en cours…</span></span></a><a href="#s-docs" data-p="s-docs"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="rn-tx"><span class="rn-t">Vos documents</span><span class="rn-s" id="rn-docs">Lus pour vous</span></span></a><a href="#s-lecture" data-p="s-lecture"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><span class="rn-tx"><span class="rn-t">Ce qu’ils disent vraiment</span><span class="rn-s" id="rn-lecture">Les phrases clés</span></span></a><a href="#s-visite" data-p="s-visite"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7"/></svg></span><span class="rn-tx"><span class="rn-t">Préparer la visite</span><span class="rn-s" id="rn-visite">À cocher sur place</span></span></a><a href="#s-autour" data-p="s-autour"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg></span><span class="rn-tx"><span class="rn-t">Le quartier</span><span class="rn-s" id="rn-autour">Ventes, sol, bâtiment</span></span></a></nav>
 
   <section id="gate" hidden>
     <div class="gate">
@@ -684,7 +718,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   </section>
 
   <section class="partie" id="s-chap" aria-labelledby="t-chap">
-    <div class="chap-tete"><h2 id="t-chap">La maison, chapitre par chapitre</h2><button type="button" class="lien" id="tout-deplier">Tout déplier</button></div>
+    <div class="chap-tete"><h2 id="t-chap">L’état du bien, point par point</h2><button type="button" class="lien" id="tout-deplier">Tout déplier</button></div>
     <div id="synthese" class="synthese" hidden></div>
     <div id="c-impacts" class="attente">Analyse en cours…</div>
     <div id="r-debloc"></div>
@@ -2429,6 +2463,27 @@ const hp=location.hash.startsWith('#annonce=')?new URLSearchParams(location.hash
 const init=new URLSearchParams(location.search).get('q');
 if(hp&&hp.get('texte')){history.replaceState(null,'',location.pathname);input.value=hp.get('annonce')||'';analyserAnnonce(hp.get('texte'),hp.get('annonce'))}
 else if(init){input.value=init;traiter(init)}
+/* Navigation du rapport : sous-titres tirés du rapport affiché, et partie en cours surlignée pendant la lecture */
+(()=>{
+  const nav=$('#rapport .r-nav');if(!nav)return;
+  const pose=(id,html)=>{const e=$('#'+id);if(e&&e.innerHTML!==html)e.innerHTML=html};
+  const maj=()=>{
+    const pret=!!(R&&R.chap),ap=$('#rapport').classList.contains('apercu'),n=nbPoints();
+    pose('rn-chap',!pret?'Analyse en cours…':ap?'1 point offert':n?`<b>${n} point${n>1?'s':''}</b> à surveiller`:'Rien d’alarmant');
+    const c=document.querySelectorAll('#c-visite input[type=checkbox]').length;
+    pose('rn-visite',c?`${c} point${c>1?'s':''} à cocher`:'À cocher sur place');
+    const d=document.querySelectorAll('#docs-liste li').length;
+    pose('rn-docs',d?`${d} document${d>1?'s':''} lu${d>1?'s':''}`:'Lus pour vous');
+  };
+  let rq=0;new MutationObserver(()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;maj()})}).observe($('#rapport'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});maj();
+  const liens=[...nav.querySelectorAll('a[data-p]')],vus=new Map();
+  const io=new IntersectionObserver(es=>{es.forEach(e=>vus.set(e.target.id,e.isIntersecting));
+    const actif=liens.map(a=>a.dataset.p).find(id=>vus.get(id));if(!actif)return;
+    liens.forEach(a=>a.setAttribute('aria-current',a.dataset.p===actif?'true':'false'));
+    const a=nav.querySelector(`a[data-p="${actif}"]`);if(a&&nav.scrollWidth>nav.clientWidth)a.scrollIntoView({block:'nearest',inline:'nearest'});
+  },{rootMargin:'-35% 0px -55% 0px'});
+  liens.forEach(a=>{const sec=document.getElementById(a.dataset.p);if(sec)io.observe(sec)});
+})();
 /* Bandeau « À savoir » : la liste est doublée pour boucler sans saut, vitesse constante quelle que soit la largeur.
    Le bouton cherche un bien, ou, si le rapport affiché est en aperçu, mène au déblocage. */
 (()=>{
