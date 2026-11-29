@@ -2,6 +2,7 @@
 // d'autre que is_admin() n'est demandé pour un compte qui n'est pas admin.
 import { compter } from './db.js';
 import { monter } from './compte-formulaire.js';
+import { enResume, mettreEnForme } from './roadmap-texte.js';
 import { deconnecter, pret, supabase, surChangement, utilisateur } from './session.js';
 
 const COLONNES = { backlog: 'Backlog', ready: 'Prêt', in_progress: 'En cours', done: 'Terminé' };
@@ -43,6 +44,14 @@ const el = (nom, texte, classe = '') => Object.assign(document.createElement(nom
 const taille = (s) => [...s].length; // comme char_length : un emoji compte pour un
 const abreger = (s, n) => { const c = [...s]; return c.length > n ? `${c.slice(0, n).join('')}…` : s; };
 const date = (iso, o = { day: 'numeric', month: 'short' }) => new Date(iso).toLocaleDateString('fr-FR', o);
+// Redessiné seulement si le texte change : une sélection ou le focus d'un lien y restent.
+const formes = new WeakMap();
+function montrerTexte(noeud, texte) {
+  if ((formes.get(noeud) ?? '') === texte) return;
+  formes.set(noeud, texte);
+  noeud.replaceChildren(...mettreEnForme(texte));
+}
+const extrait = (texte) => abreger(enResume(texte), 200);
 const memeJour = (d, e) => d.toDateString() === e.toDateString();
 function moment(iso) {
   const [d, ici] = [new Date(iso), new Date()];
@@ -181,11 +190,17 @@ let incertains = new Map(); // carte -> commentaire dont la réponse s'est perdu
 
 const trier = (a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id);
 const bloquee = (t) => t.blocked === true && t.status !== 'done';
-// À l'écran seulement, les positions ne changent pas : carte bloquée en tête, dernière livraison en haut de Terminé.
+// Une personne a répondu depuis le blocage, et rien n'a suivi : l'agent doit lire (jaune). Sinon quelqu'un doit répondre (rouge).
+function reponseDe(t) {
+  const c = bloquee(t) ? fils(t.id).at(-1) : null;
+  return c && !c.author_agent && Date.parse(c.created_at) >= Date.parse(t.blocked_at) ? c : null;
+}
+const urgence = (t) => (!bloquee(t) ? 0 : reponseDe(t) ? 1 : 2);
+// À l'écran seulement, les positions ne changent pas : question en tête, puis réponse à lire, dernière livraison en haut de Terminé.
 const livraison = (t) => Date.parse(t.completed_at ?? '') || 0;
-const pourEcran = (a, b) => bloquee(b) - bloquee(a) || (a.status === 'done' ? livraison(b) - livraison(a) : 0);
-// Une carte passe devant celles qui l'entourent à l'écran : les bloquées entre elles, les autres entre elles.
-const voisines = (t) => cartes(t.status).filter((x) => bloquee(x) === bloquee(t));
+const pourEcran = (a, b) => urgence(b) - urgence(a) || (a.status === 'done' ? livraison(b) - livraison(a) : 0);
+// Une carte passe devant celles qui l'entourent à l'écran : les rouges entre elles, les jaunes, les autres.
+const voisines = (t) => cartes(t.status).filter((x) => urgence(x) === urgence(t));
 const cartes = (colonne) => [...taches.values()].filter((t) => t.status === colonne).sort(trier);
 
 function montrer(nom) {
@@ -572,15 +587,16 @@ function dessinerCarte(t) {
   lien.setAttribute('role', 'button');
   const h3 = el('h3');
   h3.append(lien);
-  const posee = bloquee(t) && questionDe(t);
+  const posee = bloquee(t) && (reponseDe(t) ?? questionDe(t));
   if (bloquee(t)) {
     li.classList.add('bloquee');
+    li.classList.toggle('repondue', Boolean(reponseDe(t)));
     li.append(question(t));
   }
   const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`, reglage(t)].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
   tete.append(h3, ...(li.draggable ? [boutonEnvoi(t, lien)] : []));
-  li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...dessinerTemps(t), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
+  li.append(tete, ...(posee ? [el('p', extrait(posee.body), 'extrait posee')] : []), ...(t.description ? [el('p', extrait(t.description), 'extrait')] : []), ...dessinerTemps(t), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
   return li;
 }
 
@@ -635,15 +651,24 @@ function demande(t) {
   return `Question${source} ${cible}`;
 }
 const suite = (t) => (depuis(t) ? `, ${depuis(t)}` : '');
+// Ce que dit une carte bloquée, rouge ou jaune : le début est en gras.
+function blocage(t) {
+  const c = reponseDe(t);
+  if (!c) return [demande(t), suite(t)];
+  const lecteur = (questionDe(t)?.author_agent ?? t.agent) === 'coordinateur' ? 'le coordinateur' : 'l’agent';
+  return [estMoi(c.author_id) ? 'Votre réponse' : `Réponse de ${c.author_email?.split('@')[0] || 'l’équipe'}`,
+    `${memeJour(new Date(c.created_at), new Date()) ? ` à ${moment(c.created_at).heure}` : ` ${quand(c.created_at)}`}, ${lecteur} va la lire`];
+}
 function question(t) {
   const p = el('p', '', 'question');
-  p.append(el('strong', demande(t)), suite(t));
+  const [debut, fin] = blocage(t);
+  p.append(el('strong', debut), fin);
   return p;
 }
 // En haut de page : les questions que le compte connecté doit trancher, la plus ancienne d'abord.
 let signatureRappel = '';
 function dessinerRappel() {
-  const miennes = [...taches.values()].filter((t) => bloquee(t) && estMoi(t.assignee_id)).sort((a, b) => (Date.parse(a.blocked_at) || 0) - (Date.parse(b.blocked_at) || 0));
+  const miennes = [...taches.values()].filter((t) => urgence(t) === 2 && estMoi(t.assignee_id)).sort((a, b) => (Date.parse(a.blocked_at) || 0) - (Date.parse(b.blocked_at) || 0));
   const signature = JSON.stringify(miennes.map((t) => [t.id, t.title]));
   if (signature === signatureRappel) return;
   signatureRappel = signature;
@@ -694,7 +719,7 @@ function dessiner() {
     const liste = cartes(colonne).sort(pourEcran);
     liste.forEach((t, i) => {
       const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), Number.isNaN(debutDe(t)) || [t.started_at, quand(t.started_at)], ENVOIS[t.status]?.vers,
-        bloquee(t) && [demande(t), suite(t), questionDe(t)?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
+        bloquee(t) && [blocage(t), Boolean(reponseDe(t)), (reponseDe(t) ?? questionDe(t))?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
         const li = dessinerCarte(t);
@@ -817,7 +842,7 @@ function lacher(colonne) {
   const [carte, place] = [taches.get(id), (x) => liste.findIndex((t) => t.id === x)];
   // Les bloquées sont en tête à l'écran seulement : la carte se place devant la première du même groupe sous le
   // repère ; sans elle, après la dernière du groupe, et devant la carte qui suit si l'ordre le permet.
-  const groupe = liste.filter((t) => bloquee(t) === bloquee(carte));
+  const groupe = liste.filter((t) => urgence(t) === urgence(carte));
   const [suivante, autre] = [apres.find((x) => groupe.some((t) => t.id === x)), apres.find((x) => place(x) >= 0)];
   if (!bonneColonne) deplacer(id, colonne, liste.length);
   else if (suivante) deplacer(id, colonne, place(suivante));
@@ -893,18 +918,49 @@ champs().title.addEventListener('paste', (e) => {
   const { title, description } = champs();
   title.setRangeText(ligne.trimEnd(), title.selectionStart, title.selectionEnd, 'end');
   description.value = description.value ? `${reste}\n${description.value}` : reste;
+  rediger();
   for (const c of Object.keys(LIMITES)) jauger(c);
 });
 
+function dessinerQuestion(t) {
+  const [zone, texte] = [$('[data-question]'), bloquee(t) ? blocage(t).join('') : ''];
+  if (zone.textContent !== texte) zone.textContent = texte;
+  zone.classList.toggle('repondue', Boolean(reponseDe(t)));
+}
 function dessinerFixe(t) {
   $('[data-rendu]').hidden = !t.report;
-  $('[data-rendu-texte]').textContent = t.report ?? '';
-  $('[data-question]').textContent = bloquee(t) ? `${demande(t)}${suite(t)}` : '';
+  montrerTexte($('[data-rendu-texte]'), t.report ?? '');
+  dessinerQuestion(t);
   const jour = { day: 'numeric', month: 'long', year: 'numeric' };
   $('[data-agent]').textContent = marque(t) || '';
   $('[data-dates]').textContent = !t.id ? '' : [`créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
     t.completed_at && `livrée le ${date(t.completed_at, jour)} à ${moment(t.completed_at).heure}`].filter(Boolean).join(' · ');
 }
+// Une description déjà écrite se lit mise en forme ; « Modifier » montre le champ, qui garde le texte brut.
+function dessinerDescription() {
+  const texte = champs().description.value;
+  const lire = Boolean(fiche?.id) && !fiche.redige && texte.trim() !== '';
+  const fixe = tenir();
+  $('[data-lecture]').hidden = !lire;
+  $('[data-redaction]').hidden = lire;
+  montrerTexte($('[data-description]'), lire ? texte : '');
+  fixe();
+}
+function rediger() {
+  if (!fiche || fiche.redige) return;
+  fiche.redige = true;
+  dessinerDescription();
+}
+for (const e of ['focus', 'input']) champs().description.addEventListener(e, rediger);
+$('[data-modifier]').addEventListener('click', () => { rediger(); champs().description.focus(); });
+// Ce qui est au-dessus change de hauteur : le champ où l'on écrit ne bouge pas à l'écran.
+function tenir() {
+  const [boite, actif] = [$('#fiche'), document.activeElement];
+  if (!boite.contains(actif) || actif === boite || $('[data-fil]').contains(actif)) return () => {};
+  const avant = actif.getBoundingClientRect().top;
+  return () => { if (actif.getClientRects().length) boite.scrollTop += actif.getBoundingClientRect().top - avant; };
+}
+
 // Monter et descendre, tout de suite et sans souris : la carte change de rang parmi ses voisines à l'écran.
 function dessinerPlace() {
   const t = fiche?.id ? taches.get(fiche.id) : null;
@@ -925,7 +981,8 @@ function viderFiche() {
   for (const c of Object.keys(LIMITES)) jauger(c);
   champs().status.replaceChildren();
   champs().assignee_id.replaceChildren();
-  for (const s of ['[data-agent]', '#fige', '[data-rendu-texte]', '[data-dates]', '[data-conflit]', '[data-erreur]', '[data-question]', '[data-etat-fil]', '[data-fil]', '[data-suivi]', '[data-erreur-commentaire]']) $(s).textContent = '';
+  for (const s of ['[data-agent]', '#fige', '[data-dates]', '[data-conflit]', '[data-erreur]', '[data-question]', '[data-etat-fil]', '[data-fil]', '[data-suivi]', '[data-erreur-commentaire]']) $(s).textContent = '';
+  for (const s of ['[data-rendu-texte]', '[data-description]']) montrerTexte($(s), '');
 }
 
 // `id` nul : nouvelle carte, dans Backlog.
@@ -935,9 +992,9 @@ function ouvrirFiche(id, reprise) {
   viderFiche();
   // `carte` : dernière version connue ; `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante ;
   // `annonce` : la valeur d'un autre, affichée comme bientôt remplacée ; `suivis` : champs mis à jour sous le curseur.
-  fiche = { id, cle: reprise?.cle ?? {}, carte: t, origine: {}, recu: {}, annonce: {}, suivis: new Set() };
+  fiche = { id, cle: reprise?.cle ?? {}, carte: t, origine: {}, recu: {}, annonce: {}, suivis: new Set(), redige: false };
   $('#t-fiche').textContent = id ? 'Carte' : 'Nouvelle carte';
-  for (const s of ['[data-colonne]', '[data-supprimer]', '[data-fermer]', '[data-discussion]']) $(s).hidden = !id;
+  for (const s of ['[data-colonne]', '[data-supprimer]', '[data-discussion]']) $(s).hidden = !id;
   $('[data-annuler]').hidden = Boolean(id);
   montrerChoix();
   for (const c of Object.keys(CHAMPS)) {
@@ -952,6 +1009,8 @@ function ouvrirFiche(id, reprise) {
       Object.assign(fiche.origine, { [c]: reprise.origine[c] });
     }
   }
+  fiche.redige = modifies().includes('description');
+  dessinerDescription();
   dessinerFixe(t);
   dessinerPlace();
   occuper(false);
@@ -1011,6 +1070,7 @@ function synchroniser() {
   const texte = [...Object.keys(fiche.annonce).map((c) => `${CHAMPS[c]} : changé ailleurs pendant votre saisie. Enregistrer remplacera « ${lisible(c)} ».`),
     ...[...fiche.suivis].map((c) => `${CHAMPS[c]} : changé ailleurs, le champ montre la nouvelle valeur.`)].join('\n');
   if ($('[data-conflit]').textContent !== texte) $('[data-conflit]').textContent = texte;
+  dessinerDescription();
   dessinerFixe(t);
   return fiche.annonce;
 }
@@ -1159,6 +1219,34 @@ $('#ajouter').addEventListener('click', () => ouvrirFiche(null));
 $('#fiche').addEventListener('cancel', (e) => { e.preventDefault(); fermerFiche(); });
 $('#fiche').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); fermerFiche(); } });
 
+// Un appui hors de la fenêtre la ferme comme sa croix, dès l'appui : une sélection commencée dedans ne ferme rien,
+// ni la barre de défilement. Sur une question, c'est le choix sûr.
+let dehorsA = -REBOND;
+let avaler = false; // le clic de cet appui tombe sur la page, dessous : il n'y fait rien, ni le second d'un double clic
+let liste = null;   // liste déroulante peut-être ouverte : l'appui dehors ne ferme qu'elle
+for (const boite of document.querySelectorAll('dialog')) boite.addEventListener('mousedown', (e) => {
+  const r = boite.getBoundingClientRect();
+  if (e.target !== boite || e.button || (MAC && e.ctrlKey) || (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom)) return;
+  if (liste) { liste = null; return; }
+  e.preventDefault(); // le focus reste où il est
+  const rebond = e.timeStamp - dehorsA < REBOND;
+  avaler = true;
+  dehorsA = e.timeStamp;
+  if (rebond) return;
+  if (boite.id === 'fiche') fermerFiche(); else boite.close('');
+});
+addEventListener('pointerdown', () => { avaler = false; }, true);
+addEventListener('click', (e) => {
+  if (!e.detail || e.target.closest?.('dialog') || !(avaler || e.timeStamp - dehorsA < REBOND)) return;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
+for (const s of formFiche.querySelectorAll('select')) {
+  s.addEventListener('mousedown', () => { liste = s; });
+  s.addEventListener('keydown', (e) => { liste = [' ', 'Enter', 'F4'].includes(e.key) || e.key.startsWith('Arrow') ? s : null; });
+  for (const e of ['change', 'blur']) s.addEventListener(e, () => { liste = null; });
+}
+
 function confirmer(titre, texte, non, oui) {
   const boite = $('#confirmer');
   $('#t-confirmer').textContent = titre;
@@ -1260,6 +1348,7 @@ function integrer(recus) {
   // Un envoi dont la réponse s'était perdue : il est bien arrivé.
   for (const c of neufs) if (c.author_id === moi.id && incertains.get(c.task_id) === c.body) arrive(c.task_id, c.body);
   dessinerFil(neufs);
+  if (fiche?.id) dessinerQuestion(fiche.carte);
   dessiner();
 }
 function arrive(id, body) {
@@ -1287,7 +1376,9 @@ function dessinerCommentaire(c) {
   li.dataset.id = c.id;
   const note = el('p', '', 'note');
   note.append(el('strong', auteurDe(c)), ' · ', Object.assign(el('time', quand(c.created_at)), { dateTime: c.created_at }));
-  li.append(note, el('p', c.body, 'texte'));
+  const texte = el('div', '', 'texte forme');
+  texte.append(...mettreEnForme(c.body));
+  li.append(note, texte);
   return li;
 }
 
@@ -1304,10 +1395,8 @@ function ouvrirFil() {
 // suit s'il était en bas.
 function dessinerFil(neufs = []) {
   if (!fiche?.id) return;
-  const [liste, boite] = [$('[data-fil]'), $('#fiche')];
-  const actif = document.activeElement;
-  const ancre = boite.contains(actif) && actif !== boite && !liste.contains(actif) ? actif : null;
-  const avant = ancre?.getBoundingClientRect().top;
+  const liste = $('[data-fil]');
+  const fixe = tenir();
   const enBas = liste.scrollHeight - liste.scrollTop - liste.clientHeight < 8;
   fils(fiche.id).forEach((c, i) => {
     if (liste.children[i]?.dataset.id !== c.id) liste.insertBefore(dessinerCommentaire(c), liste.children[i] ?? null);
@@ -1318,7 +1407,7 @@ function dessinerFil(neufs = []) {
   $('[data-etat-fil]').textContent = { attente: 'Chargement des commentaires…', lue: fils(fiche.id).length ? '' : 'Aucun commentaire.', panne: 'Les commentaires n’ont pas pu être chargés.', vieux: 'Actualisation impossible, derniers commentaires connus.' }[fil];
   const autres = neufs.filter((c) => c.task_id === fiche.id && c.author_id !== moi.id);
   if (autres.length) $('[data-suivi]').textContent = autres.length > 1 ? `${autres.length} nouveaux commentaires.` : `Nouveau commentaire : ${auteurDe(autres[0])}.`;
-  if (ancre) boite.scrollTop += ancre.getBoundingClientRect().top - avant;
+  fixe();
   marquerLus(fiche.id);
 }
 
@@ -1370,7 +1459,7 @@ async function envoyer() {
   if (ouverte) {
     const perdu = !$('#fiche').contains(document.activeElement) || document.activeElement === $('#fiche');
     occuperEnvoi();
-    $('[data-suivi]').textContent = echec ? '' : 'Commentaire envoyé.';
+    $('[data-suivi]').textContent = echec ? '' : reponseDe(fiche.carte) ? 'Réponse envoyée : l’agent va la lire.' : 'Commentaire envoyé.';
     $('[data-erreur-commentaire]').textContent = echec ? `${raison} Votre texte est toujours là.` : '';
     if (!echec) $('[data-fil]').scrollTop = $('[data-fil]').scrollHeight;
     if (perdu) champ.focus({ preventScroll: true });

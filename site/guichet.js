@@ -4,12 +4,14 @@ import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.
 
 export { mesurer } from './mesure.js'; // ni adresse, ni texte saisi : ce qui n'est pas dans sa liste ne part pas
 
+// Seul endroit des scripts de page où vivent les offres : nombre de rapports → prix total en euros. Le serveur a le sien,
+// PRIX (supabase/functions/_shared/offres.ts) ; `just check` refuse un écart, ou un prix absent de tarifs.html ou legal.html.
+const TOTAUX = { 1: 32.99, 2: 43.98, 3: 59.97 };
 /** Prix en euros : `unite` par rapport, `total` pour l'offre. */
-export const OFFRES = {
-  1: { offre: 1, nom: '1 rapport', unite: 32.99, total: 32.99 },
-  2: { offre: 2, nom: '2 rapports', unite: 21.99, total: 43.98 },
-  3: { offre: 3, nom: '3 rapports', unite: 19.99, total: 59.97 },
-};
+export const OFFRES = Object.fromEntries(Object.entries(TOTAUX).map(([cle, total]) => {
+  const offre = Number(cle);
+  return [cle, { offre, nom: `${cle} rapport${offre > 1 ? 's' : ''}`, unite: Math.round(total * 100 / offre) / 100, total }];
+}));
 export const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
 
 // --- Le bien demandé, toujours dans le fragment ---

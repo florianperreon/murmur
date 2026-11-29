@@ -288,9 +288,9 @@ l'adresse du logement), `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
-Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
-côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
-Textes prêts : [stripe.md](stripe.md).
+Préparé, **non activé**, jamais appelé aujourd'hui : paiement par PayPal (`www.sandbox.paypal.com` ou `www.paypal.com`, et
+`api-m.sandbox.paypal.com` côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchase_orders`, `purchases` et `purchase_reports`, absentes de la base.
+Textes prêts : [paypal.md](paypal.md).
 
 ## Quand mettre à jour
 
@@ -314,7 +314,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
 | `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
-| `stripe` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [stripe.md](stripe.md) à reprendre ici, CGV entières |
+| `paypal` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [paypal.md](paypal.md) à reprendre ici, CGV entières |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
 tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
@@ -344,6 +344,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.44 | HTTPS imposé sur previo.immo, écart levé ; publication par GitHub Actions ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 11 : e-mails préparés (devis, mise en relation avec un expert, objets) ; aucune donnée collectée en plus par le site |
@@ -351,7 +352,7 @@ données et de demande de droits.
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
-| 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.31 | Paiement préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |

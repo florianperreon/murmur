@@ -73,7 +73,7 @@ monter() { # [--schema] : note le schéma comme appliqué
   ecrire "$m/site/schema.sql" 'select 1;'
   local t; for t in "$SOURCE"/site/tests/*.sql; do ecrire "$m/site/tests/${t##*/}" 'select 2;'; done # ceux que lit just sql
   ecrire "$m/site/AGENTS.md" '@DROITS.md'; ecrire "$m/site/DROITS.md" 'Droits'; ecrire "$m/site/RELECTURE.md" 'Relecture'
-  ecrire "$m/site/legal.html" '<p>Mentions</p>'; ecrire "$m/site/rgpd/registre.md" 'Registre'; ecrire "$m/site/supabase/stripe.sql" 'select 3;'
+  ecrire "$m/site/legal.html" '<p>Mentions</p>'; ecrire "$m/site/rgpd/registre.md" 'Registre'; ecrire "$m/site/supabase/paypal.sql" 'select 3;'
   ecrire "$m/todo.md" 'à faire'
   commit "$m" "Départ"
   git -C "$m" remote add origin "$FIX/origin.git"
