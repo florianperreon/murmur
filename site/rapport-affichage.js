@@ -49,8 +49,9 @@ function anneau(parts) {
   }));
 }
 
-function afficherSynthese(chapitres) {
-  const s = synthese(chapitres);
+/** `nommes` : les clés des chapitres que la phrase peut nommer (tous si absent : rapport complet). */
+export function afficherSynthese(chapitres, nommes) {
+  const s = synthese(chapitres, nommes);
   $('jauge').replaceChildren(anneau(s.parts));
   $('bilan').replaceChildren(...(s.nombre ? [creer('strong', 'a-voir', String(s.nombre))] : []), s.bilan);
   $('phrase').replaceChildren(creer('strong', s.nombre ? 'a-voir' : '', s.fort), s.phrase);
@@ -70,8 +71,10 @@ const CONSTAT = 5, SIGNES = 5, QUESTIONS = 3;
 
 function chapitre(c) {
   const ico = creer('span', `ico n-${c.niveau}`, icone(c.cle));
+  const masque = creer('span', 'masque hors-ecran', 'Niveau et résumé dans le rapport complet'); // rapport-verrou.js
+  masque.setAttribute('aria-hidden', 'true');
   const article = creer('details', `chap c-${c.niveau}`, creer('summary', '', ico,
-    creer('span', 'chap-texte', creer('h3', '', c.titre), creer('span', 'resume', resumer(c))), niveau(c.niveau)));
+    creer('span', 'chap-texte', creer('h3', '', c.titre), creer('span', 'resume', resumer(c)), masque), niveau(c.niveau)));
   article.id = `ch-${c.cle}`;
   const corps = creer('div', 'corps');
   article.append(corps);
@@ -104,7 +107,6 @@ $('chapitres').addEventListener('toggle', majDeplier, true);
 
 /** Affiche la synthèse et les chapitres. `deja` : le même bien est déjà affiché, ce qui est déplié le reste. */
 export function afficherChapitres(chapitres, resultats, deja) {
-  afficherSynthese(chapitres);
   const ouverts = deja ? deplies().filter((d) => d.open).map((d) => d.id) : [`ch-${chapitres[0].cle}`];
   $('chapitres').replaceChildren(...chapitres.map(chapitre));
   for (const d of deplies()) d.open = ouverts.includes(d.id);
@@ -122,7 +124,7 @@ export function afficherChapitres(chapitres, resultats, deja) {
 const ECHELLES = { adresse: 'Rapport à l’adresse', rue: 'Rapport à l’échelle de la rue', commune: 'Rapport à l’échelle de la commune' };
 const IMPRECIS = {
   rue: 'Sans numéro de rue, les données sont lues à un seul point de la rue. Elles peuvent différer devant le logement.',
-  commune: 'À l’échelle de la commune, la plupart des données ne disent rien du logement. Précisez l’adresse dès que vous l’avez.',
+  commune: 'À l’échelle de la commune, la plupart des données ne disent rien du logement. Précisez l’adresse, en haut de la page, dès que vous l’avez.',
 };
 
 export function afficherTitre(ctx) {
@@ -158,5 +160,5 @@ export function afficherPrix({ prix, surface }) {
 export function avancement(faites, total) {
   $('progression').max = Math.max(total, 1);
   $('progression').value = faites;
-  $('progression-texte').textContent = `Lecture des sources, du sol au toit : ${faites} sur ${total}`;
+  $('progression-texte').textContent = `Sources consultées, du sol au toit : ${faites} sur ${total}`;
 }
