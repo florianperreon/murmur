@@ -671,20 +671,6 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
       <details class="donnee" id="s-env"><summary>Environnement proche</summary><div id="c-env" class="attente">Chargement…</div></details>
     </div>
   </section>
-
-  <section class="partie" id="s-sources" aria-labelledby="t-sources">
-    <h2 id="t-sources">Sources et limites</h2>
-    <ul class="sources">
-      <li>Adresse : Base adresse nationale, via le géocodeur de l'IGN (data.geopf.fr).</li>
-      <li>Risques, argiles, catastrophes naturelles, radon, sismicité, sites pollués, installations classées, cavités, mouvements de terrain : API Géorisques (ministère de la Transition écologique, BRGM).</li>
-      <li>Bâtiment, copropriété, dernière vente du bâtiment : Base de données nationale des bâtiments (BDNB, CSTB), version ouverte.</li>
-      <li>DPE : observatoire des DPE de l'ADEME (logements existants, depuis juillet 2021). L’adresse probable d’une annonce vient du croisement de son DPE (consommation, émissions, surface) avec cette base : un DPE antérieur à juillet 2021 ne peut pas être retrouvé.</li>
-      <li>Ventes : DVF open data, via l'API du Cerema.</li>
-      <li>Compromis ou promesse de vente : lu dans votre navigateur, rien n’est envoyé. Règles citées : service-public.gouv.fr (pages F2965, F188, F1673), lues le 28/11/2026 ; les autres règles (clause pénale, vices cachés, bail, préemption, urbanisme, copropriété) sont à vérifier dans les textes officiels. Seuil d’écart de taux retenu : 0,5 point, à valider.</li>
-      <li>Diagnostics du vendeur : lus dans votre navigateur (pdf.js, et Tesseract pour les scans), rien n’est envoyé. Le DPE est lu par son numéro dans l’observatoire de l’ADEME ; la parcelle vient du cadastre (API Carto de l’IGN). Règles d’obligation et de validité : service-public.gouv.fr (pages F10798, F1142, F742, F12239, F3150, F31685, F16096), lues le 28/11/2026. Lecture des sigles amiante, gaz, plomb et électricité : à confirmer dans les arrêtés officiels.</li>
-    </ul>
-    <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
-  </section>
 </main>
 <footer class="pied-site pied-nuit" style="position:relative;overflow:hidden;background:#0b1423">
   <div class="pied-carte" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
