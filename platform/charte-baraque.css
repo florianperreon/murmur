@@ -294,7 +294,7 @@ body.scan-en-cours{overflow:hidden}
 #map .leaflet-control-attribution{background:rgba(248,246,240,.85);color:var(--doux)}
 #map .leaflet-control-attribution a{color:var(--doux)}
 
-/* ---------- rapport : synthèse et chapitres en lignes, aux couleurs de la charte ; icônes un quart plus grandes ----------
+/* ---------- rapport : synthèse et chapitres en lignes, aux couleurs de la charte ; icônes agrandies ----------
    Tuiles d'icône et compteurs : fond pâle du niveau, icône dans la couleur lisible du niveau.
    Pastilles de niveau des chapitres : aplat de la charte (alerte, balise, soleil, lagon). */
 .ni-alerte{background:var(--alerte-pale);color:var(--alerte)}
@@ -302,10 +302,10 @@ body.scan-en-cours{overflow:hidden}
 .ni-document{background:var(--soleil-pale);color:var(--encre)}
 .ni-sans{background:var(--lagon-pale);color:var(--lagon-texte)}
 .ni-indispo{background:var(--fond);color:var(--doux);box-shadow:inset 0 0 0 1px var(--trait)}
-#c-impacts .chap .ico{width:48px;height:48px;border-radius:12px}
-#c-impacts .chap .ico svg{width:26px;height:26px}
-#c-impacts .chap .corps{padding-left:80px}
-#rapport li>svg{width:19px;height:19px}
+#c-impacts .chap .ico{width:60px;height:60px;border-radius:14px}
+#c-impacts .chap .ico svg{width:36px;height:36px}
+#c-impacts .chap .corps{padding-left:92px}
+#rapport li>svg{width:23px;height:23px}
 .resume .badge svg{width:19px;height:19px}
 .maison .bandeau svg{width:28px;height:28px}
 #c-impacts .chap .niv::before{display:none}
@@ -318,4 +318,4 @@ body.scan-en-cours{overflow:hidden}
 .r-modere .risque-lib{color:var(--balise-texte)}
 .r-faible .risque-lib,.r-faible .phrase em{color:var(--lagon-texte)}
 .apercu #c-impacts .chap:not(.offert) .ico{background:var(--fond);color:var(--donnee-publique)}
-@media(max-width:640px){#c-impacts .chap .niv{margin-left:62px}#c-impacts .chap .corps{padding-left:16px}}
+@media(max-width:640px){#c-impacts .chap .niv{margin-left:74px}#c-impacts .chap .corps{padding-left:16px}}
