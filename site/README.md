@@ -153,23 +153,19 @@ Brevo : [envoi](https://developers.brevo.com/reference/sendtransacemail), [idemp
 
 ## Adresse du site
 
-`https://previo.immo/` : fichier `CNAME` à la racine du dépôt, GitHub Pages. `florianperreon.github.io/murmur/` y renvoie (301).
+`https://previo.immo/` : fichier `CNAME` à la racine du dépôt, GitHub Pages, HTTPS imposé. `florianperreon.github.io/murmur/` y renvoie (301).
 `.github/workflows/pages.yml` assemble le site à la racine et les pages de l'équipe à leur place (`/equipe/`, et les dossiers
 `artefact`, `platform`, `visuels`), avec une page de renvoi par ancienne adresse `/site/…`. À la main, dans un dossier neuf :
 `python3 -I site/scripts/assembler.py . <dossier>`. Un nouveau dossier à publier se déclare dans ce script.
 
-Bascule : GitHub, Settings > Pages > Source : **GitHub Actions**, puis Actions > Publier > **Run workflow**. Avant, le
-workflow contrôle sans publier et le site reste à `/site/`. Retour arrière : Source : **Deploy from a branch** (`main`, `/`).
+Pages : Source **GitHub Actions**, **Enforce HTTPS** coché. Retour arrière : Source **Deploy from a branch** (`main`, `/`) ; le site
+revient à `/site/`, que `just ship` ne sait plus vérifier.
 
 L'adresse est aussi écrite dans `scripts/livrer.sh` (`URL_PROD`), dans `SITE` (`supabase/functions/_shared/stripe.ts` : redéployer
 `stripe-session` après un changement) et dans Supabase (URL Configuration). L’URI de retour déclarée chez Google est celle de Supabase : elle ne change pas.
 
-Dès que le certificat est émis : GitHub, Settings > Pages > **Enforce HTTPS**. Jusqu'au 13 décembre 2026, une livraison se vérifie
-en http si le certificat est refusé, et le dit. Ensuite, retirer ce repli (`choisir_adresse`) et `crypto.randomUUID` de `session.js`.
-
 ## Avant de diffuser le lien
 
-- HTTPS imposé sur previo.immo.
 - Contact : `previo.immo@gmail.com`, une boîte Gmail. Décider qui la lit, sa durée de conservation et comment vérifier qui écrit, et y activer la
   double authentification. L'adresse s'écrit dans `config.js` (messages des scripts), en dur dans `legal.html` et `expert.html`
   (lisibles sans JavaScript) et dans `CONTACT` (`supabase/functions/_shared/stripe.ts`) : `assembler.py` refuse un écart.
