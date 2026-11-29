@@ -72,10 +72,14 @@ main > section.sous-accroche { display: grid; grid-template-columns: 1.15fr 1fr;
 /* Une icône animée à gauche de chaque étape (accueil-icones.js) ; sa pause, au bout du titre */
 .sous-accroche .etapes { position: relative; }
 .sous-accroche .pause { top: calc(-22px + .55 * var(--t-h2)); bottom: auto; right: -13px; width: 44px; height: 44px; }
-.sous-accroche .etapes li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 20px; }
-.sous-accroche .etapes li::before, .sous-accroche .etapes :is(h3, p) { grid-column: 2; }
-.etape-icone { grid-area: 1 / 1 / 5; display: block; width: 96px; height: 96px; }
-@media (max-width: 760px) { .sous-accroche .etapes li { column-gap: 16px; } .etape-icone { width: 72px; height: 72px; } }
+/* « 1 / Titre » puis le texte : le bloc se centre sur l'icône, ou l'icône sur lui s'il est plus haut */
+.sous-accroche .etapes li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; align-items: baseline; }
+.sous-accroche .etapes li::before { grid-area: 2 / 2; margin: 0; color: var(--trace); font-size: var(--t-h3); line-height: 1.25; }
+.sous-accroche .etapes h3 { grid-area: 2 / 3; display: flex; align-items: baseline; }
+.sous-accroche .etapes h3::before { content: '/'; content: '/' / ''; flex: none; margin: 0 .4em; color: var(--contour); font-weight: 400; } /* barre décorative, tue par les lecteurs d'écran */
+.sous-accroche .etapes p { grid-area: 3 / 2 / auto / 4; }
+.etape-icone { grid-area: 1 / 1 / 5; align-self: center; display: block; width: 96px; height: 96px; margin-right: 20px; }
+@media (max-width: 760px) { .etape-icone { width: 72px; height: 72px; margin-right: 16px; } }
 @media (scripting: none) and (prefers-reduced-motion: reduce) { .etape-icone { display: none; } }
 .apercu-fiche { margin: 0; }
 .apercu-fiche .niveaux { margin: 0; }
