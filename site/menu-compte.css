@@ -20,4 +20,6 @@
 .mc-etat { margin: 8px 8px 0; color: var(--doux); }
 .mc-etat:empty { display: none; }
 @media (max-width: 480px) { .menu-compte a.mc-raccourci { display: none; } } /* il est dans le menu */
+/* Écran bas : la barre du bandeau ne colle plus (bandeau.css), mais son menu reste devant la page. */
+@media (max-width: 1020px) and (max-height: 480px) { .page:has(> .entete > .a-savoir + .liens > .menu-compte) { position: relative; } }
 @media print { .menu-compte { display: none; } }
