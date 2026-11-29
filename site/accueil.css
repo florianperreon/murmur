@@ -137,6 +137,12 @@ main > section.limites, main > section.questions { display: grid; grid-template-
   .marque { font-size: 1.25rem; gap: 7px; }
   .liens a.vers-photos:not(.bouton) { display: none; } /* le bouton est juste sous la recherche */
 }
+@media (max-width: 370px) {
+  .entete, .liens { gap: 2px; }
+  .marque svg { height: 24px; }
+  .liens a:not(.bouton) { padding: 0 6px; }
+  .liens .bouton.sec { margin-left: 2px; padding-inline: 12px; }
+}
 @media print {
   .cadre, .lecteur, .pied-fond, .pied-nuit::after { display: none !important; }
   footer.pied-nuit { min-height: 0; }
