@@ -4,7 +4,7 @@ declare const Deno: { env: { get(nom: string): string | undefined } };
 
 /** Version d'API figée. La changer ici et sur la destination du webhook, ensemble, après avoir relu le journal de Stripe. */
 export const VERSION = '2026-11-18.endive';
-export const SITE = 'https://previo.immo/site/';
+export const SITE = 'https://previo.immo/';
 /** Prix en centimes, taxes comprises. Seule source du montant débité ; doit suivre OFFRES dans guichet.js, qui les affiche. */
 export const PRIX: Record<number, number> = { 1: 3299, 2: 4398, 3: 5997 };
 /** Marque nos sessions : le même compte Stripe peut en recevoir d'autres. */
