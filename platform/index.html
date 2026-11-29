@@ -496,6 +496,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 
+.scan-analyse:focus{outline:none}
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
 .scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
 .scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
@@ -727,10 +728,9 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   </div>
 </footer>
 
-<div class="scan-analyse" id="scan-analyse" role="dialog" aria-modal="true" aria-labelledby="scan-sur" aria-describedby="scan-adresse" hidden>
+<div class="scan-analyse" id="scan-analyse" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="scan-sur" aria-describedby="scan-adresse" hidden>
   <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p><p class="scan-compteur" id="scan-compteur" aria-live="off"><i aria-hidden="true"></i><strong id="scan-n">0</strong><span>données publiques analysées</span></p></div>
   <div class="scan-scene" id="scan-scene"></div>
-  <div class="scan-pied"><button class="scan-passer" id="scan-passer" type="button">Voir les résultats</button></div>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-titre">
@@ -920,8 +920,8 @@ function ecartPrix(med,lib){
 
 /* ---------- Scan de la maison avant le rapport (animation-scan.html) ---------- */
 // « Voir le bien », une adresse choisie dans la liste ou une annonce lue : la maison est scannée pendant que le
-// rapport se prépare derrière, et le rapport apparaît quand la maison a disparu (environ 9 s, « Voir les résultats »
-// ou Échap pour passer). Pas de scan à l'ouverture d'un lien partagé, ni si le visiteur limite les animations.
+// rapport se prépare derrière, et le rapport apparaît quand la maison a disparu (environ 9 s, sans bouton pour passer :
+// l'analyse se regarde jusqu'au bout). Pas de scan à l'ouverture d'un lien partagé, ni si le visiteur limite les animations.
 const SCAN=$('#scan-analyse');let scanCadre=null,scanPret=null,scanDemandeA=0,scanGarde=null,scanJeton=0;
 const demanderScan=()=>{scanDemandeA=Date.now()};
 function prechargerScan(){
@@ -938,7 +938,7 @@ function scanAnalyse(ctx){
   $('#scan-adresse').textContent=ctx.label||'';compteurScan(j);
   SCAN.hidden=false;document.body.classList.add('scan-en-cours');
   requestAnimationFrame(()=>requestAnimationFrame(()=>SCAN.classList.add('visible')));
-  $('#scan-passer').focus({preventScroll:true});
+  SCAN.focus({preventScroll:true});
   clearTimeout(scanGarde);scanGarde=setTimeout(()=>fermerScan(false),16000); // garde-fou si l'animation ne répond pas
   prechargerScan().then(()=>{if(j===scanJeton&&!SCAN.hidden)scanCadre.contentWindow.postMessage({type:'analyser'},'*')});
 }
@@ -961,8 +961,6 @@ function fermerScan(fini){
   setTimeout(()=>{if(j===scanJeton)SCAN.hidden=true},450);
 }
 addEventListener('message',e=>{if(scanCadre&&e.source===scanCadre.contentWindow&&e.data&&e.data.type==='analyse-terminee')fermerScan(true)});
-$('#scan-passer').addEventListener('click',()=>fermerScan(false));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&SCAN&&!SCAN.hidden)fermerScan(false)});
 // l'animation se charge dès que le visiteur s'apprête à chercher, pour démarrer sans attente
 input.addEventListener('focus',()=>prechargerScan(),{once:true});
 $('#f').addEventListener('pointerenter',()=>prechargerScan(),{once:true});
