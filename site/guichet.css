@@ -11,7 +11,7 @@
 .apercu .chap:not(.offert) > summary:hover { background: none; }
 .offert-mot, .ico > .icone + .icone { display: none; }
 .apercu .offert-mot { display: inline-block; margin-right: 4px; padding: 3px 8px; border-radius: var(--rayon); background: var(--ok); color: var(--carte); font: var(--gras) .78rem/1.2 var(--police); vertical-align: .12em; }
-.apercu .chap:not(.offert) :is(.resume, .niv) { filter: blur(5px); user-select: none; pointer-events: none; }
+.apercu :is(.chap, .tuile):not(.offert) :is(.resume, .niv) { filter: blur(5px); user-select: none; pointer-events: none; }
 .apercu .chap:not(.offert) .ico { background: var(--fond); color: var(--doux); }
 .apercu .chap:not(.offert) .ico > .icone + .icone { display: block; }
 .gate { margin-top: 18px; padding: 16px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
@@ -69,8 +69,8 @@
 }
 @media print {
   #gate-compte, .verrou-bouton { display: none !important; }
-  .apercu .chap:not(.offert) .niv { display: none; }
-  .apercu .chap:not(.offert) .masque { position: static; width: auto; height: auto; margin: 0; clip-path: none; display: block; color: var(--doux); }
+  .apercu :is(.chap, .tuile):not(.offert) :is(.resume, .niv) { display: none; }
+  .apercu :is(.chap, .tuile):not(.offert) .masque { position: static; width: auto; height: auto; margin: 0; clip-path: none; display: block; color: var(--doux); }
   .gate { padding: 10pt 12pt; background: none; break-inside: avoid; }
   .guichet .liens, .guichet .pied-liens, .guichet .bouton, .question { display: none !important; }
   .recap, .offre { break-inside: avoid; }
