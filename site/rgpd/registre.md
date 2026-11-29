@@ -235,7 +235,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Destinataires | PostHog, région UE. jsDelivr : fichier du SDK, après accord |
 | Hors UE | À confirmer avec l'accord de traitement |
 | Durée | « un an pour les étapes et les clics, 30 jours au plus pour les enregistrements » [réglage à confirmer]. Réponse gardée dans le navigateur ; numéro de visite : fermeture de l'onglet ou refus |
-| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté |
+| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté ou que la fenêtre de connexion s'ouvre |
 | Refus | Bannière (Refuser et Accepter pareils), puis lien « Mesure d’audience » : refuser, accepter, « Ne rien mesurer » |
 | Réglages du projet | Déclarés par l'utilisateur le 29 novembre 2026, non vérifiés dans PostHog : région UE, « Cookieless server hash mode », « Discard client IP data » |
 | Écarts | L'adresse IP arrive chez PostHog avec chaque envoi, même si elle n'est pas gardée ; longueur des mots et place des clics visibles dans un enregistrement ; preuve de l'accord gardée seulement dans le navigateur ; durées et accord de traitement à confirmer |
@@ -280,7 +280,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `schema.sql` : `tasks`, `task_comments` ; `roadmap.*` ; outils des agents | Fiche 6 |
 | `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
-| `session.js`, `compte-formulaire.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
+| `session.js`, `compte-formulaire.js`, `connexion*.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
 | `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
@@ -318,6 +318,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
