@@ -18,7 +18,7 @@ accord sur les droits des crédits. Rédigés le 29 novembre 2026, pas relus par
 | Destinataires | Stripe : numéro du compte, offre, montant, et ce que la personne saisit sur sa page (carte, e-mail). Brevo : e-mail du compte, texte du message, donc le montant. Ni l'un ni l'autre ne reçoit l'adresse du bien de notre part |
 | Hors UE | Stripe : Stripe, LLC (États-Unis) parmi les destinataires, selon son accord. Brevo : à confirmer |
 | Durée | Mode test : [à décider, proposé : 3 mois après la fin des essais]. Mode réel : pièces comptables, 10 ans (article L. 123-22 du code de commerce, à valider). Empreintes : avec le compte. Chez Stripe et Brevo : leurs durées, [à confirmer] |
-| Compte supprimé | L'achat reste, sans lien avec le compte ; les empreintes partent |
+| Compte supprimé | L'achat reste, sans lien avec le compte chez nous ; les empreintes partent. Stripe garde le numéro du compte (`client_reference_id`) et nous le numéro de session (`session_id`) : le rapprochement reste possible par Stripe, durée à décider |
 | Sécurité | Aucun champ de carte : page hébergée par Stripe. Montant fixé par le serveur. Envois de Stripe signés (cinq minutes). Secrets dans les réglages de la fonction. E-mail sans lien ni image ; suivi à couper dans Brevo |
 | Écarts | États « à traiter » lus à la main dans Supabase ; rapport encore déverrouillé à l'affichage seulement |
 
@@ -36,8 +36,8 @@ page ouverte dans le navigateur : `checkout.stripe.com`.
   reçoit l'adresse de votre compte et le montant. »
 - Navigateur : « Pendant le paiement, le bien choisi est gardé dans l'onglet, jusqu'à sa
   fermeture (`paiement`, sessionStorage). Stripe ne le reçoit pas. »
-- Suppression du compte : « L'achat est gardé, sans lien avec votre compte, le temps
-  demandé par la loi. »
+- Suppression du compte : « L'achat est gardé, sans lien avec votre compte chez nous, le
+  temps demandé par la loi. Stripe garde le numéro de votre compte avec le paiement. »
 - À retirer : « Rien n'est vendu », « aucun prestataire de paiement n'est appelé », et la
   partie « Pourquoi des prix et un bouton Payer » si le faux guichet ferme.
 
