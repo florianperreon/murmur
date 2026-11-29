@@ -495,6 +495,11 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.identite #r-meta,.identite #r-enr,.identite #copier{display:none!important}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
+
+/* Compteur du scan : les enregistrements publics lus, qui montent en accélérant */
+.scan-compteur{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scan-compteur strong{font:600 clamp(34px,4.4vw,52px)/1 var(--titres,inherit);letter-spacing:-.02em;color:#fd9156;font-variant-numeric:tabular-nums;min-width:4ch}
+.scan-compteur span{font:500 12px/1.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--nuit-doux,#a9b2c1)}
 /* Accueil : pour qui, et le chiffre qui pose le problème */
 .pour-qui{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
@@ -719,7 +724,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </footer>
 
 <div class="scan-analyse" id="scan-analyse" role="dialog" aria-modal="true" aria-labelledby="scan-sur" aria-describedby="scan-adresse" hidden>
-  <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p></div>
+  <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p><p class="scan-compteur" aria-live="off"><strong id="scan-n">0</strong><span id="scan-n-lib">données publiques analysées</span></p></div>
   <div class="scan-scene" id="scan-scene"></div>
   <div class="scan-pied"><button class="scan-passer" id="scan-passer" type="button">Voir les résultats</button></div>
 </div>
@@ -752,7 +757,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const nf=new Intl.NumberFormat('fr-FR');
 const eur=v=>nf.format(Math.round(v))+' €';
 const GR='https://georisques.gouv.fr/api/v1/', BD='https://api.bdnb.io/v1/bdnb/donnees/', ADEME='https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/', GEO='https://data.geopf.fr/geocodage/';
-async function j(u,t=25000){const c=new AbortController();const id=setTimeout(()=>c.abort(),t);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(id)}}
+/* LUS : compteur des enregistrements publics réellement lus pour le rapport en cours (ventes, arrêtés, DPE, bâtiments…), et des sources interrogées */
+const LUS={n:0,src:new Set()};
+function compterLus(u,d){try{const x=Array.isArray(d)?d:d&&(d.features||d.results||d.data||d.resultats||d.items);LUS.n+=Array.isArray(x)?x.length:(d?1:0);LUS.src.add(new URL(u,location.href).hostname)}catch(e){}}
+async function j(u,t=25000){const c=new AbortController();const id=setTimeout(()=>c.abort(),t);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();compterLus(u,d);return d}finally{clearTimeout(id)}}
 const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const q=(a,p)=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};
 const etat=t=>{$('#etat').textContent=t||''};
@@ -923,12 +931,21 @@ function scanAnalyse(ctx){
   const demande=Date.now()-scanDemandeA<20000;scanDemandeA=0;
   if(!demande||!SCAN||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const j=++scanJeton;
-  $('#scan-adresse').textContent=ctx.label||'';
+  $('#scan-adresse').textContent=ctx.label||'';compteurScan(j);
   SCAN.hidden=false;document.body.classList.add('scan-en-cours');
   requestAnimationFrame(()=>requestAnimationFrame(()=>SCAN.classList.add('visible')));
   $('#scan-passer').focus({preventScroll:true});
   clearTimeout(scanGarde);scanGarde=setTimeout(()=>fermerScan(false),16000); // garde-fou si l'animation ne répond pas
   prechargerScan().then(()=>{if(j===scanJeton&&!SCAN.hidden)scanCadre.contentWindow.postMessage({type:'analyser'},'*')});
+}
+/* Le compteur monte en accélérant vers le nombre réel d'enregistrements lus, qui grandit à mesure que les sources répondent */
+function compteurScan(jeton){
+  const el=$('#scan-n'),lib=$('#scan-n-lib'),nf0=new Intl.NumberFormat('fr-FR');let v=0,t0=performance.now();el.textContent='0';
+  const pas=t=>{if(jeton!==scanJeton||SCAN.hidden)return;const e=(t-t0)/1000,cible=LUS.n;
+    const k=Math.min(.22,.006+.035*e*e);v+=Math.max(cible>v?1:0,(cible-v)*k);if(v>cible)v=cible;
+    el.textContent=nf0.format(Math.floor(v));const n=LUS.src.size;lib.textContent=`données publiques analysées${n>1?' · '+n+' sources officielles':''}`;
+    requestAnimationFrame(pas)};
+  requestAnimationFrame(pas);
 }
 function fermerScan(fini){
   if(!SCAN||SCAN.hidden)return;
@@ -956,7 +973,7 @@ document.addEventListener('pointerover',e=>{if(e.target.closest&&e.target.closes
 /* ---------- Rapport ---------- */
 let carte,calque,R,VUE={p:'s-chap',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
 function lancer(ctx){
-  scanAnalyse(ctx);
+  LUS.n=0;LUS.src.clear();scanAnalyse(ctx);
   R={ctx,voy:{},chap:null};VUE={p:'s-chap',t:null};COCHES.clear();document.body.classList.add('avec-rapport');blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
