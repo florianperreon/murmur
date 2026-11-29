@@ -500,7 +500,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-7">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-10">
 </head>
 <body>
 <div class="nuit barre">
@@ -744,7 +744,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-7" defer></script>
+<script src="charte-baraque.js?v=20261129-10" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -1006,7 +1006,8 @@ async function initMiniCarte(ctx){
     /* Fond « Papier » de la charte (carte-charte.json), sans numéros ni noms de quartier ; nos couches 3D posées avant les noms de rues */
     let st;try{st=await (await fetch('carte-charte.json?v=20261129-1')).json()}catch(e){st={version:8,sources:{},layers:[{id:'fond',type:'background',paint:{'background-color':'#f8f6f0'}}]}}
     st.sources.bati={type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'Bâtiments © IGN BD TOPO'};st.sources.bien={type:'geojson',data:{type:'FeatureCollection',features:[]}};
-    const base=st.layers.filter(l=>l.type!=='symbol'&&l.id!=='batiments'),noms=st.layers.filter(l=>l.type==='symbol'&&!['numeros','noms-quartiers'].includes(l.id));
+    const bat2d=st.layers.find(l=>l.id==='batiments');if(bat2d){bat2d.paint={...(bat2d.paint||{}),'fill-color':'#ffffff','fill-outline-color':'#e3e0d6','fill-opacity':['interpolate',['linear'],['zoom'],15.2,1,16.2,0]}}
+    const base=st.layers.filter(l=>l.type!=='symbol'),noms=st.layers.filter(l=>l.type==='symbol'&&!['numeros','noms-quartiers'].includes(l.id));
     st.layers=[...base,
       {id:'bien-fond',type:'fill',source:'bien',paint:{'fill-color':'#ff5a1f','fill-opacity':.25}},
       {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
@@ -1032,8 +1033,14 @@ async function initMiniCarte(ctx){
   miniCarte.getSource('bati').setData({type:'FeatureCollection',features:fs.filter(f=>f!==cible)});
   miniCarte.getSource('bien').setData({type:'FeatureCollection',features:cible?[cible]:[]});
   if(R){R.bat3d=cible?cible.properties:null;renderIdentite()}
-  if(cible){const[cx,cy]=centre(cible.geometry);miniCarte.jumpTo({center:[cx,cy],zoom:16.5,pitch:45,bearing:-25,padding:{top:40,bottom:0,left:0,right:0}})}
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t0=null;const tour=t=>{if(t0===null)t0=t;miniCarte.setBearing(-25+((t-t0)/1000)*6%360);if((t-t0)<20000)miniTour=requestAnimationFrame(tour);else miniTour=null};miniTour=requestAnimationFrame(tour)}
+  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,vol=/[?&]vol(=|&|$)/.test(location.search);
+  const tourner=()=>{if(calme)return;let t0=null;const b0=miniCarte.getBearing();const tour=t=>{if(t0===null)t0=t;miniCarte.setBearing(b0+((t-t0)/1000)*6%360);if((t-t0)<20000)miniTour=requestAnimationFrame(tour);else miniTour=null};miniTour=requestAnimationFrame(tour)};
+  const fin={zoom:16.5,pitch:45,bearing:-25,padding:{top:40,bottom:0,left:0,right:0}};
+  if(cible){const[cx,cy]=centre(cible.geometry);fin.center=[cx,cy]}else fin.center=[ctx.lon,ctx.lat];
+  /* Essai « arrivée sur le bien » (?vol=1) : la caméra part de la ville et descend en tournant jusqu'au bien */
+  if(vol&&!calme){miniCarte.jumpTo({center:fin.center,zoom:12.8,pitch:0,bearing:70});
+    setTimeout(()=>{miniCarte.flyTo({...fin,duration:5200,curve:1.25,essential:true});miniCarte.once('moveend',tourner)},500)}
+  else{miniCarte.jumpTo(fin);tourner()}
 }
 function renderIdentite(){
   if(!R)return;const d=R.dpe||{},b=(R.bdnb&&R.bdnb.ffo)||{},a=R.ctx.annonce||{},t=[];
