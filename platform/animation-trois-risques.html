@@ -201,6 +201,14 @@ function creerScene1(CANVAS) {
   }
   // segments 3D de hachure découpés par bande de niveau : bandes[k] = [[p0, p1], ...]
   // les faces peuvent être concaves : on trie les intersections le long de la hachure et on les apparie
+  // masque du sol : ce qui de la maison passe sous le plateau (z < B, après bascule et enfoncement) n'est pas dessiné ;
+  // la limite d'enfoncement est donc une coupe nette, horizontale, au niveau du sol
+  const rogneSol = (a, b) => {
+    if (a[2] >= B && b[2] >= B) return [a, b];
+    if (a[2] < B && b[2] < B) return null;
+    const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]);
+    return [[p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B], q];
+  };
   function hachures(t) {
     const bandes = Array.from({ length: niveaux.length + 1 }, () => []);
     const phase = ((t / PERIODE) * CYCLES * ECART) % ECART;
@@ -223,7 +231,8 @@ function creerScene1(CANVAS) {
           let a = pts[i], b = pts[i + 1];
           if (a[2] < B && b[2] < B) continue;
           if (a[2] < B || b[2] < B) { const [p, q] = a[2] < b[2] ? [a, b] : [b, a], u = (B - p[2]) / (q[2] - p[2]); a = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, B]; b = q; }
-          ajouter(bandes, TV[f.vol](a), TV[f.vol](b));
+          const r = rogneSol(TV[f.vol](a), TV[f.vol](b));
+          if (r) ajouter(bandes, r[0], r[1]);
         }
       }
     }
@@ -262,7 +271,8 @@ function creerScene1(CANVAS) {
       // seulement la partie hors sol de la face (au-dessus du plateau), pour ne pas éclairer les fondations
       const hors = coupeZ(f.p, B, true);
       if (hors.length < 3) continue;
-      const P = T ? hors.map(T(f)) : hors;
+      const P = T ? coupeZ(hors.map(T(f)), B, true) : hors;
+      if (P.length < 3) continue;
       for (let k = 0; k <= niveaux.length; k++) {
         const lo = k === 0 ? -Infinity : niveaux[k - 1], hi = k === niveaux.length ? Infinity : niveaux[k];
         let poly = P;
@@ -357,7 +367,9 @@ function creerScene1(CANVAS) {
         if (l > reste) { const r = reste / l; b = [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r, a[2] + (b[2] - a[2]) * r]; }
         reste -= l;
         // découpe aux lignes de niveau traversées, comme les hachures, pour ne pas être gommée à moitié
-        let p = a, q = b;
+        const r = rogneSol(a, b);
+        if (!r) continue;
+        let [p, q] = r;
         if (p[2] > q[2]) [p, q] = [q, p];
         let deb = p;
         for (let k = bande(p[2]); k < niveaux.length && niveaux[k] < q[2]; k++) {
@@ -546,7 +558,7 @@ function creerScene1(CANVAS) {
     // 2. la maison par-dessus le sol : les tranches de chaque partie cachent le sol derrière elle,
     //    la plus basse sans rien gommer sous la base de sa partie
     for (let k = 0; k <= niveaux.length; k++) {
-      if (k < niveaux.length) for (const p of partsMaison[k]) gommer(p, Math.min(1, Math.max(0, (niveaux[k] - p.base) / dz)));
+      if (k < niveaux.length && niveaux[k] >= B) for (const p of partsMaison[k]) gommer(p, Math.min(1, Math.max(0, (niveaux[k] - Math.max(p.base, B)) / dz)));
       tracerVoiles(voiles[k]);
       tracerBande(bandes[k], pal.niveaux[Math.min(k, niveaux.length - 1)]);
       tracerFissures(bandesF[k]);
