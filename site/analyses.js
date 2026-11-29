@@ -46,6 +46,7 @@ const reel = {
     }
   },
   lister: async () => executer((await table()).select('id,label,points,created_at').order('created_at', { ascending: false }).limit(MAX)),
+  compter: async () => (await executer((await table()).select('id').limit(MAX))).length,
   // Aucune ligne supprimée : elle l'était déjà, depuis un autre onglet.
   supprimer: async (id) => { await executer((await table()).delete().eq('id', id)); },
 };
@@ -59,6 +60,7 @@ const demo = {
     return false;
   },
   async lister() { return structuredClone(fictives); },
+  async compter() { return fictives.length; },
   async supprimer(id) { fictives = fictives.filter((a) => a.id !== id); },
 };
 
@@ -80,6 +82,12 @@ export async function enregistrer(analyse) {
 export async function mesAnalyses() {
   await compte('session');
   return base.lister();
+}
+
+/** Combien d'analyses dans ce compte. */
+export async function compterAnalyses() {
+  await compte('session');
+  return base.compter();
 }
 
 export async function supprimerAnalyse({ id }) {
