@@ -346,7 +346,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.52 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
+| 29 novembre 2026 | suivant la 0.1.54 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.52 | Bandeau « À savoir » : liens vers cinq sources publiques, aucun appel avant le clic ; aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.51 | Prix à l'essai : 1, 3 ou 10 rapports à 1,99, 4,99 et 9,99 €, au lieu de 1, 2 ou 3 à 32,99, 43,98 et 59,97 €. Mesures des offres (fiches 9 et 10) sans comparaison possible d'un prix à l'autre. Aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
