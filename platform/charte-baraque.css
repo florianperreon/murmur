@@ -66,6 +66,11 @@ body.avec-rapport .scene-anim{display:none}
 .sous-accroche .etapes ol{grid-template-columns:1fr;gap:22px;margin-top:22px}
 .sous-accroche .etapes li{border-top-width:1px}
 .sous-accroche .apercu-fiche{margin:0}
+/* icônes animées des étapes (SVG animé, sans script) : à gauche du numéro, du titre et du texte */
+.etapes li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:20px}
+.etapes li::before,.etapes li h3,.etapes li p{grid-column:2}
+.etapes .etape-icone{grid-column:1;grid-row:1 / 5;display:block;width:96px;height:96px}
+@media(max-width:760px){.etapes li{column-gap:16px}.etapes .etape-icone{width:72px;height:72px}}
 
 @media(max-width:760px){
   .nuit{--accroche-haut:36px} /* l'animation suit le titre : même décalage pour les deux */
