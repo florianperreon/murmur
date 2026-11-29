@@ -17,18 +17,19 @@ export function message({ cents, offre, reel }: Omit<Achat, 'cle'>) {
     'L’équipe Previo',
   ];
   return {
-    subject: `${reel ? '' : '[Test] '}Merci ! Votre paiement Previo est remboursé`,
+    subject: `${reel ? '' : '[Test] '}Merci ! Votre remboursement Previo est en cours`,
     textContent: paragraphes.join('\n\n'),
     // Aucun texte venu d'ailleurs : rien à échapper.
     htmlContent: `<!doctype html><html lang="fr"><head><meta charset="utf-8"></head><body>${paragraphes.map((p) => `<p>${p}</p>`).join('')}</body></html>`,
   };
 }
 
-/** `failed` : Brevo a refusé, rien n'est parti. `unknown` : pas de réponse claire, donc jamais renvoyé tout seul. */
+/** `failed` : Brevo a refusé dès le premier essai, rien n'est parti. `unknown` : pas de réponse claire, jamais renvoyé tout seul. */
 export async function envoyer(adresse: string, achat: Achat): Promise<{ etat: 'sent' | 'failed' | 'unknown'; reessayer: boolean }> {
   const cle = cleBrevo();
   if (!cle) { console.error('brevo', 'clé absente'); return { etat: 'failed', reessayer: false }; }
-  // Dans les 30 minutes, Brevo refuse un second envoi de même clé (un UUID) : un essai sans réponse peut être répété.
+  // Dans les 30 minutes, Brevo refuse un second envoi de même clé (un UUID) : un essai sans réponse claire peut être
+  // répété, une fois. Après lui, seul un succès est une certitude : le premier a pu partir, quel que soit le refus du second.
   for (let essai = 0; essai < 2; essai++) {
     try {
       const r = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -44,10 +45,11 @@ export async function envoyer(adresse: string, achat: Achat): Promise<{ etat: 's
       if (r.ok) return { etat: 'sent', reessayer: false };
       const code = (await r.json().catch(() => null))?.code;
       console.error('brevo', r.status, code);
-      if (code === 'duplicate_parameter' || code === 'duplicate_request') return { etat: essai ? 'sent' : 'unknown', reessayer: false };
-      if (r.status === 429 || r.status === 503) return { etat: 'failed', reessayer: true };
-      if (r.status < 500) return { etat: 'failed', reessayer: false };
-    } catch (e) { console.error('brevo', String(e)); }
+      if (r.status >= 500) continue;
+      const doublon = code === 'duplicate_parameter' || code === 'duplicate_request';
+      if (essai || doublon) break;
+      return { etat: 'failed', reessayer: r.status === 429 };
+    } catch (e) { console.error('brevo', (e as Error)?.name); }
   }
   return { etat: 'unknown', reessayer: false };
 }
