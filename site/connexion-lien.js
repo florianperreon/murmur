@@ -44,5 +44,5 @@ for (const lien of liens) {
   });
 }
 // Connexion ou déconnexion : ici, dans un autre onglet, ou avant un retour en arrière.
-for (const nom of ['connexion-faite', 'storage', 'pageshow', 'focus']) addEventListener(nom, peindre);
+for (const nom of ['connexion-ouverte', 'connexion-faite', 'storage', 'pageshow', 'focus']) addEventListener(nom, peindre);
 peindre();
