@@ -261,7 +261,7 @@ body.scan-en-cours{overflow:hidden}
 /* ---------- rapport : synthèse (jauge + phrase) et chapitres en lignes ---------- */
 .synthese{display:flex;align-items:center;gap:28px;background:#fff;border-radius:16px;padding:22px 26px;margin:0 0 18px;box-shadow:0 1px 2px rgba(22,33,55,.06),0 0 0 1px rgba(22,33,55,.06)}
 .jauge-bloc{display:flex;flex-direction:column;align-items:center;flex:none}
-.jauge{width:190px;height:auto}.jauge path{fill:none;stroke-width:14;stroke-linecap:round}.jauge line{stroke:#162137;stroke-width:4;stroke-linecap:round}.jauge circle{fill:#162137}
+.syn-jauge{width:190px;height:auto}.syn-jauge path{fill:none;stroke-width:14;stroke-linecap:round}.syn-jauge line{stroke:#162137;stroke-width:4;stroke-linecap:round}.syn-jauge circle{fill:#162137}
 .risque-lib{font-family:var(--titres);font-size:1.1rem;margin-top:-4px}
 .r-eleve .risque-lib{color:#B3261E}.r-modere .risque-lib{color:#7A5300}.r-faible .risque-lib{color:#146C3A}
 .synth-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -269,7 +269,7 @@ body.scan-en-cours{overflow:hidden}
 .r-eleve .phrase em,.r-modere .phrase em{font-style:normal;color:#B3261E}.r-faible .phrase em{font-style:normal;color:#146C3A}
 .cpts{display:flex;flex-wrap:wrap;gap:8px}
 .cpt{font-size:.88rem;padding:5px 11px;border-radius:999px}.cpt b{font-family:var(--titres);font-size:1rem}
-.i-alerte{background:#FCE4E2;color:#B3261E}.i-vigilance{background:#FFF1C2;color:#7A5300}.i-document{background:#E6EDFD;color:#1F4FB8}.i-indispo{background:#ECEEF1;color:#535E72}.i-sans{background:#DDF3E5;color:#146C3A}
+.ni-alerte{background:#FCE4E2;color:#B3261E}.ni-vigilance{background:#FFF1C2;color:#7A5300}.ni-document{background:#E6EDFD;color:#1F4FB8}.ni-indispo{background:#ECEEF1;color:#535E72}.ni-sans{background:#DDF3E5;color:#146C3A}
 @media(max-width:640px){.synthese{flex-direction:column;align-items:stretch;gap:12px;padding:18px}.jauge-bloc{align-self:center}}
 #c-impacts .chap{border:0;border-radius:14px;padding:0;margin:0 0 8px;background:#fff;box-shadow:0 1px 2px rgba(22,33,55,.06),0 0 0 1px rgba(22,33,55,.06)}
 #c-impacts .chap>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0;border-radius:14px}
