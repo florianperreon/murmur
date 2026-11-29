@@ -51,6 +51,7 @@ code, kbd { font-family: var(--mono); }
 a { color: inherit; }
 h1:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.adresse { overflow-wrap: anywhere; }
 .note, small { color: var(--doux); font-size: .9rem; }
 
 /* En-tête et pied pleine largeur ; leur contenu garde celle de la page. */

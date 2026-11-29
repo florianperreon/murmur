@@ -14,7 +14,8 @@ Registre de l'article 30 du RGPD pour le site Previo (`site/`). Il décrit ce qu
 Responsable du traitement : l'équipe « Barak Oh Pourquoi ». Previo est un prototype
 réalisé pendant le Startup Weekend Nantes 2026 ; aucune société n'est créée, rien n'est
 vendu. Siège, SIREN, représentant et délégué à la protection des données : sans objet à
-ce stade, à compléter à la création de la société. Contact : pas encore ouvert.
+ce stade, à compléter à la création de la société. Contact, et exercice des droits :
+previo.immo@gmail.com.
 
 Sources, lues le 29 novembre 2026 : [article 30 du
 RGPD](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4#Article30),
@@ -38,6 +39,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 | Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
 | GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
 | Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; la position du logement, si elle clique sur « Ouvrir dans Google Maps » | Vérification de l'application chez Google |
+| Google (Gmail, société à confirmer) | Sous-traitant : boîte de contact ; à valider | États-Unis possibles | Les messages reçus et leurs réponses (fiche 11) | Adresse Gmail ordinaire : aucun accord de traitement signé ; qui lit la boîte, double authentification, lieux de traitement |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
 | PostHog (société à confirmer dans l'accord) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | Accord de traitement : à signer ; sous-traitants ultérieurs, transferts |
@@ -46,7 +48,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 
 **Transferts hors de l'Union européenne** : « GitHub, Supabase, Google et jsDelivr
 peuvent traiter des données hors de l’Union européenne. » PostHog : à confirmer. Anthropic aussi, pour la
-fiche 6. Garanties (clauses types, cadre UE–États-Unis) : à confirmer contrat par
+fiche 6. Boîte de contact (fiche 11) : « vos messages peuvent être traités aux États-Unis ». Garanties (clauses types, cadre UE–États-Unis) : à confirmer contrat par
 contrat.
 
 ## Mesures de sécurité communes
@@ -243,6 +245,23 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Réglages du projet | Déclarés par l'utilisateur le 29 novembre 2026, non vérifiés dans PostHog : région UE, « Cookieless server hash mode », « Discard client IP data » |
 | Écarts | L'adresse IP arrive chez PostHog avec chaque envoi, même si elle n'est pas gardée ; longueur des mots et place des clics visibles dans un enregistrement ; preuve de l'accord gardée seulement dans le navigateur ; durées et accord de traitement à confirmer |
 
+## Fiche 11. Messages reçus à l'adresse de contact
+
+| | |
+|---|---|
+| Finalité | « Vous répondre », exercice des droits et mot de passe oublié compris |
+| Base légale (à valider) | Intérêt légitime ; obligation légale pour une demande de droits (articles 12 à 22) |
+| Personnes | Toute personne qui écrit à previo.immo@gmail.com ; celles qu'elle cite |
+| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes » |
+| Tables | Aucune : « le site n’en voit rien ». Simple lien `mailto:`, sans objet ni texte |
+| Accès | L'équipe, hors du site [personnes à confirmer] |
+| Destinataires | Google (Gmail) |
+| Hors UE | « vos messages peuvent être traités aux États-Unis » ; garanties à confirmer |
+| Durée | Messages : « [durée à décider] » |
+| Effacement | À la main, sur demande |
+| Sécurité | Réglages de la boîte à confirmer (double authentification, accès nominatifs). La page demande de ne jamais envoyer de mot de passe |
+| Écarts | Aucun accord de traitement signé ; durée absente ; identité : une adresse d'expéditeur se falsifie, façon de la vérifier avant d'agir sur un compte à décider ; pas de suivi du délai d'un mois |
+
 ## Hôtes appelés par le site
 
 Lus par `just check`, entre accents graves. Ce qu'ils reçoivent : table « Services
@@ -267,13 +286,12 @@ Supabase).
 
 Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
 la position du logement), `aida.ineris.fr`,
+`www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
+`leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
+
 Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
 côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
 Textes prêts : [stripe.md](stripe.md).
-
-Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
-`www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
-`leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
 ## Quand mettre à jour
 
@@ -290,7 +308,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
 | `session.js`, `compte-formulaire.js`, `connexion*.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
-| `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
+| `config.js` : projet Supabase, contact, prix ; `contact.js` ; hébergeur ou durée de la boîte de contact | Hôtes, responsable, fiche 11, CGV |
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
 | `DROITS.md` | Lignes « Accès » |
@@ -305,17 +323,17 @@ relire à la main.
 
 ## Écarts connus, à traiter
 
-1. Contact vide dans `config.js` : personne ne peut exercer ses droits par le site.
+1. Droits exercés par e-mail seulement, sans procédure écrite : qui répond, comment vérifier l'identité, suivi du délai d'un mois.
 2. Fichiers photo effacés à la main : à trois mois, rien ne les efface seul.
 3. Adresses e-mail non vérifiées ; comptes de l'équipe supprimés à la main.
 4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
-5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
-6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic.
+5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes, messages reçus.
+6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google (Gmail compris), Anthropic.
 7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
 8. previo.immo en http tant que le certificat n'est pas émis et HTTPS imposé : pages modifiables en route,
    mot de passe compris. Ne pas diffuser le lien avant.
 9. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
-   dépôt, comptes rendus publiés avec un prénom) et les e-mails reçus par l'équipe.
+   dépôt, comptes rendus publiés avec un prénom).
 
 ## À faire valider par un juriste
 
@@ -329,6 +347,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.41 | Fiche 11 : adresse de contact ouverte (boîte Gmail), messages reçus ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |

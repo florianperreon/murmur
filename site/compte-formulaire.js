@@ -1,6 +1,7 @@
 // « Continuer avec Google », puis formulaire « Créer un compte » / « J'ai déjà un compte », sans rechargement.
 // Se monte n'importe où, y compris dans un autre <form> : ses champs n'ont pas de `name`, son
 // formulaire est le sien et ses événements ne remontent pas. N'a besoin que de style.css.
+import { contact, ecrire } from './contact.js';
 import { connecter, erreurGoogle, inscrire, MDP_MIN, preparerGoogle, pret, surChangement, surRetourGoogle, utilisateur } from './session.js';
 
 let numero = 0;
@@ -55,11 +56,14 @@ export function monter(conteneur, { surConnecte, redirection = false, dejaCompte
   for (const champ of [email, mdp]) champ.setAttribute('aria-required', 'true');
   message.setAttribute('role', 'alert');
 
+  const oubli = creer('p', { className: 'note' });
+  ecrire(oubli, `Mot de passe oublié ? Écrivez-nous depuis l’adresse de votre compte : ${contact}. N’envoyez jamais de mot de passe.`);
+
   const formulaire = creer('form', { noValidate: true }, choix,
     creer('label', { className: 'champ' }, 'E-mail', email),
     creer('label', { className: 'champ' }, 'Mot de passe ', aide, mdp),
     creer('label', { className: 'accord' }, voir, creer('span', { textContent: 'Afficher le mot de passe' })),
-    message, creer('p', { className: 'action' }, bouton),
+    message, creer('p', { className: 'action' }, bouton), oubli,
     creer('p', { className: 'note', innerHTML: 'Avant de continuer, vous pouvez lire <a href="legal.html#confidentialite" target="_blank">ce que deviennent vos données</a> et les <a href="legal.html#cgu" target="_blank">conditions d’utilisation</a>.' }));
 
   // ---------- Google ----------
@@ -160,6 +164,7 @@ export function monter(conteneur, { surConnecte, redirection = false, dejaCompte
     creerCompte.checked = creation;
     dejaCompte.checked = !creation;
     aide.hidden = !creation;
+    oubli.hidden = creation || !contact;
     email.autocomplete = 'username';
     mdp.autocomplete = creation ? 'new-password' : 'current-password';
     bouton.textContent = creation ? 'Créer mon compte' : 'Me connecter';

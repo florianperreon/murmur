@@ -35,7 +35,7 @@ const ERREURS = {
   'google-expire': 'Cette connexion Google a expiré. Recommencez.',
   'google-ailleurs': 'Cette connexion Google n’a pas été lancée ici. Recommencez depuis la page de connexion.',
   'google-autre': 'Ce compte Google n’est pas celui de votre compte. Rien n’a été effacé. Choisissez le bon compte Google.',
-  equipe: 'Ce compte appartient à l’équipe (expert ou admin). Pour le supprimer, demandez à l’équipe.',
+  equipe: `Ce compte appartient à l’équipe (expert ou admin). Pour le supprimer, demandez à l’équipe${config.contact ? ` : ${config.contact}` : ''}.`,
   preuve: 'Votre confirmation a expiré. Confirmez de nouveau pour finir.',
   efface: 'Ce compte n’existe plus.',
   'google-sans-email': 'Ce compte Google ne donne pas d’adresse e-mail, nécessaire pour votre compte. Choisissez-en un autre, ou utilisez votre e-mail.',
