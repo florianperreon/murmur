@@ -4,7 +4,7 @@
 const GARDE = 15000; // ms : le rapport ne vient pas
 const permis = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
 
-let boite = null, cadre, scene, garde, debut = 0, passe = false, ferme = true, cible = null;
+let boite = null, cadre, scene, garde, debut = 0, ferme = true;
 const scan = () => (cadre.contentDocument ? cadre.contentWindow.scan : null);
 
 let lu = false;
@@ -18,8 +18,8 @@ async function preparer() {
     scene.append(document.importNode(b.querySelector('#scan-modele').content, true));
     cadre = scene.querySelector('iframe');
     cadre.addEventListener('load', jouer);
-    b.querySelector('#scan-passer').addEventListener('click', passer);
-    b.addEventListener('close', () => { if (!ferme) passer(); }); // Échap, ou retour sur un téléphone
+    b.addEventListener('cancel', (e) => e.preventDefault()); // comme rapport-scan.js
+    b.addEventListener('close', fermerScan); // fermé malgré tout : le rapport l'ouvrira
     document.body.append(b);
     boite = b;
   } catch { /* le rapport ouvrira le scan */ }
@@ -34,7 +34,7 @@ function jouer() {
 }
 
 export function ouvrirScan(lieu) {
-  if (passe || !permis() || !boite) return;
+  if (!permis() || !boite) return;
   boite.querySelector('#scan-lieu').textContent = lieu;
   if (boite.open || document.querySelector('dialog[open]')) return;
   debut = Date.now();
@@ -42,38 +42,26 @@ export function ouvrirScan(lieu) {
   boite.showModal();
   ferme = false;
   jouer();
-  garde = setTimeout(fermer, GARDE);
+  garde = setTimeout(fermerScan, GARDE);
 }
 
-function fermer() {
-  clearTimeout(garde);
-  if (!boite || ferme) return;
+/** L'adresse n'est pas trouvée, ou le rapport ne vient pas. */
+export function fermerScan() {
+  if (ferme) return;
   ferme = true;
+  clearTimeout(garde);
   scan()?.arreter();
   boite.close();
 }
 
-/** L'adresse n'est pas trouvée. */
-export function fermerScan() {
-  passe = false;
-  fermer();
-}
-
-// « Passer » ou Échap : la personne va au rapport, sans scan.
-function passer() {
-  passe = true;
-  fermer();
-  if (cible) partir(cible);
-}
-
 export function partir(url) {
-  cible = url;
-  location.href = passe ? `${url}&depart=passe` : boite?.open ? `${url}&depart=${debut}` : url;
+  location.href = boite?.open ? `${url}&depart=${debut}` : url;
 }
 
 // Au retour depuis le rapport, la page reprend telle qu'elle était : jamais couverte, et sans fondu.
 addEventListener('pagehide', () => {
   if (boite) boite.style.transition = 'none';
-  fermer();
+  fermerScan();
 });
-addEventListener('pageshow', () => { cible = null; fermerScan(); });
+addEventListener('pageshow', fermerScan);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ferme) e.preventDefault(); }, true);
