@@ -9,6 +9,7 @@ import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
 import { afficherAnnonce, afficherChapitres, afficherTitre, avancement } from './rapport-affichage.js';
 import { monter as monterEnregistrement } from './rapport-enregistrer.js';
+import { verrouiller } from './rapport-verrou.js';
 import './rapport-visite.js';
 import './rapport-autour.js';
 
@@ -159,8 +160,6 @@ async function lireEtAfficher(signal) {
   afficherChapitres(liste, resultats, versPartie);
   for (const a of document.querySelectorAll('.r-nav a')) a.href = versPartie(a.dataset.vers);
   etat('pret');
-  $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent}`;
-
   const { annee, type, dernier, certain } = identifier(bien, resultats);
   publierDossier({
     pret: true,
@@ -171,6 +170,7 @@ async function lireEtAfficher(signal) {
     dpe: dernier && { numero: dernier.numero, etiquette: dernier.etiquette, ges: dernier.ges, etabli: dernier.etabli, finValidite: dernier.fin, surface: dernier.surface, certain },
     chapitres: liste,
   });
+  verrouiller(demande, bien, liste);
 }
 
 $('reessayer').addEventListener('click', async () => {
@@ -188,6 +188,7 @@ $('imprimer').addEventListener('click', () => print());
 $('copier').addEventListener('click', async () => {
   const p = new URLSearchParams(location.hash.slice(1));
   p.delete('vers');
+  p.delete('offert');
   let texte = 'Lien copié';
   try { await navigator.clipboard.writeText(`${location.href.split('#')[0]}#${p}`); } catch { texte = 'Copie impossible'; }
   $('copier').textContent = texte;
