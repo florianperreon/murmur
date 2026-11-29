@@ -7,7 +7,7 @@ import { estLien, lireLien } from './rapport-lien.js';
 import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.js';
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
-import { afficherAnnonce, afficherChapitres, afficherIdentite, afficherTitre, avancement } from './rapport-affichage.js';
+import { afficherAnnonce, afficherChapitres, afficherIdentite, afficherPrix, afficherTitre, avancement } from './rapport-affichage.js';
 import { monter as monterEnregistrement } from './rapport-enregistrer.js';
 import { verrouiller } from './rapport-verrou.js';
 import { cacherVue, montrerVue } from './rapport-vue.js';
@@ -25,7 +25,8 @@ let typeAnnonce = null; // type lu dans le lien d'annonce, gardé quand on préc
 compterDeparts();
 monterEnregistrement($('enregistrer'));
 const recherche = brancherRecherche({
-  surAdresse: (adresse) => aller(fragmentAdresse({ ...adresse, type: typeAnnonce })),
+  // Préciser l'adresse garde le prix et la surface de l'annonce ; une autre adresse est un autre bien.
+  surAdresse: (adresse) => aller(fragmentAdresse({ ...adresse, type: typeAnnonce, ...(demande && bien?.echelle !== 'adresse' && { prix: demande.prix, surface: demande.surface }) })),
   surLien: (lien) => aller(fragmentLien(lien)),
 });
 const annonce = brancherAnnonce(recherche);
@@ -110,7 +111,7 @@ async function analyser(viser) {
   lecture?.abort();
   const moi = lecture = new AbortController();
   publierDossier();
-  resultats = undefined;
+  resultats = bien = undefined;
   typeAnnonce = null;
   annonce.replier();
   demande = lireFragment(location.hash);
@@ -149,6 +150,7 @@ async function analyser(viser) {
   }
 
   afficherTitre(bien);
+  afficherPrix(demande);
   montrerVue(bien);
   if (viser) { $('titre').focus({ preventScroll: true }); $('entete-rapport').scrollIntoView({ block: 'start', behavior: doux() }); }
   await lireEtAfficher(moi.signal);
@@ -197,6 +199,8 @@ $('copier').addEventListener('click', async () => {
   const p = new URLSearchParams(location.hash.slice(1));
   p.delete('vers');
   p.delete('offert');
+  p.delete('prix');
+  p.delete('surface');
   let texte = 'Lien copié';
   try { await navigator.clipboard.writeText(`${location.href.split('#')[0]}#${p}`); } catch { texte = 'Copie impossible'; }
   $('copier').textContent = texte;
