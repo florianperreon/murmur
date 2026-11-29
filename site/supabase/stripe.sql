@@ -1,5 +1,5 @@
 -- STRIPE : achats, remboursement, e-mail. PROPOSÉ, PAS APPLIQUÉ. À coller après schema.sql, une fois les droits
--- accordés et écrits dans DROITS.md. Peut être relancé sans risque. Testé par `just sql` (tests/stripe.sql).
+-- des crédits accordés (ceux des achats sont dans DROITS.md). Peut être relancé sans risque. Testé par `just sql` (tests/stripe.sql).
 -- Retrait, qui efface les achats enregistrés :
 --   drop function public.record_purchase, public.set_purchase_refund, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases;
 
@@ -117,6 +117,10 @@ grant execute on function public.record_purchase(text, uuid, integer, integer, b
   public.claim_purchase_email(text), public.set_purchase_email(text, text) to service_role;
 
 -- ---------- Le compte connecté, pour lui-même ----------
+-- CRÉDITS : un achat de N rapports donne N crédits, sans autre compteur : `offer`, moins les lignes de purchase_reports.
+-- Un crédit ouvre un bien, une fois par compte, sans date de fin. Le rapport ouvert le reste. Un remboursement, abouti ou
+-- non, ne reprend ni crédit ni rapport : le produit est offert. Seul un paiement reçu par le webhook en donne : ni un compte,
+-- ni un admin. Supprimer son compte les efface.
 
 -- Ce rapport est-il déjà ouvert, et combien de rapports reste-t-il à l'appelant ? Remboursé ou non : il est offert.
 -- Un achat de test n'ouvre rien, sauf à un admin : les cartes de test sont publiques.
