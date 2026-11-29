@@ -16,14 +16,15 @@ const PLAN = (z, x, y) => `${IGN}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.
 const AUTOUR = 145;   // mètres de bâtiments dessinés de chaque côté
 const PROCHE = 20;    // au-delà, le bâtiment le plus proche n'est pas désigné
 const RELIEF = { pitch: 45, bearing: -25 }, DESSUS = { pitch: 0, bearing: 0 };
+const CADRE = { padding: { top: 40, bottom: 0, left: 0, right: 0 } }; // le bien, sous sa légende
+const VOL = new URLSearchParams(location.search).has('vol');
 const VIDE = { type: 'FeatureCollection', features: [] };
 const LEGENDES = { adresse: 'Point de l’adresse', rue: 'Un point de la rue', commune: 'La commune' };
 const SOURCE = 'Plan IGN et BD TOPO (IGN).';
 
-// Le bâtiment en couleur vient du point de l'adresse : ce n'est peut-être pas le logement.
-const A_VERIFIER = ' Bâtiment à vérifier.';
+const A_VERIFIER = ' En couleur : le bâtiment où tombe l’adresse, ou le plus proche. Ce n’est peut-être pas le logement.';
 
-let carte = null, tours = null, vie = null, chargement;
+let carte = null, tours = null, arrivee = null, vie = null, chargement;
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // MapLibre lirait les tuiles dans un worker, avec l'adresse du site en référent : elles passent par ici.
 async function tuile({ url }, arret) {
@@ -54,6 +55,11 @@ function ecart({ lat, lon }, geometrie) {
     }
   }
   return dedans ? 0 : min;
+}
+
+function milieu(geometrie) {
+  const p = (geometrie.type === 'Polygon' ? [geometrie.coordinates] : geometrie.coordinates).flatMap((x) => x[0]);
+  return [0, 1].map((i) => { const v = p.map((x) => x[i]); return (Math.min(...v) + Math.max(...v)) / 2; });
 }
 
 /** { autres, bien, dit }. Sans hauteur publiée, un bâtiment reste à plat : elle n'est pas devinée. */
@@ -100,7 +106,9 @@ function style() {
       ...rues(''),
       plan('fer', 'ferre', 'line', { 'line-color': c('--contour'), 'line-opacity': 0.6 }),
       plan('plat', 'bati_surf', 'fill', { 'fill-color': c('--carte'), 'fill-outline-color': c('--trait') }, { filter: ['in', 'BATI', ['get', 'symbo']] }),
-      { id: 'autres', type: 'fill-extrusion', source: 'autres', paint: { 'fill-extrusion-color': c('--carte'), 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': 0.94 } },
+      { id: 'emprise', type: 'fill', source: 'bien', paint: { 'fill-color': c('--bien'), 'fill-opacity': 0.25 } },
+      { id: 'contour', type: 'line', source: 'bien', paint: { 'line-color': c('--bien'), 'line-width': 2.5 } },
+      { id: 'autres', type: 'fill-extrusion', source: 'autres', paint: { 'fill-extrusion-color': c('--carte'), 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0, 15.2, 0.8] } },
       { id: 'bien', type: 'fill-extrusion', source: 'bien', paint: { 'fill-extrusion-color': c('--bien'), 'fill-extrusion-height': ['get', 'h'] } },
       { id: 'point', type: 'circle', source: 'point', paint: { 'circle-radius': 8, 'circle-color': c('--bien'), 'circle-stroke-color': c('--carte'), 'circle-stroke-width': 3 } },
       plan('noms', 'toponyme_routier_odonyme_lin', 'symbol', { 'text-color': c('--doux'), 'text-halo-color': c('--fond'), 'text-halo-width': 1.5 },
@@ -120,7 +128,7 @@ function creerCarte(maplibregl, boite, camera) {
   });
   carte.on('error', () => {}); // une tuile en panne laisse le papier ; le reste se dessine
   carte.on('sourcedata', (e) => { if (e.sourceId === 'plan' && e.tile?.state === 'loaded') carte.fondLu = true; });
-  carte.on('mousedown', () => carte.stop());
+  carte.on('mousedown', () => { arrivee = null; carte.stop(); });
 }
 
 // Cachée (impression), la vue garde sa taille : MapLibre la croirait plus grande et chargerait d'autres morceaux.
@@ -157,6 +165,7 @@ $('vue-choix').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || !carte) return;
   clearTimeout(tours);
+  if (arrivee) { const fin = arrivee; arrivee = null; carte.jumpTo(fin); }
   choisir(b.dataset.vue);
   carte.easeTo({ ...(b.dataset.vue === '3d' ? RELIEF : DESSUS), duration: calme() ? 0 : 900 });
 });
@@ -172,6 +181,8 @@ $('vue-carte').addEventListener('click', (e) => {
 
 export function cacherVue() {
   vie?.abort();
+  arrivee = null;
+  $('vue-mentions').open = false;
   clearTimeout(tours);
   clearTimeout(ouverture);
   $('vue').hidden = true;
@@ -200,7 +211,7 @@ export async function montrerVue(ctx) {
       $('vue-carte').replaceChildren();
       creerCarte(maplibregl, $('vue-carte'), camera);
       await new Promise((ok) => { carte.once('style.load', ok); });
-    } else { carte.stop(); carte.resize(); carte.jumpTo(camera); }
+    } else { carte.stop(); carte.resize(); carte.jumpTo({ ...camera, ...CADRE }); }
   } catch {
     if (!signal.aborted) enImages(ctx, signal);
     return;
@@ -210,19 +221,31 @@ export async function montrerVue(ctx) {
   poser('autres'); poser('bien');
   poser('point', ...(commune ? [] : [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: centre } }]));
   if (commune) return;
+  const fin = { ...camera, ...CADRE };
   try {
     const { autres, bien, dit } = await batiments(ctx, signal);
     if (signal.aborted) return;
     poser('autres', ...autres);
-    if (bien) { poser('bien', bien); poser('point'); $('vue-source').textContent = SOURCE + A_VERIFIER; }
+    if (bien) { poser('bien', bien); poser('point'); $('vue-source').textContent = SOURCE + A_VERIFIER; fin.center = milieu(bien.geometry); }
     $('vue-legende').textContent = dit;
   } catch {
     if (signal.aborted) return;
+    $('vue-legende').textContent = 'Bâtiments indisponibles';
     $('vue-source').textContent = 'Plan IGN. Bâtiments en 3D indisponibles : la source ne répond pas.';
     // Ni fond ni bâtiments : rien à montrer.
     carte.once('idle', () => { if (!signal.aborted && !carte.fondLu) cacherVue(); });
     return;
   }
   // Un seul mouvement, court, une fois la vue posée.
-  if (!calme()) tours = setTimeout(() => carte.easeTo({ bearing: RELIEF.bearing + 24, duration: 4500 }), 1200);
+  const tourner = () => { if (!calme()) tours = setTimeout(() => carte.easeTo({ bearing: RELIEF.bearing + 24, duration: 4500 }), 1200); };
+  if (!VOL || calme()) { carte.jumpTo(fin); tourner(); return; }
+  // Essai « arrivée sur le bien » (rapport.html?vol=1#…) : de la ville vue du dessus au bien, une fois le scan fermé.
+  carte.jumpTo({ ...fin, zoom: 12.8, pitch: 0, bearing: 70 });
+  arrivee = fin;
+  tours = setTimeout(async () => {
+    if ($('scan').open) await new Promise((ok) => { $('scan').addEventListener('close', ok, { once: true }); });
+    if (signal.aborted || arrivee !== fin) return;
+    carte.once('moveend', () => { if (arrivee === fin) { arrivee = null; tourner(); } });
+    carte.flyTo({ ...fin, duration: 5200, curve: 1.25 });
+  }, 500);
 }
