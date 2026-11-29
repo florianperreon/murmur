@@ -487,12 +487,12 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .id-leg{position:absolute;right:8px;top:8px;z-index:2;margin:0;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:4px 8px}.id-leg i{width:12px;height:12px;border-radius:3px;background:#ff5a1f}
 .titre-rapport.identite{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;padding-top:22px}
 .id-carte{min-height:0;height:180px;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(12,18,34,.06),0 10px 28px rgba(12,18,34,.10);background:#f8f6f0}
-@media(max-width:760px){.id-carte{height:200px}}
+@media(max-width:760px){.titre-rapport.identite{grid-template-columns:1fr!important;gap:14px}.id-carte{width:100%;height:auto;aspect-ratio:16/10;max-height:260px}#mini-carte canvas{touch-action:pan-y}}
 .id-fonds,.id-leg{backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);background:rgba(255,255,255,.72)!important;border:0!important;box-shadow:0 1px 3px rgba(12,18,34,.12)}
 .id-fonds{left:10px;bottom:10px;border-radius:999px;padding:2px}.id-fonds button{border-radius:999px;padding:4px 10px;font-size:.74rem}
 .id-fonds button[aria-pressed="true"]{background:#fff!important;color:var(--encre)!important;box-shadow:0 1px 2px rgba(12,18,34,.18)}
 .id-leg{right:10px;top:10px;border-radius:999px;font-size:.72rem;padding:3px 9px 3px 7px}.id-leg i{width:9px;height:9px;border-radius:50%}
-.identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
+.identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.identite #r-meta,.identite #r-enr,.identite #copier{display:none!important}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 /* Accueil : pour qui, et le chiffre qui pose le problème */
@@ -500,7 +500,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-5">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-7">
 </head>
 <body>
 <div class="nuit barre">
@@ -744,7 +744,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-5" defer></script>
+<script src="charte-baraque.js?v=20261129-7" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -1012,7 +1012,10 @@ async function initMiniCarte(ctx){
       {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
       {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff6a2b','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
       ...noms];
-    miniCarte=new maplibregl.Map({container:el,style:st,center:[ctx.lon,ctx.lat],zoom:ville?13:16.5,pitch:ville?0:45,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
+    const doigt=matchMedia('(pointer:coarse)').matches;
+    miniCarte=new maplibregl.Map({container:el,style:st,center:[ctx.lon,ctx.lat],zoom:ville?13:16.5,pitch:ville?0:45,bearing:-25,attributionControl:{compact:true},
+      dragPan:!doigt,touchZoomRotate:!doigt,touchPitch:false,scrollZoom:false,dragRotate:!doigt,doubleClickZoom:!doigt,pixelRatio:Math.min(window.devicePixelRatio||1,2)});
+    if('ResizeObserver' in window)new ResizeObserver(()=>miniCarte&&miniCarte.resize()).observe(el.parentElement);
     miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.35,position:[1.4,215,35]})}catch(e){}});
     const replier=()=>{const a=el.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}};miniCarte.once('idle',replier);setTimeout(replier,1500);
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
@@ -1040,9 +1043,6 @@ function renderIdentite(){
   const surf=a.surface||d.surface_habitable_logement||d.surface_habitable_immeuble||null;if(surf)t.push(['surf',Math.round(surf)+' m²']);
   if(a.terrain)t.push(['parc','Terrain '+nf.format(a.terrain)+' m²']);
   const lettre=(R.docDpe&&R.docDpe.lettre)||a.dpe||R.dpeRef;if(lettre)t.push(['dpe','DPE '+lettre]);
-  const p=R.so&&R.so.parcelle;if(p&&p.section)t.push(['parc','Parcelle '+String(p.section).replace(/^0+/,'')+' '+(+p.numero||'')]);
-  const b3=R.bat3d;if(b3&&(b3.hauteur>0||b3.nombre_d_etages>0))t.push(['haut',[b3.nombre_d_etages>0?b3.nombre_d_etages+' niveau'+(b3.nombre_d_etages>1?'x':''):null,b3.hauteur>0?Math.round(b3.hauteur)+' m de haut':null].filter(Boolean).join(' · ')]);
-  if(R.ctx.city)t.push(['lieu',R.ctx.city]);
   $('#r-tags').innerHTML=t.map(([k,v])=>`<li>${ICO_T[k]}${esc(v)}</li>`).join('');
 }
 /* Fond de carte aux couleurs de la charte (carte-charte.json : tuiles vectorielles OpenFreeMap, données OpenStreetMap).
