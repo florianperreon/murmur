@@ -599,6 +599,108 @@ select essai('ses analyses partent','post',format('V:select count(*) filter (whe
 select essai('B, jeton encore valide','B',q,a) from (values ('select 1 from public.analyses','0'),(ana('x'),'42501 compte_requis')) t(q,a);
 drop table public.depart;
 drop function public.ana(text,text,text);
+-- SUPPRESSION DE SON COMPTE. P et Q : deux résidents. Le jeton porte le numéro de sa session et la façon dont elle a été ouverte.
+insert into auth.users(id,email) values ('5a000000-0000-4000-8000-000000000001','p@example.org'),('5b000000-0000-4000-8000-000000000002','q@example.org'),('5c000000-0000-4000-8000-000000000003','ancien-admin@example.org');
+create table public.suppr as select * from (values
+ ('P','5a000000-0000-4000-8000-000000000001'::uuid),('Q','5b000000-0000-4000-8000-000000000002'),('F2','5c000000-0000-4000-8000-000000000003'),
+ ('M','cccccccc-0000-4000-8000-000000000003'),('D','d0000000-0000-4000-8000-00000000000d')) t(qui,id);
+insert into auth.sessions select gen_random_uuid(), s.id, now()-interval '11 minutes' from public.suppr s;
+insert into auth.sessions select gen_random_uuid(), s.id, now()-interval '9 minutes' from public.suppr s;
+-- recent : session de 9 minutes. vieux : de 11 minutes.
+create function public.jeton(qui text, recent bool, methode text default 'password', de text default null) returns jsonb language sql security definer set search_path = '' as
+$$ select jsonb_build_object('session_id', (select s.id from auth.sessions s join public.suppr p on p.id=s.user_id where p.qui=coalesce(de,jeton.qui) and (s.created_at>now()-interval '10 minutes')=recent limit 1),
+   'amr', jsonb_build_array(jsonb_build_object('method',methode,'timestamp',extract(epoch from now())::bigint))) $$;
+create function public.essai_s(titre text, qui text, jeton jsonb, requete text, attendu text) returns void language plpgsql as $$
+declare r text; n bigint;
+begin
+  begin
+    perform set_config('request.jwt.claim.sub', coalesce((select s.id::text from public.suppr s where s.qui=essai_s.qui),''), true), set_config('request.jwt.claims', coalesce(jeton::text,''), true);
+    execute 'set local role authenticated';
+    if requete like 'V:%' then execute substr(requete,3) into r; else execute requete; get diagnostics n = row_count; r := n::text; end if;
+  exception when others then r := sqlstate || case when sqlerrm ~ '^[a-z]+_[a-z]+$' then ' '||sqlerrm else '' end; end;
+  reset role;
+  insert into public.resultats values (r is not distinct from attendu);
+  if r is distinct from attendu then raise warning 'ECHEC % [%] attendu=% obtenu=%', qui, titre, attendu, r; end if;
+end $$;
+\set P '5a000000-0000-4000-8000-000000000001'
+\set Q '5b000000-0000-4000-8000-000000000002'
+\set DP '5a000000-0000-4000-8000-0000000000d1'
+\set DQ '5b000000-0000-4000-8000-0000000000d2'
+-- Photos (avec et sans demande), demande et avis publié, analyse, pour P et pour Q.
+select essai_s('dépôt','P',null,format('insert into storage.objects values(''photos'',''%s/%s/%s.jpg'')',:'P',:'DP',n),'1') from (values ('ensemble'),('ensemble-2')) t(n);
+insert into storage.objects select 'photos', :'P'||'/5a000000-0000-4000-8000-0000000000ff/p'||i||'.jpg' from generate_series(1,198) i;
+select essai_s('dépôt','Q',null,format('insert into storage.objects values(''photos'',''%s/%s/ensemble.jpg'')',:'Q',:'DQ'),'1');
+select essai_s('demande','P',null,dep(:'DP','{'||:'P'||'/'||:'DP'||'/ensemble.jpg}'),'1');
+select essai_s('demande','Q',null,dep(:'DQ','{'||:'Q'||'/'||:'DQ'||'/ensemble.jpg}'),'1');
+select essai_s('analyse',w,null,'insert into public.analyses(label,lat,lon,points) values(''1 Rue Fictive'',0,0,1)','1') from (values ('P'),('Q')) u(w);
+update public.requests set verdict='expert urgent',observed='x',unknown='x',who_to_call='x',published_at=now() where id in (:'DP',:'DQ');
+select essai('avis de P lisible','anon',format('V:select verdict from public.read_opinion(%L)',:'DP'),'expert urgent');
+-- Une photo posée dans un autre espace, au nom de P, ne compte pas.
+insert into storage.objects values('autre', :'P'||'/x.jpg');
+-- Carte et commentaires d'un ancien admin.
+update public.profiles set is_admin=true where user_id='5c000000-0000-4000-8000-000000000003';
+select essai_s('carte','F2',null,'insert into public.tasks(title,position,assignee_id) values(''carte de F2'',1,''5c000000-0000-4000-8000-000000000003'')','1');
+select essai_s('commentaire','F2',null,'insert into public.task_comments(task_id,body) select id,''mot de F2'' from public.tasks where title=''carte de F2''','1');
+update public.tasks set status='in_progress' where title='carte de F2';
+-- Visiteur et jeton sans identité.
+select essai('suppression '||f,'anon','select public.'||f||'()','42501') from (values ('delete_account'),('deletion_status'),('my_photos')) t(f);
+select essai_s('sans identité','vide',jeton('P',true),'V:select public.'||f||'()','42501 compte_requis') from (values ('delete_account'),('deletion_status')) t(f);
+select essai_s('sans identité, photos','vide',jeton('P',true),'select * from public.my_photos()','0');
+-- Équipe : refusée, même juste connectée, et rien ne change.
+select essai_s('équipe '||f,w,jeton(w,true),'V:select public.'||f||'()','team') from (values ('M'),('D'),('F2')) u(w), (values ('delete_account'),('deletion_status')) t(f);
+-- Identité non confirmée : session ancienne, disparue, d'un autre compte, ou ouverte autrement.
+select essai_s('identité '||n,'P',j,'V:select public.'||f||'()','signin') from (values ('delete_account'),('deletion_status')) t(f), (values
+ ('sans jeton',null::jsonb),('jeton vide','{}'),('session ancienne',jeton('P',false)),('session ancienne, Google',jeton('P',false,'oauth')),
+ ('session de Q',jeton('P',true,'password','Q')),('session inconnue',jeton('P',true)||'{"session_id":"5a000000-0000-4000-8000-00000000dead"}'),('session illisible',jeton('P',true)||'{"session_id":"x"}'),
+ ('session absente',jeton('P',true)-'session_id'),('code reçu par e-mail',jeton('P',true,'otp')),('lien de récupération',jeton('P',true,'recovery')),('compte anonyme',jeton('P',true,'anonymous')),
+ ('méthode absente',jeton('P',true)-'amr'),('méthodes vides',jeton('P',true)||'{"amr":[]}'),('méthodes nulles',jeton('P',true)||'{"amr":null}'),
+ ('métadonnées du client',jeton('P',false)||'{"user_metadata":{"amr":[{"method":"password"}]},"iat":99999999999}')) j(n,j);
+-- Photos restantes : refusé. Chacun ne voit et n'efface que les siennes.
+select essai_s('photos restantes','P',jeton('P',true,m),'V:select public.'||f||'()','photos') from (values ('password'),('oauth')) u(m), (values ('delete_account'),('deletion_status')) t(f);
+select essai_s('ses photos','P',null,'V:select count(*)||'' ''||count(*) filter (where n ~ ''^5a000000'') from public.my_photos() n','200 200');
+select essai_s('ses photos','Q',null,'V:select string_agg(n,'','') from public.my_photos() n',:'Q'||'/'||:'DQ'||'/ensemble.jpg');
+select essai_s('expert, ses photos seulement','M',null,'select * from public.my_photos()','0');
+select essai_s('photos de Q','P',null,format('delete from storage.objects where name like %L',:'Q'||'%'),'0');
+select essai_s('toutes sauf une','P',null,'delete from storage.objects where name in (select public.my_photos() offset 1)','199');
+select essai_s('il en reste une, sans demande','P',jeton('P',true),'V:select public.delete_account()','photos');
+select essai_s('la dernière','P',null,'delete from storage.objects where bucket_id=''photos''','1');
+-- Rien n'a changé jusqu'ici.
+select essai('comptes intacts','post','V:select count(*) from auth.users u join public.suppr s using (id)','5');
+select essai('données intactes','post',format('V:select (select count(*) from public.requests where id in (%L,%L))||'' ''||(select count(*) from public.analyses a join public.suppr s on s.id=a.user_id where s.qui in (''P'',''Q''))',:'DP',:'DQ'),'2 2');
+select essai_s('aucun accès direct','P',jeton('P',true),q,'42501') from (values ('delete from auth.users'),('select 1 from auth.sessions'),('update auth.sessions set created_at=now()')) t(q);
+select essai_s('aucun identifiant accepté','P',jeton('P',true),format('select public.delete_account(%L::uuid)',:'Q'),'42883');
+-- Suppression, puis second appel, et jeton encore valable.
+create table public.temoin_suppr as select t, l from (select 'u' as t, to_jsonb(x) as l, x.id as de from auth.users x union all select 'r', to_jsonb(x), x.user_id from public.requests x union all select 'a', to_jsonb(x), x.user_id from public.analyses x
+  union all select 'p', to_jsonb(x), x.user_id from public.profiles x union all select 's', to_jsonb(x), x.user_id from auth.sessions x union all select 'm', to_jsonb(x), x.user_id from public.members x
+  union all select 'e', to_jsonb(x), null from public.events x union all select 't', to_jsonb(x), null from public.tasks x union all select 'c', to_jsonb(x), null from public.task_comments x union all select 'o', to_jsonb(x), null from storage.objects x) v where de is distinct from :'P';
+create temp table gardes on commit preserve rows as select 'P' as qui, jeton('P',true) as j;
+select essai_s('prêt','P',jeton('P',true),'V:select public.deletion_status()','ready');
+select essai_s('suppression','P',jeton('P',true),'V:select public.delete_account()','deleted');
+select essai_s('second appel','P',j,'V:select public.delete_account()','gone') from gardes;
+select essai_s('état','P',j,'V:select public.deletion_status()','gone') from gardes;
+select essai('plus rien de P','post',format('V:select (select count(*) from auth.users where id=%1$L)+(select count(*) from auth.sessions where user_id=%1$L)+(select count(*) from public.profiles where user_id=%1$L)+(select count(*) from public.requests where user_id=%1$L)+(select count(*) from public.analyses where user_id=%1$L)+(select count(*) from storage.objects where bucket_id=''photos'' and name like %1$L||''%%'')',:'P'),'0');
+select essai('rien d''un autre','post',$q$V:select count(*) from ((table public.temoin_suppr except all
+  select t, l from (select 'u' as t, to_jsonb(x) as l from auth.users x union all select 'r', to_jsonb(x) from public.requests x union all select 'a', to_jsonb(x) from public.analyses x union all select 'p', to_jsonb(x) from public.profiles x union all select 's', to_jsonb(x) from auth.sessions x
+  union all select 'm', to_jsonb(x) from public.members x union all select 'e', to_jsonb(x) from public.events x union all select 't', to_jsonb(x) from public.tasks x union all select 'c', to_jsonb(x) from public.task_comments x union all select 'o', to_jsonb(x) from storage.objects x) v)) d$q$,'0');
+select essai('l''avis de P ne s''ouvre plus','anon',format('select 1 from public.read_opinion(%L)',:'DP'),'0');
+select essai('celui de Q s''ouvre','anon',format('V:select verdict from public.read_opinion(%L)',:'DQ'),'expert urgent');
+select essai_s('jeton d''un compte supprimé','P',j,q,a) from gardes, (values
+ (format('insert into storage.objects values(''photos'',''%s/%s/x.jpg'')',:'P',:'DP'),'42501'),(dep(:'DP','{'||:'P'||'/'||:'DP'||'/ensemble.jpg}'),'42501 compte_requis'),
+ ('insert into public.analyses(label,lat,lon,points) values(''x'',0,0,1)','42501 compte_requis'),('select * from public.my_requests()','0'),('select 1 from public.analyses','0'),('select 1 from public.profiles','0'),('V:select public.is_admin()','false')) t(q,a);
+-- Autre résident, avec Google. Ancien admin : sa carte et son commentaire restent, sans lien avec lui.
+select essai_s('Q, Google, photo','Q',jeton('Q',true,'oauth'),'V:select public.delete_account()','photos');
+select essai_s('Q efface','Q',null,'delete from storage.objects','1');
+select essai_s('Q, Google','Q',jeton('Q',true,'oauth'),'V:select public.delete_account()','deleted');
+update public.profiles set is_admin=false where user_id='5c000000-0000-4000-8000-000000000003';
+select essai_s('ancien admin','F2',jeton('F2',true),'V:select public.delete_account()','deleted');
+select essai('sa carte, sans lui','post','V:select status||coalesce(assignee_id::text,'' '')||coalesce(created_by::text,''vide'') from public.tasks where title=''carte de F2''','in_progress vide');
+select essai('son commentaire, sans lui','post','V:select author_email||coalesce(author_id::text,'' vide'') from public.task_comments where body=''mot de F2''','ancien-admin@example.org vide');
+select essai('l''équipe est toujours là','post','V:select string_agg(qui,'','' order by qui) from public.suppr s join auth.users u using (id)','D,M');
+select essai('aucune table ne retient un compte','post',$q$V:select string_agg(conrelid::regclass::text,',') from pg_constraint where confrelid='auth.users'::regclass and contype='f' and confdeltype not in ('c','n')$q$,null);
+delete from public.tasks where title='carte de F2';
+delete from storage.objects where bucket_id='autre' and name=:'P'||'/x.jpg';
+drop table public.temoin_suppr, public.suppr;
+drop function public.essai_s(text,text,jsonb,text,text), public.jeton(text,bool,text,text);
 -- ANCIENS NOMS : plus rien ne les porte, plus rien ne les lit.
 select essai('anciens objets','post',$q$V:select string_agg(distinct nom, ', ') from (
    select relname::text from pg_class where relnamespace='public'::regnamespace
