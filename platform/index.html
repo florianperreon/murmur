@@ -462,7 +462,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-2">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-3">
 </head>
 <body>
 <div class="nuit barre">
@@ -645,7 +645,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   <section class="partie" id="s-autour" aria-labelledby="t-autour">
     <h2 id="t-autour">Autour du bien</h2>
     <p class="note">Les données publiques détaillées, pour ceux qui veulent aller plus loin.</p>
-    <div id="s-carte"><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:var(--encre)"></i>Le bien</span><span><i class="pt" style="background:var(--accent)"></i>Maison vendue</span><span><i class="pt" style="background:#8b94a7"></i>Appartement vendu</span><span><i class="pt" style="background:var(--urgent)"></i>Ancien site industriel</span></div></div>
+    <div id="s-carte"><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:#f86927"></i>Le bien</span><span><i class="pt" style="background:#00848f"></i>Maison vendue</span><span><i class="pt" style="background:#808693"></i>Appartement vendu</span><span><i class="pt" style="background:#c52a38"></i>Ancien site industriel</span></div></div>
     <div id="som-autour">
       <details class="donnee" id="s-bati"><summary>Le bâtiment</summary><div id="c-bati" class="attente">Chargement…</div></details>
       <details class="donnee" id="s-sol"><summary>Sol et risques à l’adresse</summary><div id="c-sol" class="attente">Chargement…</div></details>
@@ -718,7 +718,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-2" defer></script>
+<script src="charte-baraque.js?v=20261129-3" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -877,7 +877,7 @@ function ecartPrix(med,lib){
   if(!(a.prix&&a.surface&&med)){el.querySelector('.v').textContent='Inconnu';el.querySelector('.n').textContent='prix ou surface absents';return}
   const e=(a.prix/a.surface/med-1)*100;
   el.querySelector('.v').textContent=(e>0?'+':'')+e.toFixed(0)+' %';el.querySelector('.n').textContent='médiane des '+lib+' : '+eur(med)+'/m²';
-  el.style.background=e>15?'#FCEDEB':e<-15?'#FFF6E8':'#EAF4EE';
+  el.style.background=e>15?'#f8e5e7':e<-15?'#ffeec7':'#dbf6f3'; /* alerte, soleil, lagon en teintes pâles (charte) */
   return e;
 }
 
@@ -945,8 +945,8 @@ function initCarte(ctx){
   if(!carte){carte=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(carte)}
   if(calque)calque.remove();calque=L.layerGroup().addTo(carte);
   carte.setView([ctx.lat,ctx.lon],ctx.mode==='commune'?13:16);
-  if(ctx.mode!=='commune'){L.circle([ctx.lat,ctx.lon],{radius:500,color:'#1E4FD8',weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(calque);
-  L.circleMarker([ctx.lat,ctx.lon],{radius:9,color:'#fff',weight:3,fillColor:'#17252D',fillOpacity:1}).bindTooltip('Le bien').addTo(calque)}
+  if(ctx.mode!=='commune'){L.circle([ctx.lat,ctx.lon],{radius:500,color:'#535e72',weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(calque);
+  L.circleMarker([ctx.lat,ctx.lon],{radius:9,color:'#fff',weight:3,fillColor:'#f86927',fillOpacity:1}).bindTooltip('Le bien').addTo(calque)}
   setTimeout(()=>carte.invalidateSize(),80);
 }
 const point=(lat,lon,o,t)=>{if(calque&&window.L)L.circleMarker([lat,lon],o).bindTooltip(t).addTo(calque)};
@@ -1000,7 +1000,7 @@ async function sol(ctx){
   R.rr=rr;let h='<div class="grille g2">';
   const code=rga&&rga.codeExposition!=null?+rga.codeExposition:null;R.rga=code;
   h+=`<div><h3>Argiles à l’adresse</h3>`;
-  if(code!=null){const cols=['#9FB4A8','#E3B04B','#D9822B','#C8372D'];h+=`<div class="jauge" role="img" aria-label="Exposition ${esc(rga.exposition)}">${[0,1,2,3].map(i=>`<div style="background:${i<=code?cols[code]:'var(--joint)'}"></div>`).join('')}</div><div class="jauge-l">${['Nulle','Faible','Moyenne','Forte'].map((t,i)=>`<span class="${i===code?'on':''}">${t}</span>`).join('')}</div><p style="margin-top:10px">${code>=3?'Exposition forte : le sol peut bouger fortement entre sécheresse et pluie. Regardez les fissures en façade, autour des portes et fenêtres.':code===2?'Exposition moyenne : des fissures sont possibles après des étés secs, surtout sur des fondations peu profondes.':'Exposition faible ou nulle : le risque de fissures liées au sol est limité.'}</p>`}
+  if(code!=null){const cols=['#00beab','#ffc845','#f86927','#c52a38']; /* lagon, soleil, balise, alerte */h+=`<div class="jauge" role="img" aria-label="Exposition ${esc(rga.exposition)}">${[0,1,2,3].map(i=>`<div style="background:${i<=code?cols[code]:'var(--joint)'}"></div>`).join('')}</div><div class="jauge-l">${['Nulle','Faible','Moyenne','Forte'].map((t,i)=>`<span class="${i===code?'on':''}">${t}</span>`).join('')}</div><p style="margin-top:10px">${code>=3?'Exposition forte : le sol peut bouger fortement entre sécheresse et pluie. Regardez les fissures en façade, autour des portes et fenêtres.':code===2?'Exposition moyenne : des fissures sont possibles après des étés secs, surtout sur des fondations peu profondes.':'Exposition faible ou nulle : le risque de fissures liées au sol est limité.'}</p>`}
   else h+=`<p class="absent" style="margin-top:8px">${ctx.mode==='commune'?'L’exposition se lit à l’adresse : précisez la rue.':'Non disponible à ce point.'}</p>`;
   h+='</div><div><h3>État des risques</h3>';
   if(rr){const champ=ctx.mode==='commune'?'libelleStatutCommune':'libelleStatutAdresse';const all=[...Object.entries(rr.risquesNaturels||{}),...Object.entries(rr.risquesTechnologiques||{})];
@@ -1020,7 +1020,7 @@ async function sol(ctx){
 }
 
 /* Catastrophes naturelles */
-const FAM=[['Sécheresse (argiles)','#C8372D',/s[ée]cheresse|r[ée]hydratation|diff[ée]rentiel/i],['Inondation, coulée de boue','#1E4FD8',/inond|coul[ée]e|submersion|crue|nappe|mar[ée]e/i],['Mouvement de terrain','#B86E00',/mouvement|glissement|effondrement|[ée]boulement|chute/i],['Tempête, grêle, neige','#55656D',/temp[êe]te|vent|cyclon|gr[êe]le|neige|ouragan/i],['Autre','#8FA0A8',/./]];
+const FAM=[['Sécheresse (argiles)','#d76900',/s[ée]cheresse|r[ée]hydratation|diff[ée]rentiel/i],['Inondation, coulée de boue','#00848f',/inond|coul[ée]e|submersion|crue|nappe|mar[ée]e/i],['Mouvement de terrain','#b97d00',/mouvement|glissement|effondrement|[ée]boulement|chute/i],['Tempête, grêle, neige','#535e72',/temp[êe]te|vent|cyclon|gr[êe]le|neige|ouragan/i],['Autre','#808693',/./]];
 async function catnat(ctx){
   let all=[],page=1,tp=1;
   do{const d=await j(GR+'gaspar/catnat?page_size=100&page='+page+'&code_insee='+ctx.citycode);all=all.concat(d.data||[]);tp=d.total_pages||1;page++}while(page<=tp&&page<6);
@@ -1033,9 +1033,9 @@ async function catnat(ctx){
     fill('catnat',`<div class="chiffres" style="margin-bottom:14px">${chiffre('Arrêtés depuis 1982',ev.length,ctx.city)}${chiffre('Dont sécheresse',sech,sech?'sol argileux qui bouge':'aucun')}${chiffre('Dont inondation',ino,'')}${chiffre('Le plus récent',dern.annee,FAM[dern.f][0].toLowerCase())}</div><div class="fig court"><svg id="g-catnat" aria-label="Frise des catastrophes naturelles"></svg></div>`);
     const s=$('#g-catnat');const fams=FAM.map((f,i)=>i).filter(i=>ev.some(e=>e.f===i));
     const draw=()=>{const W=s.clientWidth,H=s.clientHeight,small=W<520,ml=small?8:170,mr=12,mt=8,mb=28;const y0=1982,y1=new Date().getFullYear()+1;const X=a=>ml+(a-y0)/(y1-y0)*(W-ml-mr);const rh=(H-mt-mb)/fams.length;
-      let g='';fams.forEach((fi,r)=>{const y=mt+rh*r+rh/2;g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#D3DADC"/>`;g+=small?`<text x="${ml}" y="${y-9}" font-size="12" fill="#55656D">${FAM[fi][0]}</text>`:`<text x="${ml-10}" y="${y+4}" text-anchor="end" font-size="13" fill="#17252D">${FAM[fi][0]}</text>`;
+      let g='';fams.forEach((fi,r)=>{const y=mt+rh*r+rh/2;g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#dad7cf"/>`;g+=small?`<text x="${ml}" y="${y-9}" font-size="12" fill="#535e72">${FAM[fi][0]}</text>`:`<text x="${ml-10}" y="${y+4}" text-anchor="end" font-size="13" fill="#162137">${FAM[fi][0]}</text>`;
         ev.filter(e=>e.f===fi).forEach((e,k)=>{g+=`<circle data-k="${ev.indexOf(e)}" cx="${X(e.an)}" cy="${y}" r="6.5" fill="${FAM[fi][1]}" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/>`})});
-      for(let a=1985;a<y1;a+=small?10:5)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#55656D">${a}</text>`;
+      for(let a=1985;a<y1;a+=small?10:5)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#535e72">${a}</text>`;
       s.innerHTML=g};
     const ro=new ResizeObserver(draw);ro.observe(s);
     s.addEventListener('mousemove',e=>{const c=e.target.closest('circle');if(!c)return hideTip();const v=ev[+c.dataset.k];showTip(e,`<b>${esc(v.lib)}</b><br>du ${esc(v.deb)} au ${esc(v.fin)}<br>JO du ${esc(v.jo)}`)});s.addEventListener('mouseleave',hideTip);
@@ -1044,7 +1044,7 @@ async function catnat(ctx){
 }
 
 /* Énergie : DPE ADEME */
-const DPEC={A:'#009C6D',B:'#52B153',C:'#78BD76',D:'#F4E70F',E:'#F0B40F',F:'#EB8235',G:'#D7221F'};
+const DPEC={A:'#00848f',B:'#009070',C:'#699630',D:'#b97d00',E:'#d76900',F:'#d24011',G:'#c52a38'},DPET={C:'#162137',D:'#162137',E:'#162137'};
 async function energie(ctx){
   const sel='etiquette_dpe,etiquette_ges,annee_construction,type_batiment,date_etablissement_dpe,adresse_ban,surface_habitable_logement,conso_5_usages_par_m2_ep,numero_dpe,date_fin_validite_dpe,indicateur_confort_ete,cout_total_5_usages,qualite_isolation_murs,qualite_isolation_menuiseries,qualite_isolation_plancher_bas,qualite_isolation_plancher_haut_comble_perdu,qualite_isolation_plancher_haut_comble_amenage,qualite_isolation_plancher_haut_toit_terrasse,deperditions_murs,deperditions_enveloppe,deperditions_planchers_hauts,deperditions_planchers_bas,deperditions_baies_vitrees,deperditions_portes,deperditions_ponts_thermiques,deperditions_renouvellement_air,type_ventilation,type_generateur_chauffage_principal,type_energie_principale_chauffage';
   const rayon=ctx.mode==='commune'?1500:300;
@@ -1063,7 +1063,7 @@ async function energie(ctx){
     if(dpes.length>1)h+=`<p style="margin-top:10px;font-size:.92rem;color:var(--pierre)">Toutes les étiquettes de l’adresse : ${Object.entries(freq).sort().map(([k,v])=>esc(k)+' ('+v+')').join(', ')}.</p>`;
     h+=`<p style="margin-top:12px">${/[G]/.test(ref)?'Classé G : ce logement ne peut plus être loué depuis le 1er janvier 2025.':ref==='F'?'Classé F : il ne pourra plus être loué à partir de 2028, et son loyer est gelé.':ref==='E'?'Classé E : il ne pourra plus être loué à partir de 2034.':'Étiquette correcte : pas de contrainte de location liée au DPE.'}</p>`}
   else h+=`<p style="margin-top:8px">${ctx.mode==='commune'?'Précisez l’adresse pour retrouver le DPE du logement.':'Le DPE doit figurer dans l’annonce : demandez-le au vendeur.'}</p>`;
-  h+=`</div><div><h3>Étiquettes autour (${nf.format(tot)} DPE à moins de ${rayon>=1000?(rayon/1000).toString().replace('.',',')+' km':rayon+' m'})</h3><div class="dpe" style="margin-top:10px">${'ABCDEFG'.split('').map(l=>{const c=counts[l]||0;return`<div class="r${l===ref?' ici':''}"><b style="background:${DPEC[l]}">${l}</b><div class="bar"><i style="width:${c/maxc*100}%;background:${DPEC[l]}"></i></div><span>${tot?Math.round(c/tot*100)+' %':''}</span></div>`}).join('')}</div>${ref?'<p style="margin-top:8px;font-size:.88rem;color:var(--pierre)">La ligne encadrée est l’étiquette de l’adresse.</p>':''}</div></div>`;
+  h+=`</div><div><h3>Étiquettes autour (${nf.format(tot)} DPE à moins de ${rayon>=1000?(rayon/1000).toString().replace('.',',')+' km':rayon+' m'})</h3><div class="dpe" style="margin-top:10px">${'ABCDEFG'.split('').map(l=>{const c=counts[l]||0;return`<div class="r${l===ref?' ici':''}"><b style="background:${DPEC[l]};color:${DPET[l]||'#fff'}">${l}</b><div class="bar"><i style="width:${c/maxc*100}%;background:${DPEC[l]}"></i></div><span>${tot?Math.round(c/tot*100)+' %':''}</span></div>`}).join('')}</div>${ref?'<p style="margin-top:8px;font-size:.88rem;color:var(--pierre)">La ligne encadrée est l’étiquette de l’adresse.</p>':''}</div></div>`;
   fill('energie',h);
   const fg=tot?((counts.F||0)+(counts.G||0))/tot:0;
   if(ref)voyant('energie',/[FG]/.test(ref)?'alerte':ref==='E'?'verif':'ok',`DPE ${ref} à l’adresse${/[FG]/.test(ref)?' : passoire thermique.':'.'}`);
@@ -1080,7 +1080,7 @@ async function prix(ctx){
   if(raw.length<15&&ctx.mode!=='commune'){d=.0068;raw=await rech(d)}
   const ventes=raw.map(([f,t])=>{const p=f.properties,v=+p.valeurfonc,s=+p.sbati;const c=centre(f.geometry);return{t,v,s,pm2:s>=12?v/s:null,date:p.datemut,an:+p.anneemut,lat:c&&c[1],lon:c&&c[0]}}).filter(x=>x.pm2&&x.pm2>400&&x.pm2<25000&&x.v>15000);
   if(!ventes.length){vide('prix','Aucune vente de maison ou d’appartement trouvée à proximité ces dernières années, ou le service des ventes ne répond pas. L’Alsace, la Moselle et Mayotte ne sont pas couvertes par DVF.');voyant('prix','inconnu','Pas de vente récente à proximité.');return}
-  ventes.forEach(x=>{if(x.lat)point(x.lat,x.lon,{radius:4,weight:0,fillColor:x.t==='maison'?'#1E4FD8':'#8FA0A8',fillOpacity:.75},`${x.t==='maison'?'Maison':'Appartement'} · ${eur(x.v)} · ${Math.round(x.s)} m² · ${eur(x.pm2)}/m² · ${new Date(x.date).toLocaleDateString('fr-FR')}`)});
+  ventes.forEach(x=>{if(x.lat)point(x.lat,x.lon,{radius:4,weight:0,fillColor:x.t==='maison'?'#00848f':'#808693',fillOpacity:.75},`${x.t==='maison'?'Maison':'Appartement'} · ${eur(x.v)} · ${Math.round(x.s)} m² · ${eur(x.pm2)}/m² · ${new Date(x.date).toLocaleDateString('fr-FR')}`)});
   const ty=ctx.typeHint||guessType()||(ventes.filter(x=>x.t==='maison').length>=ventes.length/2?'maison':'appartement');
   const sub=ventes.filter(x=>x.t===ty),base=sub.length>=5?sub:ventes,lib=sub.length>=5?(ty==='maison'?'maisons':'appartements'):'logements';
   const yrs=[...new Set(ventes.map(x=>x.an))].sort();const derA=yrs[yrs.length-1],preA=yrs[0];
@@ -1089,20 +1089,20 @@ async function prix(ctx){
   const evo=mNow&&mOld&&derA!==preA?(mNow/mOld-1)*100:null;
   const rayon=d<.005?'500 m':'800 m';
   let h=`<div class="chiffres" style="margin-bottom:14px">${chiffre('Prix médian, '+lib,eur(median(base.map(x=>x.pm2)))+'/m²',`${base.length} ventes à moins de ${rayon}`)}${chiffre('Fourchette courante',nf.format(Math.round(q(base.map(x=>x.pm2),.25)/10)*10)+' à '+nf.format(Math.round(q(base.map(x=>x.pm2),.75)/10)*10)+' €','la moitié des ventes')}${evo!=null?chiffre('Évolution '+preA+'-'+derA,(evo>0?'+':'')+evo.toFixed(1).replace('.',',')+' %','médiane annuelle, '+lib):''}${chiffre('Prix médian d’un bien',eur(median(base.map(x=>x.v))),lib+', toutes surfaces')}</div>`;
-  h+=`<div class="fig"><svg id="g-prix" aria-label="Ventes par date et prix au mètre carré"></svg></div><div class="legende"><span><i class="pt" style="background:var(--cordeau)"></i>Maison</span><span><i class="pt" style="background:#8FA0A8"></i>Appartement</span><span>Trait : médiane de l’année, ${lib}</span></div>`;
+  h+=`<div class="fig"><svg id="g-prix" aria-label="Ventes par date et prix au mètre carré"></svg></div><div class="legende"><span><i class="pt" style="background:#00848f"></i>Maison</span><span><i class="pt" style="background:#808693"></i>Appartement</span><span>Trait : médiane de l’année, ${lib}</span></div>`;
   const rec=[...base].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
   h+=`<h3 style="margin-top:18px">Dernières ventes ${lib==='appartements'?'d’appartements':'de '+lib} à proximité</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th class="n">Surface</th><th class="n">Prix</th><th class="n">€/m²</th></tr></thead><tbody>${rec.map(x=>`<tr><td>${new Date(x.date).toLocaleDateString('fr-FR')}</td><td>${x.t}</td><td class="n">${Math.round(x.s)} m²</td><td class="n">${eur(x.v)}</td><td class="n">${eur(x.pm2)}</td></tr>`).join('')}</tbody></table></div>`;
   fill('prix',h);
   const s=$('#g-prix');const lo=q(ventes.map(x=>x.pm2),.02),hi=q(ventes.map(x=>x.pm2),.98);
   const t0=new Date(preA,0,1).getTime(),t1=new Date(derA,11,31).getTime();
   const draw=()=>{const W=s.clientWidth,H=s.clientHeight,small=W<520,ml=small?44:60,mr=10,mt=10,mb=28;const X=t=>ml+(t-t0)/(t1-t0)*(W-ml-mr),Y=v=>mt+(1-(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo||1))*(H-mt-mb);
-    let g='';const step=niceStep(hi-lo);for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E8E9"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#55656D">${small?Math.round(v/1000)+'k':nf.format(v)}</text>`;
-    yrs.forEach(y=>g+=`<text x="${X(new Date(y,6,1).getTime())}" y="${H-8}" text-anchor="middle" font-size="12" fill="#55656D">${y}</text>`);
-    ventes.forEach((x,i)=>g+=`<circle data-i="${i}" cx="${X(new Date(x.date).getTime())}" cy="${Y(x.pm2)}" r="${small?3:3.6}" fill="${x.t==='maison'?'#1E4FD8':'#8FA0A8'}" fill-opacity="${x.t===ty?.75:.35}"/>`);
+    let g='';const step=niceStep(hi-lo);for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dad7cf"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#535e72">${small?Math.round(v/1000)+'k':nf.format(v)}</text>`;
+    yrs.forEach(y=>g+=`<text x="${X(new Date(y,6,1).getTime())}" y="${H-8}" text-anchor="middle" font-size="12" fill="#535e72">${y}</text>`);
+    ventes.forEach((x,i)=>g+=`<circle data-i="${i}" cx="${X(new Date(x.date).getTime())}" cy="${Y(x.pm2)}" r="${small?3:3.6}" fill="${x.t==='maison'?'#00848f':'#808693'}" fill-opacity="${x.t===ty?.75:.35}"/>`);
     const pts=yrs.map(y=>[X(new Date(y,6,1).getTime()),medY(base,y)]).filter(p=>p[1]);
-    if(pts.length>1)g+=`<polyline points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#17252D" stroke-width="2.5"/>`;
-    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="5" fill="#17252D" stroke="#fff" stroke-width="2"/>`);
-    g+=`<text x="${ml}" y="${mt-0}" font-size="12" fill="#55656D" dy="-1">€/m²</text>`;
+    if(pts.length>1)g+=`<polyline points="${pts.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="none" stroke="#162137" stroke-width="2.5"/>`;
+    pts.forEach(p=>g+=`<circle cx="${p[0]}" cy="${Y(p[1])}" r="5" fill="#162137" stroke="#fff" stroke-width="2"/>`);
+    g+=`<text x="${ml}" y="${mt-0}" font-size="12" fill="#535e72" dy="-1">€/m²</text>`;
     s.innerHTML=g};
   const ro=new ResizeObserver(draw);ro.observe(s);
   s.addEventListener('mousemove',e=>{const c=e.target.closest('circle[data-i]');if(!c)return hideTip();const x=ventes[+c.dataset.i];showTip(e,`<b>${x.t==='maison'?'Maison':'Appartement'}</b> · ${new Date(x.date).toLocaleDateString('fr-FR')}<br>${eur(x.v)} · ${Math.round(x.s)} m²<br>${eur(x.pm2)}/m²`)});s.addEventListener('mouseleave',hideTip);
@@ -1121,7 +1121,7 @@ async function env(ctx){
   if(!cas&&!icpe&&!radon){vide('env','Géorisques ne répond pas pour le moment.');return}
   const dist=(lat,lon)=>{const R0=6371e3,t=Math.PI/180,dl=(lat-ctx.lat)*t,dn=(lon-ctx.lon)*t;const a=Math.sin(dl/2)**2+Math.cos(ctx.lat*t)*Math.cos(lat*t)*Math.sin(dn/2)**2;return 2*R0*Math.asin(Math.sqrt(a))};
   const casL=(cas&&cas.data||[]).map(c=>({c,lon:c.geom&&c.geom.coordinates[0],lat:c.geom&&c.geom.coordinates[1]})).filter(x=>x.lat);
-  casL.forEach(x=>{x.d=dist(x.lat,x.lon);point(x.lat,x.lon,{radius:5,weight:1.5,color:'#fff',fillColor:'#C8372D',fillOpacity:.9},`Ancien site industriel${x.c.nom_etablissement?' : '+x.c.nom_etablissement:''} (${Math.round(x.d)} m)`)});
+  casL.forEach(x=>{x.d=dist(x.lat,x.lon);point(x.lat,x.lon,{radius:5,weight:1.5,color:'#fff',fillColor:'#c52a38',fillOpacity:.9},`Ancien site industriel${x.c.nom_etablissement?' : '+x.c.nom_etablissement:''} (${Math.round(x.d)} m)`)});
   const proches=casL.filter(x=>x.d<=150).length;
   const icL=(icpe&&icpe.data||[]).filter(i=>i.regime&&!/non icpe/i.test(i.regime));
   const seveso=icL.filter(i=>i.statutSeveso&&/seuil/i.test(i.statutSeveso));
@@ -1384,7 +1384,7 @@ function renderResume(C){
   rouvrir('#resume',dejaR);
 }
 /* La maison, zone par zone : chaque chapitre a sa pièce sur le schéma, colorée selon son niveau */
-const ZCOUL={alerte:['#F7A399','#C2382C'],vigilance:['#FFD84D','#B98900'],document:['#BCD0F8','#2F5BD3'],indispo:['#E6E8EC','#A3ABB6'],sans:['#E9ECEF','#C3C9D1'],gris:['#E6E8EC','#C3C9D1']};
+const ZCOUL={alerte:['#ecbbbf','#c52a38'],vigilance:['#fdccb6','#bf4306'],document:['#ffe4a2','#b97d00'],indispo:['#eceae4','#808693'],sans:['#c7f1ed','#009070'],gris:['#eceae4','#c9c5bb']};
 function renderMaison(C){
   const ap=$('#rapport').classList.contains('apercu'),par=Object.fromEntries(C.map(c=>[c.titre,c]));
   const vis=c=>!ap||c.offert,niv=t=>{const c=par[t];return !c?'gris':vis(c)?c.niv:'gris'};
@@ -1469,7 +1469,7 @@ async function sousSol(ctx){
     j('https://apicarto.ign.fr/api/gpu/zone-urba?geom='+pt).catch(()=>null),j('https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom='+pt).catch(()=>null),j('https://apicarto.ign.fr/api/cadastre/parcelle?geom='+pt).catch(()=>null)]);
   if(bss&&bss.features){so.bssOk=true;const l=bss.features.map(f=>{const p=f.properties;const lat=+p.latitude,lon=+p.longitude;return{id:p.bss_id,d:dist(lat,lon),nature:p.nature||'ouvrage',prof:p.prof_atteinte||'',eau:p.prof_eau_sol?+p.prof_eau_sol:null,date:p.date_eau_sol||'',coupe:/pr[ée]sente?/i.test(p.coupe_geologique||'')||/pr[ée]sent/i.test(p.log_geol_valide||''),lat,lon}}).filter(x=>x.lat).sort((a,b)=>a.d-b.d);
     so.forage=l.find(x=>x.coupe)||l.find(x=>x.prof)||null;so.forageEau=l.find(x=>x.eau!=null)||null;
-    if(so.forage&&so.forage.lat)point(so.forage.lat,so.forage.lon,{radius:5,weight:1.5,color:'#fff',fillColor:'#B86E00',fillOpacity:.95},`Forage ${so.forage.id} (${Math.round(so.forage.d)} m)`)}
+    if(so.forage&&so.forage.lat)point(so.forage.lat,so.forage.lon,{radius:5,weight:1.5,color:'#fff',fillColor:'#b97d00',fillOpacity:.95},`Forage ${so.forage.id} (${Math.round(so.forage.d)} m)`)}
   if(nap!=null){so.napOk=true;const m=nap.match(/classe = '([^']+)'/);so.nappe=m?m[1]:''}
   if(azi){so.aziOk=true;so.azi=azi.results||0;so.aziNoms=[...new Set((azi.data||[]).map(a=>a.libelle_azi).filter(Boolean))].slice(0,2)}
   if(tri)so.tri=tri.results||0;
