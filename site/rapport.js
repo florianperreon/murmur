@@ -54,7 +54,7 @@ function versPartie(id) {
 function montrerPartie(id) {
   const cible = $(id);
   if (!cible) return;
-  if (cible.matches('details')) cible.open = true;
+  if (cible.matches('details:not(.apercu .chap:not(.offert))')) cible.open = true;
   const titre = cible.matches('details') ? cible.firstElementChild : cible.querySelector('h2, h3') ?? cible;
   if (titre.tabIndex < 0) titre.tabIndex = -1;
   titre.focus({ preventScroll: true });
