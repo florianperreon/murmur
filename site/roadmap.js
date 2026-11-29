@@ -11,6 +11,11 @@ const ICONES = {
   backlog: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4', ready: 'M5 21V4h14l-3.5 4.5L19 13H5',
   in_progress: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5', done: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16 9.5',
 };
+// D'un clic : Play envoie en bas de Prêt, Stop renvoie en haut de Backlog, en position réelle.
+const ENVOIS = {
+  backlog: { vers: 'ready', rang: Infinity, texte: 'Envoyer dans Prêt', trace: 'M7 4.5v15l12.5-7.5z' },
+  ready: { vers: 'backlog', rang: 0, texte: 'Renvoyer dans Backlog', trace: 'M6 6h12v12H6z' },
+};
 const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable', model: 'Modèle', effort: 'Effort' };
 // Agent lancé par le coordinateur : valeurs et défauts de schema.sql.
 const CHOIX = {
@@ -151,7 +156,6 @@ let personnes = null;    // admins, ou null si inconnus
 let fiche = null;        // carte ouverte : { id (null : nouvelle), cle, carte, origine, recu, annonce, suivis }
 let enregistre = false;
 let fermeture = false;   // la carte ouverte se ferme parce qu'on l'a voulu
-let menuDe = null;       // carte du menu « Déplacer »
 let glisse = null;       // carte tenue à la souris
 let garde = null;        // saisie mise de côté quand la session expire : { compte, brouillons, ebauches, incertains }
 let commentaires = new Map(); // carte -> commentaires connus, triés
@@ -219,7 +223,7 @@ function vider(garder = false) {
     allegerGarde();
   } else if (!garder) garde = null;
   tour++;
-  moi = fiche = menuDe = glisse = personnes = null;
+  moi = fiche = glisse = personnes = null;
   charge = enregistre = false;
   serveur = new Map();
   taches = new Map();
@@ -232,8 +236,6 @@ function vider(garder = false) {
   $('#email').textContent = $('#fraicheur').textContent = $('#t-confirmer').textContent = $('#d-confirmer').textContent = '';
   dire();
   alerter();
-  $('#menu').hidePopover();
-  $('#menu').replaceChildren();
   if ($('#confirmer').open) $('#confirmer').close('');
   if ($('#fiche').open) $('#fiche').close();
   viderFiche();
@@ -440,7 +442,7 @@ const reserve = (colonne) => `Seul le coordinateur place une carte dans ${COLONN
 function deplacer(id, colonne, indice) {
   const t = taches.get(id);
   if (!t) return;
-  if (!MOBILES.includes(t.status)) return alerter(`« ${t.title} » : ${FIGEE.toLowerCase()}`);
+  if (!MOBILES.includes(t.status)) return signaler(id, `« ${t.title} » : ${FIGEE.toLowerCase()}`);
   if (!MOBILES.includes(colonne)) return dire(reserve(colonne));
   const liste = cartes(colonne).filter((x) => x.id !== id);
   const rang = Math.max(0, Math.min(indice, liste.length));
@@ -450,6 +452,7 @@ function deplacer(id, colonne, indice) {
   for (const d of decalees) taches.set(d.id, { ...taches.get(d.id), position: d.position });
   taches.set(id, { ...t, ...valeurs });
   alerter();
+  if (fiche?.id === id) $('[data-erreur]').textContent = '';
   dessiner();
   noeuds.get(id)?.li.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   dire(`« ${t.title} » : ${COLONNES[colonne]}, ${cartes(colonne).sort(pourEcran).findIndex((x) => x.id === id) + 1} sur ${liste.length + 1}.`);
@@ -459,13 +462,17 @@ function deplacer(id, colonne, indice) {
     if (!await modifier(id, valeurs, { status: t.status })) throw erreur('absente', PARTIE);
   }).catch((e) => {
     if (n !== tour) return;
-    completer(`Le déplacement de « ${t.title} » n’a pas été enregistré. ${e.code === 'annule' ? 'Refaites-le.' : e.message}`);
+    signaler(id, `Le déplacement de « ${t.title} » n’a pas été enregistré. ${e.code === 'annule' ? 'Refaites-le.' : e.message}`);
   });
 }
 
+// La fiche ouverte couvre les annonces de la page : le souci s'y dit.
+function signaler(id, message) {
+  if (fiche?.id === id) $('[data-erreur]').textContent = message; else completer(message);
+}
 function bouger(id, geste) {
   const t = taches.get(id);
-  if (!t) return alerter(ABSENTE);
+  if (!t) return signaler(id, ABSENTE);
   const pas = { monter: -1, descendre: 1 }[geste];
   if (pas) {
     const groupe = voisines(t);
@@ -554,7 +561,7 @@ function dessinerCarte(t) {
   }
   const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`, reglage(t)].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
-  tete.append(h3, ...(li.draggable ? [boutonDeplacer(lien)] : []));
+  tete.append(h3, ...(li.draggable ? [boutonEnvoi(t, lien)] : []));
   li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
   return li;
 }
@@ -609,29 +616,31 @@ function echanges(t) {
   if (ebauches.has(t.id)) p.append(...(nb ? [' · '] : []), el('strong', 'Commentaire non envoyé'));
   return p.childNodes.length && p.textContent ? [p] : [];
 }
-function boutonDeplacer(lien) {
-  const bouton = Object.assign(el('button', 'Déplacer', 'discret deplacer'), { type: 'button' });
+function boutonEnvoi(t, lien) {
+  const { texte, trace } = ENVOIS[t.status];
+  const bouton = Object.assign(el('button', '', 'envoi-carte'), { type: 'button', title: texte });
+  bouton.append(icone(trace));
+  bouton.setAttribute('aria-label', texte);
   bouton.setAttribute('aria-describedby', `${lien.id} aide`);
-  bouton.setAttribute('aria-haspopup', 'true');
   bouton.setAttribute('aria-keyshortcuts', 'Shift+ArrowUp Shift+ArrowDown Shift+ArrowLeft Shift+ArrowRight');
   return bouton;
 }
 
-// Le menu ouvert et la carte tenue à la souris restent en place : on redessine ensuite.
+// La carte tenue à la souris reste en place : on redessine ensuite.
 function dessiner() {
-  if (glisse || menuDe) return;
-  const focus = document.activeElement;
+  if (glisse) return;
+  let focus = document.activeElement;
   lus = lireLus();
   for (const id of noeuds.keys()) if (!taches.has(id)) { noeuds.get(id).li.remove(); noeuds.delete(id); }
   for (const [colonne, z] of zones) {
     const liste = cartes(colonne).sort(pourEcran);
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), MOBILES.includes(t.status),
+      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), ENVOIS[t.status]?.vers,
         bloquee(t) && [demande(t), suite(t), questionDe(t)?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
         const li = dessinerCarte(t);
-        if (n) remplacer(n.li, li, focus);
+        if (n) focus = remplacer(n.li, li, focus);
         noeuds.set(t.id, n = { li, signature });
       }
       if (z.liste.children[i] !== n.li) z.liste.insertBefore(n.li, z.liste.children[i] ?? null);
@@ -640,29 +649,49 @@ function dessiner() {
     z.vide.hidden = !charge || liste.length > 0;
   }
   dessinerRappel();
+  dessinerPlace();
   if (focus !== document.activeElement && focus.isConnected && document.activeElement === document.body) focus.focus({ preventScroll: true });
 }
+// Rend l'élément qui a le focus : la carte peut encore changer de colonne.
 function remplacer(ancien, neuf, focus) {
   const geste = ancien.contains(focus) ? focus.tagName : null;
   ancien.replaceWith(neuf);
-  if (geste) (neuf.querySelector(geste) ?? neuf.querySelector('a')).focus({ preventScroll: true });
+  if (!geste) return focus;
+  const suite = neuf.querySelector(geste) ?? neuf.querySelector('a');
+  suite.focus({ preventScroll: true });
+  return suite;
 }
 
-// Après un déplacement au menu, le clavier reste sur la carte.
-const viserBouton = (id) => noeuds.get(id)?.li.querySelector('.deplacer')?.focus({ preventScroll: true });
-
+// Après un envoi, autre chose arrive sous le pointeur : le second clic d'un double clic ne compte pas.
+const REBOND = 500;
+let envoyeA = -REBOND;
+$('#colonnes').addEventListener('click', (e) => {
+  if (e.timeStamp - envoyeA >= REBOND) return;
+  envoyeA = e.timeStamp;
+  e.preventDefault();
+  e.stopPropagation();
+}, true);
 $('#colonnes').addEventListener('click', (e) => {
   const li = e.target.closest('.carte');
   if (!li) return;
   e.preventDefault();
-  const bouton = e.target.closest('button');
-  if (bouton) ouvrirMenu(li.dataset.id);
-  else if (e.target.closest('a') || !String(getSelection())) ouvrirFiche(li.dataset.id);
+  const { id } = li.dataset;
+  if (e.target.closest('button')) {
+    envoyeA = e.timeStamp;
+    envoyerCarte(id);
+  } else if (e.target.closest('a') || !String(getSelection())) ouvrirFiche(id);
 });
+function envoyerCarte(id) {
+  const envoi = ENVOIS[taches.get(id)?.status];
+  if (!envoi) return;
+  deplacer(id, envoi.vers, envoi.rang);
+  noeuds.get(id)?.li.querySelector('button')?.focus({ preventScroll: true });
+}
 $('#colonnes').addEventListener('keydown', (e) => {
   const li = e.target.closest('.carte');
   if (!li) return;
   const t = taches.get(li.dataset.id);
+  if (e.repeat && e.key === 'Enter' && e.target.tagName === 'BUTTON') return e.preventDefault(); // touche tenue : un seul envoi
   if (e.key === ' ' && e.target.tagName === 'A') { e.preventDefault(); return ouvrirFiche(li.dataset.id); }
   if (!e.shiftKey || !t) return;
   const noms = Object.keys(COLONNES);
@@ -673,52 +702,6 @@ $('#colonnes').addEventListener('keydown', (e) => {
   if (!MOBILES.includes(t.status)) dire(`« ${t.title} » : ${FIGEE.toLowerCase()}`);
   else if (geste) bouger(t.id, geste);
 });
-
-// Menu « Déplacer ».
-let fermeSansChoix = { id: null, a: 0 };
-function ouvrirMenu(id) {
-  if (fermeSansChoix.id === id && performance.now() - fermeSansChoix.a < 300) return; // second clic : il se ferme
-  const t = taches.get(id);
-  if (!t) return;
-  const liste = voisines(t);
-  const rang = liste.indexOf(t);
-  const choix = (geste, texte, actif = true) => {
-    const b = Object.assign(el('button', texte), { type: 'button', disabled: !actif });
-    b.addEventListener('click', () => {
-      $('#menu').hidePopover();
-      menuDe = null;
-      fermeSansChoix.id = null;
-      bouger(id, geste);
-      viserBouton(id);
-    });
-    return b;
-  };
-  $('#menu').replaceChildren(choix('monter', 'Monter', rang > 0), choix('descendre', 'Descendre', rang < liste.length - 1), el('hr'),
-    ...MOBILES.filter((c) => c !== t.status).map((c) => choix(c, `Vers ${COLONNES[c]}`)));
-  menuDe = id;
-  $('#menu').showPopover();
-  posterMenu();
-  $('#menu button:enabled').focus({ preventScroll: true });
-}
-// Près de son bouton, dans l'écran, même si le tableau défile.
-function posterMenu() {
-  const bouton = menuDe && noeuds.get(menuDe)?.li.querySelector('.deplacer');
-  if (!bouton) return;
-  const [b, m] = [bouton.getBoundingClientRect(), $('#menu').getBoundingClientRect()];
-  $('#menu').style.left = `${Math.max(8, Math.min(b.right - m.width, innerWidth - m.width - 8))}px`;
-  $('#menu').style.top = `${Math.max(8, b.bottom + m.height + 8 > innerHeight ? Math.min(b.top, innerHeight - 8) - m.height : b.bottom)}px`;
-}
-$('#menu').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') fermeSansChoix = { id: menuDe, a: performance.now() }; });
-$('#menu').addEventListener('toggle', (e) => { if (e.newState === 'closed' && !$('#menu').matches(':popover-open')) { menuDe = null; dessiner(); } });
-$('#menu').addEventListener('keydown', (e) => {
-  const pas = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  if (!pas) return;
-  e.preventDefault();
-  const boutons = [...$('#menu').querySelectorAll('button:enabled')];
-  boutons[(boutons.indexOf(document.activeElement) + pas + boutons.length) % boutons.length].focus();
-});
-addEventListener('scroll', posterMenu, true);
-addEventListener('resize', posterMenu);
 
 // Glisser-déposer.
 const repere = el('li', '', 'repere');
@@ -852,6 +835,21 @@ function dessinerFixe(t) {
   $('[data-dates]').textContent = !t.id ? '' : [`créée le ${date(t.created_at, jour)}${t.created_by && personnes ? ` par ${nomDe(t.created_by)}` : ''}`,
     t.completed_at && `livrée le ${date(t.completed_at, jour)} à ${moment(t.completed_at).heure}`].filter(Boolean).join(' · ');
 }
+// Monter et descendre, tout de suite et sans souris : la carte change de rang parmi ses voisines à l'écran.
+function dessinerPlace() {
+  const t = fiche?.id ? taches.get(fiche.id) : null;
+  const mobile = Boolean(t) && MOBILES.includes(t.status);
+  $('[data-place]').hidden = !mobile;
+  const liste = mobile ? cartes(t.status).sort(pourEcran) : [];
+  const texte = mobile ? `${COLONNES[t.status]}, ${liste.indexOf(t) + 1} sur ${liste.length}` : '';
+  if ($('[data-place-texte]').textContent !== texte) $('[data-place-texte]').textContent = texte;
+  if (!mobile) return;
+  const groupe = voisines(t);
+  $('[data-bouger=monter]').setAttribute('aria-disabled', groupe[0] === t);
+  $('[data-bouger=descendre]').setAttribute('aria-disabled', groupe.at(-1) === t);
+}
+for (const b of document.querySelectorAll('[data-bouger]')) b.addEventListener('click', () => { if (fiche?.id && !enregistre) bouger(fiche.id, b.dataset.bouger); });
+
 function viderFiche() {
   formFiche.reset();
   for (const c of Object.keys(LIMITES)) jauger(c);
@@ -864,7 +862,6 @@ function viderFiche() {
 function ouvrirFiche(id, reprise) {
   const t = id ? taches.get(id) ?? reprise?.carte : { title: '', status: 'backlog', assignee_id: moi.id };
   if (!t || fiche || $('#fiche').open) return;
-  if (menuDe) $('#menu').hidePopover();
   viderFiche();
   // `carte` : dernière version connue ; `origine` : ce que le champ montrait ; `recu` : la valeur de la base correspondante ;
   // `annonce` : la valeur d'un autre, affichée comme bientôt remplacée ; `suivis` : champs mis à jour sous le curseur.
@@ -886,6 +883,7 @@ function ouvrirFiche(id, reprise) {
     }
   }
   dessinerFixe(t);
+  dessinerPlace();
   occuper(false);
   $('#fiche').showModal();
   champs().title.focus();
@@ -1387,7 +1385,6 @@ $('#rafraichir').addEventListener('click', async () => {
   if (saisieEnCours() && !await confirmer('Rafraîchir la page ?', 'Un texte n’est pas enregistré. Il sera perdu.', 'Rester', 'Rafraîchir')) return;
   if (vue !== 'tableau') return; // session perdue pendant la question
   alerter();
-  $('#menu').hidePopover();
   $('main').inert = bouton.disabled = true; // aucune saisie ne commence pendant ce temps
   bouton.textContent = 'Rafraîchissement…';
   try {

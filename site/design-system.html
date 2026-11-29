@@ -397,7 +397,7 @@
           <p>Fond blanc, filet, rayon. Une carte cliquable contient un vrai lien ou bouton, atteignable au clavier.</p>
           <div class="ds-variantes">
             <template data-nom="Fiche"><article class="fiche"><h3>Prévenir l’acheteur</h3><p>Copiez le lien de l’avis, puis envoyez-le.</p></article></template>
-            <template data-nom="Carte de roadmap" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: prévenir quand une photo est floue</a></h3><button type="button" class="discret deplacer">Déplacer</button></div><p class="extrait">Avant l’envoi, sur le téléphone, sans bloquer la personne.</p><p class="qui">Responsable&nbsp;: <strong>camille</strong></p></li></ol></template>
+            <template data-nom="Carte de roadmap" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: prévenir quand une photo est floue</a></h3><button type="button" class="envoi-carte" title="Envoyer dans Prêt" aria-label="Envoyer dans Prêt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div><p class="extrait">Avant l’envoi, sur le téléphone, sans bloquer la personne.</p><p class="qui">Responsable&nbsp;: <strong>camille</strong></p></li></ol></template>
             <template data-nom="Carte, survol" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte" data-force="hover"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
             <template data-nom="Carte, focus clavier" data-css="roadmap" data-corps="roadmap"><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button" data-force="focus-visible">Exemple fictif&nbsp;: imprimer un avis</a></h3></div></li></ol></template>
             <template data-nom="Colonnes" data-css="roadmap" data-corps="roadmap" data-large><div id="colonnes">
@@ -414,7 +414,7 @@
         </section>
 
         <section id="fenetres" data-composant>
-          <h2>Fenêtres et menus</h2>
+          <h2>Fenêtres</h2>
           <p>Une <code>&lt;dialog&gt;</code> native&nbsp;: Échap la ferme, le focus y reste, puis revient au bouton. Une confirmation place le focus sur le choix sans risque et nomme ce qui disparaît.</p>
           <div class="ds-variantes">
             <template data-nom="Confirmation, compte" data-css="compte" data-corps="parcours compte"><dialog id="confirmer" aria-labelledby="t-confirmer" aria-describedby="d-confirmer">
@@ -445,7 +445,6 @@
   <form method="dialog"><span>La fissure de près</span><button class="second">Fermer</button></form>
   <div tabindex="0"></div>
 </dialog></template>
-            <template data-nom="Menu, roadmap" data-css="roadmap" data-corps="roadmap"><div id="menu" popover role="group" aria-label="Déplacer la carte"><button type="button" disabled>Monter</button><button type="button">Descendre</button><hr><button type="button">Vers Prêt</button></div></template>
           </div>
         </section>
 

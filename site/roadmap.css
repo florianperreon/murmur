@@ -35,18 +35,13 @@
 .carte .posee { color: var(--encre); }
 .carte { position: relative; } .lecteur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .carte .qui strong { color: var(--encre); font-weight: 600; }
-.carte .discret { flex: none; min-height: 36px; padding: 6px 2px; font-size: .85rem; }
+.envoi-carte { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px -10px 0 0; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--encre); cursor: pointer; } .carte.bloquee .envoi-carte { margin-top: 2px; }
+.envoi-carte svg { box-sizing: border-box; width: 34px; height: 34px; padding: 6px; border: 1px solid #8b94a7; border-radius: 6px; background: var(--carte); fill: currentColor; } .envoi-carte:hover svg { border-color: var(--encre); background: var(--fond); }
 .carte.bloquee { border: 2px solid var(--urgent); background: #fdecea; } .carte.bloquee:hover { border-color: #8f241b; }
 .carte.bloquee .extrait:not(.posee), .carte.bloquee .qui { color: #454f61; }
 .carte .question { display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 4px; background: var(--urgent); color: #fff; font-size: .85rem; line-height: 1.35; }
 .repere { height: 4px; border-radius: 2px; background: var(--accent); pointer-events: none; }
 .vide { margin: 0; padding: 4px; color: var(--doux); font-size: .9rem; }
-
-#menu { position: fixed; inset: auto; width: 220px; margin: 0; padding: 6px; border: 1px solid #8b94a7; border-radius: 8px; background: var(--carte); color: inherit; box-shadow: 0 6px 24px rgb(12 18 34 / .18); }
-#menu button { display: block; width: 100%; min-height: 42px; padding: 8px 12px; border: 0; border-radius: 5px; background: none; color: inherit; font: 400 1rem/1.3 var(--police); text-align: left; cursor: pointer; }
-#menu button:hover:enabled { background: var(--fond); } #menu button:disabled { color: #8b94a7; cursor: default; }
-#menu button:focus-visible { outline-offset: -3px; }
-#menu hr { margin: 6px 0; border: 0; border-top: 1px solid var(--trait); }
 
 dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 20px 24px; border: 0; border-radius: 8px; background: var(--carte); color: inherit; }
 dialog::backdrop { background: rgb(12 18 34 / .6); }
@@ -56,6 +51,7 @@ dialog h2 { font-size: 1.3rem; letter-spacing: -.015em; } dialog h3 { font-size:
 .deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 /* Le défilement de la fiche est tenu par roadmap.js quand un commentaire arrive. */
 #fiche { overflow-anchor: none; }
+.place { display: flex; align-items: center; gap: 0 20px; margin-top: 6px; } .place[hidden] { display: none; } .place .note { margin: 0 auto 0 0; font-variant-numeric: tabular-nums; } .place .discret { min-height: 44px; } .place [aria-disabled=true] { opacity: .5; cursor: default; }
 .discussion { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--trait); }
 .discussion > .note { margin: 6px 0 0; } .discussion > .note:empty { display: none; }
 .discussion .question { margin: 0 0 12px; padding: 8px 12px; border-left: 4px solid var(--urgent); background: #fdecea; color: #8f241b; font-weight: 600; } .discussion .question:empty { display: none; }
