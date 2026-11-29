@@ -12,6 +12,9 @@ grant all on auth.users to supabase_auth_admin;
 insert into auth.users values ('99999999-0000-4000-8000-000000000009', 'ancien@example.org');
 create function auth.uid() returns uuid language sql stable
 as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+create function auth.jwt() returns jsonb language sql stable
+as $$ select nullif(current_setting('request.jwt.claims', true), '')::jsonb $$;
+create table auth.sessions (id uuid primary key, user_id uuid not null references auth.users (id) on delete cascade, created_at timestamptz);
 
 create schema storage;
 grant usage on schema storage to anon, authenticated;
