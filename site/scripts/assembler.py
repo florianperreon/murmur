@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 depot, sortie = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
-EQUIPE = ['artefact', 'platform', 'visuels']           # dossiers copiés tels quels
+EQUIPE = ['artefact', 'platform', 'slides', 'visuels'] # dossiers copiés tels quels
 RACINE = ['auto-refresh.js', 'CNAME']                  # fichiers copiés tels quels
 PUBLICS = {'.html', '.js', '.css', '.svg', '.webp', '.png', '.jpg', '.ico', '.json', '.woff2'}
 PRIVES = {'.md', '.sql', '.txt'}                       # fichiers de site/ jamais publiés
