@@ -66,11 +66,15 @@ body.avec-rapport .scene-anim{display:none}
 .sous-accroche .etapes ol{grid-template-columns:1fr;gap:22px;margin-top:22px}
 .sous-accroche .etapes li{border-top-width:1px}
 .sous-accroche .apercu-fiche{margin:0}
-/* icônes animées des étapes (SVG animé, sans script) : à gauche du numéro, du titre et du texte */
-.etapes li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:20px}
-.etapes li::before,.etapes li h3,.etapes li p{grid-column:2}
-.etapes .etape-icone{grid-column:1;grid-row:1 / 5;display:block;width:96px;height:96px}
-@media(max-width:760px){.etapes li{column-gap:16px}.etapes .etape-icone{width:72px;height:72px}}
+/* icônes animées des étapes (SVG animé, sans script) ; à côté, le numéro en bleu-vert puis le titre sur la même ligne,
+   séparés par une barre oblique grise, et le texte en dessous */
+.etapes li{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:baseline}
+.etapes .etape-icone{grid-column:1;grid-row:1 / 4;align-self:start;display:block;width:96px;height:96px;margin-right:20px}
+.etapes li::before{grid-column:2;grid-row:1;margin:0;font:600 20px/1.08 var(--titres);color:var(--lagon-texte)}
+.etapes li h3{grid-column:3;grid-row:1;margin:0;display:flex;align-items:baseline}
+.etapes li h3::before{content:"/";flex:none;color:var(--donnee-publique);font-weight:400;margin:0 .4em}
+.etapes li p{grid-column:2 / 4;grid-row:2;align-self:start}
+@media(max-width:760px){.etapes .etape-icone{width:72px;height:72px;margin-right:16px}}
 
 @media(max-width:760px){
   .nuit{--accroche-haut:36px} /* l'animation suit le titre : même décalage pour les deux */
