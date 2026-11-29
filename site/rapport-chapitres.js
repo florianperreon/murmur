@@ -44,6 +44,7 @@ function fiches(ctx, resultats) {
   const bien = identifier(ctx, resultats);
   const { bat, dernier: dp, certain } = bien;
   const rep = bat?.dpe ?? null;
+  // `impact` : l'effet, ou sa phrase, quand il colle à ce que les sources disent de ce bien ; sinon rien.
   const F = {};
   const muettes = (liste) => liste.filter(([cle]) => resultats[cle]?.etat === 'panne').map(([, nom]) => `${nom} : pas de réponse, on ne peut rien en conclure.`);
   const aLAdresse = ctx.echelle === 'commune' ? 'Cette donnée se lit à l’adresse : précisez la rue et le numéro.' : 'Cette donnée se lit à l’adresse : précisez le numéro.';
@@ -93,6 +94,7 @@ function fiches(ctx, resultats) {
     f.constat.push(...muettes([['nappe', 'Carte des nappes'], ['inondable', 'Carte des zones inondables'], ['risques', 'Rapport de risques'], ['catnat', 'Catastrophes naturelles']]));
     const toutLu = n?.cas === 'rien' && r && r.inondation.adresse === 'non' && ok('inondable') && ok('catnat');
     f.niveau = (debordement || zone) && c?.nombre ? 'alerte' : debordement || cave || zone || nappeRapport || bat?.alea ? 'vigilance' : toutLu ? 'sans' : 'indispo';
+    if (debordement || nappeRapport) f.impact = f.effet;
     if (!f.constat.length) f.constat.push('Les sources ne renseignent pas cet endroit.');
     return f;
   })();
@@ -106,6 +108,7 @@ function fiches(ctx, resultats) {
     else f.constat.push(code === 0 ? 'La carte des argiles ne signale rien à cet endroit.' : `Exposition ${['', 'faible', 'moyenne', 'forte'][code]} aux argiles à cette adresse.`);
     if (sec) f.constat.push(sec.nombre ? `${sec.nombre} arrêté${s(sec.nombre)} de catastrophe naturelle « sécheresse » dans la commune.` : 'Aucun arrêté « sécheresse » dans la commune.');
     f.constat.push(...muettes([['catnat', 'Catastrophes naturelles']]));
+    if (code >= 2) f.impact = f.effet;
     f.niveau = code === null ? 'indispo' : code >= 3 && sec?.nombre ? 'alerte' : code >= 2 ? 'vigilance' : ok('catnat') ? 'sans' : 'indispo';
     return f;
   })();
@@ -126,6 +129,7 @@ function fiches(ctx, resultats) {
     if (zone < 3) f.constat.push(`Zone sismique ${zone} sur 5 (commune).`);
     if (horsPortee('cavites')) f.constat.push('Les cavités et mouvements de terrain se lisent à l’adresse : précisez la rue.');
     f.constat.push(...muettes([['cavites', 'Cavités'], ['mouvements', 'Mouvements de terrain'], ['risques', 'Rapport de risques'], ['sismique', 'Zones sismiques']]));
+    if (r?.minier.adresse !== 'oui') f.impact = c?.nombre ? 'Une cavité (ancienne carrière, grotte) peut s’effondrer.' : m?.nombre || r?.mouvement.adresse === 'oui' ? 'Le terrain peut glisser sur une pente.' : '';
     f.niveau = (d !== null && d < 100) || r?.minier.adresse === 'oui' ? 'alerte' : total || zone >= 3 || r?.mouvement.adresse === 'oui' ? 'vigilance' : c && m && r && zone ? 'sans' : 'indispo';
     return f;
   })();
@@ -148,6 +152,7 @@ function fiches(ctx, resultats) {
     if (horsPortee('solsPollues')) f.constat.push('Les sites pollués se lisent à l’adresse : précisez la rue.');
     f.constat.push(...muettes([['radon', 'Radon'], ['solsPollues', 'Sols pollués'], ['industries', 'Installations classées']]));
     const secteurProche = sols && sols.secteur !== null && sols.secteur < 50;
+    f.impact = radon >= 2 ? 'Le radon est un gaz naturel sans odeur qui entre par le sol et reste dans les pièces basses.' : secteurProche ? 'Un sol pollué rend le jardin dangereux (potager, enfants).' : '';
     f.niveau = secteurProche || (radon === 3 && plancher === 'insuffisant' && certain) ? 'alerte'
       : radon >= 2 || (sols && sols.ancienSite !== null && sols.ancienSite < 100) || (sols && sols.secteur !== null) || seveso.length ? 'vigilance'
         : radon && sols && ok('industries') ? 'sans' : 'indispo';
@@ -169,6 +174,7 @@ function fiches(ctx, resultats) {
     if (rep?.murs || bat?.murs) f.constat.push(`Murs : ${(rep?.murs || bat.murs).replace(/^murs en /, '')}${nonIsoles ? ', non isolés' : ''}${rep?.murs ? ' (DPE représentatif du bâtiment)' : ' (base des bâtiments)'}.`);
     else if (nonIsoles) f.constat.push('Murs non isolés selon le DPE représentatif du bâtiment.');
     f.niveau = prudent(q === 'insuffisante' && dp.plusGrossePerte ? 'alerte' : q === 'insuffisante' || (!q && nonIsoles) ? 'vigilance' : q ? 'sans' : 'indispo');
+    if (q === 'insuffisante' || (!q && nonIsoles)) f.impact = f.effet;
     if (!q && !nonIsoles) f.constat.push(...sansBatiment('de l’isolation des murs'));
     return f;
   })();
@@ -182,6 +188,7 @@ function fiches(ctx, resultats) {
     const contredit = /simple/.test(vitrage ?? '') && /bonne/.test(q ?? '');
     if (contredit) f.constat.push('Les deux sources se contredisent : à regarder sur place.');
     f.niveau = prudent(contredit ? 'vigilance' : /simple/.test(vitrage ?? '') ? 'alerte' : q === 'insuffisante' || q === 'moyenne' ? 'vigilance' : q || vitrage ? 'sans' : 'indispo');
+    if (/simple/.test(vitrage ?? '') && !contredit) f.impact = f.effet;
     if (!q && !vitrage) f.constat.push(...sansBatiment('des fenêtres'));
     return f;
   })();
@@ -209,12 +216,13 @@ function fiches(ctx, resultats) {
     }
     if (periode[0] < 1949) f.constat.push(`${periode[1] < 1949 ? 'Avant 1949 :' : 'Si le logement date d’avant 1949,'} un constat plomb doit être dans le dossier du vendeur.`);
     if (f.niveau === 'vigilance') f.constat.push('L’âge ne prouve pas la présence d’amiante ou de plomb : ces documents le disent.');
+    if (periode[1] < 1997) f.impact = periode[1] < 1949 ? f.effet : 'L’amiante abîmé ou percé libère des fibres dangereuses, et les travaux coûtent plus cher.';
     if (contredit && f.niveau === 'sans') f.niveau = 'vigilance';
     return f;
   })();
 
   F.electricite = { titre: 'Électricité', niveau: 'document', constat: ['Aucune donnée publique : le diagnostic électricité (obligatoire si l’installation a plus de 15 ans) est à demander.'],
-    effet: 'Une installation en mauvais état peut provoquer une électrocution ou un incendie, et sa remise aux normes coûte cher.',
+    effet: 'Une installation en mauvais état peut provoquer une électrocution ou un incendie, et sa remise aux normes coûte cher.', impact: 'Une installation en mauvais état peut provoquer une électrocution ou un incendie, et sa remise aux normes coûte cher.',
     regarder: ['Fusibles en porcelaine', 'Prises sans trou de terre', 'Fils qui dépassent', 'Prises près de la douche'], documents: ['Diagnostic électricité : liste des anomalies'], demander: ['Le diagnostic électricité, et un devis de mise en sécurité s’il relève des anomalies'] };
 
   F.chauffage = (() => {
@@ -227,6 +235,7 @@ function fiches(ctx, resultats) {
     const ancien = /avant\s+19|classique/i.test(g) || (annees.length > 0 && !/après/i.test(g) && Math.max(...annees) <= 2000);
     const fioul = /fioul|fuel/i.test(`${g} ${e}`);
     if (ancien) f.constat.push('Générateur ancien.');
+    if (ancien && /chaudi/i.test(g)) f.impact = 'Une vieille chaudière tombe en panne et consomme plus.';
     if (fioul) f.constat.push('Chauffage au fioul.');
     f.niveau = ancien || fioul ? 'vigilance' : 'sans';
     return f;
@@ -241,6 +250,7 @@ function fiches(ctx, resultats) {
     else if (iso) f.constat.push('Plancher haut isolé selon le DPE représentatif du bâtiment.');
     if (bat?.toit) f.constat.push(`Couverture : ${bat.toit} (base des bâtiments).`);
     f.niveau = q === 'insuffisante' || (!q && nonIsole) ? 'vigilance' : q || iso ? 'sans' : 'indispo';
+    if (!q && nonIsole) f.impact = 'Par un toit non isolé part une grande partie de la chaleur.';
     if (!q && !iso) f.constat.push(...sansBatiment('de l’isolation du toit'));
     return f;
   })();
@@ -254,7 +264,7 @@ function fiches(ctx, resultats) {
     const aucune = /ouverture des fen/i.test(t), naturelle = /naturelle|entr[ée]es d.air/i.test(t) && !/m[ée]canique|vmc|hybride/i.test(t);
     const enCause = (n) => n === 'alerte' || n === 'vigilance';
     f.niveau = prudent(aucune && enCause(F.murs.niveau) && enCause(F.eau.niveau) ? 'alerte' : aucune || naturelle ? 'vigilance' : 'sans');
-    if (aucune) f.constat.push('Le logement ne s’aère qu’en ouvrant les fenêtres.');
+    if (aucune) { f.constat.push('Le logement ne s’aère qu’en ouvrant les fenêtres.'); f.impact = f.effet; }
     return f;
   })();
 
@@ -272,6 +282,7 @@ function fiches(ctx, resultats) {
     if (certain && dp.cout) f.constat.push(`Coût annuel estimé de l’énergie par le DPE : ${euros(dp.cout)}.`);
     if (dp.etabli) f.constat.push(`Établi le ${enDate(dp.etabli)}${dp.fin ? `${perime ? ', périmé depuis le ' : ', valable jusqu’au '}${enDate(dp.fin)}` : ''}.`);
     if (/[EFG]/.test(L)) f.constat.push(/^97|^98/.test(ctx.code ?? '') ? 'Location interdite plus tard : le calendrier d’outre-mer est différent.' : { G: 'Étiquette G : location interdite depuis 2025.', F: 'Étiquette F : location interdite à partir de 2028.', E: 'Étiquette E : location interdite à partir de 2034.' }[L]);
+    if (certain && /[FG]/.test(L) && !/^97|^98/.test(ctx.code ?? '')) f.impact = f.effet;
     if (dp.ete) f.constat.push(`Confort d’été : ${dp.ete}.`);
     const mauvaises = etiquettes.filter((x) => /[FG]/.test(x)).length;
     f.niveau = certain
@@ -295,6 +306,7 @@ function fiches(ctx, resultats) {
     if (sup?.patrimoine) f.constat.push('Dans un site patrimonial remarquable : travaux extérieurs soumis à autorisation.');
     if (sup?.autres) f.constat.push(`${sup.autres} autre${s(sup.autres)} servitude${s(sup.autres)} d’utilité publique à cet endroit.`);
     f.constat.push(...muettes([['urbanisme', 'Zones d’urbanisme'], ['servitudes', 'Servitudes']]));
+    if (sup && sup.monuments + sup.patrimoine && !naturelle && !agricole) f.impact = f.effet;
     if (zone?.lien) f.lien = { texte: 'Règlement de la zone', adresse: zone.lien };
     f.niveau = naturelle || agricole ? 'alerte' : sup && sup.monuments + sup.patrimoine + sup.autres ? 'vigilance' : zone && sup ? 'sans' : 'indispo';
     return f;
@@ -302,7 +314,7 @@ function fiches(ctx, resultats) {
 
   // L'argile, reprise au chapitre des murs : c'est là qu'elle se voit.
   if (F.argile.niveau === 'alerte' || F.argile.niveau === 'vigilance') {
-    F.fissures = { titre: 'Fissures liées au sol', niveau: F.argile.niveau, constat: ['Le sol argileux peut bouger (voir « Le sol ») : les fissures en seraient le premier signe.'], effet: 'Quand le sol bouge, les murs se fendent.', regarder: F.terrain.regarder.slice(0, 4), documents: [], demander: ['Les fissures réparées et leurs factures'] };
+    F.fissures = { titre: 'Fissures liées au sol', niveau: F.argile.niveau, constat: ['Le sol argileux peut bouger (voir « Le sol ») : les fissures en seraient le premier signe.'], effet: 'Quand le sol bouge, les murs se fendent.', regarder: F.terrain.regarder.slice(0, 4), documents: [], demander: ['Les fissures réparées et leurs factures'], impact: 'Quand le sol bouge, les murs se fendent.' };
   }
   return F;
 }
@@ -334,6 +346,7 @@ export function chapitres(ctx, resultats) {
       cle, titre, niveau, sources,
       constat: uniques(entrelacer(groupe.map((f) => f.constat))), // une ligne par sujet d'abord, le plus grave en tête
       effet: niveau === 'sans' ? '' : groupe[0].effet,
+      impact: niveau === 'sans' ? '' : groupe[0].impact ?? '', // va avec le premier constat
       regarder: uniques(entrelacer(aSuivre.map((f) => f.regarder))),
       demander: uniques(entrelacer(aSuivre.map((f) => f.demander))),
       documents: uniques(groupe.flatMap((f) => f.documents)),
