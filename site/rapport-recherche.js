@@ -17,12 +17,14 @@ export function certaine(texte, choix) {
 
 /**
  * Branche le champ « adresse ou lien d'annonce » : #form-adresse, #adresse, #suggestions, #message-adresse
- * et les boutons [data-exemple]. `surAdresse(adresse)` et `surLien(lien)` reçoivent le choix.
+ * et les boutons [data-exemple]. `surAdresse(adresse)` et `surLien(lien)` reçoivent le choix ; `surExemple(texte)` part au
+ * clic sur un exemple, et `surEchec()` si son adresse n'est pas trouvée.
  */
-export function brancherRecherche({ surAdresse, surLien }) {
+export function brancherRecherche({ surAdresse, surLien, surExemple, surEchec }) {
   const $ = (id) => document.getElementById(id);
   const [formulaire, champ, liste, message] = ['form-adresse', 'adresse', 'suggestions', 'message-adresse'].map($);
   let choix = [];      // suggestions affichées
+  let cherche = null;  // texte dont elles viennent
   let actif = -1;      // option survolée au clavier
   let retenu = null;   // adresse choisie
   let recherche, minuteur;
@@ -78,6 +80,7 @@ export function brancherRecherche({ surAdresse, surLien }) {
       const trouves = await suggerer(texte, moi.signal);
       if (moi.signal.aborted) return false;
       ouvrir(trouves);
+      cherche = texte;
       dire(trouves.length ? `${trouves.length} adresse${trouves.length > 1 ? 's' : ''} proposée${trouves.length > 1 ? 's' : ''}.` : 'Aucune adresse trouvée. Essayez avec la rue et la commune.');
       return true;
     } catch {
@@ -135,8 +138,10 @@ export function brancherRecherche({ surAdresse, surLien }) {
     if (retenu) return retenir(retenu);
     if (texte.length < 3) { dire('Entrez au moins trois caractères.', true); champ.focus(); return; }
     champ.focus();
-    dire('Recherche de l’adresse…');
-    if (!await chercher() || !choix.length) return;
+    if (!choix.length || cherche !== texte) {
+      dire('Recherche de l’adresse…');
+      if (!await chercher() || !choix.length) return;
+    }
     const sure = certaine(texte, choix);
     if (sure) retenir(sure);
     else dire('Choisissez l’adresse dans la liste.');
@@ -146,7 +151,9 @@ export function brancherRecherche({ surAdresse, surLien }) {
       retenu = null;
       champ.value = exemple.dataset.exemple;
       dire('Recherche de l’adresse…');
+      surExemple?.(champ.value);
       if (await chercher() && choix.length) retenir(choix[0]);
+      else surEchec?.();
     });
   }
 
