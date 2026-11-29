@@ -487,7 +487,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-4">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-5">
 </head>
 <body>
 <div class="nuit barre">
@@ -731,7 +731,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-4" defer></script>
+<script src="charte-baraque.js?v=20261129-5" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -1576,7 +1576,7 @@ function phraseSynthese(C,ap){
 function renderSynthese(C){
   const z=$('#synthese');if(!z)return;const ap=$('#rapport').classList.contains('apercu'),r=niveauRisque(C);
   const ang=Math.PI*(1-r.pos),x=(100+62*Math.cos(ang)).toFixed(1),y=(100-62*Math.sin(ang)).toFixed(1);
-  const segs=[['sans','#2e9e62',r.ok-C.filter(c=>c.niv==='indispo').length],['indispo','#a3abb6',C.filter(c=>c.niv==='indispo').length],['document','#3b6fe0',r.d],['vigilance','#e0a100',r.v],['alerte','#d64550',r.a]].filter(x=>x[2]>0);
+  const segs=[['sans','#00beab',r.ok-C.filter(c=>c.niv==='indispo').length],['indispo','#c9c5bb',C.filter(c=>c.niv==='indispo').length],['document','#ffc845',r.d],['vigilance','#f86927',r.v],['alerte','#c52a38',r.a]].filter(x=>x[2]>0);
   const tot=segs.reduce((t,x)=>t+x[2],0)||1,gap=segs.length>1?2.5:0,pt=d=>{const t=Math.PI*d/180;return `${(100+80*Math.cos(t)).toFixed(1)} ${(100-80*Math.sin(t)).toFixed(1)}`};
   let deb=180;const arcs=segs.map(([k,col,n])=>{const L=180*n/tot,a1=deb-(deb===180?0:gap/2),a2=deb-L+(deb-L<=0.01?0:gap/2);deb-=L;return `<path d="M${pt(a1)} A80 80 0 0 1 ${pt(a2)}" stroke="${col}"><title>${n} ${NIVX[k].toLowerCase()}</title></path>`}).join('');
   const jauge=`<svg class="syn-jauge" viewBox="0 0 200 116" role="img" aria-label="${r.lib} : ${r.a} alerte${r.a>1?'s':''}, ${r.v} point${r.v>1?'s':''} de vigilance, ${r.d} document${r.d>1?'s':''} à demander">${arcs}<line x1="100" y1="100" x2="${x}" y2="${y}"/><circle cx="100" cy="100" r="8"/></svg>`;
