@@ -7,7 +7,7 @@ body.page-rapport:not([data-etat=pret]) .encart, body:has(.scan[open]) .encart, 
 .encart a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; min-height: calc(var(--p) + 32px); padding: 16px 60px 16px 16px; border-radius: inherit; color: inherit; text-decoration: none; }
 .encart a:focus-visible, .encart button:focus-visible { outline-color: var(--focus); }
 .ex-pastille { display: block; width: var(--p); height: var(--p); }
-.ex-dessin { display: block; width: 100%; height: 100%; overflow: visible; }
+.ex-pastille svg { display: block; width: 100%; height: 100%; }
 .ex-texte { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .ex-texte > b { font: var(--gras) 1.06rem/1.3 var(--titres); letter-spacing: -.01em; }
 .ex-texte ul { margin: 0; padding: 0; list-style: none; font-size: .88rem; line-height: 1.35; }
@@ -53,31 +53,10 @@ body.page-rapport:not([data-etat=pret]) .encart, body:has(.scan[open]) .encart, 
 @keyframes ex-entree { from { opacity: 0; transform: translateY(16px); } }
 @media print { .encart { display: none !important; } }
 
-/* Un seul sourire, à l'arrivée (moins de 5 s) ; puis au survol et au clavier. */
-.ex-dessin { --s: 4.5s; }
-.ex-tete { transform-box: view-box; transform-origin: 60px 86px; animation: ex-tete var(--s) ease-in-out 1; }
-.ex-bouche { transform-box: fill-box; transform-origin: 50% 0; vector-effect: non-scaling-stroke; transform: scale(.55, .14); animation: ex-bouche var(--s) cubic-bezier(.3, .7, .3, 1) 1; }
-.ex-yeux { transform-box: fill-box; transform-origin: 50% 50%; animation: ex-yeux var(--s) linear 1; }
-.ex-yeux-joie { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: ex-joie var(--s) ease-out 1; }
-.ex-sourcils { animation: ex-sourcils var(--s) ease-in-out 1; }
-.ex-plus { opacity: .7; transform: scale(.75); transform-box: fill-box; transform-origin: 50% 50%; animation: ex-plus var(--s) ease-in-out 1; }
-@keyframes ex-bouche { 0%, 14% { transform: scale(.55, .14); } 24% { transform: scale(1.08, 1.14); } 30%, 60% { transform: none; } 72%, 100% { transform: scale(.55, .14); } }
-@keyframes ex-yeux { 0%, 19% { opacity: 1; } 23%, 61% { opacity: 0; transform: scaleY(.4); } 66%, 100% { opacity: 1; transform: none; } }
-@keyframes ex-joie { 0%, 19% { opacity: 0; } 24%, 60% { opacity: 1; } 65%, 100% { opacity: 0; } }
-@keyframes ex-tete { 0%, 14% { transform: none; } 26% { transform: rotate(-6deg) translateY(-1.5px); } 38% { transform: rotate(-2deg) translateY(-.5px); } 50% { transform: rotate(-5deg) translateY(-1.2px); } 68%, 100% { transform: none; } }
-@keyframes ex-plus { 0%, 16% { opacity: .7; transform: scale(.75); } 26% { opacity: 1; transform: scale(1.3); } 36%, 58% { opacity: 1; transform: none; } 70%, 100% { opacity: .7; transform: scale(.75); } }
-@keyframes ex-sourcils { 0%, 14%, 70%, 100% { transform: none; } 26% { transform: translateY(-1.8px); } 36%, 58% { transform: translateY(-1.2px); } }
-.encart:is(:hover, :focus-within) .ex-dessin * { animation: none; }
-.encart:is(:hover, :focus-within) .ex-tete { transform: rotate(-4deg) translateY(-1px); }
-.encart:is(:hover, :focus-within) .ex-bouche { transform: none; }
-.encart:is(:hover, :focus-within) .ex-yeux { opacity: 0; }
-.encart:is(:hover, :focus-within) .ex-yeux-joie { opacity: 1; }
-.encart:is(:hover, :focus-within) .ex-plus { opacity: 1; transform: none; }
+/* Un seul sourire, à l'arrivée (moins de 5 s) ; puis au survol et au clavier (est-joyeux). Les mouvements sont dans le dessin. */
+.encart .bop-expert * { animation-duration: 4.5s !important; animation-iteration-count: 1 !important; }
 @media (prefers-reduced-motion: reduce) {
-  .encart, .encart .ex-dessin * { animation: none; }
+  .encart { animation: none; }
   .ex-fleche { transition: none; }
-  .ex-dessin .ex-tete { transform: rotate(-4deg) translateY(-1px) !important; }
-  .ex-dessin .ex-bouche, .ex-dessin .ex-plus { opacity: 1; transform: none; }
-  .ex-dessin .ex-yeux { opacity: 0; } .ex-dessin .ex-yeux-joie { opacity: 1; }
   .encart a:hover .ex-fleche { transform: none; }
 }
