@@ -2,7 +2,6 @@
    La voix : un rapport d'expert clair, sans jargon, qui dit d'abord l'essentiel. */
 :root { scroll-behavior: smooth; scroll-padding-top: var(--h-barre); }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
-@media print { :root { scroll-behavior: auto; } .page:has(> .entete) { position: static; border: 0; } }
 body { overflow-x: clip; }
 .bouton { white-space: nowrap; }
 .lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--lien); font: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
@@ -67,4 +66,8 @@ main > section.limites, main > section.questions { display: grid; grid-template-
   .an-actions .bouton, .an-resultat .bouton { width: 100%; }
   .marque { font-size: 1.25rem; gap: 7px; }
   .liens a.vers-photos:not(.bouton) { display: none; } /* le bouton est juste sous la recherche */
+}
+@media print {
+  :root { scroll-behavior: auto; }
+  .page:has(> .entete) { position: static; padding-inline: 0; border-color: currentColor; }
 }

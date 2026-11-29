@@ -33,7 +33,7 @@
 #etape-compte .erreur { margin: 0; min-height: 0; } #etape-compte .erreur:not(:empty) { margin-bottom: 20px; }
 #compte-retour { margin-top: 12px; }
 .suivi { margin: 20px 0; }
-.suivi h2 { font-size: 1.4rem; }
+.suivi h2 { margin-bottom: 10px; font-size: 1.4rem; }
 .suivi input { display: block; width: 100%; margin-bottom: 16px; padding: var(--pad-champ); border: 1px solid var(--contour); border-radius: var(--rayon-carte); background: var(--fond); color: inherit; font: 400 .95rem/1.4 var(--mono); text-overflow: ellipsis; }
 #copie { margin: 0; } #copie:not(:empty) { margin-top: 14px; }
 

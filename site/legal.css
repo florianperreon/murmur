@@ -41,7 +41,7 @@
   @page { size: A4; margin: 15mm 16mm; }
   .legal { font-size: 10.5pt; line-height: 1.4; }
   .entete .liens, .sommaire, footer { display: none !important; }
-  .legal main { max-width: none; padding: 0; }
+  .legal main { max-width: none; padding: 5mm 0 0; }
   .legal h1 { font-size: 20pt; } .legal h2 { font-size: 15pt; }
   .legal main > section { margin-top: 8mm; padding: 0; border: 0; border-radius: 0; }
   .legal h2, .legal h3 { break-after: avoid; }

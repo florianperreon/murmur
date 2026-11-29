@@ -18,20 +18,18 @@
 .demandes .attente { color: var(--doux); }
 .demandes .gestes { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 20px; margin-top: 8px; }
 .demandes .gestes a { padding: 10px 0; font-weight: var(--gras); }
-#suppression { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 28px; border: 0; border-radius: 8px; background: var(--carte); color: inherit; }
-#suppression::backdrop { background: rgb(12 18 34 / .6); }
-#suppression h2 { font-size: 1.5rem; }
+#suppression { width: min(560px, calc(100vw - 32px)); }
 #suppression h2:focus { outline: none; }
-#suppression h3 { margin: 20px 0 6px; font-size: 1.05rem; font-weight: 600; letter-spacing: 0; }
+#suppression h3 { margin: 20px 0 6px; font-size: 1.05rem; font-weight: var(--gras); letter-spacing: 0; }
 #suppression ul { margin: 0; padding-left: 20px; }
 #suppression fieldset { margin: 24px 0 0; }
 #suppression fieldset p { margin: 0 0 10px; }
 #suppression .google { margin-bottom: 24px; }
 #suppression .google-ou { margin: -4px 0 20px; }
 #suppression :is(#s-attente, #s-progres, .erreur):empty { display: none; }
-#suppression #s-progres { font-weight: 600; }
+#suppression #s-progres { font-weight: var(--gras); }
 #suppression :is(#s-mdp, #s-google, #s-ou)[hidden] { display: none; }
 #s-email { overflow-wrap: anywhere; }
-#suppression .boutons { flex-wrap: wrap; padding: 0; }
+#suppression .boutons { flex-wrap: wrap; }
 #s-oui:disabled { cursor: not-allowed; }
 @media (max-width: 480px) { #suppression { padding: 20px; } #s-oui { width: 100%; margin: 0; order: -1; } #s-garder { width: 100%; } }

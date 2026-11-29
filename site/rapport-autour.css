@@ -15,7 +15,7 @@
 .donnee { margin-top: 12px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); overflow-wrap: anywhere; }
 .donnee > summary { min-height: 48px; padding: 13px 18px; cursor: pointer; border-radius: var(--rayon-carte); }
 .donnee > summary h3 { display: inline; font-size: 1.1rem; font-weight: var(--gras); }
-.donnee[open] > summary { border-bottom: 1px solid var(--trait); border-radius: var(--rayon-carte) 10px 0 0; }
+.donnee[open] > summary { border-bottom: 1px solid var(--trait); border-radius: var(--rayon-carte) var(--rayon-carte) 0 0; }
 .donnee-contenu { padding: 16px 18px; }
 .donnee-contenu > * { margin: 0 0 14px; } .donnee-contenu > :last-child { margin-bottom: 0; }
 .donnee-contenu h4 { margin-bottom: 4px; font: var(--gras) 1rem/1.4 var(--police); }

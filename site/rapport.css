@@ -89,7 +89,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
   .liens, .outils, .autre, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
-  .chap { padding: 10pt 12pt; margin-bottom: 10pt; break-inside: avoid; }
+  .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
   .constat details { margin: 0; }
   .chap li { margin-bottom: 0; }
   .bloc { margin-top: 6pt; }
