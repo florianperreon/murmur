@@ -215,7 +215,7 @@ n'ont pas suivi à previo.immo et restent dans le navigateur, service worker com
 | Finalité | « Savoir si ce prix convient », sans rien vendre. Après le clic : « Le paiement n’est pas encore ouvert : rien n’est débité, aucune donnée de paiement n’est demandée. Votre rapport vous est offert. » |
 | Base légale (à valider) | Intérêt légitime : améliorer le service |
 | Personnes | Visiteurs et personnes connectées |
-| Données | « offre, prix et moyen de paiement choisis, réponse à « À ce prix, l’auriez-vous pris ? », chapitre d’où vient le clic » ; jamais l'adresse du bien ni un texte saisi. Dans l'onglet : « le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse) » |
+| Données | « offre, prix et moyen de paiement choisis, réponse à « À ce prix, l’auriez-vous pris ? », endroit du rapport d’où vient le clic » ; jamais l'adresse du bien ni un texte saisi. Dans l'onglet : « le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse) » |
 | Tables | Aucune |
 | Accès | La personne, dans son onglet. Mesures : l'équipe, hors du site |
 | Destinataires | PostHog : ces choix, comptés comme des étapes (fiche 10) |
@@ -233,7 +233,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Finalité | « Savoir où les visiteurs s’arrêtent et si un prix convient » ; avec accord, « Comprendre ce qui bloque sur le site » |
 | Base légale (à valider) | Étapes : intérêt légitime, à confronter aux règles sur les traceurs. Le reste : consentement |
 | Personnes | Visiteurs et personnes connectées, sans lien avec leur compte |
-| Données | Étapes (liste `ETAPES` de `mesure.js`) : « nom de l’étape, page, offre, prix, moyen de paiement et réponse choisis, chapitre d’où vient le clic », nom du site, type de navigateur. « Seulement avec votre accord : clics, cartes de chaleur, performances de la page, enregistrement de visite », avec un numéro de visite tiré au hasard, la taille d'écran, le navigateur et le système |
+| Données | Étapes (liste `ETAPES` de `mesure.js`) : « nom de l’étape, page, offre, prix, moyen de paiement et réponse choisis, endroit du rapport d’où vient le clic », nom du site, type de navigateur. « Seulement avec votre accord : clics, cartes de chaleur, performances de la page, enregistrement de visite », avec un numéro de visite tiré au hasard, la taille d'écran, le navigateur et le système |
 | Tables | Aucune |
 | Accès | L'équipe, dans PostHog, hors du site. Personne sur le site |
 | Destinataires | PostHog, région UE. jsDelivr : fichier du SDK, après accord |

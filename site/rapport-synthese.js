@@ -61,11 +61,11 @@ export function synthese(liste, nommes = null) {
     suite = muets.length ? ' : aucun point signalé, mais des données manquent.' : ' par ces sources. Cela n’exclut pas un défaut.';
   }
   if (documents.length) suite += ` ${compte(documents.length, 'document', 'documents')} à demander au vendeur${noms(documents, ' : ')}.`;
-  if (muets.length) suite += ` ${compte(muets.length, 'chapitre', 'chapitres')} sans donnée disponible${noms(muets, ' : ')}.`;
+  if (muets.length) suite += ` Sans donnée disponible : ${muets.length} sur ${total}${noms(muets, ' (', ')')}.`;
   return {
     nombre, total, fort, phrase: suite,
-    bilan: nombre ? ` point${nombre > 1 ? 's' : ''} à regarder de près, sur ${total} chapitres.`
-      : muets.length ? `${compte(muets.length, 'chapitre', 'chapitres')} sur ${total} sans donnée disponible : on ne peut pas conclure.` : `Aucun point signalé par ces sources, sur ${total} chapitres.`,
+    bilan: nombre ? ` point${nombre > 1 ? 's' : ''} à regarder de près, sur ${total}.`
+      : muets.length ? `Sans donnée disponible : ${muets.length} sur ${total}. On ne peut pas conclure.` : `Aucun point signalé par ces sources, sur ${total}.`,
     parts: ORDRE.map((niveau) => ({ niveau, nombre: de(niveau).length })).filter((p) => p.nombre)
       .map((p) => ({ ...p, texte: MOTS[p.niveau][p.nombre > 1 ? 1 : 0] })),
   };
