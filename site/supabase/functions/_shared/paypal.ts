@@ -5,7 +5,7 @@ declare const Deno: { env: { get(nom: string): string | undefined } };
 export const SITE = 'https://previo.immo/';
 /** Adresse publique de l'équipe, la même que `contact` dans config.js (comparées par scripts/assembler.py). */
 export const CONTACT = 'previo.immo@gmail.com';
-/** Marque nos commandes : le même compte PayPal peut en recevoir d'autres. */
+/** Écrit dans nos commandes, pour les reconnaître dans PayPal. Ne prouve rien : seule la base dit qu'une commande est à nous. */
 export const MARQUE = 'previo';
 
 /** Le mode réel reste fermé tant que l'utilisateur ne l'a pas autorisé : seul le bac à sable est appelé, et il refuse une clé réelle. */
