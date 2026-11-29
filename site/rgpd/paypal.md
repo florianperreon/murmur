@@ -1,8 +1,8 @@
 # Textes préparés pour le paiement : PAS PUBLIÉS, RIEN N'EST ACTIVÉ
 
 Aujourd'hui, le site ne vend rien et n'appelle ni PayPal ni Brevo. Ces textes remplaceront
-ceux du registre et de `legal.html` **dans la livraison qui active le paiement**, après
-accord sur les droits des crédits. Rédigés le 29 novembre 2026, pas relus par un juriste.
+ceux du registre et de `legal.html` **dans la livraison qui active le paiement**. Les droits
+sont dans [DROITS.md](../DROITS.md). Rédigés le 29 novembre 2026, pas relus par un juriste.
 
 ## Fiche 12 du registre. Paiements et remboursements
 
