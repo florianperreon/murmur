@@ -411,7 +411,9 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .gate h2{font-size:1.5rem;margin-bottom:6px}.gate .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* Aperçu gratuit : le chapitre le plus important est offert, le reste est flouté ; le dépôt de fichiers reste ouvert */
 .apercu #copier{display:none}
-.apercu .chap:not(.offert) .corps,.apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{filter:blur(6px);user-select:none;pointer-events:none}
+.apercu .chap:not(.offert) .corps,.apercu #c-docs small,.apercu #c-docs .niv,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite li,.apercu #som-autour .donnee>div{filter:blur(6px);user-select:none;pointer-events:none}
+/* en aperçu, les thèmes restent écrits (noms des diagnostics, colonnes de la visite, rubriques du quartier) ; seul le contenu est flouté */
+.apercu #c-docs,.apercu #c-visite,.apercu #som-autour{pointer-events:none;user-select:none}
 .apercu .chap:not(.offert) .corps{max-height:90px;overflow:hidden}
 .apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
 .apercu .chap:not(.offert) .niv,.apercu #voyants .ligne:not(.offert) .niv{filter:blur(5px);color:var(--doux)!important}
@@ -527,6 +529,28 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   .nuit.barre header.haut{height:auto;flex-wrap:wrap;row-gap:6px;padding:8px 14px 10px} /* plus précis que la charte, chargée après */
   .choc-defil{order:3;flex:1 0 100%;max-width:none;margin:0;height:32px}.cd-cta{height:24px;font-size:12.5px}
 }
+/* Profil demandé avant la recherche, comme « aller-retour / aller simple » sur un site de voyage */
+.profil{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;padding:0;border:0;min-width:0}
+.profil legend{float:left;margin-right:4px;font-size:.92rem;color:var(--nuit-doux,#a9b2c1)}
+.profil label{position:relative;cursor:pointer}
+.profil input{position:absolute;opacity:0;width:1px;height:1px}
+.profil label span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(235,239,245,.2);font:600 .92rem/1 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);transition:background .15s,border-color .15s,color .15s}
+.profil label span svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.profil label:hover span{border-color:rgba(235,239,245,.45)}
+.profil input:checked+span{background:#fff;border-color:#fff;color:#0b1423}
+.profil input:focus-visible+span{outline:2px solid #1dc5ae;outline-offset:2px}
+.profil-aide{flex-basis:100%;font-size:.88rem;color:#fd9156}
+.profil-aide:empty{display:none}
+.profil.manque legend{color:#fd9156}.profil.manque label span{border-color:#fd7837}
+@keyframes profil-secoue{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.profil.secoue{animation:profil-secoue .4s ease-in-out}
+@media(prefers-reduced-motion:reduce){.profil.secoue{animation:none}.profil label span{transition:none}}
+body.avec-rapport .profil{margin-top:10px}
+body.avec-rapport .profil legend{color:var(--doux)}
+body.avec-rapport .profil label span{height:32px;font-size:.85rem;border-color:var(--trait);color:var(--encre);background:#fff}
+body.avec-rapport .profil input:checked+span{background:#162137;border-color:#162137;color:#fff}
+/* Propriétaire : pas de visite à préparer ni de compromis à lire */
+body.profil-proprio #s-visite,body.profil-proprio #rapport .r-nav a[data-p="s-visite"],body.profil-proprio .synth-tx a[data-p="s-visite"],body.profil-proprio .jur-q-d,body.profil-proprio #t-jur,body.profil-proprio #c-jur{display:none!important}
 .sous-punch{margin:-6px 0 22px;max-width:46ch;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
 body.avec-rapport .sous-punch{display:none}
 /* Les chiffres choc de l'accueil : le chiffre en grand, sa phrase à côté, sa source dessous.
@@ -622,6 +646,12 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
           <div class="combo"><input id="q" type="text" placeholder="Adresse de la maison ou lien de l’annonce" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><ul class="sugg" id="sugg" role="listbox"></ul></div>
           <button class="btn" type="submit">Voir le bien</button>
         </div>
+        <fieldset class="profil" id="profil">
+          <legend>Vous êtes</legend>
+          <label><input type="radio" name="profil" value="acheteur"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></svg>J’achète</span></label>
+          <label><input type="radio" name="profil" value="proprietaire"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>Je suis propriétaire</span></label>
+          <span class="profil-aide" id="profil-aide" aria-live="polite"></span>
+        </fieldset>
       </form>
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
       <div class="choc" id="choc">
@@ -792,7 +822,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
     </div>
     <h3 class="sous-t">Les diagnostics du vendeur</h3>
     <div id="c-docs" class="attente">Analyse en cours…</div>
-    <h3 class="sous-t">Le compromis ou la promesse de vente</h3>
+    <h3 class="sous-t" id="t-jur">Le compromis ou la promesse de vente</h3>
     <div id="c-jur" class="attente">Déposez le compromis ou la promesse de vente.</div>
   </section>
 
@@ -1054,9 +1084,17 @@ document.addEventListener('click',e=>{if(!e.target.closest('form.cherche'))close
 async function complete(v){try{const d=await j(GEO+'search?autocomplete=1&limit=5&q='+encodeURIComponent(v),8000);items=d.features||[];sel=-1;sugg.innerHTML=items.map((f,i)=>`<li role="option" id="o${i}" data-i="${i}">${esc(f.properties.label)}</li>`).join('');sugg.style.display=items.length?'block':'none';input.setAttribute('aria-expanded',items.length?'true':'false')}catch(e){closeSugg()}}
 function paint(){[...sugg.children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));input.setAttribute('aria-activedescendant',sel>=0?'o'+sel:'')}
 sugg.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(+li.dataset.i)});
-function pick(i){const f=items[i];input.value=f.properties.label;closeSugg();demanderScan();lancer(fromFeature(f))}
+/* Profil : acheteur ou propriétaire, demandé avant de lancer la recherche ; gardé dans le navigateur */
+const PROF_K='previo_profil';let PROFIL='';try{PROFIL=localStorage.getItem(PROF_K)||''}catch(e){}
+const profilEl=$('#profil'),profilAide=$('#profil-aide');
+function appliquerProfil(){document.body.classList.toggle('profil-proprio',PROFIL==='proprietaire');profilEl.querySelectorAll('input').forEach(i=>i.checked=i.value===PROFIL)}
+profilEl.addEventListener('change',e=>{PROFIL=e.target.value;try{localStorage.setItem(PROF_K,PROFIL)}catch(_){}profilEl.classList.remove('manque');profilAide.textContent='';appliquerProfil()});
+function profilOk(){if(PROFIL)return true;profilEl.classList.add('manque');profilAide.textContent='Dites-nous d’abord : vous achetez, ou vous êtes propriétaire ?';
+  profilEl.classList.remove('secoue');void profilEl.offsetWidth;profilEl.classList.add('secoue');profilEl.querySelector('input').focus({preventScroll:true});return false}
+appliquerProfil();
+function pick(i){const f=items[i];input.value=f.properties.label;closeSugg();if(!profilOk())return;demanderScan();lancer(fromFeature(f))}
 function closeSugg(){items=[];sugg.style.display='none';input.setAttribute('aria-expanded','false')}
-$('#f').addEventListener('submit',e=>{e.preventDefault();closeSugg();demanderScan();traiter(input.value.trim())});
+$('#f').addEventListener('submit',e=>{e.preventDefault();closeSugg();if(!profilOk())return;demanderScan();traiter(input.value.trim())});
 
 function fromFeature(f){const p=f.properties,[lon,lat]=f.geometry.coordinates;return{label:p.label,lon,lat,street:p.street||(p.type==='street'?p.name:null),housenumber:p.housenumber||null,id:p.type==='housenumber'?p.id:null,citycode:p.citycode,city:p.city,postcode:p.postcode,mode:p.type==='municipality'?'commune':'adresse',precision:p.type}}
 async function geocode(txt,type){const d=await j(GEO+'search?limit=1&q='+encodeURIComponent(txt)+(type?'&type='+type:''),10000);if(!d.features||!d.features.length)throw new Error('introuvable');return fromFeature(d.features[0])}
