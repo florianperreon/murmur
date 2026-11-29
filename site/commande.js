@@ -9,7 +9,7 @@ const montrer = (nom) => { for (const s of ['rien', 'commande', 'fait']) $(s).hi
 function peindre() {
   d = lireDemande(); o = lireOffre();
   for (const a of document.querySelectorAll('[data-tarifs]')) a.href = lienTarifs(d);
-  document.title = 'Commande · Baraque O Pourquoi ?';
+  document.title = 'Commande · Previo';
   if (!d || !o) {
     $('rien-texte').textContent = d ? 'Aucune offre n’est choisie.' : 'Il faut un bien et une offre. L’aperçu est gratuit : commencez par l’adresse du bien.';
     $('rien-lien').textContent = d ? 'Voir les tarifs' : 'Choisir une adresse';
@@ -28,7 +28,7 @@ function peindre() {
 
 function reveler() {
   const { offre, repondu } = trouver(d);
-  document.title = 'Le paiement n’est pas encore ouvert · Baraque O Pourquoi ?';
+  document.title = 'Le paiement n’est pas encore ouvert · Previo';
   $('fait-seul').hidden = offre < 2;
   $('voir').href = lienRapport(d);
   $('q-prix').textContent = offre > 1 ? `${OFFRES[offre].nom} à ${euros(OFFRES[offre].unite)} l’un. Facultatif.` : `${euros(OFFRES[offre].total)} le rapport. Facultatif.`;

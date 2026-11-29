@@ -1,6 +1,6 @@
 # Registre des activités de traitement
 
-Registre de l'article 30 du RGPD pour le site `site/`. Il décrit ce que le code et
+Registre de l'article 30 du RGPD pour le site Previo (`site/`). Il décrit ce que le code et
 `schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.21.**
 
 - **Pas relu par un juriste.** Les bases légales sont proposées, **à valider**.
@@ -11,9 +11,10 @@ Registre de l'article 30 du RGPD pour le site `site/`. Il décrit ce que le code
 - `just check` échoue si un service appelé par le site ou une table de `schema.sql`
   n'est pas cité ici entre accents graves.
 
-Responsable du traitement : [dénomination, adresse, contact]. Représentant de la
-personne morale : [prénom et nom]. Délégué à la protection des données : [désigné ou
-non, à décider].
+Responsable du traitement : l'équipe « Barak Oh Pourquoi ». Previo est un prototype
+réalisé pendant le Startup Weekend Nantes 2026 ; aucune société n'est créée, rien n'est
+vendu. Siège, SIREN, représentant et délégué à la protection des données : sans objet à
+ce stade, à compléter à la création de la société. Contact : pas encore ouvert.
 
 Sources, lues le 29 novembre 2026 : [article 30 du
 RGPD](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre4#Article30),
@@ -34,14 +35,14 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 
 | Qui | Rôle proposé | Pays | Ce qu'il traite | À confirmer |
 |---|---|---|---|---|
-| Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : [région à confirmer] | Tout ce qui est gardé en ligne, les connexions | [accord de traitement à signer], [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
+| Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
 | GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
 | Google | Responsable de sa connexion | États-Unis, Irlande | La connexion, si la personne la choisit | Vérification de l'application chez Google |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
-| PostHog (société : [à confirmer dans l'accord]) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | [accord de traitement à signer], sous-traitants ultérieurs, transferts |
+| PostHog (société à confirmer dans l'accord) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | Accord de traitement : à signer ; sous-traitants ultérieurs, transferts |
 | Services publics (fiche 7) | Responsables de leur service | France | Adresse IP, ce que la fiche 7 liste | – |
-| Anthropic (Claude) | Sous-traitant : outil de l'équipe, hors du site | États-Unis | Cartes et commentaires de la roadmap, lus par les agents (fiche 6) | [contrat et réglages], accès à la base par l'outil : [étendue] |
+| Anthropic (Claude) | Sous-traitant : outil de l'équipe, hors du site | États-Unis | Cartes et commentaires de la roadmap, lus par les agents (fiche 6) | Contrat, réglages, étendue de l'accès à la base |
 
 **Transferts hors de l'Union européenne** : « GitHub, Supabase, Google et jsDelivr
 peuvent traiter des données hors de l’Union européenne. » PostHog : à confirmer. Anthropic aussi, pour la
@@ -300,7 +301,7 @@ relire à la main.
 3. Adresses e-mail non vérifiées ; comptes de l'équipe supprimés à la main.
 4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
 5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
-6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic ; région des serveurs.
+6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic.
 7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
 8. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
    dépôt, comptes rendus publiés avec un prénom) et les e-mails reçus par l'équipe.
@@ -317,6 +318,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
 | 29 novembre 2026 | suivant la 0.1.24 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
 | 29 novembre 2026 | suivant la 0.1.21 | Fiche 10 : mesure d'audience PostHog ; fiche 9 complétée |

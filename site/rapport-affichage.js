@@ -96,7 +96,7 @@ const IMPRECIS = {
 
 export function afficherTitre(ctx) {
   $('titre').textContent = ctx.libelle;
-  document.title = `${ctx.libelle} · Rapport`;
+  document.title = `${ctx.libelle} · Rapport Previo`;
   const jour = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   $('meta').textContent = `${ECHELLES[ctx.echelle]} · ${jour}`;
   $('imprecis').textContent = IMPRECIS[ctx.echelle] ?? '';

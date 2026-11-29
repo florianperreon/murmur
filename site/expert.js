@@ -207,7 +207,7 @@ function dessinerDetail(demande) {
     parties['publie-le'].textContent = `Avis publié le ${date(d.published_at)}.`;
     parties.lien.value = url;
     const corps = `Bonjour,\n\nNotre expert a regardé vos photos. Votre premier avis est ici :\n${url}\n\n`
-      + 'Il porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.\n\nL’équipe Baraque O Pourquoi ?';
+      + 'Il porte sur les seules photos reçues. Il est indicatif et ne remplace pas une expertise sur place.\n\nL’équipe Previo';
     parties.mail.href = `mailto:${encodeURIComponent(d.email).replace('%40', '@')}?subject=${encodeURIComponent('Votre premier avis est prêt')}&body=${encodeURIComponent(corps.replaceAll('\n', '\r\n'))}`;
   }
 

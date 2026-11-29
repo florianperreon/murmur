@@ -42,7 +42,7 @@ let lecture = 0;
 function montrer(etat) {
   for (const s of document.querySelectorAll('[data-etat]')) s.hidden = s.dataset.etat !== etat;
   const titre = $(`[data-etat=${etat}] h1`);
-  document.title = `${etat === 'publie' ? `Premier avis : ${titre.textContent}` : titre.textContent} · Baraque O Pourquoi ?`;
+  document.title = `${etat === 'publie' ? `Premier avis : ${titre.textContent}` : titre.textContent} · Previo`;
   return titre;
 }
 
