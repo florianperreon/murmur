@@ -2,6 +2,8 @@
 // Le verrou n'est qu'un affichage : les données du rapport sont publiques et déjà dans le navigateur.
 import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.js';
 
+export { mesurer } from './mesure.js'; // ni adresse, ni texte saisi : ce qui n'est pas dans sa liste ne part pas
+
 /** Prix en euros : `unite` par rapport, `total` pour l'offre. */
 export const OFFRES = {
   1: { offre: 1, nom: '1 rapport', unite: 32.99, total: 32.99 },
@@ -9,17 +11,6 @@ export const OFFRES = {
   3: { offre: 3, nom: '3 rapports', unite: 19.99, total: 59.97 },
 };
 export const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
-
-// --- Mesure : ni adresse, ni texte saisi. Sans mesure.js, rien ne se passe. ---
-const MODULE = './mesure.js';
-const module = import(MODULE).catch(() => null);
-let pret = null;
-module.then((m) => { pret = m; });
-/** À n'appeler qu'avec offre, prix, moyen, reponse, rang. */
-export function mesurer(nom, props = {}) {
-  const dire = (m) => { try { Promise.resolve(m?.mesurer?.(nom, props)).catch(() => {}); } catch { /* la mesure ne gêne jamais la page */ } };
-  if (pret) dire(pret); else module.then(dire); // tout de suite si possible : un lien peut quitter la page
-}
 
 // --- Le bien demandé, toujours dans le fragment ---
 /** `bien` est celui trouvé par le rapport ; une annonce garde son lien. */
