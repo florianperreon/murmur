@@ -1,12 +1,14 @@
 // Previo : animation des trois risques en fond du haut de page, et légende calée sur son déroulé.
-// Déroulé de animation-trois-risques.html (en s) : sol 0 à 14, métamorphose 14 à 16,6, chaleur 16,6 à 32,6,
-// eau 32,6 à 48,6, métamorphose 48,6 à 51,2. La légende change au milieu de chaque métamorphose.
+// Déroulé de animation-trois-risques.html (version 38, en s) : sol 10,5, métamorphose 1,6, chaleur 11,2, eau 14,8,
+// métamorphose 1,6, soit 39,7 s par boucle (à garder identique aux durées de l'animation).
+// La légende change au milieu de chaque métamorphose.
 {
   const scene = document.querySelector(".scene-anim");
   const lecteur = document.getElementById("lecteur");
   if (scene && lecteur) {
-    const TOTAL = 51.2;
-    const LEG = [{ debut: -1.3, d: 16.6 }, { debut: 15.3, d: 17.3 }, { debut: 32.6, d: 17.3 }];
+    const D = [10.5, 11.2, 14.8], M = 1.6;
+    const TOTAL = D[0] + D[1] + D[2] + 2 * M;
+    const LEG = [{ debut: -M / 2, d: D[0] + M }, { debut: D[0] + M / 2, d: M / 2 + D[1] }, { debut: D[0] + M + D[1], d: D[2] + M / 2 }];
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = [...lecteur.querySelectorAll(".scene")];
     const barres = items.map((li) => li.querySelector(".barre"));
@@ -21,7 +23,7 @@
       f.title = "La maison et ses trois risques : le sol, la chaleur, l’humidité";
       f.tabIndex = -1;
       // « version » change à chaque nouvelle animation : le navigateur ne garde pas l'ancienne en cache
-      f.src = "animation-trois-risques.html?version=37&fond=transparent&theme=nuit" + (extra || "");
+      f.src = "animation-trois-risques.html?version=38&fond=transparent&theme=nuit" + (extra || "");
       // à chaque chargement (y compris le rechargement automatique après un déploiement), le déroulé repart de zéro
       f.addEventListener("load", () => {
         if (cadre !== f) return;

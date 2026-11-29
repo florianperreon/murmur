@@ -6,13 +6,15 @@
 <title>Previo · trois risques, morphing</title>
 <!--
   Baraque O Pourquoi ? · les trois animations enchaînées
-  1. le sol bouge, la maison se disloque et se fissure (version 15, 14 s)
-  2. la chaleur s'échappe de la maison (version 23, 16 s)
-  3. l'humidité s'installe : eau, salpêtre, moisissures (version 20, 16 s)
-  Chaque animation joue sa boucle complète. Entre la 1 et la 2, et entre la 3 et la 1, le dessin se
-  métamorphose (2,6 s) : le sol passe d'une forme à l'autre, les teintes et le toit changent de couleur,
-  les hachures continuent de défiler. Entre la 2 et la 3, l'image au repos est la même : l'enchaînement
-  est direct. Le tout boucle sans saut (51 s).
+  1. le sol bouge, la maison se disloque et se fissure (version 15, jouée en 10,5 s)
+  2. la chaleur s'échappe de la maison (version 23, jouée en 11,2 s)
+  3. l'humidité s'installe : eau, salpêtre, moisissures (version 20, jouée en 14,8 s)
+  Chaque animation joue son déroulé complet. Les mouvements gardent leur vitesse d'origine ; seuls les
+  temps morts (maison enfoncée immobile, chaleur installée, début de l'eau encore invisible) et
+  l'effacement de la chaleur sont raccourcis (version 38). Entre la 1 et la 2, et entre la 3 et la 1,
+  le dessin se métamorphose (1,6 s) : le sol passe d'une forme à l'autre, les teintes et le toit changent
+  de couleur, les hachures continuent de défiler. Entre la 2 et la 3, l'image au repos est la même :
+  l'enchaînement est direct. Le tout boucle sans saut (39,7 s).
   Fichier autonome (aucune ressource externe), fond transparent possible.
 
   Intégration dans un site :
@@ -52,6 +54,30 @@
 !function(r,n){"object"==typeof exports&&"undefined"!=typeof module?n(exports,require("d3-array")):"function"==typeof define&&define.amd?define(["exports","d3-array"],n):n((r="undefined"!=typeof globalThis?globalThis:r||self).d3=r.d3||{},r.d3)}(this,(function(r,n){"use strict";var t=Array.prototype.slice;function e(r,n){return r-n}var o=r=>()=>r;function i(r,n){for(var t,e=-1,o=n.length;++e<o;)if(t=u(r,n[e]))return t;return 0}function u(r,n){for(var t=n[0],e=n[1],o=-1,i=0,u=r.length,f=u-1;i<u;f=i++){var c=r[i],h=c[0],s=c[1],l=r[f],d=l[0],g=l[1];if(a(c,l,n))return 0;s>e!=g>e&&t<(d-h)*(e-s)/(g-s)+h&&(o=-o)}return o}function a(r,n,t){var e,o,i,u;return function(r,n,t){return(n[0]-r[0])*(t[1]-r[1])==(t[0]-r[0])*(n[1]-r[1])}(r,n,t)&&(o=r[e=+(r[0]===n[0])],i=t[e],u=n[e],o<=i&&i<=u||u<=i&&i<=o)}function f(){}var c=[[],[[[1,1.5],[.5,1]]],[[[1.5,1],[1,1.5]]],[[[1.5,1],[.5,1]]],[[[1,.5],[1.5,1]]],[[[1,1.5],[.5,1]],[[1,.5],[1.5,1]]],[[[1,.5],[1,1.5]]],[[[1,.5],[.5,1]]],[[[.5,1],[1,.5]]],[[[1,1.5],[1,.5]]],[[[.5,1],[1,.5]],[[1.5,1],[1,1.5]]],[[[1.5,1],[1,.5]]],[[[.5,1],[1.5,1]]],[[[1,1.5],[1.5,1]]],[[[.5,1],[1,1.5]]],[]];function h(){var r=1,u=1,a=n.thresholdSturges,h=w;function v(r){var t=a(r);if(Array.isArray(t))t=t.slice().sort(e);else{const e=n.extent(r,s);for(t=n.ticks(...n.nice(e[0],e[1],t),t);t[t.length-1]>=e[1];)t.pop();for(;t[1]<e[0];)t.shift()}return t.map((n=>p(r,n)))}function p(n,t){const e=null==t?NaN:+t;if(isNaN(e))throw new Error(`invalid value: ${t}`);var o=[],a=[];return function(n,t,e){var o,i,a,f,h,s,d=new Array,g=new Array;o=i=-1,f=l(n[0],t),c[f<<1].forEach(v);for(;++o<r-1;)a=f,f=l(n[o+1],t),c[a|f<<1].forEach(v);c[f<<0].forEach(v);for(;++i<u-1;){for(o=-1,f=l(n[i*r+r],t),h=l(n[i*r],t),c[f<<1|h<<2].forEach(v);++o<r-1;)a=f,f=l(n[i*r+r+o+1],t),s=h,h=l(n[i*r+o+1],t),c[a|f<<1|h<<2|s<<3].forEach(v);c[f|h<<3].forEach(v)}o=-1,h=n[i*r]>=t,c[h<<2].forEach(v);for(;++o<r-1;)s=h,h=l(n[i*r+o+1],t),c[h<<2|s<<3].forEach(v);function v(r){var n,t,u=[r[0][0]+o,r[0][1]+i],a=[r[1][0]+o,r[1][1]+i],f=y(u),c=y(a);(n=g[f])?(t=d[c])?(delete g[n.end],delete d[t.start],n===t?(n.ring.push(a),e(n.ring)):d[n.start]=g[t.end]={start:n.start,end:t.end,ring:n.ring.concat(t.ring)}):(delete g[n.end],n.ring.push(a),g[n.end=c]=n):(n=d[c])?(t=g[f])?(delete d[n.start],delete g[t.end],n===t?(n.ring.push(a),e(n.ring)):d[t.start]=g[n.end]={start:t.start,end:n.end,ring:t.ring.concat(n.ring)}):(delete d[n.start],n.ring.unshift(u),d[n.start=f]=n):d[f]=g[c]={start:f,end:c,ring:[u,a]}}c[h<<3].forEach(v)}(n,e,(function(r){h(r,n,e),function(r){for(var n=0,t=r.length,e=r[t-1][1]*r[0][0]-r[t-1][0]*r[0][1];++n<t;)e+=r[n-1][1]*r[n][0]-r[n-1][0]*r[n][1];return e}(r)>0?o.push([r]):a.push(r)})),a.forEach((function(r){for(var n,t=0,e=o.length;t<e;++t)if(-1!==i((n=o[t])[0],r))return void n.push(r)})),{type:"MultiPolygon",value:t,coordinates:o}}function y(n){return 2*n[0]+n[1]*(r+1)*4}function w(n,t,e){n.forEach((function(n){var o=n[0],i=n[1],a=0|o,f=0|i,c=d(t[f*r+a]);o>0&&o<r&&a===o&&(n[0]=g(o,d(t[f*r+a-1]),c,e)),i>0&&i<u&&f===i&&(n[1]=g(i,d(t[(f-1)*r+a]),c,e))}))}return v.contour=p,v.size=function(n){if(!arguments.length)return[r,u];var t=Math.floor(n[0]),e=Math.floor(n[1]);if(!(t>=0&&e>=0))throw new Error("invalid size");return r=t,u=e,v},v.thresholds=function(r){return arguments.length?(a="function"==typeof r?r:Array.isArray(r)?o(t.call(r)):o(r),v):a},v.smooth=function(r){return arguments.length?(h=r?w:f,v):h===w},v}function s(r){return isFinite(r)?r:NaN}function l(r,n){return null!=r&&+r>=n}function d(r){return null==r||isNaN(r=+r)?-1/0:r}function g(r,n,t,e){const o=e-n,i=t-n,u=isFinite(o)||isFinite(i)?o/i:Math.sign(o)/Math.sign(i);return isNaN(u)?r:r+u-.5}function v(r){return r[0]}function p(r){return r[1]}function y(){return 1}r.contourDensity=function(){var r=v,e=p,i=y,u=960,a=500,f=20,c=2,s=3*f,l=u+2*s>>c,d=a+2*s>>c,g=o(20);function w(t){var o=new Float32Array(l*d),u=Math.pow(2,-c),a=-1;for(const n of t){var h=(r(n,++a,t)+s)*u,g=(e(n,a,t)+s)*u,v=+i(n,a,t);if(v&&h>=0&&h<l&&g>=0&&g<d){var p=Math.floor(h),y=Math.floor(g),w=h-p-.5,E=g-y-.5;o[p+y*l]+=(1-w)*(1-E)*v,o[p+1+y*l]+=w*(1-E)*v,o[p+1+(y+1)*l]+=w*E*v,o[p+(y+1)*l]+=(1-w)*E*v}}return n.blur2({data:o,width:l,height:d},f*u),o}function E(r){var t=w(r),e=g(t),o=Math.pow(2,2*c);return Array.isArray(e)||(e=n.ticks(Number.MIN_VALUE,n.max(t)/o,e)),h().size([l,d]).thresholds(e.map((r=>r*o)))(t).map(((r,n)=>(r.value=+e[n],M(r))))}function M(r){return r.coordinates.forEach(A),r}function A(r){r.forEach(N)}function N(r){r.forEach(m)}function m(r){r[0]=r[0]*Math.pow(2,c)-s,r[1]=r[1]*Math.pow(2,c)-s}function b(){return l=u+2*(s=3*f)>>c,d=a+2*s>>c,E}return E.contours=function(r){var t=w(r),e=h().size([l,d]),o=Math.pow(2,2*c),i=r=>{r=+r;var n=M(e.contour(t,r*o));return n.value=r,n};return Object.defineProperty(i,"max",{get:()=>n.max(t)/o}),i},E.x=function(n){return arguments.length?(r="function"==typeof n?n:o(+n),E):r},E.y=function(r){return arguments.length?(e="function"==typeof r?r:o(+r),E):e},E.weight=function(r){return arguments.length?(i="function"==typeof r?r:o(+r),E):i},E.size=function(r){if(!arguments.length)return[u,a];var n=+r[0],t=+r[1];if(!(n>=0&&t>=0))throw new Error("invalid size");return u=n,a=t,b()},E.cellSize=function(r){if(!arguments.length)return 1<<c;if(!((r=+r)>=1))throw new Error("invalid cell size");return c=Math.floor(Math.log(r)/Math.LN2),b()},E.thresholds=function(r){return arguments.length?(g="function"==typeof r?r:Array.isArray(r)?o(t.call(r)):o(r),E):g},E.bandwidth=function(r){if(!arguments.length)return Math.sqrt(f*(f+1));if(!((r=+r)>=0))throw new Error("invalid bandwidth");return f=(Math.sqrt(4*r*r+1)-1)/2,b()},E},r.contours=h}));
 </script>
 <script>
+// ---------------------------------------------------------------- horloge des événements
+// Chaque scène a deux horloges. Le mouvement continu (sol qui ondule, hachures, souffle de la chaleur,
+// reflet de l'eau) suit le temps réel. Les événements (enfoncement et fissures, chaleur qui apparaît,
+// eau qui monte et se retire) suivent leur déroulé d'origine, dont on raccourcit seulement les temps
+// morts : là où rien ne bouge, ce déroulé avance plus vite ; partout ailleurs, à vitesse 1.
+// plages : [fin de la plage, en fraction de la boucle d'origine ; durée jouée en s pour la période par défaut]
+function horlogeEvenements(periode, periodeDefaut, plages) {
+  const k = periode / periodeDefaut, cles = [[0, 0]];
+  for (const [u, d] of plages) cles.push([cles[cles.length - 1][0] + d * k, u]);
+  const duree = cles[cles.length - 1][0];
+  return {
+    duree,
+    u(t) {
+      t = ((t % duree) + duree) % duree;
+      for (let i = 1; i < cles.length; i++) {
+        if (t > cles[i][0]) continue;
+        const [t0, u0] = cles[i - 1], [t1, u1] = cles[i];
+        return u0 + ((u1 - u0) * (t - t0)) / (t1 - t0);
+      }
+      return 0;
+    },
+  };
+}
+
 function creerScene1(CANVAS) {
   let MORPH = null;
   const DATA = {"B":0.23,"dz":0.03,"zmax":0.74,"niveaux":[0.015,0.045,0.075,0.105,0.135,0.165,0.195,0.225,0.255,0.285,0.315,0.345,0.375,0.405,0.435,0.465,0.495,0.525,0.555,0.585,0.615,0.645,0.675,0.705,0.735],"maison":[[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.24],[-0.09,0.24],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.16],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.2317],[-0.09,0.2317],[-0.09,0.14],[0.02,0.14],[0.02,0.06],[0.26,0.06],[0.26,-0.16]]],[[[0.26,-0.1435],[0.02,-0.1435],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[-0.24,0.14],[-0.24,0.1817],[-0.09,0.1817],[-0.09,0.14],[0.02,0.14],[0.02,0.0435],[0.26,0.0435],[0.26,-0.1435]]],[[[0.26,0.0105],[0.26,-0.1105],[0.02,-0.1105],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,0.0105],[0.26,0.0105]]],[[[0.26,-0.0225],[0.26,-0.0775],[0.02,-0.0775],[0.02,-0.16],[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.0225],[0.26,-0.0225]]],[[[-0.3,-0.16],[-0.3,0.14],[0.02,0.14],[0.02,-0.16],[-0.3,-0.16]]],[[[-0.3,-0.1562],[-0.3,0.1363],[0.02,0.1363],[0.02,-0.1562],[-0.3,-0.1562]]],[[[-0.3,-0.1338],[-0.3,0.1138],[0.02,0.1138],[0.02,-0.1338],[-0.3,-0.1338]]],[[[-0.3,-0.1112],[-0.3,0.0912],[0.02,0.0912],[0.02,-0.1112],[-0.3,-0.1112]]],[[[-0.3,-0.0888],[-0.3,0.0688],[0.02,0.0688],[0.02,-0.0888],[-0.3,-0.0888]]],[[[-0.3,-0.0663],[-0.3,0.0463],[0.02,0.0463],[0.02,-0.0663],[-0.3,-0.0663]]],[[[0.02,0.0238],[0.02,-0.0438],[-0.3,-0.0438],[-0.3,0.0238],[-0.235,0.0238],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0238],[0.02,0.0238]]],[[[0.02,0.0013],[0.02,-0.0213],[-0.3,-0.0213],[-0.3,0.0013],[-0.235,0.0013],[-0.235,0.045],[-0.19,0.045],[-0.19,0.0013],[0.02,0.0013]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]],[[[-0.19,0.0],[-0.19,0.045],[-0.235,0.045],[-0.235,0.0],[-0.19,0.0]]]],"faces":[{"p":[[-0.3,0.14,0.11],[-0.3,0.14,0.49],[0.02,0.14,0.49],[0.02,0.14,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4],[-0.24,0.14,0.4],[-0.24,0.14,0.11]],"n":[0.0,1.0,0.0],"vol":0},{"p":[[0.02,-0.16,0.49],[0.02,-0.01,0.69],[0.02,0.14,0.49],[0.02,0.14,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.16,0.36]],"n":[1.0,0.0,0.0],"vol":0},{"p":[[0.0195,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,-0.01,0.69],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[-0.3,0.14,0.49],[0.0195,0.14,0.49]],"n":[0.0,0.8,0.6],"vol":0},{"p":[[-0.1905,-0.0002,0.677],[-0.2347,0.0005,0.676],[-0.234,0.0447,0.617],[-0.1897,0.044,0.618]],"n":[0.0,0.8,0.6],"vol":3},{"p":[[-0.24,0.24,0.11],[-0.09,0.24,0.11],[-0.09,0.24,0.34],[-0.24,0.24,0.34]],"n":[0.0,1.0,0.0],"vol":1},{"p":[[-0.09,0.24,0.34],[-0.09,0.24,0.11],[-0.09,0.14,0.11],[-0.09,0.14,0.4]],"n":[1.0,0.0,0.0],"vol":1},{"p":[[-0.09,0.1408,0.3996],[-0.24,0.1415,0.3991],[-0.24,0.2397,0.3402],[-0.24,0.2398,0.3401],[-0.09,0.2398,0.3401]],"n":[0.0,0.5145,0.8575],"vol":1},{"p":[[0.26,0.06,0.36],[0.26,0.06,0.11],[0.02,0.06,0.11],[0.02,0.06,0.36]],"n":[0.0,1.0,0.0],"vol":2},{"p":[[0.26,-0.16,0.11],[0.26,0.06,0.11],[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],"n":[1.0,0.0,0.0],"vol":2},{"p":[[0.26,-0.05,0.46],[0.26,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,-0.05,0.46],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.02,0.06,0.36],[0.26,0.06,0.36],[0.26,0.06,0.36]],"n":[0.0,0.6727,0.7399],"vol":2},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.235,0.045,0.6167],[-0.235,0.045,0.74]],"n":[0.0,1.0,0.0],"vol":3},{"p":[[-0.19,0.045,0.74],[-0.19,0.045,0.6167],[-0.19,0.0,0.6767],[-0.19,0.0,0.74]],"n":[1.0,0.0,0.0],"vol":3},{"p":[[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.045,0.74],[-0.19,0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.19,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,-0.0,0.74],[-0.235,0.0,0.74]],"n":[0.0,0.0,1.0],"vol":3}],"toit":[[[-0.3,0.14,0.49],[0.02,0.14,0.49]],[[0.005,-0.16,0.49],[0.02,-0.16,0.49]],[[-0.3,-0.01,0.69],[-0.288,-0.01,0.69]],[[-0.1983,-0.01,0.69],[0.02,-0.01,0.69]],[[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[-0.3,-0.0225,0.6733]],[[0.02,0.14,0.49],[0.02,-0.01,0.69],[0.02,-0.16,0.49]],[[-0.24,0.14,0.4],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.09,0.14,0.4]],[[0.02,0.06,0.36],[0.26,0.06,0.36]],[[0.182,-0.16,0.36],[0.26,-0.16,0.36]],[[0.02,-0.05,0.46],[0.26,-0.05,0.46]],[[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.02,-0.1248,0.392]],[[0.26,0.06,0.36],[0.26,-0.05,0.46],[0.26,-0.16,0.36]],[[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74],[-0.235,0.0,0.74]],[[-0.19,0.045,0.74],[-0.19,0.045,0.602]],[[-0.235,0.045,0.74],[-0.235,0.045,0.602]],[[-0.19,0.0,0.74],[-0.19,0.0,0.662]]],"centre":[-0.02,0.04],"demi":[0.4,0.32],"toitVol":[0,0,0,0,0,0,1,2,2,2,2,2,3,3,3,3],"volumes":[{"verts":[[-0.3,-0.16,0.0],[0.02,-0.16,0.0],[0.02,0.14,0.0],[-0.3,0.14,0.0],[-0.3,-0.16,0.49],[0.02,-0.16,0.49],[0.02,0.14,0.49],[-0.3,0.14,0.49],[-0.3,-0.01,0.69],[0.02,-0.01,0.69]],"pivot":[-0.14,-0.01,0.23],"dir":[0.19611613513818402,0.9805806756909201],"ang":0.05,"sink":0.045,"parent":-1},{"verts":[[-0.24,0.14,0.0],[-0.09,0.14,0.0],[-0.09,0.24,0.0],[-0.24,0.24,0.0],[-0.24,0.24,0.34],[-0.09,0.24,0.34],[-0.24,0.14,0.4],[-0.09,0.14,0.4]],"pivot":[-0.165,0.14,0.23],"dir":[0.24253562503633297,0.9701425001453319],"ang":0.13,"sink":0.03,"parent":-1},{"verts":[[0.02,-0.16,0.0],[0.26,-0.16,0.0],[0.26,0.06,0.0],[0.02,0.06,0.0],[0.02,-0.16,0.36],[0.26,-0.16,0.36],[0.26,0.06,0.36],[0.02,0.06,0.36],[0.02,-0.05,0.46],[0.26,-0.05,0.46]],"pivot":[0.14,-0.05,0.23],"dir":[0.9438583563660174,-0.33035042472810605],"ang":0.11,"sink":0.065,"parent":-1},{"verts":[[-0.235,0.0,0.49],[-0.19,0.0,0.49],[-0.19,0.045,0.49],[-0.235,0.045,0.49],[-0.235,0.0,0.74],[-0.19,0.0,0.74],[-0.19,0.045,0.74],[-0.235,0.045,0.74]],"pivot":[-0.2125,0.0225,0.6467],"dir":[-0.9284766908852594,-0.3713906763541038],"ang":0.16,"sink":0.0,"parent":0}],"themes":{"nuit":{"fond":"#0b1423","balise":"#fd7837","alerte":"#ef6567","niveaux":["#20aab9","#20aab9","#1eb8b4","#1eb8b4","#28c6ac","#28c6ac","#63d094","#63d094","#8ad977","#8ad977","#b8d964","#b8d964","#e3d657","#e3d657","#ffcc4d","#ffcc4d","#ffb84f","#ffb84f","#ffa34c","#ffa34c","#ffa34c","#ff9046","#ff9046","#ff7b3d","#ff7b3d"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#788190","grisFort":"#a9b2c1","eau":"#40b8ee","humide":"#699aba","reflet":"#c9efff","alphaRonds":0.55,"moisi1":"#8fae62","moisi2":"#c4d88a","salpetre":"#eef3f4","moisiCoeur":"rgba(150,184,98,0.95)","moisiMilieu":"rgba(120,156,80,0.55)","moisiBord":"rgba(120,156,80,0)","salpetreFond":"rgba(238,243,244,0.22)","salpetreLigne":"#eef3f4","aplat":"#1f4965","baliseTexte":"#fd9156","scanVif":"#ffd2ad","scanCoeur":"#fff4ea"},"papier":{"fond":"#f8f6f0","balise":"#f86927","alerte":"#c52a38","niveaux":["#008789","#008789","#008c7c","#008c7c","#0f906e","#0f906e","#449358","#449358","#61953c","#61953c","#859027","#859027","#a58617","#a58617","#bd7b00","#bd7b00","#ca7300","#ca7300","#d66a00","#d66a00","#d66a00","#d55b08","#d55b08","#d34a0f","#d34a0f"],"thermique":["#23306e","#4f3088","#82348f","#b73d85","#e44c65","#f66634","#fd9336","#ffba55","#ffda82","#fff3c4"],"thermiqueLUT":["#23306e","#273070","#2a3072","#2e3073","#313175","#343177","#373179","#3a317b","#3d317c","#40317e","#433180","#463082","#493084","#4c3085","#4e3087","#513089","#54308b","#572f8d","#5a2f8f","#5d308f","#61308f","#65318f","#69328f","#6d328f","#71338f","#75338f","#79348f","#7d348f","#81348f","#85358f","#89358f","#8d358f","#91358f","#96358f","#9a358f","#9e348f","#a2348f","#a5358e","#a9378c","#ac388a","#af3a89","#b33b87","#b63c85","#ba3d83","#bd3f81","#c0407f","#c4417d","#c7427b","#cb4379","#cf4477","#d24575","#d64573","#d94670","#dd476e","#e0486b","#e34969","#e44b66","#e54d64","#e64f61","#e7515e","#e9535c","#ea5559","#eb5756","#ec5953","#ed5b4f","#ef5c4c","#f05e48","#f16044","#f26140","#f4633c","#f56537","#f66631","#f7682b","#f86b28","#f96e29","#f9722a","#fa752b","#fa792c","#fb7c2e","#fb802f","#fc8330","#fc8731","#fc8a33","#fd8d34","#fd9035","#fe9436","#fe9737","#fe9a39","#fe9d3a","#ffa13b","#ffa43c","#ffa73e","#ffa941","#ffac44","#ffae48","#ffb14b","#ffb44d","#ffb650","#ffb953","#ffbb55","#ffbe58","#ffc05a","#ffc25d","#ffc55f","#ffc761","#ffca64","#ffcc66","#ffcf68","#ffd169","#ffd36c","#ffd572","#ffd777","#ffd97d","#ffdb82","#ffdc88","#ffde8d","#ffe092","#ffe297","#ffe39b","#ffe5a0","#ffe7a5","#ffe9a9","#ffeaae","#ffecb3","#ffeeb7","#fff0bb","#fff1c0","#fff3c4"],"gris":"#808693","grisFort":"#535e72","eau":"#006cb5","humide":"#577ca4","reflet":"#84c9e5","alphaRonds":0.38,"moisi1":"#56692f","moisi2":"#2f3c1a","salpetre":"#ffffff","salpetreBord":"#8b939c","moisiCoeur":"rgba(74,94,40,0.85)","moisiMilieu":"rgba(86,105,47,0.45)","moisiBord":"rgba(86,105,47,0)","salpetreFond":"rgba(255,255,255,0.55)","salpetreLigne":"#8b939c","aplat":"#ccdae6","baliseTexte":"#bf4306","scanVif":"#f86927","scanCoeur":"#fff8f2"}}};
@@ -60,6 +86,10 @@ function creerScene1(CANVAS) {
   const Q = new URLSearchParams(location.search);
   const TRANSPARENT = Q.get("fond") === "transparent";
   const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 14);
+  // repos 0,84 s joué en 0,4 ; bascule, rebond et fissures à vitesse 1 ; maison enfoncée immobile 5,3 s
+  // jouée en 2,5 ; remontée à vitesse 1 ; repos 0,56 s joué en 0,32. Durée multiple de 1,75 s : les
+  // hachures (8 écarts pour 14 s) finissent sur un écart entier, comme au début de la métamorphose
+  const HORLOGE = horlogeEvenements(PERIODE, 14, [[0.06, 0.4], [0.42, 5.04], [0.8, 2.5], [0.96, 2.24], [1, 0.32]]);
   const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
   let pal;
@@ -127,7 +157,7 @@ function creerScene1(CANVAS) {
   // bascule rapide (accélère puis se pose avec un petit rebond), tenue, puis retour en fin de boucle
   const T0 = 0.06, T1 = 0.3;
   function enfoncement(t) {
-    uBoucle = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    uBoucle = HORLOGE.u(t);
     if (uBoucle < T0) return 0;
     if (uBoucle < T1) { const x = (uBoucle - T0) / (T1 - T0); return ENFONCE_MAX * Math.pow(x, 1.6); }
     if (uBoucle < 0.8) { const x = (uBoucle - T1) / 0.12; return ENFONCE_MAX * (1 + (x < 1 ? 0.07 * Math.sin(Math.PI * x) * (1 - x) : 0)); }
@@ -571,7 +601,7 @@ function creerScene1(CANVAS) {
 
   // ---------------------------------------------------------------- interface de scène
   return {
-    periode: PERIODE,
+    periode: HORLOGE.duree,
     cadre: () => calculerCadre(),
     preparer(c) { cadre = c; redimensionner(); },
     dessiner,
@@ -588,6 +618,9 @@ function creerScene2(CANVAS) {
   const Q = new URLSearchParams(location.search);
   const TRANSPARENT = Q.get("fond") === "transparent";
   const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 16);
+  // attente 0,32 s jouée en 0,15 ; apparition des ronds à vitesse 1 ; chaleur installée 5,4 s jouée en
+  // 1,97 ; effacement 2,24 s joué en 1,3 ; repos 0,32 s joué en 0,1
+  const HORLOGE = horlogeEvenements(PERIODE, 16, [[0.02, 0.15], [0.5, 7.68], [0.84, 1.97], [0.98, 1.3], [1, 0.1]]);
   const HACH_FIXES = Q.get("hachures") === "fixes";
   const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
@@ -950,7 +983,7 @@ function creerScene2(CANVAS) {
   function peindreCarte() {
     if (!pinceau || alphaThermo <= 0) return;
     const { w, h, toile, tctx } = pinceau;
-    const u = (((tThermo % PERIODE) + PERIODE) % PERIODE) / PERIODE, a = 2 * Math.PI * u;
+    const u = uThermo, a = (2 * Math.PI * (((tThermo % PERIODE) + PERIODE) % PERIODE)) / PERIODE; // u : événement, a : souffle
     peindreFaces(u, a); // sous les lignes ; le halo passera dessous
     tctx.setTransform(1, 0, 0, 1, 0, 0);
     tctx.clearRect(0, 0, w, h);
@@ -996,10 +1029,10 @@ function creerScene2(CANVAS) {
     ctx.restore();
   }
   // apparition (balayage de bas en haut), vie, effacement : périodique sur la boucle
-  let tThermo = 0, hBalayage = 0, alphaThermo = 0;
+  let tThermo = 0, uThermo = 0, hBalayage = 0, alphaThermo = 0;
   function etatThermo(t) {
-    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
-    tThermo = t;
+    const u = HORLOGE.u(t);
+    tThermo = t; uThermo = u;
     hBalayage = DATA.zmax + 1;
     alphaThermo = 1 - smooth(0.84, 0.98, u);
   }
@@ -1223,7 +1256,8 @@ function creerScene2(CANVAS) {
 
   // ---------------------------------------------------------------- interface de scène
   return {
-    periode: PERIODE,
+    periode: HORLOGE.duree,
+    phaseHachures: (t) => ((t / PERIODE) * CYCLES * ECART) % ECART,
     cadre: () => calculerCadre(),
     preparer(c) { cadre = c; redimensionner(); },
     dessiner,
@@ -1240,6 +1274,10 @@ function creerScene3(CANVAS) {
   const Q = new URLSearchParams(location.search);
   const TRANSPARENT = Q.get("fond") === "transparent";
   const PERIODE = Math.max(4, parseFloat(Q.get("periode")) || 16);
+  // début invisible 1,2 s joué en 0,25 ; montée, taches et retrait de l'eau à vitesse 1 ; fin
+  // invisible 0,32 s jouée en 0,07. Les hachures reprennent là où la scène 2 les a laissées
+  const HORLOGE = horlogeEvenements(PERIODE, 16, [[0.075, 0.25], [0.98, 14.48], [1, 0.07]]);
+  let DECALAGE_HACHURES = 0;
   const HACH_FIXES = Q.get("hachures") === "fixes";
   const REMP_BAS = Q.get("remplissage") === "bas";
   const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1280,7 +1318,7 @@ function creerScene3(CANVAS) {
   // remonte jusqu'au toit, s'y tient, puis redescend. Fonction périodique : la boucle est parfaite.
   const Z0 = -0.14, Z1 = DATA.zmax + 0.14, PIED = B + 0.012;
   function front(t) {
-    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    const u = HORLOGE.u(t);
     if (u < 0.32) return Z0 + (PIED - Z0) * smooth(0, 0.32, u);        // la colline s'imbibe
     if (u < 0.66) return PIED + (Z1 - PIED) * smooth(0.32, 0.66, u);   // puis la maison
     if (u < 0.74) return Z1;                                           // tout est mouillé
@@ -1348,7 +1386,7 @@ function creerScene3(CANVAS) {
   // les faces peuvent être concaves : on trie les intersections le long de la hachure et on les apparie
   function hachures(t) {
     const bandes = Array.from({ length: niveaux.length + 1 }, () => []);
-    const phase = MORPH && MORPH.phase != null ? MORPH.phase : HACH_FIXES ? 0 : ((t / PERIODE) * CYCLES * ECART) % ECART;
+    const phase = MORPH && MORPH.phase != null ? MORPH.phase : HACH_FIXES ? 0 : ((t / PERIODE) * CYCLES * ECART + DECALAGE_HACHURES) % ECART;
     for (let c = cMin - ECART + phase; c <= cMax; c += ECART) {
       for (const f of faces) {
         const P = f.p, pts = [];
@@ -1375,7 +1413,7 @@ function creerScene3(CANVAS) {
   const ZH = DATA.zmax + 0.2, ZBAS = -0.2, BANDE_RONDS = 0.09;
   let zr = ZH, uCourant = 0;
   function frontRonds(t) {
-    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    const u = HORLOGE.u(t);
     uCourant = u;
     return ZH + (ZBAS - ZH) * smooth(0.2, 0.7, u);
   }
@@ -1613,7 +1651,7 @@ function creerScene3(CANVAS) {
   }
   let vieSalp = 0, vieMoisi = 0, fondu = 1;
   function etatTaches(t) {
-    const u = (((t % PERIODE) + PERIODE) % PERIODE) / PERIODE;
+    const u = HORLOGE.u(t);
     vieSalp = smooth(0.38, 0.6, u);
     vieMoisi = smooth(0.46, 0.8, u);
     fondu = 1 - smooth(0.88, 0.98, u);
@@ -1895,7 +1933,8 @@ function creerScene3(CANVAS) {
 
   // ---------------------------------------------------------------- interface de scène
   return {
-    periode: PERIODE,
+    periode: HORLOGE.duree,
+    decalerHachures(d) { DECALAGE_HACHURES = d; },
     cadre: () => calculerCadre(),
     preparer(c) { cadre = c; redimensionner(); },
     dessiner,
@@ -1911,11 +1950,13 @@ function creerScene3(CANVAS) {
   const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LEGENDES = Q.get("legendes") === "1";
   const NOMS = ["Le sol bouge, la maison se disloque", "La chaleur s'échappe", "L'humidité s'installe"];
-  const MORPHE = 2.6;         // durée d'une métamorphose, en secondes
+  const MORPHE = 1.6;         // durée d'une métamorphose, en secondes
   const ECART = 0.04;         // écart des hachures (identique dans les trois scènes)
   const toiles = [...document.querySelectorAll("canvas.scene")];
   const scenes = [creerScene1(toiles[0]), creerScene2(toiles[1]), creerScene3(toiles[2])];
   const P = scenes.map((s) => s.periode);
+  // la scène 3 reprend les hachures où la scène 2 les laisse (P[1] + P[2] fait un nombre entier d'écarts)
+  scenes[2].decalerHachures(scenes[1].phaseHachures(P[1]));
   // déroulé : scène 1, métamorphose 1 vers 2, scène 2, scène 3 (même image au repos : enchaînement direct),
   // métamorphose 3 vers 1, puis on reboucle
   const SEG = [
@@ -2002,7 +2043,7 @@ function creerScene3(CANVAS) {
   new MutationObserver(() => { couleursLegende(); dessiner(tCourant); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-  if (FIXE) { dessiner(0.5 * P[0]); return; }
+  if (FIXE) { dessiner(0.57 * P[0]); return; } // maison enfoncée, fissures ouvertes
   let pause = false, debut = null, decalage = 0;
   toiles.forEach((c) => c.addEventListener("click", () => {
     pause = !pause;
