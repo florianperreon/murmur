@@ -8,9 +8,14 @@ body:not([data-etat=pret]) .encart, body:has(.mesure:not([hidden])) .encart { di
 .encart a:focus-visible, .encart button:focus-visible { outline-color: var(--focus); }
 .ex-pastille { display: block; width: var(--p); height: var(--p); }
 .ex-dessin { display: block; width: 100%; height: 100%; overflow: visible; }
-.ex-texte { display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
-.ex-texte b { font: var(--gras) 1.06rem/1.3 var(--titres); letter-spacing: -.01em; }
-.ex-texte span { color: var(--nuit-doux); font-size: .84rem; line-height: 1.4; }
+.ex-texte { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.ex-texte > b { font: var(--gras) 1.06rem/1.3 var(--titres); letter-spacing: -.01em; }
+.ex-texte ul { margin: 0; padding: 0; list-style: none; font-size: .88rem; line-height: 1.35; }
+.ex-texte li { padding-left: 1.05em; text-indent: -1.05em; }
+.ex-texte li b { display: inline-block; width: 1.05em; color: var(--nuit-ok); font: var(--gras) 1.1em/1 var(--titres); text-indent: 0; }
+.ex-texte small { color: var(--nuit-doux); font-size: .78rem; line-height: 1.3; }
+#adresse-equipe { margin: 4px 0 0; }
+@media print { #adresse-equipe button { display: none; } }
 .ex-fleche { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--rayon); background: var(--nuit-ok); color: var(--nuit); transition: transform .2s; }
 .encart a:hover .ex-fleche { transform: translateX(2px); }
 .encart button { position: absolute; top: 4px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--rayon); background: none; color: var(--nuit-doux); cursor: pointer; }
@@ -24,13 +29,24 @@ body:not([data-etat=pret]) .encart, body:has(.mesure:not([hidden])) .encart { di
   .encart { --p: 60px; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; }
   .encart.reduit { left: auto; --p: 54px; }
   .encart a { gap: 12px; min-height: 0; padding: 12px 54px 12px 12px; }
-  .ex-texte b { font-size: .98rem; }
-  .ex-texte { gap: 3px; } .ex-texte span { font-size: .8rem; }
+  .ex-texte > b { font-size: .98rem; }
+  .ex-texte { gap: 3px; } .ex-texte ul { font-size: .82rem; } .ex-texte small { font-size: .75rem; }
   .ex-fleche { right: 8px; bottom: 8px; width: 34px; height: 34px; }
   .encart button { right: 3px; }
 }
+@media (max-width: 360px) {
+  .encart { --p: 44px; }
+  .encart a { gap: 9px; padding: 11px 44px 11px 9px; }
+  .ex-texte ul { font-size: .78rem; }
+  .ex-fleche { right: 6px; width: 30px; height: 30px; }
+  .encart button { right: 0; }
+}
 /* Écran bas : la pastille, pour ne pas couvrir la page. */
-@media (max-height: 500px) { .encart { --p: 54px; } .encart a { min-height: 0; padding-block: 8px; } }
+@media (max-height: 500px) {
+  .encart { --p: 54px; }
+  .encart a { min-height: 0; padding-block: 8px; }
+  .ex-texte { gap: 1px; } .ex-texte > b { font-size: .95rem; line-height: 1.2; } .ex-texte ul { font-size: .8rem; line-height: 1.2; } .ex-texte small { font-size: .75rem; line-height: 1.2; }
+}
 @keyframes ex-entree { from { opacity: 0; transform: translateY(16px); } }
 @media print { .encart { display: none !important; } }
 
