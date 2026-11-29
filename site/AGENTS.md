@@ -46,8 +46,10 @@ ouvert, et offre le rapport. Pas de faux reçu, de promotion sans prix de réfé
 compteur ni d'urgence inventés.
 
 Exception pour la démo (utilisateur, 29/11/2026) : le **compteur du scan** peut durer
-7 secondes quelle que soit la vitesse des sources. Le nombre final affiché est le vrai,
-« Passer » ferme le scan à tout moment.
+7 secondes quelle que soit la vitesse des sources. Le nombre final affiché est le vrai.
+Pas de bouton « Passer », pas de fermeture par Échap : le scan se ferme seul à la fin de
+l'animation, une fois le rapport prêt. Garde-fou de 15 s si l'animation ne répond pas.
+Mouvement réduit : pas d'animation, la barre seule.
 
 ## Qui change les règles
 
