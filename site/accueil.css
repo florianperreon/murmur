@@ -67,6 +67,14 @@ main > section.entree.haut-accueil { position: relative; padding-block: 0 28px; 
 /* « Comment ça marche » à côté de l'exemple de rapport */
 main > section.sous-accroche { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; padding-top: clamp(36px, 5vw, 64px); }
 .sous-accroche .etapes ol { grid-template-columns: 1fr; gap: 22px; margin: 22px 0 0; }
+/* Une icône animée à gauche de chaque étape (accueil-icones.js) ; sa pause, au bout du titre */
+.sous-accroche .etapes { position: relative; }
+.sous-accroche .pause { top: calc(-22px + .55 * var(--t-h2)); bottom: auto; right: -13px; width: 44px; height: 44px; }
+.sous-accroche .etapes li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 20px; }
+.sous-accroche .etapes li::before, .sous-accroche .etapes :is(h3, p) { grid-column: 2; }
+.etape-icone { grid-area: 1 / 1 / 5; display: block; width: 96px; height: 96px; }
+@media (max-width: 760px) { .sous-accroche .etapes li { column-gap: 16px; } .etape-icone { width: 72px; height: 72px; } }
+@media (scripting: none) and (prefers-reduced-motion: reduce) { .etape-icone { display: none; } }
 .apercu-fiche { margin: 0; }
 .apercu-fiche .niveaux { margin: 0; }
 .apercu-fiche .niveaux li { display: flex; justify-content: space-between; gap: 12px; border-color: var(--n); color: var(--encre); }
