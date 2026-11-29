@@ -34,6 +34,11 @@ démo : tout s'affiche, rien n'est envoyé.
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Mise en forme commune |
+| `sw.js`, `fraicheur.js` | Service worker qui revalide chaque fichier du site, inscrit par chaque page ; message si « Ouverture… » dure |
+
+Retirer le service worker : dans la même livraison, enlever son inscription de `fraicheur.js` et remplacer tout `sw.js` par
+`addEventListener('install', () => skipWaiting()); addEventListener('activate', (e) => e.waitUntil(registration.unregister()));`,
+à laisser en ligne : chaque navigateur se désinscrit à sa visite suivante.
 
 ## Commandes
 
@@ -67,7 +72,8 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 ## Avant de diffuser le lien
 
 - Remplir `contact` dans `config.js` : la mention RGPD l'affiche.
-- Valider la durée de conservation annoncée (trois mois) et s'y tenir.
+- Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
+  à trois mois (`pg_cron`, journal dans `erasures`), pas les fichiers.
 - Faire relire `VUES` et les trois niveaux d'avis par l'expert de l'équipe.
 - Choisir si un prix est affiché (`prix` dans `config.js`).
 - Le formulaire n'a pas de protection contre les robots : ajouter un captcha

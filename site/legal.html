@@ -8,6 +8,7 @@
   <meta name="description" content="Qui édite et héberge ce site, quelles données il collecte, où elles restent, et à quelles conditions l’utiliser ou y acheter.">
   <meta name="theme-color" content="#f2f4f3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1423'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='16.0' cy='19.56' rx='12.4' ry='7.16' stroke='%231ec8b4' stroke-width='2'/%3E%3Cpath fill='%230b1423' stroke='%230b1423' stroke-width='3.2' d='M10.56 5.28L21.44 11.56L24.94 14.6L24.94 20.67L17.93 24.72L7.06 18.44L7.06 12.37Z'/%3E%3Cpath stroke='%23ebeff5' stroke-width='2' d='M7.06 12.37L7.06 18.44L17.93 24.72L24.94 20.67L24.94 14.6M17.93 24.72L17.93 18.65'/%3E%3Cpath stroke='%23fd7837' stroke-width='2.3' d='M7.06 12.37L17.93 18.65L21.44 11.56L10.56 5.28ZM21.44 11.56L24.94 14.6'/%3E%3C/g%3E%3C/svg%3E">
+  <script src="fraicheur.js" async></script>
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="accueil.css">
@@ -71,7 +72,7 @@
 
     <section id="confidentialite" aria-labelledby="t-confidentialite">
       <h2 id="t-confidentialite">Politique de protection des données</h2>
-      <p class="note">Version 6, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
+      <p class="note">Version 7, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
       <p><strong>En bref.</strong> Voir un rapport ne demande ni compte, ni e-mail. Vos PDF et textes d’annonce restent dans votre navigateur. Un compte, une demande d’avis ou une analyse enregistrée sont gardés chez Supabase. Rien n’est vendu, et le site ne dépose pas de cookie. Des étapes anonymes sont comptées&nbsp;; clics et visite ne sont enregistrés qu’<a href="#audience">avec votre accord</a>.</p>
       <nav class="sommaire" aria-label="Sommaire de la politique"><ul>
         <li><a href="#responsable">Responsable</a></li>
@@ -154,6 +155,7 @@
         <li>votre réponse à la mesure d’audience, seulement si vous avez répondu, jusqu’à ce que vous effaciez les données du site&nbsp;;</li>
         <li>si vous avez accepté l’enregistrement&nbsp;: un numéro de visite tiré au hasard et les réglages de PostHog, jusqu’à la fermeture de l’onglet ou à votre refus&nbsp;;</li>
         <li>votre place dans la page quand elle se met à jour toute seule, jusqu’à la fermeture de l’onglet&nbsp;;</li>
+        <li>un petit programme technique (« service worker »), jusqu’à ce que vous effaciez les données du site&nbsp;: il vérifie que les fichiers du site sont à jour et ne garde aucune donnée&nbsp;;</li>
         <li>pour les admins, les cartes de la roadmap déjà lues.</li>
       </ul>
       <p>Le numéro de visite demande votre accord. Les autres éléments sont nécessaires au service que vous demandez, ou au respect de votre choix. Selon la <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/comment-mettre-mon-site-web-en-conformite">CNIL</a>, ce qui est strictement nécessaire à un service demandé ne requiert pas de consentement.</p>
@@ -174,7 +176,9 @@
 
       <h3 id="conservation">Durée de conservation</h3>
       <ul>
-        <li><strong>Demandes, photos et avis</strong>&nbsp;: supprimés au plus tard trois mois après l’envoi. L’équipe le fait à la main&nbsp;: rien ne les supprime tout seul. Vous pouvez les supprimer plus tôt dans <a href="compte.html">Mon compte</a>.</li>
+        <li><strong>Demandes et avis</strong>, publiés ou non&nbsp;: effacés automatiquement par la base trois mois après l’envoi, pendant la nuit. Si un passage échoue, le suivant les efface. Vous pouvez les supprimer plus tôt dans <a href="compte.html">Mon compte</a>.</li>
+        <li><strong>Photos</strong>&nbsp;: leurs fichiers ne s’effacent pas encore tout seuls. L’équipe les efface à la main, parfois après trois mois. Vous pouvez les supprimer plus tôt, avec la demande, dans <a href="compte.html">Mon compte</a>.</li>
+        <li><strong>Journal de ces effacements</strong>&nbsp;: l’heure et le nombre de demandes effacées, sans rien sur vous.</li>
         <li><strong>Analyses enregistrées</strong>&nbsp;: jusqu’à ce que vous les supprimiez dans <a href="compte.html">Mon compte</a> ou que votre compte soit supprimé.</li>
         <li><strong>Compte et profil</strong>&nbsp;: jusqu’à ce que sa suppression soit demandée. Elle supprime aussi vos demandes, avis et analyses, mais pas vos fichiers photo&nbsp;: l’équipe les efface à part.</li>
         <li><strong>Comptage, roadmap de l’équipe</strong>&nbsp;: <span class="trou">[durée à décider]</span>. L’e-mail d’un admin reste dans ses commentaires après la suppression de son compte.</li>
@@ -195,7 +199,7 @@
       <h3 id="limites-donnees">Ce qui reste à faire</h3>
       <p>Nous préférons le dire&nbsp;:</p>
       <ul>
-        <li>pas de suppression automatique à trois mois, ni des photos avec le compte&nbsp;;</li>
+        <li>les demandes et les avis s’effacent seuls à trois mois, mais pas encore les fichiers photo, ni à trois mois, ni avec le compte&nbsp;;</li>
         <li>les adresses e-mail des comptes ne sont pas vérifiées&nbsp;;</li>
         <li>pas de bouton pour supprimer son compte, ni de contact affiché tant qu’il n’est pas rempli&nbsp;;</li>
         <li>la base ne distingue pas encore l’expert de l’équipe pour les demandes et le comptage&nbsp;;</li>
@@ -211,7 +215,8 @@
       <table role="table" aria-label="Versions de la politique">
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">Changement</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th role="rowheader" scope="row">6, 29 novembre 2026</th><td role="cell" data-titre="Changement">Le site s’appelle Previo&nbsp;; équipe du prototype, région des serveurs et accords à signer précisés. Aucune donnée en plus.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">7, 29 novembre 2026</th><td role="cell" data-titre="Changement">Le site s’appelle Previo&nbsp;; équipe du prototype, région des serveurs et accords à signer précisés. Aucune donnée en plus.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">6, 29 novembre 2026</th><td role="cell" data-titre="Changement">Demandes et avis effacés automatiquement à trois mois&nbsp;; les fichiers photo restent effacés à la main.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">5, 29 novembre 2026</th><td role="cell" data-titre="Changement">Mesure d’audience par PostHog&nbsp;: étapes sans cookie, enregistrement masqué seulement avec accord.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">4, 29 novembre 2026</th><td role="cell" data-titre="Changement">Aperçu du rapport, pages Tarifs et Commande, sans paiement&nbsp;; rapport débloqué gardé dans l’onglet.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">3, 29 novembre 2026</th><td role="cell" data-titre="Changement">Politique complète, sommaire, sécurité, destinataires, écarts connus&nbsp;; e-mail recopié dans le profil&nbsp;; modèle et effort sur les cartes de la roadmap.</td></tr>

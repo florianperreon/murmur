@@ -510,6 +510,93 @@ select essai('à 500, un non-admin n''apprend rien','M','insert into public.task
 select essai('admin supprime','D','delete from public.tasks where title=''m''','497');
 select essai('admin, 498 d''un coup','D','insert into public.tasks(title,position) select ''n'',i from generate_series(1,498) i','P0001 limite_taches');
 select essai('compte supprimé, jeton encore valide','E','V:select public.is_admin() or exists(select 1 from public.tasks) or exists(select 1 from public.task_comments)','false');
+-- EFFACEMENT AUTOMATIQUE à trois mois : par le planificateur seul, les demandes seules.
+-- Refus : visiteur, résident, autre résident, expert, admin, admin déchu, compte sans adresse, jeton sans identité.
+select essai('effacement, '||w||' '||q,w,q,'42501') from (values ('anon'),('A'),('B'),('M'),('D'),('F'),('X'),('vide')) u(w), (values
+ ('select public.erase_expired_requests()'),('select 1 from public.erasures'),('insert into public.erasures(requests_erased) values(0)'),('update public.erasures set requests_erased=0'),('delete from public.erasures'),('truncate public.erasures'),
+ ('select cron.schedule(''x'',''* * * * *'',''select 1'')'),('select 1 from cron.job'),('update cron.job set active=false'),('delete from cron.job'),('alter table public.erasures disable row level security'),
+ ('create or replace function public.erase_expired_requests() returns integer language sql as ''select 0''')) t(q);
+select essai('effacement, aucun autre rôle','post','V:select string_agg(rolname,'','') from pg_roles where not rolsuper and has_function_privilege(rolname,''public.erase_expired_requests()'',''execute'')',null);
+select essai('journal, aucun autre rôle','post','V:select string_agg(rolname||p,'','') from pg_roles, unnest(array[''select'',''insert'',''update'',''delete'',''truncate'',''references'',''trigger'']) p where not rolsuper and rolname not like ''pg\_%'' and has_table_privilege(rolname,''public.erasures'',p)',null);
+select essai('journal, RLS sans politique','post','V:select relrowsecurity||'' ''||(select count(*) from pg_policies where tablename=''erasures'') from pg_class where oid=''public.erasures''::regclass','true 0');
+select essai('journal, ni compte ni demande','post','V:select string_agg(attname||'' ''||atttypid::regtype,'', '' order by attnum) from pg_attribute where attrelid=''public.erasures''::regclass and attnum>0 and not attisdropped','id bigint, ran_at timestamp with time zone, requests_erased integer');
+select essai('fonction : droits du propriétaire, chemin vide','post','V:select prosecdef||'' ''||array_to_string(proconfig,'','')||'' ''||pronargs from pg_proc where oid=''public.erase_expired_requests()''::regprocedure','true search_path="" 0');
+select essai('une seule tâche planifiée, schéma joué deux fois','post','V:select string_agg(jobname||''|''||schedule||''|''||command||''|''||active,'','') from cron.job','erase-expired-requests|10 23 * * *|select public.erase_expired_requests()|true');
+-- Dates fixes : la même fonction, l'heure seule remplacée. Attendu : effacée ou non, dans deux fuseaux de session.
+create table public.demandes_avant as select * from public.requests;
+delete from public.requests;
+alter table public.requests disable trigger user;
+create function public.passage(maintenant text) returns integer language plpgsql as $$ declare n int; begin
+  execute replace(replace(pg_get_functiondef('public.erase_expired_requests()'::regprocedure),'now()',quote_literal(maintenant)||'::timestamptz'),'erase_expired_requests','erase_essai');
+  execute 'select public.erase_essai()' into n; drop function public.erase_essai(); return n; end $$;
+create function public.vieille(cree text, n int default 1) returns void language sql as $$
+  insert into public.requests(id,user_id,email,created_at,property_type,construction_period,purchase_stage,concerns,photos,consent,status,verdict,observed,unknown,published_at)
+  select gen_random_uuid(),'cccccccc-0000-4000-8000-000000000003','m@example.org',cree::timestamptz,'maison','x','x','{f}','{x}',true,'envoyée','rien d''urgent','o','u',cree::timestamptz+interval '1 day' from generate_series(1,n) $$;
+create function public.cas(fuseau text, cree text, maintenant text) returns text language plpgsql as $$ declare n int; begin
+  perform set_config('TimeZone',fuseau,true); delete from public.requests; perform public.vieille(cree); n := public.passage(maintenant);
+  return n||' '||(select count(*) from public.requests); end $$;
+select essai('date '||z||' '||cree||' au '||maintenant,'post',format('V:select public.cas(%L,%L,%L)',z,cree,maintenant),case when efface then '1 0' else '0 1' end)
+from (values ('UTC'),('Pacific/Kiritimati'),('Pacific/Midway'),('Europe/Paris')) f(z), (values
+ ('2026-11-10 12:00+01','2027-02-09 23:59:59+01',false),('2026-11-10 12:00+01','2027-02-10 00:10+01',true),('2026-11-10 23:59:59+01','2027-02-10 00:10+01',true),
+ ('2026-11-11 00:00+01','2027-02-10 23:59:59+01',false),('2026-11-11 00:00+01','2027-02-11 00:00+01',true),('2026-11-10 00:00+01','2028-01-01 00:00+01',true),
+ ('2026-11-30 12:00+01','2027-02-27 23:59+01',false),('2026-11-30 12:00+01','2027-02-28 00:10+01',true),('2026-12-01 00:00+01','2027-02-28 23:59+01',false),
+ ('2027-11-30 12:00+01','2028-02-28 23:59+01',false),('2027-11-30 12:00+01','2028-02-29 00:10+01',true),
+ ('2026-08-01 00:30+02','2026-10-31 23:59+01',false),('2026-08-01 00:30+02','2026-11-01 00:10+01',true),('2026-07-31 22:30Z','2026-10-31 22:30Z',false),('2026-08-01 22:30Z','2026-11-01 22:59Z',false),
+ ('2027-01-15 12:00+01','2027-04-14 23:59+02',false),('2027-01-15 12:00+01','2027-04-15 01:10+02',true),
+ ('2027-02-10 12:00+01','2027-02-10 12:00+01',false),('2028-01-01 00:00+01','2027-02-10 12:00+01',false),('infinity','2027-02-10 12:00+01',false)) d(cree,maintenant,efface);
+drop function public.cas(text,text,text), public.passage(text);
+delete from public.requests;
+delete from public.erasures;
+-- La vraie fonction : base vide, puis lignes d'âges divers. Rien d'autre que les demandes échues ne bouge.
+select essai('base vide','post','V:select public.erase_expired_requests()','0');
+select essai('base vide, passage noté','post','V:select count(*)||'' ''||sum(requests_erased)||'' ''||bool_and(ran_at=now() or ran_at>now()-interval ''1 hour'') from public.erasures','1 0 true');
+create function public.photo_ancienne() returns text language sql as $$ select 'cccccccc-0000-4000-8000-000000000003/c0000000-0000-4000-8000-000000000001/ancienne.jpg'::text $$;
+insert into storage.objects values('photos',public.photo_ancienne(),now()-interval '4 months');
+select vieille((now()-interval '4 months')::text,2), vieille((now()-interval '2 months')::text,3), vieille(now()::text,4);
+update public.requests set photos=array[public.photo_ancienne()] where created_at<now()-interval '3 months 5 days';
+-- Un brouillon, et une demande sans avis : effacés comme l'avis publié.
+select vieille((now()-interval '4 months')::text,2);
+update public.requests set published_at=null where id=(select id from public.requests where created_at<now()-interval '3 months 5 days' and photos='{x}' limit 1);
+update public.requests set status='nouvelle',verdict=null,observed=null,unknown=null,published_at=null where id=(select id from public.requests where created_at<now()-interval '3 months 5 days' and photos='{x}' and published_at is not null limit 1);
+insert into public.events(name,created_at) values('envoi',now()-interval '1 year');
+alter table public.analyses disable trigger user;
+insert into public.analyses(user_id,label,lat,lon,points,created_at) values('cccccccc-0000-4000-8000-000000000003','ancienne',0,0,1,now()-interval '1 year');
+alter table public.analyses enable trigger user;
+create function public.autour() returns text language sql as $$ select md5(concat_ws('|',(select string_agg(x::text,',' order by x::text) from public.events x),(select string_agg(x::text,',' order by x::text) from public.analyses x),(select string_agg(x::text,',' order by x::text) from public.tasks x),
+  (select string_agg(x::text,',' order by x::text) from public.task_comments x),(select string_agg(x::text,',' order by x::text) from public.profiles x),(select string_agg(x::text,',' order by x::text) from public.members x),(select string_agg(x::text,',' order by x::text) from auth.users x),
+  (select string_agg(x::text,',' order by x::text) from storage.objects x),(select string_agg(x::text,',' order by x::text) from public.requests x where created_at>now()-interval '3 months'))) $$;
+create table public.autour_avant as select public.autour() as m;
+select essai('photo d''une demande en cours, non listée','M','V:select count(*) from public.orphan_photos() p where p=public.photo_ancienne()','0');
+-- Une erreur, au journal ou à la dernière ligne : rien n'est effacé ni noté.
+alter table public.erasures add constraint panne check (requests_erased=0) not valid;
+select essai('panne du journal','post','select public.erase_expired_requests()','23514');
+alter table public.erasures drop constraint panne;
+create function public.panne() returns trigger language plpgsql as $$ begin if (select count(*) from public.requests where created_at<now()-interval '3 months 5 days')=1 then raise 'panne'; end if; return old; end $$;
+create trigger panne before delete on public.requests for each row execute function public.panne();
+alter table public.requests enable always trigger panne;
+select essai('panne en route','post','select public.erase_expired_requests()','P0001');
+drop trigger panne on public.requests; drop function public.panne();
+select essai('rien à moitié','post','V:select (select count(*) from public.requests)||'' ''||(select count(*) from public.erasures)','11 1');
+select essai('passage','post','V:select public.erase_expired_requests()','4');
+select essai('les demandes échues seules','post','V:select count(*)||'' ''||count(*) filter (where created_at<now()-interval ''3 months'') from public.requests','7 0');
+select essai('second passage, sans effet','post','V:select public.erase_expired_requests()','0');
+select essai('journal','post','V:select string_agg(requests_erased::text,'','' order by id) from public.erasures','0,4,0');
+select essai('rien d''autre n''a bougé','post','V:select public.autour()=(select m from public.autour_avant)','true');
+select essai('la photo passe dans les photos sans demande','M','V:select count(*) from public.orphan_photos() p where p=public.photo_ancienne()','1');
+-- 500 par passage, les plus anciennes d'abord, le reste au suivant.
+select vieille((now()-interval '4 months')::text,502), vieille((now()-interval '5 months')::text,1);
+select essai('au plus 500','post','V:select public.erase_expired_requests()','500');
+select essai('les plus anciennes d''abord','post','V:select count(*)||'' ''||count(*) filter (where created_at<now()-interval ''4 months 10 days'') from public.requests where created_at<now()-interval ''3 months 5 days''','3 0');
+select essai('le reste ensuite','post','V:select public.erase_expired_requests()','3');
+select essai('puis plus rien','post','V:select public.erase_expired_requests()||'' ''||count(*) from public.requests','0 7');
+delete from public.requests;
+insert into public.requests select * from public.demandes_avant;
+alter table public.requests enable trigger user;
+delete from storage.objects where name=public.photo_ancienne();
+alter table public.analyses disable trigger user; delete from public.analyses; alter table public.analyses enable trigger user;
+delete from public.events where created_at<now()-interval '11 months';
+drop table public.demandes_avant, public.autour_avant;
+drop function public.vieille(text,int), public.photo_ancienne(), public.autour();
 -- ANALYSES : chacun les siennes, expert et admin compris. E : compte supprimé, jeton encore valide.
 create function public.ana(adresse text, cols text default '', vals text default '') returns text language sql as
 $$ select format('insert into public.analyses(label,lat,lon,city_code,points%s) values (%L,47.9,2.1,''45173'',3%s)', cols, adresse, vals) $$;
