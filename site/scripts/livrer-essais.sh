@@ -39,28 +39,19 @@ esac
 FAUX
 cat > "$RACINE/bin/curl" <<'FAUX'
 #!/usr/bin/env bash
-# Fichiers : racine (publié à la racine, sans /site), sans-certificat (https refusé, http ouvert), https-coupe (panne), ancienne-adresse (301).
+# Fichiers : sans-certificat (https refusé, http ouvert), https-coupe (panne), ancienne-adresse (301).
 while [ $# -gt 0 ]; do case $1 in -k|--insecure|-L|--location) exit 99 ;; -o) sortie=$2; shift 2 ;; -w|-H|--max-time) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done
 echo "$url" >> "$FIX/curl.log"
 [ -e "$FIX/ancienne-adresse" ] && { printf 301; exit 0; }
 [ -e "$FIX/sans-certificat" ] && { [[ $url != https:* ]] || exit 60; url=https:${url#http:}; }
 [ -e "$FIX/https-coupe" ] && { [[ $url != https:* ]] || exit 7; url=https:${url#http:}; }
 [[ $url == https://prod.invalid/* ]] || exit 6
-if [ -e "$FIX/racine" ]; then
-  [[ $url != https://prod.invalid/site/* ]] || { printf 404; exit 0; }
-  url=https://prod.invalid/site/${url#https://prod.invalid/}
-fi
-[[ $url == https://prod.invalid/site/* ]] || { printf 404; exit 0; }
 [ -e "$FIX/tuer-curl" ] && { rm "$FIX/tuer-curl"; pkill -9 -f "$FIX/murmur/site/scripts/livrer.sh"; }
-chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b' "${chemin//%/\\x}")
+chemin=site/${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b' "${chemin//%/\\x}")
 [ -e "$FIX/pages-fige" ] && [[ $chemin == */version.json ]] && { printf 404; exit 0; }
 [ -e "$FIX/pages-casse" ] && [[ $chemin == *.html ]] && { printf 404; exit 0; }
 [ -e "$FIX/config-autre" ] && [[ $chemin == */config.js ]] && { echo autre > "$sortie"; printf 200; exit 0; }
 "$VRAI_GIT" -C "$FIX/origin.git" show "main:$chemin" > "$sortie" 2>/dev/null && printf 200 || printf 404
-FAUX
-cat > "$RACINE/bin/date" <<'FAUX'
-#!/usr/bin/env bash
-if [ "$*" = +%F ] && [ -s "$FIX/date" ]; then cat "$FIX/date"; else exec /usr/bin/date "$@"; fi
 FAUX
 chmod +x "$RACINE"/bin/*
 export PATH="$RACINE/bin:$PATH"
@@ -107,8 +98,8 @@ livrer() { lancer ship "$@"; }
 rate() { RATE=1; printf '   RATÉ : %s\n' "$1"; }
 code() { [ "$CODE" = "$1" ] || rate "code $CODE au lieu de $1"; }
 dit() { grep -qE -- "$1" <<< "$SORTIE" || rate "la sortie ne dit pas « $1 »"; }
-livre() { code 0; [[ ${SORTIE##*$'\n'} =~ ^LIVRE\ version=$1\ sha=[0-9a-f]{40}\ url=https://prod.invalid/site/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
-  [ "${SORTIE##* sha=}" = "$(git -C "$FIX/origin.git" rev-parse main) url=https://prod.invalid/site/" ] || rate "sha livré différent de origin/main"
+livre() { code 0; [[ ${SORTIE##*$'\n'} =~ ^LIVRE\ version=$1\ sha=[0-9a-f]{40}\ url=https://prod.invalid/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
+  [ "${SORTIE##* sha=}" = "$(git -C "$FIX/origin.git" rev-parse main) url=https://prod.invalid/" ] || rate "sha livré différent de origin/main"
   [ "$(git -C "$FIX/origin.git" show main:site/version.json)" = "{\"version\":\"$1\"}" ] || rate "version.json publié"
   [ "$(git -C "$FIX/origin.git" cat-file -t "v$1")" = tag ] || rate "étiquette v$1 absente"; }
 versions() { local n; n=$(git -C "$FIX/origin.git" log --format=%s main | grep -c '^Version '); [ "$n" = "$1" ] || rate "$n commits de version au lieu de $1"
@@ -268,7 +259,7 @@ e_noms_speciaux() {
   monter; travail w1 'site/pa"ge é.html' '<p>x</p>'; travail w1 'notes"é.md' 'x'; ecrire "$FIX/murmur/notes\"é.md" local
   photo; livrer w1 "$(sha w1)"; code 28; intact; dit '^notes"é.md$'; [ "$(cat "$FIX/murmur/notes\"é.md")" = local ] || rate "fichier écrasé"
   rm "$FIX/murmur/notes\"é.md"; livrer w1 "$(sha w1)"; livre 0.1.0
-  grep -q 'site/pa%22ge%20%C3%A9.html' "$FIX/curl.log" || rate "page au nom spécial pas vérifiée"
+  grep -q '/pa%22ge%20%C3%A9.html' "$FIX/curl.log" || rate "page au nom spécial pas vérifiée"
 }
 e_remplacement_git() { # git replace ne doit pas cacher un commit aux contrôles
   monter; travail w1 notes.txt "sb_secret""_abcdefghij"; local mauvais; mauvais=$(sha w1:notes.txt)
@@ -413,33 +404,13 @@ e_prod_incorrecte() {
   livrer w1 "$r"; code 26; dit 'compte.html : HTTP 404'; dit 'just rollback'; rm "$FIX/pages-casse"; : > "$FIX/config-autre"
   livrer w1 "$r"; code 26; dit 'config.js'; rm "$FIX/config-autre"; livrer w1 "$r"; livre 0.1.0; versions 1
 }
-e_certificat_absent() {
-  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/sans-certificat"; echo 2026-12-12 > "$FIX/date"
-  livrer w1 "$r"; code 0; dit 'ATTENTION : certificat HTTPS refusé, vérification en http'
-  [[ ${SORTIE##*$'\n'} =~ ^LIVRE\ version=0.1.0\ sha=[0-9a-f]{40}\ url=http://prod.invalid/site/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
-  # La vérification reste entière en http.
-  : > "$FIX/config-autre"; livrer w1 "$r"; code 26; dit 'config.js'; rm "$FIX/config-autre"
-  : > "$FIX/pages-fige"; livrer w1 "$r"; code 25; dit 'Pas encore en ligne'; rm "$FIX/pages-fige"
-  # Passé la date : refus. Certificat valable : https de nouveau, sans rien dire.
-  echo 2026-12-13 > "$FIX/date"; livrer w1 "$r"; code 25; dit 'n’est plus admise'; propre
-  rm "$FIX/sans-certificat"; : > "$FIX/curl.log"; livrer w1 "$r"; livre 0.1.0; versions 1
-  ! grep -q ATTENTION <<< "$SORTIE" || rate "http annoncé"; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
-}
-e_https_en_panne() { # panne sans rapport avec le certificat : jamais de http
-  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/https-coupe"; echo 2026-12-01 > "$FIX/date"
-  livrer w1 "$r"; code 25; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
-  rm "$FIX/https-coupe"; livrer w1 "$r"; livre 0.1.0; versions 1
-}
-e_bascule_racine() { # publié par Actions : à la racine, sans /site ; puis retour à la branche
-  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1)
-  livrer w1 "$r"; livre 0.1.0
-  : > "$FIX/racine"; livrer w1 "$r"; code 0; [[ ${SORTIE##*$'\n'} =~ url=https://prod.invalid/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
-  : > "$FIX/pages-casse"; livrer w1 "$r"; code 26; rm "$FIX/pages-casse"
-  : > "$FIX/config-autre"; livrer w1 "$r"; code 26; rm "$FIX/config-autre"
-  : > "$FIX/pages-fige"; livrer w1 "$r"; code 25; rm "$FIX/pages-fige"
-  export LIVRER_ESSAI_DUREE=20; : > "$FIX/pages-fige"; rm "$FIX/racine"; (sleep 3; : > "$FIX/racine"; rm "$FIX/pages-fige") & # bascule pendant l'attente
-  livrer w1 "$r"; wait; code 0; [[ ${SORTIE##*$'\n'} =~ url=https://prod.invalid/$ ]] || rate "bascule : ${SORTIE##*$'\n'}"
-  rm "$FIX/racine"; livrer w1 "$r"; livre 0.1.0; versions 1
+e_https_refuse() { # certificat refusé ou panne : jamais de http
+  local f r
+  for f in sans-certificat https-coupe; do
+    monter; travail w1 site/app.js 'export const a = 2;'; r=$(sha w1); : > "$FIX/$f"
+    livrer w1 "$r"; code 25; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
+    rm "$FIX/$f"; livrer w1 "$r"; livre 0.1.0; versions 1
+  done
 }
 e_changement_adresse() { # main vérifie à une adresse qui redirige ; la branche apporte la nouvelle
   monter; sed -i 's/^PAUSE=10$/PAUSE=10 # nouveau/' "$FIX/murmur-w1/site/scripts/livrer.sh"; commit "$FIX/murmur-w1" "Nouvelle adresse"; local r; r=$(sha w1); : > "$FIX/ancienne-adresse"
