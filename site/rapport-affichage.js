@@ -77,8 +77,10 @@ function creerMasque() {
   return masque;
 }
 
-function tuile({ titre, chapitre: c, texte }, offert) {
-  const a = creer('a', '', creer('span', 'tuile-tete', creer('b', '', titre), niveau(c.niveau)), creer('span', 'resume', texte), creerMasque());
+function tuile({ titre, icone: nom, chapitre: c, texte }, offert) {
+  const resume = creer('span', 'resume', texte);
+  if (c.impact) resume.append(creer('span', 'impact', creer('b', '', 'Ce que ça peut faire : '), c.impact));
+  const a = creer('a', '', creer('span', 'tuile-tete', creer('span', `ico n-${c.niveau}`, icone(nom)), creer('b', '', titre), niveau(c.niveau)), resume, creerMasque());
   a.dataset.vers = `ch-${c.cle}`;
   return creer('li', `tuile c-${c.niveau}${offert ? ' offert' : ''}`, a);
 }
