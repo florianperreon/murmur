@@ -11,10 +11,11 @@ const ICONES = {
   backlog: 'M3 4h18v5H3zM5 9v11h14V9M10 13h4', ready: 'M5 21V4h14l-3.5 4.5L19 13H5',
   in_progress: 'M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5', done: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16 9.5',
 };
-// D'un clic : Play envoie en bas de Prêt, Stop renvoie en haut de Backlog, en position réelle.
+// Carte venue d'une autre colonne sans place choisie : rang, en position réelle.
+const ARRIVEE = { backlog: 0, ready: Infinity };
 const ENVOIS = {
-  backlog: { vers: 'ready', rang: Infinity, texte: 'Envoyer dans Prêt', trace: 'M7 4.5v15l12.5-7.5z' },
-  ready: { vers: 'backlog', rang: 0, texte: 'Renvoyer dans Backlog', trace: 'M6 6h12v12H6z' },
+  backlog: { vers: 'ready', texte: 'Envoyer dans Prêt', trace: 'M7 4.5v15l12.5-7.5z' },
+  ready: { vers: 'backlog', texte: 'Renvoyer dans Backlog', trace: 'M6 6h12v12H6z' },
 };
 const CHAMPS = { title: 'Titre', description: 'Description', status: 'Colonne', assignee_id: 'Responsable', model: 'Modèle', effort: 'Effort' };
 // Agent lancé par le coordinateur : valeurs et défauts de schema.sql.
@@ -478,7 +479,7 @@ function bouger(id, geste) {
     const groupe = voisines(t);
     const voisine = groupe[groupe.indexOf(t) + pas];
     if (voisine) deplacer(id, t.status, cartes(t.status).filter((x) => x !== t).indexOf(voisine) + (pas > 0 ? 1 : 0));
-  } else deplacer(id, geste, Infinity); // dans une autre colonne : en dernier, sans voler la priorité
+  } else deplacer(id, geste, ARRIVEE[geste]);
 }
 
 // ---------- Tableau ----------
@@ -684,7 +685,7 @@ $('#colonnes').addEventListener('click', (e) => {
 function envoyerCarte(id) {
   const envoi = ENVOIS[taches.get(id)?.status];
   if (!envoi) return;
-  deplacer(id, envoi.vers, envoi.rang);
+  bouger(id, envoi.vers);
   noeuds.get(id)?.li.querySelector('button')?.focus({ preventScroll: true });
 }
 $('#colonnes').addEventListener('keydown', (e) => {
@@ -982,7 +983,7 @@ formFiche.addEventListener('submit', async (e) => {
       await ecrire(async () => {
         if (valeurs.status) {
           const liste = cartes(valeurs.status).filter((t) => t.id !== id);
-          valeurs.position = placer(liste, liste.length).position;
+          valeurs.position = placer(liste, Math.min(ARRIVEE[valeurs.status], liste.length)).position;
         }
         if (!await modifier(id, valeurs, { updated_at })) throw erreur('depasse', DEPASSE);
       });
