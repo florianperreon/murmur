@@ -31,7 +31,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Voir les risques publics à une adresse | Oui | Oui | Oui | Oui | Fait |
 | Lire un avis publié avec son lien complet | Oui | Oui | Oui | Oui | Fait |
 | Lire un avis non publié avec son lien | Non | Non | Non | Non | Fait |
-| Préparer un e-mail de devis ou de mise en relation (le site n'envoie et ne garde rien) | Oui | Oui | Oui | Oui | Fait |
+| Préparer un e-mail à l'équipe : devis, mise en relation, évaluation du bien (le site n'envoie et ne garde rien) | Oui | Oui | Oui | Oui | Fait |
 | Être compté anonymement (vues, clics) | Oui | Oui | Oui | Oui | Fait |
 
 ### Rapport
