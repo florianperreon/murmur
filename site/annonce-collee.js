@@ -2,7 +2,6 @@
 import { fragmentAdresse, fragmentLien } from './rapport-fragment.js';
 import { EXEMPLE, lireLien } from './rapport-lien.js';
 import { AUTOUR, chercher, classer, trouverCommune } from './annonce-recherche.js';
-import { profilChoisi } from './profil.js';
 import { estAnnonce, lireAnnonce } from './annonce-lecture.js';
 
 const $ = (id) => document.getElementById(id);
@@ -259,7 +258,7 @@ export function brancherAnnonce(recherche) {
     if (enCours) return;
     const c = criteres();
     oublierResultat();
-    if (!verifier(c) || !profilChoisi()) return;
+    if (!verifier(c)) return;
     const moi = enCours = new AbortController();
     bouton.setAttribute('aria-busy', 'true');
     dire('Recherche en cours, jusqu’à une minute si l’ADEME est lente…');
