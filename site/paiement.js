@@ -63,21 +63,23 @@ const versRapport = () => [lien('Voir le rapport complet', lienRapport(d()))];
 // --- Avant le paiement ---
 async function proposer(sb, n) {
   const bien = d(), offre = o();
-  if (!bien || !offre) { montrer('Choisissez d’abord une offre', ['Il faut un bien et une offre.'], [lien('Voir les tarifs', lienTarifs(bien))]); return; }
+  const choisir = () => montrer('Choisissez d’abord une offre', ['Il faut un bien et une offre.'], [lien('Voir les tarifs', lienTarifs(bien))]);
+  if (!bien) { choisir(); return; }
   const etat = await lire(sb.rpc('report_state', { report: await refDe(bien) }));
   if (n !== tour) return;
-  if (etat.unlocked) { debloquer(bien, offre.offre); montrer('Rapport déjà ouvert', ['Ce rapport est déjà ouvert pour votre compte. Rien à payer.'], versRapport()); return; }
-  $('r-bien').textContent = bien.adresse ?? 'Le bien de votre annonce';
-  $('r-offre').textContent = offre.nom;
-  $('r-total').textContent = euros(offre.total);
+  if (etat.unlocked) { debloquer(bien, offre?.offre ?? 1); montrer('Rapport déjà ouvert', ['Ce rapport est déjà ouvert pour votre compte. Rien à payer.'], versRapport()); return; }
   if (etat.remaining > 0) {
-    montrer('Il vous reste des rapports', [`Vous avez encore ${etat.remaining} rapport${etat.remaining > 1 ? 's' : ''}. Rien à payer pour celui-ci.`],
-      [bouton('Utiliser un rapport', (e) => agir(e.target, async () => {
-        if (!await ouvrir(sb, offre.offre)) throw new Error('reste');
+    montrer('Il vous reste des crédits', [`Vous avez encore ${etat.remaining} crédit${etat.remaining > 1 ? 's' : ''}. Un crédit ouvre le rapport d’un bien, pour toujours dans ce compte : ${bien.adresse ?? 'celui de votre annonce'}. Rien à payer.`],
+      [bouton('Utiliser un crédit', (e) => agir(e.target, async () => {
+        if (!await ouvrir(sb, offre?.offre ?? 1)) throw new Error('reste');
         if (n === tour) montrer('Rapport ouvert', ['Ce rapport est ouvert pour votre compte.'], versRapport());
       }))]);
     return;
   }
+  if (!offre) { choisir(); return; }
+  $('r-bien').textContent = bien.adresse ?? 'Le bien de votre annonce';
+  $('r-offre').textContent = offre.nom;
+  $('r-total').textContent = euros(offre.total);
   const textes = ['Vous allez payer sur la page de Stripe. Le produit est en test : le paiement est ensuite remboursé en totalité, automatiquement. Le délai du remboursement dépend de votre banque.'];
   if (annule) textes.unshift('Vous êtes revenu sans payer. Rien n’a été débité.');
   montrer(annule ? 'Paiement annulé' : 'Votre commande', textes, [bouton(`Payer ${euros(offre.total)} (essai)`, (e) => agir(e.target, () => payer(sb, offre, n))), lien('Annuler', lienCommande(bien, offre), true)], true);
