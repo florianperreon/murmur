@@ -37,7 +37,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 |---|---|---|---|---|
 | Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
 | GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
-| Google | Responsable de sa connexion | États-Unis, Irlande | La connexion, si la personne la choisit | Vérification de l'application chez Google |
+| Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; la position du logement, si elle clique sur « Ouvrir dans Google Maps » | Vérification de l'application chez Google |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
 | PostHog (société à confirmer dans l'accord) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | Accord de traitement : à signer ; sous-traitants ultérieurs, transferts |
@@ -176,8 +176,8 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 | Données | Adresse ou texte saisi, position, codes de la commune, de l'adresse, du bâtiment ; adresse IP reçue par chaque service |
 | Tables | Aucune : « Nous ne la gardons pas, sauf si vous enregistrez l’analyse. » |
 | Accès | La personne, dans son navigateur |
-| Destinataires | Services de la liste des hôtes, plus bas |
-| Hors UE | Non pour les services publics ; jsDelivr pour la carte |
+| Destinataires | Services de la liste des hôtes, plus bas. Vue 3D, à l'ouverture du rapport : l'IGN reçoit « le cadre de 300 m autour du logement » et les morceaux de carte. Google Maps : simple lien, rien avant le clic |
+| Hors UE | Non pour les services publics ; jsDelivr pour la carte et la vue 3D ; Google Maps si la personne clique |
 | Durée | Aucune chez nous ; historique et stockage du navigateur : la personne décide |
 | Sécurité | Ni adresse de page, ni cookie envoyés ; ventes montrées en médianes d'au moins cinq ; rapport non indexé |
 | Écarts | Les journaux de ces services suivent leurs propres règles |
@@ -262,7 +262,8 @@ appelés par votre navigateur » de la politique. L'adresse IP part toujours.
 Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouverte par
 Supabase).
 
-Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
+Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
+la position du logement), `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
@@ -318,6 +319,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.31 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
 | 29 novembre 2026 | suivant la 0.1.24 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
