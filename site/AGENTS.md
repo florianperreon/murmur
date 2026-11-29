@@ -45,6 +45,10 @@ l'envie de payer. Aucun champ de carte ni donnée de paiement, jamais. Après le
 ouvert, et offre le rapport. Pas de faux reçu, de promotion sans prix de référence, de
 compteur ni d'urgence inventés.
 
+Exception pour la démo (utilisateur, 29/11/2026) : le **compteur du scan** peut durer
+7 secondes quelle que soit la vitesse des sources. Le nombre final affiché est le vrai,
+« Passer » ferme le scan à tout moment.
+
 ## Qui change les règles
 
 **Seul le coordinateur modifie les règles** : tous les `AGENTS.md` et `CLAUDE.md`,
