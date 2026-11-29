@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; connect-src https://eu.i.posthog.com; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src data:; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; connect-src https://eu.i.posthog.com; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Tarifs · Previo</title>
   <meta name="description" content="Le prix du rapport d’un bien : un, deux ou trois rapports, et une offre pour les professionnels.">
@@ -26,26 +26,29 @@
   <main>
     <p id="retour" hidden><a id="retour-lien" href="./">Revenir au rapport</a></p>
     <h1>Tarifs</h1>
-    <p class="chapo">Les 11 chapitres de la maison, du sol au toit, la liste pour la visite et ce qu’il y a autour du bien.</p>
+    <p class="chapo">Les 11 chapitres de la maison, du sol au toit, les ventes autour, votre liste pour la visite et les questions à poser au vendeur. Vous comparez plusieurs biens&nbsp;? Le prix de chaque rapport baisse.</p>
     <p id="pour" class="pour">L’aperçu est gratuit&nbsp;: commencez par l’adresse du bien.</p>
     <ul class="offres">
         <li class="offre">
-          <h2>1 rapport</h2>
-          <p class="prix"><strong>32,99&nbsp;€</strong> par rapport</p>
-          <p class="total">32,99&nbsp;€ au total</p>
-          <a class="bouton" href="./" data-offre="1">Choisir une adresse</a>
+          <h2>Vérifier 3 biens</h2>
+          <p class="prix"><strong>19,99&nbsp;€</strong> par rapport</p>
+          <p class="total">Prix total 59,97&nbsp;€</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>3 rapports</p>
+          <a class="bouton" href="./" data-offre="3">Choisir une adresse</a>
         </li>
         <li class="offre">
-          <h2>2 rapports</h2>
+          <h2>Vérifier 2 biens</h2>
           <p class="prix"><strong>21,99&nbsp;€</strong> par rapport</p>
-          <p class="total">43,98&nbsp;€ au total</p>
+          <p class="total">Prix total 43,98&nbsp;€</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>2 rapports</p>
           <a class="bouton" href="./" data-offre="2">Choisir une adresse</a>
         </li>
         <li class="offre">
-          <h2>3 rapports</h2>
-          <p class="prix"><strong>19,99&nbsp;€</strong> par rapport</p>
-          <p class="total">59,97&nbsp;€ au total</p>
-          <a class="bouton" href="./" data-offre="3">Choisir une adresse</a>
+          <h2>Vérifier 1 bien</h2>
+          <p class="prix"><strong>32,99&nbsp;€</strong> par rapport</p>
+          <p class="total">Prix total 32,99&nbsp;€</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 rapport</p>
+          <a class="bouton" href="./" data-offre="1">Choisir une adresse</a>
         </li>
     </ul>
     <section class="pro" aria-labelledby="t-pro">
@@ -56,11 +59,17 @@
       <button type="button" id="devis" class="bouton sec" hidden>Demander un devis</button>
       <p id="devis-etat" class="pro-etat" role="status"></p>
     </section>
+    <section class="pourquoi" aria-label="Ce que contient un rapport">
+      <div><h2>Des données officielles</h2><p>Géorisques, ADEME, ventes DVF, base nationale des bâtiments&nbsp;: des sources publiques, citées dans chaque rapport.</p></div>
+      <div><h2>Pensé pour l’offre</h2><p>Les points d’attention disent quoi regarder pendant la visite et quoi demander au vendeur avant de signer.</p></div>
+    </section>
   </main>
 
-  <footer>
+  <footer class="pied-nuit">
+    <img class="pied-fond" src="fond-pied.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+    <div class="pied-tete"><a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg> Previo</a><p>Avant d’acheter ou de vendre une maison, voyez ce que l’annonce ne montre pas.</p></div>
     <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="tarifs.html" data-tarifs>Tarifs</a> <a href="compte.html">Mon compte</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a> <a href="legal.html#cgv" target="_blank">Conditions de vente</a></nav>
-    <p>Projet du Startup Weekend 2026.</p>
+    <div class="pied-note"><p>Données publiques&nbsp;: Base adresse nationale, Géorisques, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p></div>
   </footer>
 
   <script type="module" src="tarifs.js"></script>
