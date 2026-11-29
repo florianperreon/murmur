@@ -13,9 +13,7 @@ const STYLE = `
 .enregistrer .etat-enr { font-weight: 600; overflow-wrap: anywhere; }
 .enregistrer .etat-enr:empty { display: none; }
 .enregistrer .en-erreur { color: var(--urgent); }
-.enregistrer dialog { width: min(520px, calc(100vw - 32px)); padding: 24px; border: 1.5px solid var(--encre); border-radius: 14px; background: var(--carte); color: inherit; }
-.enregistrer dialog::backdrop { background: rgb(12 18 34 / .6); }
-.enregistrer dialog h2 { font-size: 1.45rem; }
+.enregistrer dialog { width: min(520px, calc(100vw - 32px)); }
 .enregistrer dialog h2:focus { outline: none; }
 .enregistrer dialog > .discret { min-height: 44px; }
 .enregistrer dialog .erreur:empty { display: none; }

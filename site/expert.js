@@ -32,6 +32,20 @@ const titre = (d) => `${majuscule(d.property_type)} · ${d.concerns.map((x) => D
 const etat = (d) => (d.published_at && d.status !== 'envoyée' ? 'Publiée, acheteur à prévenir' : majuscule(d.status));
 const classeEtat = (d) => `etat ${{ nouvelle: 'nouvelle', 'en cours': 'cours' }[d.status] ?? ''}`;
 
+function confirmer(question, suite, oui, danger = true) {
+  const boite = $('#confirmer');
+  $('#t-confirmer').textContent = question;
+  $('#d-confirmer').textContent = suite;
+  $('[data-non]').textContent = danger ? 'Garder' : 'Revenir';
+  $('[data-oui]').textContent = oui;
+  $('[data-oui]').classList.toggle('danger', danger);
+  boite.returnValue = '';
+  boite.showModal();
+  return new Promise((r) => boite.addEventListener('close', () => r(boite.returnValue === 'oui'), { once: true }));
+}
+// Changement de page ou session expirée : la question ne tient plus, la réponse est non.
+const fermerBoites = () => { if ($('#zoom').open) $('#zoom').close(); if ($('#confirmer').open) $('#confirmer').close(''); };
+
 function montrer(nom) {
   for (const [n, v] of Object.entries(vues)) v.hidden = n !== nom;
   $('#sortir').hidden = nom === 'connexion';
@@ -94,7 +108,7 @@ async function dessinerAbandonnees(suite = '') {
   }
 }
 $('#vider').addEventListener('click', async () => {
-  if (!confirm('Supprimer définitivement ces photos ?')) return;
+  if (!await confirmer('Supprimer ces photos ?', 'Elles seront effacées définitivement.', 'Supprimer')) return;
   $('#vider').disabled = true;
   try {
     await base.supprimerPhotos(abandonnees);
@@ -232,14 +246,14 @@ function dessinerDetail(demande) {
     if (modifie()) saisies.set(d.id, lire()); else saisies.delete(d.id);
   });
   parties.brouillon.addEventListener('click', () => enregistrer({ ...lire(), ...prendreEnMain() }, 'Brouillon enregistré. L’acheteur ne le voit pas.'));
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (parties.publier.disabled) return;
     const valeurs = lire();
     const souci = manque(valeurs);
     parties['erreur-avis'].textContent = souci ? souci[1] : '';
     if (souci) { (champs[souci[0]][0] ?? champs[souci[0]]).focus(); return; }
-    if (!confirm('Publier cet avis ? L’acheteur pourra le lire avec son lien.')) return;
+    if (!await confirmer('Publier cet avis ?', 'L’acheteur pourra le lire avec son lien.', 'Publier', false)) return;
     // 'now' est lu par la base : c'est son heure qui compte, pas celle de ce poste.
     enregistrer({ ...valeurs, ...prendreEnMain(), published_at: 'now' }, 'Avis publié.');
   });
@@ -253,7 +267,7 @@ function dessinerDetail(demande) {
   });
 
   parties.supprimer.addEventListener('click', async () => {
-    if (!confirm('Supprimer définitivement cette demande, ses photos et son avis ?')) return;
+    if (!await confirmer('Supprimer cette demande ?', 'La demande, ses photos et son avis seront effacés définitivement.', 'Supprimer')) return;
     parties.supprimer.disabled = true;
     try {
       await base.supprimer(d);
@@ -287,7 +301,7 @@ $('#zoom').addEventListener('close', () => $('#zoom img').removeAttribute('src')
 
 function naviguer() {
   if (!connecte) return;
-  if ($('#zoom').open) $('#zoom').close();
+  fermerBoites();
   const d = demandes.find((x) => x.id === location.hash.slice(1));
   if (d) { dessinerDetail(d); montrer('detail'); } else { vues.detail.replaceChildren(); dessinerListe(); montrer('liste'); }
 }
@@ -307,7 +321,7 @@ function fermer(oublier = false) {
   $('#demandes').replaceChildren();
   abandonnees = [];
   $('#abandonnees ul').replaceChildren();
-  if ($('#zoom').open) $('#zoom').close();
+  fermerBoites();
   montrer('connexion');
 }
 
@@ -329,7 +343,7 @@ $('#form-connexion').addEventListener('submit', async (e) => {
   }
 });
 $('#sortir').addEventListener('click', async () => {
-  if (saisies.size && !confirm('Un avis n’est pas enregistré. Se déconnecter quand même ?')) return;
+  if (saisies.size && !await confirmer('Se déconnecter ?', 'Un avis n’est pas enregistré. Il sera perdu.', 'Se déconnecter')) return;
   await base.deconnecter().catch(console.error);
   fermer(true);
 });

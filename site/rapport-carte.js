@@ -60,10 +60,10 @@ export async function dessinerCarte(boite, { lat, lon, echelle }, { signal, surF
   };
   const style = getComputedStyle(document.documentElement);
   const couleur = (nom) => style.getPropertyValue(nom).trim();
-  if (echelle !== 'commune') L.circle([lat, lon], { radius: 500, color: couleur('--accent'), weight: 1.5, fillOpacity: 0.04, dashArray: '4 4', interactive: false }).addTo(calque);
-  repere([lat, lon], { radius: 9, color: '#fff', weight: 3, fillColor: couleur('--encre'), fillOpacity: 1 }, { adresse: 'Le bien', rue: 'La rue', commune: 'La commune' }[echelle]);
+  if (echelle !== 'commune') L.circle([lat, lon], { radius: 500, color: couleur('--trace'), weight: 1.5, fillOpacity: 0.04, dashArray: '4 4', interactive: false }).addTo(calque);
+  repere([lat, lon], { radius: 9, color: couleur('--encre'), weight: 3, fillColor: couleur('--bien'), fillOpacity: 1 }, { adresse: 'Le bien', rue: 'La rue', commune: 'La commune' }[echelle]);
   return (sites) => {
     if (signal.aborted) return;
-    for (const s of sites) repere([s.lat, s.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: couleur('--urgent'), fillOpacity: 0.9 }, `Ancien site : ${s.nom}`);
+    for (const s of sites) repere([s.lat, s.lon], { radius: 6, color: couleur('--carte'), weight: 1.5, fillColor: couleur('--urgent'), fillOpacity: 0.9 }, `Ancien site : ${s.nom}`);
   };
 }

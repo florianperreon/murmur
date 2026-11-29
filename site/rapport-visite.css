@@ -1,18 +1,18 @@
 /* Liste de visite : de grandes lignes à toucher d'un pouce. */
 .visite-liste { display: grid; gap: 20px 32px; }
 @media (min-width: 760px) { .visite-liste:has(.visite-colonne + .visite-colonne) { grid-template-columns: 1fr 1fr; } }
-.visite-colonne { min-width: 0; padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; overflow-wrap: anywhere; }
+.visite-colonne { min-width: 0; padding: 18px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); overflow-wrap: anywhere; }
 .visite-colonne h3 { font-size: 1.3rem; }
-.visite-colonne h4 { margin: 18px 0 2px; font: 600 1rem/1.4 var(--police); }
+.visite-colonne h4 { margin: 18px 0 2px; font: var(--gras) 1rem/1.4 var(--police); }
 .visite-colonne h4 .note { font-weight: 400; }
 .coches { list-style: none; margin: 0; padding: 0; }
 .coches li + li { border-top: 1px solid var(--trait); }
 .coches label { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 11px 0; cursor: pointer; }
-.coches input { width: 24px; height: 24px; accent-color: var(--accent); }
+.coches input { width: 24px; height: 24px; accent-color: var(--trace); }
 .coches label:has(:checked) span { color: var(--doux); text-decoration: line-through; }
 .visite-etat { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin: 0 0 12px; }
 .visite-etat p { margin: 0; }
-.visite-etat .perdues { color: var(--urgent); font-weight: 600; }
+.visite-etat .perdues { color: var(--urgent); font-weight: var(--gras); }
 .visite-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
 .visite-actions .bouton:disabled { opacity: .5; cursor: default; }
 .visite-copie { margin-top: 12px; }

@@ -1,10 +1,8 @@
 /* Espace expert : s'ajoute à style.css. */
-.expert h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
 .expert h2 { font-size: 1.4rem; margin: 0 0 12px; letter-spacing: -.015em; }
 .expert main > section { padding-top: 28px; }
 .expert .erreur:empty { display: none; }
 .expert .retour { display: inline-block; padding: 8px 0; }
-.expert .haut .discret { padding: 8px 4px; }
 #connexion { max-width: 520px; }
 #connexion form { margin-top: 28px; } #connexion .erreur { margin: 0 0 16px; }
 .titre { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
@@ -13,36 +11,34 @@
 #demandes li { border-bottom: 1px solid var(--trait); }
 #demandes a { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 16px 4px; text-decoration: none; }
 #demandes a:hover { background: var(--carte); }
-#demandes strong { font-weight: 600; font-size: 1.15rem; overflow-wrap: anywhere; }
+#demandes strong { font-weight: var(--gras); font-size: 1.15rem; overflow-wrap: anywhere; }
 #demandes .etat { grid-row: span 2; align-self: center; text-align: right; }
-.etat { font-weight: 600; color: var(--doux); } .etat.nouvelle { color: var(--urgent); } .etat.cours { color: var(--attention); }
+.etat { font-weight: var(--gras); color: var(--doux); } .etat.nouvelle { color: var(--urgent); } .etat.cours { color: var(--attention); }
 #abandonnees { margin-bottom: 48px; } #abandonnees p { margin: 0 0 12px; }
 #abandonnees ul { padding-left: 20px; overflow-wrap: anywhere; font-size: .9rem; } #abandonnees .second { margin-top: 12px; }
 #compteurs { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 0 8px; }
 #compteurs div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 #compteurs dt { font-weight: 400; color: var(--doux); font-size: .95rem; }
-#compteurs dd { margin: 0; font-size: 1.8rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#compteurs dd { margin: 0; font-size: 1.8rem; font-weight: var(--gras); line-height: 1.1; font-variant-numeric: tabular-nums; }
 
 .colonnes { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 24px; }
 .infos { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 20px; margin: 0 0 32px; }
 .infos dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .photos { display: grid; gap: 28px; }
 .photos figure { margin: 0; }
-.photos button { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: var(--trait); cursor: zoom-in; overflow: hidden; }
+.photos button { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--rayon-carte); background: var(--trait); cursor: zoom-in; overflow: hidden; }
 .photos img { display: block; width: 100%; height: auto; min-height: 120px; }
-.photos figcaption { margin-top: 8px; font-weight: 600; }
-.photos .absente { margin: 0; padding: 40px 16px; border: 2px dashed #8b94a7; border-radius: 8px; text-align: center; color: var(--doux); }
+.photos figcaption { margin-top: 8px; font-weight: var(--gras); }
+.photos .absente { margin: 0; padding: 40px 16px; border: 2px dashed var(--contour); border-radius: var(--rayon-carte); text-align: center; color: var(--doux); }
 .expert .fiche h2 { margin-bottom: 4px; } .expert .fiche fieldset { margin-top: 20px; }
-.niveaux-choix { flex-direction: column; } .niveaux-choix label { font-weight: 600; }
+.niveaux-choix { flex-direction: column; } .niveaux-choix label { font-weight: var(--gras); }
 .expert textarea { resize: vertical; }
 .actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
-.second { display: inline-block; padding: 11px 16px; border: 1px solid var(--encre); border-radius: 8px; background: var(--carte); color: var(--encre); font: 600 1rem/1.2 var(--police); text-decoration: none; cursor: pointer; }
-.second:hover { background: var(--fond); } .second:disabled { opacity: .6; cursor: default; }
-.publie { margin-top: 28px; padding-top: 24px; border-top: 3px solid var(--encre); }
+.publie { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--encre); }
 .publie .champ { margin: 12px 0 0; } .publie .actions { justify-content: flex-start; margin-bottom: 12px; }
 .effacer { margin-top: 48px; border-top: 1px solid var(--trait); } .effacer .discret { color: var(--urgent); }
 
-#zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--encre); color: #fff; }
+#zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; }
 #zoom[open] { display: grid; grid-template-rows: auto 1fr; }
 #zoom form { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; }
 #zoom > div { overflow: auto; min-height: 0; } #zoom img { display: block; margin: 0 auto; }
