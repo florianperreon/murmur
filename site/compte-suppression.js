@@ -36,7 +36,7 @@ let oublier = () => {};
 export const suppressionEnCours = () => enCours;
 
 function dire(texte = '') {
-  ecrire($('#s-erreur'), texte);
+  ecrire($('#s-erreur'), texte, 'Previo : suppression de mon compte');
   if (texte) $('#s-erreur').scrollIntoView({ block: 'nearest' });
 }
 const texteDe = (e) => MESSAGES[e.code] ?? e.message;

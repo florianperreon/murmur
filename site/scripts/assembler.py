@@ -102,7 +102,7 @@ def lue(chemin, motif):
     m = re.search(motif, (depot / 'site' / chemin).read_text(encoding='utf-8'))
     return m[1] if m else ''
 contact = lue('config.js', r"contact:\s*'([^']*)'")
-ailleurs = [(f'site/{n}', m) for n in pages for m in re.findall(r'mailto:([^"]+)', (depot / 'site' / n).read_text(encoding='utf-8'))]
+ailleurs = [(f'site/{n}', m) for n in pages for m in re.findall(r'mailto:([^"?]*)', (depot / 'site' / n).read_text(encoding='utf-8'))]
 ailleurs.append(('site/supabase/functions/_shared/stripe.ts', lue('supabase/functions/_shared/stripe.ts', r"CONTACT = '([^']*)'")))
 if not contact: erreurs.append('site/config.js : contact absent')
 erreurs += [f'{ou} : contact « {m} », « {contact} » dans config.js' for ou, m in ailleurs if m != contact]

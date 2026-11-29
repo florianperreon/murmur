@@ -1,3 +1,4 @@
+import { extrait, lienContact, montrerAdresse } from './contact.js';
 import { pret, lireAvis } from './db.js';
 
 // La phrase fixe qui accompagne chaque niveau. À relire par l'expert de l'équipe.
@@ -66,6 +67,23 @@ function remplir(ref, ligne, fictif) {
   $('#date').dateTime = ligne.published_at;
   $('#date').textContent = date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   $('#reference').textContent = ref.slice(0, 8);
+  proposerExpert(ligne, fictif);
+}
+
+// Un e-mail préparé avec ce que la fiche affiche : ni référence, ni lien de l'avis, ni donnée de compte. Rien pour un exemple fictif.
+function proposerExpert(ligne, fictif) {
+  const presse = ligne.verdict !== 'rien d\'urgent';
+  const affiche = [['Logement et inquiétude', sujet(ligne)], ['Premier avis', $('#niveau').textContent], ['Ce qui se voit', extrait(ligne.observed, 300)]];
+  const lien = lienContact({
+    sujet: 'Previo : mise en relation avec un expert',
+    lignes: ['Bonjour,', '', 'Je souhaite être mis en relation avec un expert.', '',
+      ...affiche.filter(([, t]) => t).map(([nom, t]) => `${nom} : ${t}`), '',
+      'Commune du logement : ', 'Mes disponibilités : ', 'Mon téléphone : '],
+  });
+  $('#expert').hidden = fictif || !lien;
+  $('#expert-lien').href = lien;
+  $('#expert-lien').classList.toggle('sec', !presse);
+  $('#imprimer').classList.toggle('sec', presse && !$('#expert').hidden);
 }
 
 async function charger() {
@@ -99,6 +117,7 @@ $('#demo').hidden = pret;
 $('#exemples').hidden = pret;
 if (!pret && !location.hash) history.replaceState(null, '', `#${racine}2`);
 for (const b of document.querySelectorAll('[data-relire]')) b.addEventListener('click', () => charger());
+montrerAdresse($('#expert-adresse'));
 $('#imprimer').addEventListener('click', () => window.print());
 window.addEventListener('hashchange', () => { window.scrollTo(0, 0); charger(); });
 charger();

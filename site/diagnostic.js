@@ -64,11 +64,11 @@ function remettreSaisie() {
 }
 
 // Un seul message à la fois, placé sous le champ concerné et lu avec lui.
-function signaler(texte = '', conteneur = null) {
+function signaler(texte = '', conteneur = null, sujet = '') {
   form.querySelectorAll('[aria-invalid]').forEach((c) => { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); });
   const zone = $('#erreur');
   if (conteneur) conteneur.after(zone); else form.querySelector('.pied').prepend(zone);
-  ecrire(zone, texte);
+  ecrire(zone, texte, sujet);
   const champ = conteneur?.querySelector('input, select, textarea');
   if (!champ) return;
   champ.setAttribute('aria-invalid', 'true');
@@ -350,7 +350,7 @@ form.addEventListener('submit', async (e) => {
     const refus = /^(22|23|42|PGRST)/.test(err?.code) || /^4/.test(err?.status);
     signaler(refus
       ? `L’envoi a été refusé.${contact ? ` Écrivez-nous : ${contact}.` : ' Réessayez plus tard.'} Vos réponses et vos photos sont toujours là.`
-      : `L’envoi a échoué. Vérifiez votre connexion et réessayez : vos photos sont toujours là.${contact ? ` Si l’échec se répète, écrivez-nous : ${contact}.` : ''}`);
+      : `L’envoi a échoué. Vérifiez votre connexion et réessayez : vos photos sont toujours là.${contact ? ` Si l’échec se répète, écrivez-nous : ${contact}.` : ''}`, null, 'Previo : échec de l’envoi de photos');
   } finally {
     boutons.forEach((b) => { b.disabled = false; });
     if (!envoye) { $('#suite').textContent = 'Envoyer'; $('#compte').textContent = ''; }

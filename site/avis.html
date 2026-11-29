@@ -27,7 +27,7 @@
       <li><a href="#00000000-0000-4000-8000-000000000004">En attente</a></li>
     </ul>
   </nav>
-  <noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+  <noscript><p class="bandeau">Cette page a besoin de JavaScript. Pour nous écrire&nbsp;: <a class="adresse" href="mailto:previo.immo@gmail.com?subject=Previo%20%3A%20lecture%20d%E2%80%99un%20avis" target="_blank" rel="noopener">previo.immo@gmail.com</a>.</p></noscript>
 
   <main>
     <section data-etat="chargement" hidden><h1 tabindex="-1">Recherche de votre avis…</h1></section>
@@ -78,6 +78,11 @@
           <p class="note">Publié le <time id="date"></time>. Référence&nbsp;: <code id="reference"></code></p>
         </div>
       </article>
+      <div id="expert" class="expert" hidden>
+        <p class="action"><a id="expert-lien" class="bouton" target="_blank" rel="noopener" aria-describedby="expert-note">Être mis en relation avec un expert</a></p>
+        <p id="expert-note" class="note">Votre messagerie s’ouvre sur un message qui reprend cet avis&nbsp;: relisez-le, complétez-le, puis envoyez-le vous-même. Nous ne garantissons ni expert ni délai. En cas d’urgence, appelez directement un professionnel.</p>
+        <p id="expert-adresse" class="note"></p>
+      </div>
       <p class="action"><button type="button" id="imprimer" class="bouton">Imprimer / PDF</button></p>
     </section>
   </main>
