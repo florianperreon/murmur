@@ -51,18 +51,23 @@ export function bilan(cartes, nb) {
   return `${nb ? pluriel(nb, 'fichier lu', 'fichiers lus') : 'Aucun diagnostic lu'}${suite.length ? ` : ${suite.join(', ')}` : ''}.`;
 }
 
-export function tableau(cartes, { plusieurs }) {
+// L'aperçu du rapport : le nom du diagnostic reste écrit, le reste n'est pas dans la page. Faux texte sous le flou.
+const floue = (texte) => [el('span', { class: 'flou', 'aria-hidden': 'true' }, texte), el('span', { class: 'masque doc-sr' }, 'Dans le rapport complet')];
+
+/** `apercu` : ce que disent les données publiques d'un document non déposé est flouté ; un document déposé reste lisible. */
+export function tableau(cartes, { plusieurs, apercu = false }) {
   const voir = (c) => c.surprises.length || c.niveau === 'adresse';
   return el('table', { class: 'doc-table', role: 'table' },
     el('caption', { class: 'doc-sr' }, 'Vos documents : contrôles et résultat'),
     el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, ['Document', 'Contrôles avant lecture', 'Résultat'].map((t) => el('th', { scope: 'col', role: 'columnheader' }, t)))),
-    el('tbody', { role: 'rowgroup' }, cartes.map((c) => el('tr', { role: 'row' },
+    el('tbody', { role: 'rowgroup' }, cartes.map((c) => (apercu && !c.deposee ? el('tr', { role: 'row' }, el('th', { scope: 'row', role: 'rowheader' }, TITRES[c.type]),
+      el('td', { role: 'cell' }, floue('Cette ligne se lit dans le rapport complet de ce bien.')), el('td', { role: 'cell', class: 'doc-resultat' }, floue('À débloquer'))) : el('tr', { role: 'row' },
       el('th', { scope: 'row', role: 'rowheader' }, TITRES[c.type], c.deposee && plusieurs(c) && el('small', {}, c.nom)),
       el('td', { role: 'cell' }, controles(c), c.deposee && c.raison && c.niveau !== 'adresse' ? el('p', { class: 'doc-raison' }, c.raison) : null,
         c.niveau !== 'adresse' && c.lignes.length ? extrait(c.lignes) : null, c.surprises.length ? null : c.notes.map((t) => el('p', { class: 'doc-note' }, t))),
       el('td', { role: 'cell', class: 'doc-resultat' }, pastille(c.niveau), c.perime && c.niveau !== 'perime' ? pastille('perime') : null, aRelire(c),
         voir(c) ? el('button', { type: 'button', class: 'lien doc-voir', onclick: () => { const t = document.getElementById(`doc-${c.id}`); t?.scrollIntoView({ block: 'start' }); t?.focus({ preventScroll: true }); } },
-          'Voir le détail', el('span', { class: 'doc-sr' }, ` : ${TITRES[c.type]}`)) : null)))));
+          'Voir le détail', el('span', { class: 'doc-sr' }, ` : ${TITRES[c.type]}`)) : null))))));
 }
 
 const VISIBLES = 5;
