@@ -39,12 +39,35 @@
 .annonce p { margin: 0; }
 .imprecis { background: var(--attention-pale); color: var(--encre); }
 
-.autre { margin-top: 16px; }
-.autre > summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--lien); text-decoration: underline; cursor: pointer; list-style: none; }
-.autre > summary::-webkit-details-marker { display: none; }
-[data-etat=accueil] .autre > summary, [data-etat=echec] .autre > summary { display: none; }
-.autre .cherche { max-width: none; margin: 10px 0 8px; padding-right: 6px; }
-.autre .an-bloc { max-width: none; margin-right: 6px; }
+/* La recherche, sur une ligne en haut dès qu'un bien est demandé ; sous le titre sinon. */
+.haut-rapport { display: flex; flex-direction: column; }
+[data-etat=accueil] .titre-rapport, [data-etat=echec] .titre-rapport { order: -1; }
+.recherche { padding-top: 22px; }
+.recherche .cherche { max-width: none; margin: 0; }
+.recherche .message:empty { min-height: 0; margin: 0; }
+.recherche .an-bloc { max-width: none; }
+.vie-privee summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); font-size: .9rem; text-decoration: underline; cursor: pointer; }
+[data-etat=accueil] .vie-privee summary, [data-etat=echec] .vie-privee summary { display: none; }
+:is([data-etat=lecture], [data-etat=pret]) .recherche .barre { flex-direction: row; gap: 8px; }
+:is([data-etat=lecture], [data-etat=pret]) .recherche .barre .bouton { width: auto; white-space: nowrap; }
+:is([data-etat=lecture], [data-etat=pret]) .titre-rapport { padding-top: 12px; }
+:is([data-etat=lecture], [data-etat=pret]) .recherche :is(p:has(> button), .vie-privee) { display: inline-block; margin: 0 18px 0 0; vertical-align: top; }
+.recherche p:has(> button[hidden]) { display: none !important; }
+
+/* Le scan, pendant la lecture : thème Nuit, plein écran. */
+.scan { --encre: var(--nuit-encre); --doux: var(--nuit-doux); --focus: var(--nuit-attention); width: 100%; height: 100%; max-width: none; max-height: none; padding: 24px var(--marge); border: 0; border-radius: 0; background: var(--nuit); color: var(--encre); text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s, display .25s allow-discrete, overlay .25s allow-discrete; }
+.scan[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 18px); opacity: 1; pointer-events: auto; }
+@starting-style { .scan[open] { opacity: 0; } }
+body:has(.scan[open]) { overflow: hidden; }
+.scan p { margin: 0; }
+.scan-sur { color: var(--nuit-attention); font: 500 .82rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.scan-lieu { max-width: 100%; font: var(--gras) clamp(1.25rem, 2.4vw, 1.9rem)/1.2 var(--titres); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.scan-pastille { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 1px solid var(--nuit-trait); border-radius: var(--rayon-rond); background: var(--nuit-haut); color: var(--doux); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.scan-pastille i { width: 7px; height: 7px; border-radius: 50%; background: var(--nuit-ok); }
+.scan-scene { position: relative; flex: 0 1 380px; width: min(560px, 100%); min-height: 120px; }
+.scan-scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: normal; }
+.scan button { min-height: 44px; padding: 0 22px; border: 1px solid var(--nuit-contour); border-radius: var(--rayon); background: none; color: var(--encre); font: var(--gras) 1rem/1 var(--titres); cursor: pointer; }
+.scan button:hover { background: var(--nuit-creux); }
 
 .progression { margin-top: 28px; }
 .progression p { margin: 0 0 8px; font-weight: var(--gras); }
@@ -139,7 +162,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
 @media print {
   @page { margin: 14mm; }
   body { font-size: 10pt; }
-  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .autre, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
+  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .recherche, .scan, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
   .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
