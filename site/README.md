@@ -67,7 +67,7 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
    Google (facultatif) : client OAuth « Application Web » chez Google, au nom de Previo, avec l'URI de retour
    `https://<projet>.supabase.co/auth/v1/callback` ; identifiant et secret saisis dans
    Providers > Google, jamais dans le dépôt ; URL Configuration : Site URL et Redirect URLs
-   (`…/site/**`).
+   (`https://previo.immo/site/**`).
 4. Project Settings > API Keys : copier l'adresse du projet et la clé
    **publishable** dans `config.js`. Jamais la clé `secret` ni `service_role` :
    le dépôt est public.
@@ -147,8 +147,18 @@ Sources, lues le 29 novembre 2026. Stripe : [versions](https://docs.stripe.com/a
 Supabase : [secrets](https://supabase.com/docs/guides/functions/secrets), [réglages](https://supabase.com/docs/guides/functions/function-configuration), [clés](https://supabase.com/docs/guides/api/api-keys), [déploiement](https://supabase.com/docs/guides/functions/deploy).
 Brevo : [envoi](https://developers.brevo.com/reference/sendtransacemail), [idempotence](https://developers.brevo.com/docs/heterogenous-versions-batch-emails.md).
 
+## Adresse du site
+
+`https://previo.immo/site/` : fichier `CNAME` à la racine du dépôt, GitHub Pages. `florianperreon.github.io/murmur/` y renvoie (301).
+Elle est aussi écrite dans `scripts/livrer.sh` (`URL_PROD`), dans `SITE` (`supabase/functions/_shared/stripe.ts` : redéployer
+`stripe-session` après un changement) et dans Supabase (URL Configuration). L’URI de retour déclarée chez Google est celle de Supabase : elle ne change pas.
+
+Dès que le certificat est émis : GitHub, Settings > Pages > **Enforce HTTPS**. Jusqu'au 13 décembre 2026, une livraison se vérifie
+en http si le certificat est refusé, et le dit. Ensuite, retirer ce repli (`choisir_adresse`) et `crypto.randomUUID` de `session.js`.
+
 ## Avant de diffuser le lien
 
+- HTTPS imposé sur previo.immo.
 - Remplir `contact` dans `config.js`, vide pour l'instant : `legal.html` dit alors que l'adresse n'est
   pas ouverte. Rempli, il s'affiche dans `legal.html` et dans le message d'un envoi refusé.
 - Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
