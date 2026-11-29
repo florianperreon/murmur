@@ -3,7 +3,14 @@
 .encart { position: fixed; z-index: 30; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); width: min(392px, calc(100vw - 48px)); border: 1px solid var(--nuit-trait); border-radius: var(--rayon-tuile); background: var(--nuit-haut); color: var(--nuit-encre); box-shadow: 0 8px 24px rgb(11 20 35 / .25); animation: ex-entree .5s cubic-bezier(.2, .8, .2, 1) .4s both; --focus: var(--nuit-attention); --p: 88px; }
 body.page-rapport:not([data-etat=pret]) .encart, body:has(.scan[open]) .encart, body:has(.mesure:not([hidden])) .encart { display: none; }
 :root:has(.encart:not([hidden])) { scroll-padding-bottom: calc(var(--h-encart, 0px) + 36px); }
-:root:has(.encart:not([hidden])) .pied-note { padding-bottom: calc(var(--h-encart, 0px) + 36px); }
+/* Au bas du pied, la note passe à côté de l'encart ; les liens restent au-dessus. Encart pleine largeur : sous la note. */
+@media screen {
+  :root:has(.encart:not([hidden])) .pied-note { padding-right: max(0px, var(--l-encart) - max(var(--marge), (100vw - var(--page)) / 2 + var(--marge))); --l-encart: 432px; }
+  :root:has(.encart.reduit) .pied-note { --l-encart: 116px; }
+}
+@media screen and (min-width: 761px) { :root:has(.encart:not([hidden])) .pied-nuit .pied-liens { margin-bottom: max(0px, var(--h-encart, 0px) - 45px); } }
+@media screen and (max-width: 900px) { :root:has(.encart:not([hidden], .reduit)) .pied-note { padding: 14px 0 calc(var(--h-encart, 0px) + 12px); } }
+@media screen and (max-width: 900px) and (min-width: 761px) { :root:has(.encart:not([hidden], .reduit)) .pied-nuit .pied-liens { margin-bottom: 0; } }
 .encart a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; min-height: calc(var(--p) + 32px); padding: 16px 60px 16px 16px; border-radius: inherit; color: inherit; text-decoration: none; }
 .encart a:focus-visible, .encart button:focus-visible { outline-color: var(--focus); }
 .ex-pastille { display: block; width: var(--p); height: var(--p); }
