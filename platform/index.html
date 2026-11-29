@@ -495,6 +495,14 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.identite #r-meta,.identite #r-enr,.identite #copier{display:none!important}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
+/* Un clic sur la carte ouvre le bien dans Google Maps ; la pastille apparaît au survol (toujours visible au doigt) */
+#mini-carte .maplibregl-canvas-container,#mini-carte canvas{cursor:pointer!important}
+.identite .id-actions{display:none}
+.id-gmaps{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--encre);text-decoration:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 3px rgba(12,18,34,.12);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s}
+.id-gmaps svg{width:10px;height:10px}
+.id-carte:hover .id-gmaps,.id-gmaps:focus-visible{opacity:1;transform:none}
+@media(pointer:coarse){.id-gmaps{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.id-gmaps{transition:none}}
 
 .scan-analyse:focus{outline:none}
 /* Bandeau « À savoir » entre le logo et les tarifs : des chiffres publics qui défilent, sourcés au survol */
@@ -652,9 +660,9 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </div>
 <main id="rapport" class="page rapport" aria-live="polite">
   <div class="titre-rapport identite">
-    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D au milieu de son quartier, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p></div>
+    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D au milieu de son quartier, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p><a class="id-gmaps" id="id-gmaps" target="_blank" rel="noopener" href="#">Google Maps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div class="id-texte"><h1 id="r-titre"></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta"></p><p id="r-enr" hidden></p>
-    <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button><a class="secondaire petit" id="r-gmaps" target="_blank" rel="noopener" href="#">Ouvrir dans Google Maps</a></div></div>
+    <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button></div></div>
   </div>
   <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
 
@@ -1017,7 +1025,7 @@ function lancer(ctx){
 $('#copier').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copier').textContent='Lien copié'}catch(e){$('#copier').textContent='Copie impossible'}setTimeout(()=>$('#copier').textContent='Copier le lien du rapport',1800)};
 
 /* Fiche d'identité : mini-carte (vue aérienne IGN ou plan OSM) et étiquettes du bien */
-let miniCarte=null,miniTour=null;
+let miniCarte=null,miniTour=null;let gmapsUrl='';
 const ICO_T={type:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   an:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4"/></svg>',
   surf:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 7h4V3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
@@ -1041,7 +1049,7 @@ function centre(g){const P=g.type==='Polygon'?[g.coordinates]:g.coordinates;let 
 function hauteurDe(p){return p.hauteur>0?p.hauteur:p.nombre_d_etages>0?p.nombre_d_etages*3:6}
 async function initMiniCarte(ctx){
   const el=$('#mini-carte');if(!el||ctx.lat==null)return;
-  const g=$('#r-gmaps');if(g)g.href=`https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
+  gmapsUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ctx.label||`${ctx.lat},${ctx.lon}`)}`;const g=$('#id-gmaps');if(g)g.href=gmapsUrl;
   if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}
   try{await chargerMapLibre()}catch(e){el.innerHTML='<p class="absent" style="padding:16px">Vue 3D indisponible.</p>';return}
     const ville=ctx.mode==='commune';
@@ -1062,6 +1070,7 @@ async function initMiniCarte(ctx){
     if('ResizeObserver' in window)new ResizeObserver(()=>miniCarte&&miniCarte.resize()).observe(el.parentElement);
     miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.35,position:[1.4,215,35]})}catch(e){}});
     const replier=()=>{const a=el.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}};miniCarte.once('idle',replier);setTimeout(replier,1500);
+    miniCarte.on('click',()=>{if(gmapsUrl)open(gmapsUrl,'_blank','noopener')}); /* un clic (pas un glisser) ouvre Google Maps */
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
     document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?45:0,bearing:v==='3d'?-25:0,duration:900});
       document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
