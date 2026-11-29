@@ -187,7 +187,7 @@ Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans
 navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
 cartes déjà lues) : liste dans
 [legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
-technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
+technique (fichiers du site à jour, pas ceux des pages de l'équipe) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
 Ces stockages sont propres à chaque adresse : ceux de florianperreon.github.io (avant le 29 novembre 2026)
 n'ont pas suivi à previo.immo et restent dans le navigateur, service worker compris.
 
@@ -329,7 +329,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
 | 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
