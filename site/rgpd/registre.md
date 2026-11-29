@@ -203,7 +203,7 @@ cartes déjà lues, place dans la page) : liste dans
 
 | | |
 |---|---|
-| Finalité | « Savoir si ce prix convient », sans rien vendre |
+| Finalité | « Savoir si ce prix convient », sans rien vendre. Après le clic : « Le paiement n’est pas encore ouvert : rien n’est débité, aucune donnée de paiement n’est demandée. Votre rapport vous est offert. » |
 | Base légale (à valider) | Intérêt légitime : améliorer le service |
 | Personnes | Visiteurs et personnes connectées |
 | Données | « offre, prix et moyen de paiement choisis, réponse à « À ce prix, l’auriez-vous pris ? », chapitre d’où vient le clic » ; jamais l'adresse du bien ni un texte saisi. Dans l'onglet : « le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse) » |
