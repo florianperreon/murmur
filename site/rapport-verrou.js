@@ -78,7 +78,7 @@ function peindre() {
     : `${n ? `${n} point${n > 1 ? 's' : ''} sur ${liste.length} en alerte ou en vigilance. ` : ''}La synthèse et le premier point sont lisibles, et vos documents peuvent être déposés. Le rapport complet ouvre les ${liste.length - 1} autres points, ce qui est attendu de chaque diagnostic, votre liste pour la visite et ce qui entoure le bien.`;
   $('gate-prix').textContent = `${euros(OFFRES[1].total)} le rapport, ${euros(OFFRES[3].total)} les 3, ${euros(OFFRES[10].total)} les 10.`;
   $('gate-actions').hidden = Boolean(ouvert);
-  $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent} ${ouvert ? 'Rapport complet.' : 'Aperçu gratuit.'}`;
+  $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent} ${$('pannes').hidden ? '' : `${$('pannes-texte').textContent} `}${ouvert ? 'Rapport complet.' : 'Aperçu gratuit.'}`;
   if (ouvert && !ouvert.vu) {
     noter(d, { vu: true });
     mesurer('rapport_debloque', { offre: ouvert.offre, prix: OFFRES[ouvert.offre].total });
