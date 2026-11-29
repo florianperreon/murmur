@@ -2,7 +2,6 @@
 // Simple affichage (classe « apercu », guichet.css) : rien n'est protégé.
 import { afficherSynthese, creer } from './rapport-affichage.js';
 import { icone } from './rapport-icones.js';
-import { ouvrirConnexion } from './connexion.js';
 import { aRegarder } from './rapport-chapitres.js';
 import { OFFRES, accepterLien, demandeDe, euros, lienTarifs, mesurer, noter, trouver } from './guichet.js';
 
@@ -70,12 +69,19 @@ function peindre() {
   }
 }
 
-// « J'ai déjà un compte » : la fenêtre de connexion. Le lien mène à la page du compte, dans un nouvel onglet par exemple.
+// « J'ai déjà un compte » : la fenêtre de connexion ; si elle ne se charge pas, le compte, dans un nouvel onglet.
 const connecte = () => { try { return localStorage.getItem('compte-acheteur') !== null; } catch { return false; } };
 const peindreCompte = () => { $('gate-compte').hidden = connecte(); };
-$('gate-compte').addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+$('gate-compte').addEventListener('click', async (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || $('gate-compte').target) return;
   e.preventDefault();
+  let ouvrirConnexion;
+  try { ({ ouvrirConnexion } = await import('./connexion.js')); } catch (x) {
+    console.error(x);
+    Object.assign($('gate-compte'), { target: '_blank', rel: 'noopener', textContent: 'Ouvrir mon compte (nouvel onglet)' });
+    $('annonce-etat').textContent = 'La fenêtre de connexion ne se charge pas. Le bouton ouvre maintenant votre compte dans un nouvel onglet.';
+    return;
+  }
   ouvrirConnexion({
     titre: 'Retrouver mon compte', raison: 'Le rapport reste ouvert. Connecté, vous pouvez y enregistrer cette analyse ; cela ne débloque pas encore le rapport.',
     dejaCompte: true, origine: $('gate-compte'),
