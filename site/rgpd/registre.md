@@ -262,6 +262,10 @@ appelés par votre navigateur » de la politique. L'adresse IP part toujours.
 Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouverte par
 Supabase).
 
+Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
+côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
+Textes prêts : [stripe.md](stripe.md).
+
 Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
@@ -288,7 +292,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
 | `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
-| Un crédit, un paiement, une vente réelle | CGV entières, nouvelle fiche « Ventes » |
+| `stripe` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [stripe.md](stripe.md) à reprendre ici, CGV entières |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
 tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
@@ -318,6 +322,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
