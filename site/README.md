@@ -119,6 +119,8 @@ renvoyer par son API (`webhooks-events/{id}/resend`).
 **Prix.** Deux lignes : `TOTAUX` (`guichet.js`) et `PRIX` (`supabase/functions/_shared/offres.ts`, puis redéployer). La clé est le nombre de
 rapports, donc de crédits : rien d'autre à changer côté serveur ni en base. `just check` refuse un écart, et dit quoi reprendre dans
 `tarifs.html`, `legal.html` et les scripts qui citent une offre. Une commande ouverte à l'ancien prix n'est pas encaissée.
+Un changement de prix coupe les mesures : celles d'avant ne se comparent pas. Les lire par leur propriété `prix`. Le 29 novembre 2026,
+1, 2 et 3 rapports à 32,99, 43,98 et 59,97 € sont devenus 1, 3 et 10 rapports à 1,99, 4,99 et 9,99 €.
 
 **Crédits.** Un achat de N rapports donne N crédits au compte, tenus par la base (règles dans `paypal.sql`).
 `unlock_report` en consomme un, une fois par bien ; un bien, c'est l'adresse telle qu'affichée, ou le lien d'annonce.
@@ -141,7 +143,7 @@ Mettre en route le mode test (l'utilisateur) :
    `previo.immo@gmail.com` (`replyTo`), suivi des ouvertures et des clics coupé dans le compte. Clé API dans le secret `BREVO_API_KEY`.
    Sans elle, paiement et remboursement marchent.
 7. `paypal: 'test'` dans `config.js`, par une livraison. Les retours sont fixés dans `SITE`.
-8. Essayer en admin, avec le compte Personal : payer, annuler, double clic, autre compte non admin, deux rapports. Au premier essai, vérifier dans PayPal
+8. Essayer en admin, avec le compte Personal : payer, annuler, double clic, autre compte non admin, trois rapports. Au premier essai, vérifier dans PayPal
    ce que la doc lue ne montre pas : le `token` ajouté aux adresses de retour et d'annulation, `payee.merchant_id` dans la commande (sans lui, rien ne s'ouvre), le lien `up` d'un remboursement, `disputed_transactions` d'un litige.
 
 Avant le mode réel : compte PayPal **Business** vérifié au nom de la société (SIRET, TVA, facturation), CGV, rétractation et sa renonciation, médiateur, accord Brevo,
