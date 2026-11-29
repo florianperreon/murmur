@@ -4,20 +4,29 @@ import { compter } from './db.js';
 import { monter } from './compte-formulaire.js';
 import { deconnecter, pret, supabase, surChangement, utilisateur } from './session.js';
 
-const FEUILLES = ['style', 'accueil', 'contexte', 'avis', 'compte', 'expert', 'roadmap']; // une nouvelle feuille s'ajoute ici
+const FEUILLES = ['style', 'accueil', 'contexte', 'rapport', 'rapport-visite', 'rapport-autour', 'documents', 'guichet', 'avis', 'compte', 'expert', 'roadmap', 'legal', 'mesure']; // une nouvelle feuille s'ajoute ici
 const USAGES = {
-  '--encre': 'Texte, titres, traits forts, fonds sombres.',
+  '--encre': 'Texte, titres, traits forts, fond du choix actif.',
   '--doux': 'Texte secondaire : notes, aides, liens discrets.',
   '--fond': 'Fond de page.',
+  '--creux': 'Colonne, ligne survolée.',
   '--carte': 'Fond des fiches, des champs et des fenêtres.',
   '--trait': 'Filets et séparations. Décoratif : ne porte jamais seul une information.',
-  '--accent': 'Bouton principal, contour de focus, repères. Orange : jamais pour du texte. Bleu, sur l’accueil : liens compris.',
-  '--teinte': 'Fond d’un élément survolé.',
+  '--contour': 'Contour de champ, de choix, de zone de dépôt : 3 au moins avec son fond.',
+  '--accent': 'Bouton principal et filets décoratifs. Trop clair pour du texte, un tracé ou un contour : --trace, --focus.',
+  '--accent-survol': 'Bouton principal survolé.', '--sur-accent': 'Texte sur --accent.',
+  '--lien': 'Liens et boutons-liens, soulignés.', '--trace': 'Barres, progression, coches, tracés de carte.', '--focus': 'Contour de focus au clavier.',
+  '--ok-aplat': 'Pastille et étiquette « sans vigilance ».', '--attention-aplat': 'Pastille, étiquette, filet « vigilance ».', '--document-aplat': 'Pastille et étiquette « document à demander ».',
+  '--urgent-aplat': 'Pastille, étiquette, bouton de suppression.', '--indispo-aplat': 'Pastille « donnée indisponible ».',
+  '--sur-aplat': 'Texte sur un aplat clair.', '--sur-urgent': 'Texte sur --urgent-aplat.', '--urgent-survol': 'Suppression survolée, texte sur --urgent-pale.',
+  '--teinte': 'Encadré d’information.', '--attention-pale': 'Encadré d’attention.', '--avertissement': 'Bandeau, exemple fictif, conflit, point à compléter.', '--urgent-pale': 'Carte bloquée.',
+  '--extrait': 'Citation d’un document.', '--extrait-trait': 'Contour d’une citation.', '--bien': 'Le bien, sur la carte, cerné d’encre.',
+  '--voile': 'Derrière une fenêtre.',
   '--ok': 'Niveau « rien d’urgent ».',
   '--attention': 'Niveau « expert recommandé », fait à vérifier.',
   '--urgent': 'Niveau « expert urgent », erreurs, suppressions.',
 };
-const FONDS = ['--fond', '--carte', '--encre'];
+const FONDS = ['--fond', '--carte', '--creux'];
 const DELAI = 15000;
 
 const $ = (s) => document.querySelector(s);
@@ -370,21 +379,29 @@ function calculer(couleur) {
   return c;
 }
 
-// Les variables de couleur telles que les voit une page : celles de style.css, puis celles de ses autres feuilles.
-function palette(textes, feuilles, noms) {
+// Les jetons de style.css, tels que les voit la page (thème Papier) ou l'en-tête (classe « haut », thème Nuit).
+function palette(textes, feuilles, noms, classe = '') {
   const sonde = el('div');
   const racine = sonde.attachShadow({ mode: 'open' });
   racine.adoptedStyleSheets = [HOTE, ...noms.map((n) => feuilles.get(n))];
+  const dedans = el('div', '', classe);
+  racine.append(dedans);
   $('#charte').append(sonde);
-  const valeurs = getComputedStyle(sonde);
+  const valeurs = getComputedStyle(dedans);
   const variables = [...new Set(noms.flatMap((n) => blocs(textes.get(n)).filter((b) => b.selecteur === ':root').flatMap((b) => [...b.corps.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))))];
-  const lues = new Map(variables.map((n) => [n, valeurs.getPropertyValue(n).trim()]));
+  const jetons = variables.filter((n) => n !== '--logo');
+  const lues = new Map(jetons.map((n) => [n, valeurs.getPropertyValue(n).trim()]));
   sonde.remove();
-  return { couleurs: new Map([...lues].filter(([, v]) => CSS.supports('color', v))), polices: [...lues].filter(([, v]) => !CSS.supports('color', v) && CSS.supports('font-family', v) && v.includes(',')) };
+  const estPolice = (v) => !CSS.supports('color', v) && CSS.supports('font-family', v) && v.includes(',');
+  return { couleurs: new Map([...lues].filter(([, v]) => CSS.supports('color', v))), polices: [...lues].filter(([, v]) => estPolice(v)), formes: [...lues].filter(([, v]) => v && !CSS.supports('color', v) && !estPolice(v)) };
 }
 
 function dessinerCouleurs(textes, feuilles) {
-  const palettes = [['Toutes les pages sauf l’accueil', palette(textes, feuilles, ['style'])], ['Accueil', palette(textes, feuilles, ['style', 'accueil'])]];
+  const papier = palette(textes, feuilles, ['style']);
+  const nuit = palette(textes, feuilles, ['style'], 'haut');
+  // En thème Nuit, seules les variables redéfinies sont montrées.
+  for (const [nom, v] of [...nuit.couleurs]) if (papier.couleurs.get(nom) === v && !FONDS.includes(nom)) nuit.couleurs.delete(nom);
+  const palettes = [['Thème Papier', papier], ['Thème Nuit (en-tête, haut de l’accueil, pied)', { ...nuit, polices: [] }]];
   for (const [titre, { couleurs, polices }] of palettes) {
     const ul = el('ul', '', 'ds-couleurs');
     ul.append(...[...couleurs].map(([nom, valeur]) => {
@@ -400,8 +417,9 @@ function dessinerCouleurs(textes, feuilles) {
       return li;
     }));
     $('#ds-variables').append(el('h3', titre), ul);
-    $('#ds-police').append(...($('#ds-police').childNodes.length ? [' ; '] : []), `${titre.toLowerCase()}, `, ...polices.flatMap(([nom, v], i) => [...(i ? [' et '] : []), el('code', `${nom} : ${v}`)]));
+    $('#ds-police').append(...polices.flatMap(([nom, v], i) => [...(i ? [' ; '] : []), el('code', `${nom} : ${v}`)]));
   }
+  $('#ds-formes').append(tableau(['Jeton', 'Valeur'], papier.formes.map(([nom, v]) => [[el('code', nom)], [el('code', v)]]), 'Aucun.'));
   const dures = inventaire(textes, /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi);
   $('#ds-dures').append(tableau(['Couleur', 'Écrite', 'Feuilles'], dures.map((d) => [[pastille(d.valeur), el('code', d.valeur)], `${d.n} fois`, [...d.ou].join(', ')]), 'Aucune.'));
   const copies = dures.flatMap((d) => {

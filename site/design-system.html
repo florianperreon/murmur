@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Design system · Baraque O Pourquoi ?</title>
   <script src="fraicheur.js" async></script>
-  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:400,600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|space-grotesk:500,600,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="design-system.css">
 </head>
@@ -85,7 +85,7 @@
           </ul>
           <h3>Construire</h3>
           <ul>
-            <li>HTML, CSS et modules JS, sans framework ni compilation. Les valeurs communes sont les variables de <code>style.css</code>, que <code>accueil.css</code> remplace sur l’accueil.</li>
+            <li>HTML, CSS et modules JS, sans framework ni compilation. Couleurs, polices, rayons, ombres et largeurs sont des jetons, tous en tête de <code>style.css</code>. Une autre feuille n’écrit aucune de ces valeurs&nbsp;: changer la charte, c’est changer ces jetons.</li>
             <li>Le téléphone d’abord&nbsp;: 390&nbsp;px sans défilement horizontal, puis le bureau.</li>
             <li>Tout se fait au clavier, le focus reste visible, et une nouvelle vue place le focus sur son titre.</li>
             <li>Une seule erreur à la fois, sous son champ, annoncée et reliée par <code>aria-describedby</code>.</li>
@@ -95,16 +95,16 @@
 
         <section id="couleurs">
           <h2>Couleurs</h2>
-          <p>Les variables de <code>:root</code>, lues à l’ouverture de cette page. Le contraste est mesuré avec chaque fond. L’accueil a sa propre palette, dans <code>accueil.css</code>&nbsp;: les mêmes noms, d’autres valeurs.</p>
+          <p>Les jetons de <code>style.css</code>, lus à l’ouverture de cette page. Le contraste est mesuré avec chaque fond. Le thème Nuit donne d’autres valeurs aux mêmes noms&nbsp;: un composant y change de couleurs sans règle de plus.</p>
           <div id="ds-variables"></div>
           <h3>Couleurs écrites en dur</h3>
-          <p>Elles ne passent par aucune variable. Avant d’en ajouter une, chercher ici et au-dessus.</p>
+          <p>Elles ne passent par aucun jeton. La liste doit rester vide.</p>
           <div id="ds-dures" class="ds-defile" tabindex="0" role="region" aria-label="Couleurs écrites en dur"></div>
         </section>
 
         <section id="typographie">
           <h2>Typographie</h2>
-          <p>Deux piles, servies par Bunny Fonts&nbsp;: <span id="ds-police"></span>. Les tailles ci-dessous sont mesurées à la largeur de la fenêtre, <span id="ds-largeur"></span>.</p>
+          <p>Trois piles, servies par Bunny Fonts (textes, titres, citations)&nbsp;: <span id="ds-police"></span>. Les tailles ci-dessous sont mesurées à la largeur de la fenêtre, <span id="ds-largeur"></span>.</p>
           <div class="ds-variantes">
             <template data-nom="Titre de page, accueil" data-css="accueil contexte" data-typo data-large><h1>Ce qu’il faut savoir sur un bien, avant de faire une offre.</h1></template>
             <template data-nom="Titre de parcours" data-corps="parcours" data-typo data-large><h1>Ce qui vous inquiète</h1></template>
@@ -123,20 +123,22 @@
 
         <section id="espacements">
           <h2>Espacements et rayons</h2>
-          <p>Il n’y a pas d’échelle déclarée&nbsp;: voici les valeurs réellement écrites, de la plus fréquente à la moins fréquente. Reprendre une valeur du haut de chaque liste.</p>
+          <p>Rayons, ombres, largeurs, tailles de titre et marges intérieures communes sont des jetons&nbsp;:</p>
+          <div id="ds-formes" class="ds-defile" tabindex="0" role="region" aria-label="Jetons de forme"></div>
+          <p>Les autres espaces sont écrits dans chaque feuille, de la valeur la plus fréquente à la moins fréquente. Reprendre une valeur du haut de chaque liste.</p>
           <div id="ds-mesures" class="ds-mesures"></div>
           <h3>Largeurs</h3>
           <ul>
-            <li>1180&nbsp;px&nbsp;: accueil. 1120&nbsp;px&nbsp;: espace expert.</li>
+            <li>1120&nbsp;px&nbsp;: en-tête, pied, accueil, espace expert. 880&nbsp;px&nbsp;: rapport. 900&nbsp;px&nbsp;: pages légales.</li>
             <li>680&nbsp;px&nbsp;: parcours d’envoi, avis, compte, et les vues étroites (connexion, refus).</li>
             <li>1560&nbsp;px&nbsp;: tableau de la roadmap.</li>
-            <li>Marge latérale de 20&nbsp;px&nbsp;; sur l’accueil, 4&nbsp;% de la largeur et 16&nbsp;px au moins.</li>
+            <li>Marge latérale de 20&nbsp;px.</li>
           </ul>
         </section>
 
         <section id="boutons" data-composant>
           <h2>Boutons</h2>
-          <p>Une seule action pleine par écran, orange, bleue sur l’accueil&nbsp;: celle qu’on attend. Le reste est secondaire ou discret. Pendant un envoi, le bouton est désactivé et son texte dit ce qui se passe.</p>
+          <p>Une seule action pleine par écran, lagon (bleu-vert) à texte encre&nbsp;: celle qu’on attend. Le reste est secondaire ou discret. Pendant un envoi, le bouton est désactivé et son texte dit ce qui se passe.</p>
           <div class="ds-variantes">
             <template data-nom="Principal"><button type="button" class="bouton">Continuer</button></template>
             <template data-nom="Principal, survol"><button type="button" class="bouton" data-force="hover">Continuer</button></template>
@@ -167,7 +169,7 @@
 
         <section id="liens" data-composant>
           <h2>Liens</h2>
-          <p>Soulignés. De la couleur du texte, jamais orange&nbsp;; bleus sur l’accueil. Un lien qui ouvre un onglet le dit dans son nom accessible.</p>
+          <p>Soulignés, de la couleur du texte. Dans l’en-tête et le pied, le soulignement vient au survol. Un lien qui ouvre un onglet le dit dans son nom accessible.</p>
           <div class="ds-variantes">
             <template data-nom="Dans un texte"><p>Vous avez envoyé une demande&nbsp;? Retrouvez-la dans <a href="compte.html">votre compte</a>.</p></template>
             <template data-nom="Focus clavier"><p>Retrouvez-la dans <a href="compte.html" data-force="focus-visible">votre compte</a>.</p></template>
@@ -202,12 +204,13 @@
 <p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien">Une adresse d’exemple</button></p>
 </div></template>
             <template data-nom="Adresse, focus" data-css="accueil contexte" data-large><div class="cherche">
-<div class="barre" data-force="focus-within">
+<div class="barre">
   <div class="combo">
-    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="false" placeholder="Une adresse, avec la commune">
+    <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement" aria-autocomplete="list" aria-controls="suggestions" autocomplete="off" aria-expanded="false" data-force="focus-visible" placeholder="Une adresse, avec la commune">
   </div>
   <button type="submit" class="bouton">Analyser</button>
 </div></div></template>
+            <template data-nom="Adresse, haut de l’accueil" data-css="accueil contexte" data-large data-bord><main><section class="entree"><h1>Ce qu’il faut savoir sur un bien</h1><p class="chapo">Exemple de haut de page.</p><div class="cherche"><div class="barre"><div class="combo"><input id="adresse" type="text" aria-label="Adresse du logement" autocomplete="off" placeholder="Une adresse, avec la commune"></div><button type="submit" class="bouton">Analyser</button></div><p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien">Une adresse d’exemple</button></p><p class="message en-erreur">Entrez au moins trois caractères.</p></div><p><a class="bouton sec" href="diagnostic.html">Envoyer mes photos</a></p></section></main></template>
             <template data-nom="Adresse, suggestions" data-css="accueil contexte" data-large data-haut="280"><div class="cherche">
 <div class="barre">
   <div class="combo">
@@ -231,7 +234,7 @@
 
         <section id="listes" data-composant>
           <h2>Listes</h2>
-          <p>Liste déroulante pour un choix rare ou long. Les listes d’éléments sont des filets, sans cadre, sous un trait épais.</p>
+          <p>Liste déroulante pour un choix rare ou long. Les listes d’éléments sont des filets, sans cadre, sous un trait d’encre.</p>
           <div class="ds-variantes">
             <template data-nom="Liste déroulante" data-corps="parcours"><label class="champ">Époque de construction
   <select name="construction_period" required><option value="">Choisir</option><option>Avant 1949</option><option>1949-1974</option><option>Je ne sais pas</option></select></label></template>
@@ -356,7 +359,7 @@
 
         <section id="avis" data-composant>
           <h2>Fiche d’avis et niveaux</h2>
-          <p>Vert, ocre, rouge, toujours avec le mot. Les rubriques gardent cet ordre&nbsp;: ce qui se voit, ce qu’on ne sait pas, qui appeler, à demander au vendeur, puis les limites.</p>
+          <p>Lagon, orange, rouge, toujours avec le mot. En texte, la teinte foncée&nbsp;; en étiquette, l’aplat. Les rubriques gardent cet ordre&nbsp;: ce qui se voit, ce qu’on ne sait pas, qui appeler, à demander au vendeur, puis les limites.</p>
           <div class="ds-variantes">
             <template data-nom="Les trois niveaux, accueil" data-css="accueil contexte"><ul class="niveaux">
   <li class="ok">Rien d’urgent</li>
@@ -451,11 +454,14 @@
 
         <section id="badges" data-composant>
           <h2>Badges et états</h2>
-          <p>Un état se lit sans couleur. Le fond jaune marque le fictif&nbsp;; sur l’accueil, les faits publics portent une pastille.</p>
+          <p>Un état se lit sans couleur. Le fond jaune marque le fictif. Dans le rapport, un niveau est une pastille et un mot, ou une étiquette pleine en tête de chapitre.</p>
           <div class="ds-variantes">
             <template data-nom="Exemple fictif" data-css="avis" data-corps="parcours"><p class="exemple-fictif">Exemple fictif</p></template>
             <template data-nom="État d’une demande, compte" data-css="compte" data-corps="parcours compte"><div class="demandes"><p class="etat ok">Rien d’urgent</p><p class="etat attention">Expert recommandé</p><p class="etat urgent">Expert urgent</p><p class="etat attente">En attente de lecture par un expert</p></div></template>
             <template data-nom="Agents au travail, roadmap" data-css="roadmap" data-corps="roadmap"><p><span class="agents" role="img" title="2 agents au travail sur 5" aria-label="2 agents au travail sur 5">2/5</span> <span class="agents moitie" role="img" title="3 agents au travail sur 5" aria-label="3 agents au travail sur 5">3/5</span> <span class="agents tous" role="img" title="5 agents au travail sur 5" aria-label="5 agents au travail sur 5">5/5</span></p></template>
+            <template data-nom="Niveaux du rapport, en bref" data-css="accueil contexte rapport" data-corps="page-rapport"><ol class="sum"><li><a class="ligne" href="#"><b>Exemple fictif&nbsp;: le sol</b><span class="niv n-alerte">Alerte</span></a></li><li><a class="ligne" href="#"><b>Fenêtres</b><span class="niv n-vigilance">Point de vigilance</span></a></li><li><a class="ligne" href="#"><b>Électricité</b><span class="niv n-document">Document à demander</span></a></li><li><a class="ligne" href="#"><b>Aération</b><span class="niv n-indispo">Donnée indisponible</span></a></li><li><a class="ligne" href="#"><b>Toiture</b><span class="niv n-sans">Sans vigilance</span></a></li></ol></template>
+            <template data-nom="Niveaux du rapport, chapitre" data-css="accueil contexte rapport" data-corps="page-rapport"><article class="chap c-alerte"><header><h3>Exemple fictif</h3><span class="niv n-alerte">Alerte</span></header><p><span class="niv n-vigilance">Point de vigilance</span> <span class="niv n-document">Document à demander</span></p><p><span class="niv n-indispo">Donnée indisponible</span> <span class="niv n-sans">Sans vigilance</span></p></article></template>
+            <template data-nom="Niveaux des documents" data-css="accueil contexte documents"><div class="documents"><span class="doc-niv doc-alerte">Mauvaise surprise</span><span class="doc-niv doc-manquant">Manquant</span><span class="doc-niv doc-rien">Rien à signaler</span><span class="doc-niv doc-nondepose">Non déposé</span></div></template>
             <template data-nom="Statut d’une demande, expert" data-css="expert" data-corps="expert"><p><span class="etat nouvelle">Nouvelle</span> · <span class="etat cours">En cours</span> · <span class="etat">Envoyée</span></p></template>
             <template data-nom="Exemples d’avis, démo" data-css="avis" data-corps="parcours" data-large><nav class="exemples" aria-label="Exemples fictifs"><p class="note">Voir un exemple</p><ul><li><a href="#">Rien d’urgent</a></li><li><a href="#" aria-current="true">Expert recommandé</a></li><li><a href="#">Expert urgent</a></li></ul></nav></template>
           </div>
@@ -463,14 +469,13 @@
 
         <section id="en-tete" data-composant>
           <h2>Navigation d’en-tête</h2>
-          <p>La marque ramène à l’accueil. Sur l’accueil, sous 600&nbsp;px, «&nbsp;Envoyer mes photos&nbsp;» quitte l’en-tête&nbsp;: le bouton est juste sous la recherche.</p>
+          <p>Thème Nuit, sur toute la largeur. La marque ramène à l’accueil. Sur l’accueil et le rapport, l’en-tête reste visible en défilant&nbsp;; sous 600&nbsp;px, «&nbsp;Envoyer mes photos&nbsp;» quitte l’en-tête&nbsp;: le bouton est juste sous la recherche.</p>
           <div class="ds-variantes">
             <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><div class="page">
   <header class="entete">
     <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="toit" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path class="fente" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg> Baraque O Pourquoi&nbsp;?</a>
     <nav class="liens" aria-label="Compte et envoi"><a class="vers-photos" href="diagnostic.html">Envoyer mes photos</a> <a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
   </header>
-  <div class="cordeau"></div>
 </div></template>
             <template data-nom="Avis" data-css="avis" data-corps="parcours" data-large data-bord><header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><a class="mon-compte" href="compte.html">Mon compte</a></header></template>
             <template data-nom="Compte connecté" data-css="compte" data-corps="parcours compte" data-large data-bord><header class="haut"><a class="marque" href="./">Baraque O Pourquoi&nbsp;?</a><button type="button" class="discret">Se déconnecter</button></header></template>
@@ -479,7 +484,7 @@
 
         <section id="pied" data-composant>
           <h2>Pied de page</h2>
-          <p>Il mène aux pages légales. L’accueil y rappelle aussi les limites de l’avis. Nouvel onglet là où quitter la page perdrait une saisie.</p>
+          <p>Thème Nuit, en bas de l’écran même si la page est courte. Il mène aux pages légales. L’accueil y rappelle aussi les limites de l’avis. Nouvel onglet là où quitter la page perdrait une saisie.</p>
           <div class="ds-variantes">
             <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><footer>
   <nav class="pied-liens" aria-label="Pied de page"><a href="diagnostic.html">Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="legal.html#mentions">Mentions légales</a> <a href="legal.html#confidentialite">Données personnelles</a> <a href="legal.html#cgu">Conditions d’utilisation</a></nav>
@@ -508,7 +513,7 @@
 
         <section id="incoherences">
           <h2>Incohérences relevées</h2>
-          <p>Constatées, pas corrigées. Les trois premiers tableaux se recalculent à chaque ouverture&nbsp;; la liste qui suit a été lue dans le code le 28/11/2026 (version 0.1.3).</p>
+          <p>Constatées, pas corrigées. Les trois premiers tableaux se recalculent à chaque ouverture&nbsp;; la liste qui suit a été lue dans le code le 29/11/2026, après la charte Papier et Nuit.</p>
           <h3>Contrastes insuffisants</h3>
           <div id="ds-contrastes" class="ds-defile" tabindex="0" role="region" aria-label="Contrastes insuffisants"></div>
           <h3>Même sélecteur dans plusieurs feuilles</h3>
@@ -517,23 +522,14 @@
           <div id="ds-copies" class="ds-defile" tabindex="0" role="region" aria-label="Couleurs dont la valeur existe déjà en variable"></div>
           <h3>Lues dans le code</h3>
           <ul>
-            <li><strong>Deux chartes.</strong> L’accueil est bleu, en Instrument Sans, avec filets épais et ombres pleines&nbsp;; tout le reste est orange, en Bricolage Grotesque. On en change en cliquant sur «&nbsp;Envoyer mes photos&nbsp;» ou «&nbsp;Mon compte&nbsp;». Les mêmes classes (<code>.bouton</code>, <code>.fiche</code>, <code>.marque</code>, <code>.verdict</code>) y ont deux dessins.</li>
-            <li><strong>Icône d’onglet</strong> restée orange sur l’accueil bleu, et absente des autres pages.</li>
-            <li><strong>Bouton secondaire&nbsp;: trois versions.</strong> <code>.bouton.sec</code> (accueil), <code>.second</code> (expert) et <code>#ajouter</code> (roadmap). Et deux boutons-liens&nbsp;: <code>.lien</code> (accueil, bleu) et <code>.discret</code> (ailleurs, gris).</li>
-            <li><strong>Bouton danger défini deux fois</strong>, à l’identique, dans <code>compte.css</code> et <code>roadmap.css</code>. L’espace expert supprime, lui, avec un <code>.discret</code> rouge.</li>
-            <li><strong>Confirmation&nbsp;: trois formes.</strong> Fenêtre du compte, fenêtre de la roadmap (marges, titre et boutons différents), <code>confirm()</code> du navigateur dans l’espace expert.</li>
-            <li><strong>Champ en erreur&nbsp;: contour rouge absent sur Mon compte, la roadmap et cette page.</strong> <code>aria-invalid</code> y est posé, mais la règle qui le montre n’est que dans <code>avis.css</code>. L’accueil a la sienne, sur toute la barre.</li>
-            <li><strong>Champs&nbsp;: trois marges intérieures.</strong> 13 × 14&nbsp;px (parcours), 10 × 12 (fenêtre de roadmap), 10 (adresse). Le lien de suivi, lui, est en police à chasse fixe.</li>
-            <li><strong>Focus invisible sur l’adresse en erreur</strong> (accueil)&nbsp;: la barre reste rouge, que le champ ait le focus ou non.</li>
+            <li><strong>Bouton secondaire&nbsp;: deux noms.</strong> <code>.bouton.sec</code> et <code>.second</code> (expert) ont le même dessin&nbsp;; <code>#ajouter</code> (roadmap) reste plus compact. Deux boutons-liens&nbsp;: <code>.lien</code> (encre) et <code>.discret</code> (gris).</li>
+            <li><strong>Champs&nbsp;: trois marges intérieures.</strong> 13 × 14&nbsp;px (parcours), 10 × 12 (fenêtre de roadmap), 13 × 16 (adresse).</li>
             <li><strong>Étiquette de champ invisible sur l’accueil.</strong> L’adresse n’a qu’un texte indicatif et un <code>aria-label</code>&nbsp;; partout ailleurs l’étiquette est écrite.</li>
             <li><strong>Un même nom, deux sens.</strong> <code>.limites</code> (liste de l’accueil, encadré de l’avis), <code>.repere</code> (dessin, barre de dépôt de la roadmap), <code>.titre</code>, <code>.etat</code>, <code>.niveau</code> et <code>#niveau</code>, <code>.message</code> et <code>#message</code>, <code>.fiche</code> et <code>#fiche</code>, <code>.vide</code> et <code>#vide</code>.</li>
-            <li><strong>Règles mortes dans <code>style.css</code></strong> depuis la nouvelle page d’accueil&nbsp;: <code>.accroche</code>, <code>.chapeau</code>, <code>.mur</code>, <code>.joint</code>, <code>.etiquette</code>, <code>.repere</code> et <code>.haut .petit</code>. Les styles <code>.etapes</code>, <code>.chiffre</code> et <code>.verdict</code> y sont presque entièrement réécrits par <code>accueil.css</code>.</li>
-            <li><strong>Titre de page&nbsp;: cinq tailles</strong> (accueil, parcours, avis, expert, roadmap), et deux pour les fenêtres modales.</li>
+            <li><strong>Titre de page&nbsp;: quatre tailles</strong> (haut de l’accueil, pages, avis, roadmap).</li>
             <li><strong><code>.erreur</code> réserve une ligne vide</strong>, puis chaque page annule cette marge à sa façon (compte, expert, roadmap, avis).</li>
-            <li><strong><code>.discret</code> dans l’en-tête</strong>&nbsp;: la même marge est redéfinie dans trois feuilles.</li>
-            <li><strong>Filet d’un niveau</strong>&nbsp;: 6&nbsp;px ou 8&nbsp;px, retrait de 12, 16 ou 18&nbsp;px selon la page. Les faits de l’accueil portent, eux, une pastille.</li>
+            <li><strong>Filet d’un niveau</strong>&nbsp;: 6&nbsp;px ou 8&nbsp;px, retrait de 12, 16 ou 18&nbsp;px selon la page. Les faits publics portent, eux, une étiquette.</li>
             <li><strong>Casse des niveaux.</strong> «&nbsp;rien d’urgent&nbsp;» en minuscules chez l’expert, «&nbsp;Rien d’urgent&nbsp;» ailleurs.</li>
-            <li><strong>Jaune d’avertissement</strong>&nbsp;: bandeau, badge et conflit partagent <code>#fff0c2</code> sans variable, un fait à vérifier a son propre ton (<code>#fff1dc</code>). L’alerte du parcours, de même rôle, est blanche à filet ocre.</li>
             <li><strong>Mots différents pour un même geste.</strong> «&nbsp;Se connecter&nbsp;» (expert) et «&nbsp;Me connecter&nbsp;»&nbsp;; «&nbsp;Envoyer mes photos&nbsp;» et «&nbsp;Envoyer des photos&nbsp;»&nbsp;; «&nbsp;Réessayer&nbsp;», «&nbsp;Vérifier à nouveau&nbsp;» et «&nbsp;Actualiser&nbsp;».</li>
             <li><strong>Bandeau de démo</strong>&nbsp;: deux pages disent de «&nbsp;remplir config.js&nbsp;», une consigne d’équipe affichée au public.</li>
             <li><strong>En-tête et pied.</strong> Lien «&nbsp;Mon compte&nbsp;» sur l’accueil et l’avis seulement, plus petit à toucher sur l’avis.</li>

@@ -32,7 +32,7 @@
 }
 @media print { :root { --fond: #fff; --nuit: #fff; --nuit-encre: #000; --nuit-doux: #333; --ombre-tuile: 0 0 0 1px #999; } }
 /* Les mêmes noms, aux couleurs de la nuit : tout ce qui vit dedans suit sans règle de plus. */
-.haut, .page:has(> .entete), main > section.entree, footer, #zoom {
+.haut, .page:has(> .entete), main > section.entree:not(.doc-page-seule), footer, #zoom {
   --fond: var(--nuit); --carte: var(--nuit-haut); --creux: var(--nuit-creux); --teinte: var(--nuit-creux); --attention-pale: var(--nuit-creux); --encre: var(--nuit-encre); --doux: var(--nuit-doux); --trait: var(--nuit-trait); --contour: var(--nuit-contour);
   --lien: var(--nuit-encre); --focus: var(--nuit-attention); --ok: var(--nuit-ok); --attention: var(--nuit-attention); --urgent: var(--nuit-urgent); --trace: var(--nuit-ok);
   background: var(--fond); color: var(--encre); color-scheme: dark;
@@ -54,7 +54,7 @@ h1:focus { outline: none; }
 .note, small { color: var(--doux); font-size: .9rem; }
 
 /* En-tête et pied pleine largeur ; leur contenu garde celle de la page. */
-.haut, .page:has(> .entete), footer, main > section.entree { padding-inline: max(var(--marge), calc((100% - var(--page)) / 2 + var(--marge))); }
+.haut, .page:has(> .entete), footer, main > section.entree:not(.doc-page-seule) { padding-inline: max(var(--marge), calc((100% - var(--page)) / 2 + var(--marge))); }
 .haut { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; min-height: var(--h-barre); padding-block: 8px; }
 .marque { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font: var(--gras) 1.35rem/1.1 var(--titres); letter-spacing: -.02em; text-decoration: none; }
 .marque svg { flex: none; width: auto; height: 30px; }
@@ -75,10 +75,12 @@ footer p { max-width: 65ch; margin: 0 0 8px; }
 .petit { padding: 9px 14px; font-size: .95rem; }
 .discret { border: 0; background: none; padding: 12px 4px; font: inherit; color: var(--doux); text-decoration: underline; cursor: pointer; }
 .haut .discret { padding: 8px 4px; }
+.haut > :is(a, button), #avancement { white-space: nowrap; }
+.haut > .mon-compte { display: inline-flex; align-items: center; min-height: 44px; }
 .discret:hover, .lien:hover { color: var(--encre); text-decoration-thickness: 2px; }
 
 main > section { max-width: var(--page); margin: 0 auto; padding: var(--section) var(--marge); }
-main > section.entree { max-width: none; }
+main > section.entree:not(.doc-page-seule) { max-width: none; }
 .action { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
 .enduit { fill: var(--mur); }
 .fissure { fill: var(--encre); }

@@ -15,8 +15,8 @@ body { overflow-x: clip; }
 .liens a:not(.bouton):hover { color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
 
 main > section.resultat { padding-top: 0; }
-main > section.entree { padding-block: clamp(32px, 5vw, 72px); }
-.entree h1 { max-width: 13em; font-size: var(--t-accroche); line-height: 1.06; }
+main > section.entree:not(.doc-page-seule) { padding-block: clamp(32px, 5vw, 72px); }
+.entree:not(.doc-page-seule) h1 { max-width: 13em; font-size: var(--t-accroche); line-height: 1.06; }
 .chapo { max-width: 34em; margin: 18px 0 0; color: var(--doux); font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.45; text-wrap: pretty; }
 .entree .bandeau { margin-top: 18px; color: var(--sur-aplat); text-align: left; border-radius: var(--rayon-carte); }
 
@@ -66,5 +66,5 @@ main > section.limites, main > section.questions { display: grid; grid-template-
   .an-champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .an-actions .bouton, .an-resultat .bouton { width: 100%; }
   .marque { font-size: 1.25rem; gap: 7px; }
-  .liens .vers-photos { display: none; } /* le bouton est juste sous la recherche */
+  .liens a.vers-photos:not(.bouton) { display: none; } /* le bouton est juste sous la recherche */
 }
