@@ -155,7 +155,6 @@
         <li>le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse), jusqu’à la fermeture de l’onglet&nbsp;;</li>
         <li>votre réponse à la mesure d’audience, seulement si vous avez répondu, jusqu’à ce que vous effaciez les données du site&nbsp;;</li>
         <li>si vous avez accepté l’enregistrement&nbsp;: un numéro de visite tiré au hasard et les réglages de PostHog, jusqu’à la fermeture de l’onglet ou à votre refus&nbsp;;</li>
-        <li>votre place dans la page quand elle se met à jour toute seule, jusqu’à la fermeture de l’onglet&nbsp;;</li>
         <li>un petit programme technique (« service worker »), jusqu’à ce que vous effaciez les données du site&nbsp;: il vérifie que les fichiers du site sont à jour et ne garde aucune donnée&nbsp;;</li>
         <li>pour les admins, les cartes de la roadmap déjà lues.</li>
       </ul>
@@ -217,7 +216,7 @@
       <table role="table" aria-label="Versions de la politique">
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">Changement</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th role="rowheader" scope="row">10, 29 novembre 2026</th><td role="cell" data-titre="Changement">Connexion dans une fenêtre, sans quitter la page&nbsp;; l’enregistrement de visite s’y arrête. Une analyse demandée avant la connexion est enregistrée dès que vous êtes connecté. Aucune donnée en plus.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">10, 29 novembre 2026</th><td role="cell" data-titre="Changement">Connexion dans une fenêtre, sans quitter la page&nbsp;; l’enregistrement de visite s’y arrête. Une analyse demandée avant la connexion est enregistrée dès que vous êtes connecté. Aucune donnée en plus. Cette page et celle des avis ne se rechargent plus toutes seules, et n’y gardent plus votre place.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">9, 29 novembre 2026</th><td role="cell" data-titre="Changement">Prix et surface d’une annonce écrits dans l’adresse de la page du rapport.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">8, 29 novembre 2026</th><td role="cell" data-titre="Changement">Le site s’appelle Previo&nbsp;; équipe du prototype, région des serveurs et accords à signer précisés. Aucune donnée en plus.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">7, 29 novembre 2026</th><td role="cell" data-titre="Changement">Suppression de son compte, photos comprises, dans Mon compte.</td></tr>
@@ -334,6 +333,6 @@
     }
   </script>
   <script type="module" src="mesure.js"></script>
-  <script src="../auto-refresh.js" defer></script>
+  <!-- Pas d'auto-refresh.js ici : un rechargement effacerait la saisie dans la fenêtre de connexion. -->
 </body>
 </html>
