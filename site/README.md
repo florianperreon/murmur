@@ -23,7 +23,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-vue.js` | Vue 3D du bien (MapLibre, données IGN) ; plan en images sinon |
 | `documents.*`, `documents-*.js` | Dépôt et lecture des PDF dans le navigateur : diagnostics du vendeur |
 | `documents-contrat*.js`, `.css` | Compromis ou promesse de vente : 15 thèmes, lecture factuelle ; textes officiels relus dans `documents-contrat-sources.js` |
-| `rapport-expert.js`, `.css` | Encart « Expert » du rapport : e-mail préparé |
+| `rapport-expert.js`, `.css` | Encart « Expert » de l’accueil et du rapport : e-mail préparé |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `tarifs.html`, `.js` ; `commande.html`, `.js` ; `guichet.js`, `.css` | Offres et faux guichet : ni vente, ni champ de paiement (`AGENTS.md`) |
 | `paiement.html`, `.js` ; `supabase/` | Paiement PayPal, préparé et éteint : voir « PayPal » |
