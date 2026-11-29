@@ -92,11 +92,14 @@ seul le bac à sable est appelé, et il refuse un identifiant réel.
 **Choix : page PayPal hébergée (Orders v2), sans SDK.** Ni champ ni script de paiement chez nous ; offre, montant et compte fixés par
 le serveur. Le bouton PayPal dans la page chargerait son SDK et ouvrirait la CSP ; un lien PayPal.Me ne vérifie ni le compte ni le prix.
 
-Parcours : `paiement.html` envoie l'offre → `paypal-commande` vérifie le compte et ouvre la page de PayPal → au retour, la même fonction
+Parcours : `paiement.html` envoie l'offre et l'empreinte du bien → `paypal-commande` vérifie le compte, ouvre la commande chez PayPal et la note en base
+(`purchase_orders` : compte, offre, prix, vendeur, bien) avant de montrer sa page → au retour, la même fonction
 encaisse ; `paypal-webhook` fait pareil de son côté. Le premier arrivé avance, l'autre ne fait rien. Tous deux suivent `_shared/achat.ts` :
-relire la commande chez PayPal, encaisser, enregistrer, rembourser tout, écrire par Brevo. Chaque étape est notée et se reprend, avec un
+relire la commande chez PayPal et la comparer à celle notée, encaisser, enregistrer (la base ouvre ce bien-là, et aucun autre), rembourser tout, écrire par Brevo. Chaque étape est notée et se reprend, avec un
 `PayPal-Request-Id` fixe. Le remboursement n'a pas d'interrupteur. Un événement est vérifié par PayPal (`verify-webhook-signature`) :
-pas de certificat à télécharger ni à lire ici, au prix d'un appel par événement. Le rejouer ne fait rien.
+pas de certificat à télécharger ni à lire ici, au prix d'un appel par événement. Le rejouer ne fait rien. Un faux envoi bien formé coûte cet appel,
+et rien d'autre ; après 20 signatures fausses en une minute (par instance), on ne vérifie plus jusqu'à la suivante, et PayPal répétera les vrais.
+Une commande que notre serveur n'a pas ouverte ne vaut rien. Une erreur inattendue de PayPal (400, 403, 404) rend 503 : l'événement sera répété.
 
 | `purchases` | Sens | Que faire |
 |---|---|---|
@@ -104,6 +107,7 @@ pas de certificat à télécharger ni à lire ici, au prix d'un appel par évén
 | `status` : `declined` | Refusé, rien de débité | Rien |
 | `status` : `refund_failed` | PayPal a refusé ou rendu une partie | Renvoyer l'événement du paiement ; sinon rembourser dans PayPal (180 jours), puis le renvoyer |
 | `status` : `paid`, `refund_requested` qui durent | Panne | Renvoyer l'événement du paiement |
+| `anomaly` | Encaissé, mais pas comme la page notée (montant, devise, vendeur…) : ni crédit ni e-mail, remboursé | Comprendre pourquoi ; rembourser dans PayPal si `refund_failed` |
 | `dispute` : `open`, `reversed` | Litige, ou paiement repris par PayPal ; les crédits restent | Répondre dans PayPal |
 | `email_status` : `failed` | Brevo a refusé (clé, expéditeur) | Corriger, puis renvoyer l'événement : un seul e-mail part |
 | `email_status` : `unknown`, ou `sending` qui dure | Pas de réponse claire : jamais renvoyé seul | Regarder dans Brevo ; non parti : remettre `none`, puis renvoyer |
@@ -136,7 +140,7 @@ Mettre en route le mode test (l'utilisateur) :
    Sans elle, paiement et remboursement marchent.
 7. `paypal: 'test'` dans `config.js`, par une livraison. Les retours sont fixés dans `SITE`.
 8. Essayer en admin, avec le compte Personal : payer, annuler, double clic, autre compte non admin, deux rapports. Au premier essai, vérifier dans PayPal
-   ce que la doc lue ne montre pas : le `token` ajouté aux adresses de retour et d'annulation, le lien `up` d'un remboursement, `disputed_transactions` d'un litige.
+   ce que la doc lue ne montre pas : le `token` ajouté aux adresses de retour et d'annulation, `payee.merchant_id` dans la commande (sans lui, rien ne s'ouvre), le lien `up` d'un remboursement, `disputed_transactions` d'un litige.
 
 Avant le mode réel : compte PayPal **Business** vérifié au nom de la société (SIRET, TVA, facturation), CGV, rétractation et sa renonciation, médiateur, accord Brevo,
 textes de `rgpd/paypal.md`, rapport lu sur le compte et non sur l'onglet, bouton conforme, `REEL_AUTORISE`. PayPal
