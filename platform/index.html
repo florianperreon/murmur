@@ -495,8 +495,36 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.identite #r-meta,.identite #r-enr,.identite #copier{display:none!important}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
+/* Un clic sur la carte ouvre le bien dans Google Maps ; la pastille apparaît au survol (toujours visible au doigt) */
+#mini-carte .maplibregl-canvas-container,#mini-carte canvas{cursor:pointer!important}
+.identite .id-actions{display:none}
+.id-gmaps{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600;color:var(--encre);text-decoration:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 3px rgba(12,18,34,.12);opacity:0;transform:translateY(-3px);transition:opacity .2s,transform .2s}
+.id-gmaps svg{width:10px;height:10px}
+.id-carte:hover .id-gmaps,.id-gmaps:focus-visible{opacity:1;transform:none}
+@media(pointer:coarse){.id-gmaps{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.id-gmaps{transition:none}}
 
 .scan-analyse:focus{outline:none}
+/* Bandeau « À savoir » entre le logo et les tarifs : des chiffres publics qui défilent, sourcés au survol */
+.choc-defil{flex:1 1 auto;min-width:0;max-width:700px;margin:0 8px;display:flex;align-items:center;gap:10px;height:36px;padding:0 4px 0 12px;border:1px solid rgba(235,239,245,.12);border-radius:999px;background:rgba(235,239,245,.04);font-family:var(--titres,inherit)}
+.cd-label{display:inline-flex;align-items:center;gap:7px;flex:none;font:600 12px/1 var(--titres,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fd9156}
+.cd-label i{width:7px;height:7px;border-radius:50%;background:#fd7837;box-shadow:0 0 0 3px rgba(253,120,55,.18);animation:cd-pouls 1.6s ease-in-out infinite}
+@keyframes cd-pouls{50%{box-shadow:0 0 0 6px rgba(253,120,55,0)}}
+.cd-fenetre{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.cd-piste{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:cd-defile var(--cd-duree,70s) linear infinite}
+.choc-defil:hover .cd-piste,.choc-defil:focus-within .cd-piste{animation-play-state:paused}
+.cd-piste li{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:13.5px;color:var(--nuit-doux,#a9b2c1);cursor:default}
+.cd-piste li::after{content:"";align-self:center;width:3px;height:3px;margin:0 18px 0 12px;border-radius:50%;background:rgba(235,239,245,.3)}
+.cd-piste b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+@keyframes cd-defile{to{transform:translateX(-50%)}}
+.cd-cta{flex:none;height:28px;padding:0 12px;border:0;border-radius:999px;background:#1dc5ae;color:#0b1423;font:600 13px/1 var(--titres,inherit);cursor:pointer;white-space:nowrap}
+.cd-cta:hover{background:#5fd3b5}
+@media(prefers-reduced-motion:reduce){.cd-piste{animation:none}.cd-fenetre{overflow-x:auto;scrollbar-width:none}.cd-label i{animation:none}}
+@media(max-width:1020px){.cd-label{display:none}.choc-defil{padding-left:6px}}
+@media(max-width:760px){
+  .nuit.barre header.haut{height:auto;flex-wrap:wrap;row-gap:6px;padding:8px 14px 10px} /* plus précis que la charte, chargée après */
+  .choc-defil{order:3;flex:1 0 100%;max-width:none;margin:0;height:32px}.cd-cta{height:24px;font-size:12.5px}
+}
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
 .scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
 .scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
@@ -516,6 +544,11 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <div class="nuit barre">
 <header class="haut">
   <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
+  <div class="choc-defil" id="choc-defil" role="region" aria-label="À savoir avant d’acheter">
+    <span class="cd-label"><i aria-hidden="true"></i>À savoir</span>
+    <div class="cd-fenetre"><ul class="cd-piste" id="cd-piste"><li title="Source : Nantes Métropole, mars 2026 (T36)"><b>Février 2026</b> la Loire au plus haut à Nantes depuis 1995</li><li title="Source : arrêté du 3 mars 2026, relayé par la ville de Saint-Sébastien (T37)"><b>26 communes</b> de Loire-Atlantique reconnues en catastrophe naturelle après la crue</li><li title="Source : Service-public.fr, juillet 2026 (T38)"><b>61,5 %</b> des maisons exposées aux fissures de sécheresse</li><li title="Source : SDES, d’après la CCR (T09)"><b>21 000 €</b> en moyenne par maison abîmée par la sécheresse</li><li title="Source : UFC-Que Choisir (T28)"><b>1 sur 2</b> environ : demandes de catastrophe naturelle sécheresse refusées</li><li title="Source : rapport du Sénat (T39)"><b>1 sur 3</b> environ : copropriétés classées F ou G au DPE</li><li title="Source : Service-public.fr (T40)"><b>Depuis 2025</b> un logement classé G ne peut plus être mis en location</li></ul></div>
+    <button class="cd-cta" id="cd-cta" type="button">Vérifier un bien</button>
+  </div>
   <nav id="compte" aria-label="Compte"></nav>
 </header>
 </div>
@@ -627,9 +660,9 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </div>
 <main id="rapport" class="page rapport" aria-live="polite">
   <div class="titre-rapport identite">
-    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D au milieu de son quartier, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p></div>
+    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D au milieu de son quartier, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p><a class="id-gmaps" id="id-gmaps" target="_blank" rel="noopener" href="#">Google Maps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div class="id-texte"><h1 id="r-titre"></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta"></p><p id="r-enr" hidden></p>
-    <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button><a class="secondaire petit" id="r-gmaps" target="_blank" rel="noopener" href="#">Ouvrir dans Google Maps</a></div></div>
+    <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button></div></div>
   </div>
   <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
 
@@ -992,7 +1025,7 @@ function lancer(ctx){
 $('#copier').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copier').textContent='Lien copié'}catch(e){$('#copier').textContent='Copie impossible'}setTimeout(()=>$('#copier').textContent='Copier le lien du rapport',1800)};
 
 /* Fiche d'identité : mini-carte (vue aérienne IGN ou plan OSM) et étiquettes du bien */
-let miniCarte=null,miniTour=null;
+let miniCarte=null,miniTour=null;let gmapsUrl='';
 const ICO_T={type:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   an:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4"/></svg>',
   surf:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 7h4V3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
@@ -1016,7 +1049,7 @@ function centre(g){const P=g.type==='Polygon'?[g.coordinates]:g.coordinates;let 
 function hauteurDe(p){return p.hauteur>0?p.hauteur:p.nombre_d_etages>0?p.nombre_d_etages*3:6}
 async function initMiniCarte(ctx){
   const el=$('#mini-carte');if(!el||ctx.lat==null)return;
-  const g=$('#r-gmaps');if(g)g.href=`https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
+  gmapsUrl=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ctx.label||`${ctx.lat},${ctx.lon}`)}`;const g=$('#id-gmaps');if(g)g.href=gmapsUrl;
   if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}
   try{await chargerMapLibre()}catch(e){el.innerHTML='<p class="absent" style="padding:16px">Vue 3D indisponible.</p>';return}
     const ville=ctx.mode==='commune';
@@ -1037,6 +1070,7 @@ async function initMiniCarte(ctx){
     if('ResizeObserver' in window)new ResizeObserver(()=>miniCarte&&miniCarte.resize()).observe(el.parentElement);
     miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.35,position:[1.4,215,35]})}catch(e){}});
     const replier=()=>{const a=el.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}};miniCarte.once('idle',replier);setTimeout(replier,1500);
+    miniCarte.on('click',()=>{if(gmapsUrl)open(gmapsUrl,'_blank','noopener')}); /* un clic (pas un glisser) ouvre Google Maps */
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
     document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?45:0,bearing:v==='3d'?-25:0,duration:900});
       document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -2238,6 +2272,25 @@ const hp=location.hash.startsWith('#annonce=')?new URLSearchParams(location.hash
 const init=new URLSearchParams(location.search).get('q');
 if(hp&&hp.get('texte')){history.replaceState(null,'',location.pathname);input.value=hp.get('annonce')||'';analyserAnnonce(hp.get('texte'),hp.get('annonce'))}
 else if(init){input.value=init;traiter(init)}
+/* Bandeau « À savoir » : la liste est doublée pour boucler sans saut, vitesse constante quelle que soit la largeur.
+   Le bouton cherche un bien, ou, si le rapport affiché est en aperçu, mène au déblocage. */
+(()=>{
+  const piste=$('#cd-piste'),bloc=$('#choc-defil'),cta=$('#cd-cta'),barre=$('.nuit.barre');if(!piste)return;
+  const copie=piste.innerHTML;piste.insertAdjacentHTML('beforeend',copie.replace(/<li /g,'<li aria-hidden="true" '));
+  const vitesse=()=>piste.style.setProperty('--cd-duree',Math.max(30,piste.scrollWidth/2/38)+'s');
+  vitesse();if(document.fonts)document.fonts.ready.then(vitesse);
+  const enApercu=()=>{const r=$('#rapport');return !!(r&&r.style.display==='block'&&r.classList.contains('apercu'))};
+  const libelle=()=>{cta.textContent=enApercu()?'Débloquer le rapport':'Vérifier un bien'};
+  cta.addEventListener('click',()=>{
+    if(enApercu()){clicDebloquer();return}
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});input.focus({preventScroll:true});
+  });
+  const r=$('#rapport');if(r)new MutationObserver(libelle).observe(r,{attributes:true,attributeFilter:['class','style']});libelle();
+  /* sur téléphone, le bandeau passe sous le logo : la hauteur de la barre suit, pour le sommaire collant du rapport */
+  const mobile=matchMedia('(max-width:760px)');
+  const haut=()=>{if(mobile.matches)document.documentElement.style.setProperty('--h-barre',barre.offsetHeight+'px');else document.documentElement.style.removeProperty('--h-barre')};
+  if(barre&&'ResizeObserver'in window)new ResizeObserver(haut).observe(barre);mobile.addEventListener('change',haut);
+})();
 }
 </script>
 </body>
