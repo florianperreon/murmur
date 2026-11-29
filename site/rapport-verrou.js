@@ -2,19 +2,23 @@
 // Simple affichage (classe « apercu », guichet.css) : rien n'est protégé.
 import { afficherSynthese, creer } from './rapport-affichage.js';
 import { icone } from './rapport-icones.js';
+import { bandeauApercu } from './bandeau.js';
 import { aRegarder } from './rapport-chapitres.js';
+import { surDossier } from './rapport-dossier.js';
 import { OFFRES, accepterLien, demandeDe, euros, lienTarifs, mesurer, noter, trouver } from './guichet.js';
 
 const $ = (id) => document.getElementById(id);
 let courant = null; // { demande, bien, liste, vu }
 
-// Un seul bouton, posé sur les chapitres floutés ; le prix est dit plus haut, dans l'encart.
+// Un seul bouton dans la page, posé sur les chapitres floutés (la barre du haut a le sien) ; le prix est dit plus haut, dans l'encart.
 const bouton = creer('a', 'bouton debloquer', 'Débloquer le rapport');
 bouton.setAttribute('aria-describedby', 'gate-prix');
 const pose = creer('div', 'verrou verrou-bouton', bouton);
 const verrou = (texte) => creer('p', 'verrou', icone('cadenas'), creer('span', '', texte));
 $('visite').append(verrou('Dans le rapport complet : ce qu’il faut regarder sur place, et demander au vendeur.'));
 $('autour').append(verrou('Dans le rapport complet : la carte, le bâtiment, le sol, l’énergie, les prix de vente et l’environnement proche.'));
+
+surDossier((d) => { if (!d.pret) bandeauApercu(); }); // nouvelle recherche
 
 /** Verrouille ou ouvre le rapport affiché. `demande` : ce que dit le fragment ; `liste` : les chapitres, du plus grave au moins grave. */
 export function verrouiller(demande, bien, liste) {
@@ -45,7 +49,8 @@ function peindre() {
     if (cache) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
   }
   if (!ouvert) for (const c of liste.slice(1)) $(`ch-${c.cle}`).open = false;
-  for (const a of document.querySelectorAll('a.debloquer, a[data-tarifs]')) a.href = lienTarifs(d);
+  bandeauApercu(ouvert ? null : lienTarifs(d));
+  for (const a of [bouton, ...document.querySelectorAll('a[data-tarifs]')]) a.href = lienTarifs(d);
   $('t-gate').textContent = ouvert ? 'Rapport complet' : 'Aperçu gratuit';
   $('gate-etat').textContent = ouvert ? 'Offert pour ce bien, jusqu’à la fermeture de cet onglet. Rien n’a été débité.'
     : `${n ? `${n} chapitre${n > 1 ? 's' : ''} sur ${liste.length} avec une alerte ou un point de vigilance. ` : ''}La synthèse et le premier chapitre sont lisibles, et vos documents peuvent être déposés. Le rapport complet ouvre les ${liste.length - 1} autres chapitres, votre liste pour la visite et ce qui entoure le bien.`;
