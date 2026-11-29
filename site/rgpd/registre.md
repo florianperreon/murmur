@@ -248,18 +248,18 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 
 | | |
 |---|---|
-| Finalité | « Vous répondre », exercice des droits et mot de passe oublié compris |
+| Finalité | « Vous répondre, devis et mise en relation avec un expert compris », exercice des droits et mot de passe oublié compris |
 | Base légale (à valider) | Intérêt légitime ; obligation légale pour une demande de droits (articles 12 à 22) |
 | Personnes | Toute personne qui écrit à previo.immo@gmail.com ; celles qu'elle cite |
-| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes » |
-| Tables | Aucune : « le site n’en voit rien ». Simple lien `mailto:`, sans objet ni texte |
+| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
+| Tables | Aucune : « le site n’en voit rien ». Lien `mailto:`, avec un objet, parfois un texte, que la personne relit et envoie de sa messagerie |
 | Accès | L'équipe, hors du site [personnes à confirmer] |
 | Destinataires | Google (Gmail) |
 | Hors UE | « vos messages peuvent être traités aux États-Unis » ; garanties à confirmer |
 | Durée | Messages : « [durée à décider] » |
 | Effacement | À la main, sur demande |
 | Sécurité | Réglages de la boîte à confirmer (double authentification, accès nominatifs). La page demande de ne jamais envoyer de mot de passe |
-| Écarts | Aucun accord de traitement signé ; durée absente ; identité : une adresse d'expéditeur se falsifie, façon de la vérifier avant d'agir sur un compte à décider ; pas de suivi du délai d'un mois |
+| Écarts | Aucun accord de traitement signé ; durée absente ; identité : une adresse d'expéditeur se falsifie, façon de la vérifier avant d'agir sur un compte à décider ; mise en relation : expert destinataire, accord et information de la personne à décider avant de lui transmettre quoi que ce soit ; pas de suivi du délai d'un mois |
 
 ## Hôtes appelés par le site
 
@@ -345,6 +345,7 @@ données et de demande de droits.
 | Date | Version du site | Changement |
 |---|---|---|
 | 29 novembre 2026 | suivant la 0.1.44 | HTTPS imposé sur previo.immo, écart levé ; publication par GitHub Actions ; aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.43 | Fiche 11 : e-mails préparés (devis, mise en relation avec un expert, objets) ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.41 | Fiche 11 : adresse de contact ouverte (boîte Gmail), messages reçus ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |

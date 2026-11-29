@@ -57,7 +57,7 @@ export function monter(conteneur, { surConnecte, redirection = false, dejaCompte
   message.setAttribute('role', 'alert');
 
   const oubli = creer('p', { className: 'note' });
-  ecrire(oubli, `Mot de passe oublié ? Écrivez-nous depuis l’adresse de votre compte : ${contact}. N’envoyez jamais de mot de passe.`);
+  ecrire(oubli, `Mot de passe oublié ? Écrivez-nous depuis l’adresse de votre compte : ${contact}. N’envoyez jamais de mot de passe.`, 'Previo : mot de passe oublié');
 
   const formulaire = creer('form', { noValidate: true }, choix,
     creer('label', { className: 'champ' }, 'E-mail', email),
