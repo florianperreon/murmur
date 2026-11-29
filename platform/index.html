@@ -941,7 +941,7 @@ function scanAnalyse(ctx){
 function compteurScan(jeton){
   const el=$('#scan-n'),lib=$('#scan-n-lib'),nf0=new Intl.NumberFormat('fr-FR');let v=0,t0=performance.now();el.textContent='0';
   const pas=t=>{if(jeton!==scanJeton||SCAN.hidden)return;const e=(t-t0)/1000,cible=LUS.n;
-    const k=Math.min(.22,.006+.035*e*e);v+=Math.max(cible>v?1:0,(cible-v)*k);if(v>cible)v=cible;
+    const f=Math.min(1,Math.pow(e/7,2.4)),vise=Math.floor(cible*f);if(vise>v)v=vise; /* lent au début, de plus en plus vite, total atteint vers 7 s */
     el.textContent=nf0.format(Math.floor(v));const n=LUS.src.size;lib.textContent=`données publiques analysées${n>1?' · '+n+' sources officielles':''}`;
     requestAnimationFrame(pas)};
   requestAnimationFrame(pas);
