@@ -395,9 +395,23 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 @media(max-width:760px){.accroche,.etapes ol{grid-template-columns:1fr}.saisie{flex-direction:column}.titre-rapport{flex-direction:column}.r-nav{gap:2px 16px}}
 
 /* Résumé du rapport, façon carVertical : une tuile par thème, un badge d'état, une phrase */
-.resume{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
-@media(max-width:820px){.resume{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.resume{grid-template-columns:1fr}}
-.resume .tuile{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.resume{display:flex;flex-direction:column;gap:10px;margin:14px 0 20px}
+.resume .tuile{background:var(--carte);border:1px solid var(--trait);border-radius:14px}
+.resume summary{list-style:none;display:grid;grid-template-columns:150px auto minmax(0,1fr) 20px;align-items:center;gap:16px;padding:14px 18px;cursor:pointer}
+.resume summary::-webkit-details-marker{display:none}
+.resume summary:hover{background:rgba(22,33,55,.03);border-radius:14px}
+.resume .badge{justify-self:start;white-space:nowrap}
+.resume .chev{width:9px;height:9px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);justify-self:end;transition:transform .2s}
+.resume details[open] .chev{transform:rotate(-135deg)}
+.resume .plus{padding:4px 18px 16px;border-top:1px solid var(--trait);display:grid;gap:14px}
+.resume .sous{padding-top:12px}.resume .sous+.sous{border-top:1px dashed var(--trait)}
+.resume .sous-t{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.resume .sous-t b{font-size:1rem;font-weight:700}
+.resume .plus h5{font-size:.85rem;font-weight:700;margin:10px 0 4px}
+.resume .plus ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.95rem}
+.resume .effet{font-size:.95rem;margin:4px 0}
+.resume .src-d,.resume .verrou{font-size:.85rem;color:var(--doux);margin-top:10px}
+@media(max-width:640px){.resume summary{grid-template-columns:minmax(0,1fr) 20px;gap:8px}.resume .th{grid-column:1}.resume .chev{grid-column:2;grid-row:1}.resume .badge,.resume .txt{grid-column:1/-1}}
 .resume .th{font-weight:700;font-size:1rem}
 .resume .badge{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;border-radius:6px;padding:3px 8px}
 .resume .badge svg{width:15px;height:15px;flex:none}
@@ -1333,7 +1347,12 @@ function renderResume(C){
     const pire=pireDe(cs),[ic,lib]=BADGE[pire.niv];
     const txt=pire.niv==='sans'?'Rien à signaler dans les données publiques.':pire.niv==='indispo'?'Les données publiques ne disent rien ici : demandez le diagnostic.':court(pire.constat&&pire.constat[0]||pire.effet);
     const dit=['alerte','vigilance','document'].includes(pire.niv)&&pire.effet?impact(pire,150):txt;
-    return `<div class="tuile${cs.some(c=>c.offert)?' offert':''}"><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(dit)}</span></div>`}).join('');
+    const ouvert=cs.some(c=>c.offert);
+    const liste=(t,a)=>a&&a.length?`<h5>${t}</h5><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+    const detail=ouvert?cs.map(c=>{const[ic2,lib2]=BADGE[c.niv];return `<div class="sous"><div class="sous-t"><b>${esc(c.titre)}</b><span class="badge b-${c.niv}">${ic2}${lib2}</span></div>
+      ${c.effet&&c.niv!=='sans'?`<p class="effet">${esc(c.effet)}</p>`:''}${liste('Ce que disent les données',c.constat)}${liste('À regarder pendant la visite',c.regarder)}${liste('À demander au vendeur',(c.demander||[]).map(question))}${liste('Documents utiles',c.docs)}
+      ${CH_SRC[c.titre]?`<p class="src-d">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div>`}).join(''):'<p class="verrou">Le détail est inclus dans le rapport complet.</p>';
+    return `<details class="tuile${ouvert?' offert':''}"><summary><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(dit)}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${detail}</div></details>`}).join('');
 }
 /* La maison, zone par zone : chaque chapitre a sa pièce sur le schéma, colorée selon son niveau */
 const ZCOUL={alerte:['#F7A399','#C2382C'],vigilance:['#FFD84D','#B98900'],document:['#BCD0F8','#2F5BD3'],indispo:['#E6E8EC','#A3ABB6'],sans:['#E9ECEF','#C3C9D1'],gris:['#E6E8EC','#C3C9D1']};
