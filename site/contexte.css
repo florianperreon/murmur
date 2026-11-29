@@ -8,26 +8,6 @@
 .combo li:hover { background: var(--creux); }
 .combo li[aria-selected=true] { background: var(--encre); color: var(--fond); }
 
-/* « Vous êtes » : demandé avant la recherche (profil.js). */
-.profil { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; margin: 14px 0 0; }
-.profil legend { float: left; margin: 0 4px 0 0; color: var(--doux); font-size: .95rem; font-weight: 400; }
-.profil label { position: relative; cursor: pointer; }
-.profil input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.profil label span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 1px solid var(--contour); border-radius: var(--rayon-rond); color: var(--encre); font: var(--gras) .95rem/1 var(--titres); transition: background .15s, border-color .15s, color .15s; }
-.profil svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.profil label:hover span { border-color: var(--encre); }
-.profil input:checked + span { border-color: var(--encre); background: var(--encre); color: var(--fond); }
-.profil input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-.profil-aide { flex-basis: 100%; margin: 0; color: var(--attention); font-size: .95rem; font-weight: var(--gras); }
-.profil-aide:empty { display: none; }
-.profil.manque legend { color: var(--attention); } .profil.manque label span { border-color: var(--attention); }
-.profil.secoue { animation: profil-secoue .4s ease-in-out; }
-@keyframes profil-secoue { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
-@media (prefers-reduced-motion: reduce) { .profil.secoue { animation: none; } .profil label span { transition: none; } }
-@media (min-width: 370px) and (max-width: 600px) { .profil legend { flex-basis: 100%; } } /* les deux pastilles sur une ligne */
-@media (forced-colors: active) { .profil input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
-@media (scripting: none) { .profil { display: none; } }
-
 .indice { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 10px 0 0; color: var(--doux); font-size: .93rem; }
 .message { margin: 2px 0 0; min-height: 1.55em; font-weight: var(--gras); }
 .message.en-erreur { color: var(--urgent); }

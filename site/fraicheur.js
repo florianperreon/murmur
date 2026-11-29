@@ -9,6 +9,8 @@ if (location.protocol === 'https:') {
   } catch { /* rien à faire */ }
 }
 
+try { localStorage.removeItem('profil'); } catch { /* stockage refusé */ } // ancien choix « Vous êtes », de la 0.1.68 : ligne à retirer en 2027
+
 setTimeout(() => {
   const attente = document.querySelector('[data-vue=attente]:not([hidden])');
   if (!attente) return;

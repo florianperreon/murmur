@@ -12,7 +12,6 @@ démo : tout s'affiche, rien n'est envoyé.
 | `bandeau.js`, `bandeau.css` | Bandeau « À savoir » de la barre du haut : chiffres publics et leur source ; `bandeauApercu(lien)` pour le rapport |
 | `fond-pied.svg` | Fond du pied de page (`.pied-nuit`, dans `accueil.css`) |
 | `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
-| `profil.js` | « Vous êtes » : acheteur ou propriétaire, demandé avant la recherche, gardé sur l'appareil seulement ; `.si-acheteur` |
 | `annonce-collee.js`, `annonce-lecture.js`, `annonce-recherche.js` | Texte d'annonce collé, accueil et rapport : lu dans le navigateur, adresses probables par les DPE (ADEME) |
 | `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
