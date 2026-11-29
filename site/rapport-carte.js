@@ -12,7 +12,7 @@ const EMPREINTES = {
 const TUILES = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const DELAI = 12000;
 
-function ajouter(balise, champs) {
+export function ajouter(balise, champs) {
   return new Promise((reussi, rate) => {
     const e = Object.assign(document.createElement(balise), champs, { crossOrigin: 'anonymous' });
     const minuteur = setTimeout(() => { e.remove(); rate(new Error('Délai dépassé')); }, DELAI);
