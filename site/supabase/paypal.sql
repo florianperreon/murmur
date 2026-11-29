@@ -1,5 +1,5 @@
--- PAYPAL : achats, remboursement, e-mail. PROPOSÉ, PAS APPLIQUÉ. À coller après schema.sql, une fois les droits
--- des crédits accordés (ceux des achats sont dans DROITS.md). Peut être relancé sans risque. Testé par `just sql` (tests/paypal.sql).
+-- PAYPAL : achats, remboursement, e-mail, crédits. PAS ENCORE APPLIQUÉ. Droits accordés, dans DROITS.md. À coller après
+-- schema.sql. Peut être relancé sans risque. Testé par `just sql` (tests/paypal.sql).
 -- Retrait, qui efface les achats enregistrés :
 --   drop function public.open_purchase, public.purchase_order, public.record_purchase, public.set_purchase_refund, public.fail_purchase_refund, public.set_purchase_dispute, public.claim_purchase_email, public.set_purchase_email, public.report_state, public.unlock_report; drop table public.purchase_reports, public.purchases, public.purchase_orders; drop function public.forget_purchase_report;
 
