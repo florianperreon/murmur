@@ -16,13 +16,13 @@ compter('vue_accueil');
 compterDeparts();
 
 // L'adresse passe dans le fragment : le navigateur ne l'envoie à aucun serveur.
-const recherche = brancherRecherche({
+const annonce = brancherAnnonce(brancherRecherche({
   surAdresse: (adresse) => { location.href = `rapport.html#${fragmentAdresse(adresse)}`; },
   surLien: (lien) => annonce.ouvrirLien(lien),
-});
-const annonce = brancherAnnonce(recherche);
+}));
 
-// L'exemple de lien s'ouvre comme un lien collé, sans demander le profil.
+// L'exemple de lien passe par le même chemin qu'un lien collé.
+const champ = document.getElementById('adresse');
 for (const bouton of document.querySelectorAll('[data-lien]')) {
-  bouton.addEventListener('click', () => { recherche.afficher(bouton.dataset.lien); annonce.ouvrirLien(bouton.dataset.lien); });
+  bouton.addEventListener('click', () => { champ.value = bouton.dataset.lien; champ.form.requestSubmit(); });
 }
