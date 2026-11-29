@@ -1,7 +1,8 @@
 // L'aperçu du rapport : le chapitre le plus grave reste lisible, les autres montrent leur titre et leur niveau.
 // Simple affichage (classe « apercu », guichet.css) : rien n'est protégé.
-import { creer } from './rapport-affichage.js';
+import { afficherSynthese, creer } from './rapport-affichage.js';
 import { icone } from './rapport-icones.js';
+import { ouvrirConnexion } from './connexion.js';
 import { aRegarder } from './rapport-chapitres.js';
 import { OFFRES, accepterLien, demandeDe, euros, lienTarifs, mesurer, noter, trouver } from './guichet.js';
 
@@ -49,6 +50,12 @@ function peindre() {
   const { demande, bien, liste } = courant, d = demandeDe(demande, bien);
   const ouvert = trouver(d), n = aRegarder(liste);
   $('rapport').classList.toggle('apercu', !ouvert);
+  afficherSynthese(liste, ouvert ? null : [liste[0].cle]);
+  // Flouté à l'écran : le lecteur d'écran et le papier disent ce qui manque au lieu de le lire.
+  for (const e of document.querySelectorAll('.chap:not(.offert) :is(.resume, .niv, .masque)')) {
+    const cache = e.matches('.masque') === Boolean(ouvert);
+    if (cache) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
+  }
   for (const a of document.querySelectorAll('a.debloquer, a[data-tarifs]')) a.href = lienTarifs(d);
   $('t-gate').textContent = ouvert ? 'Rapport complet' : 'Aperçu gratuit';
   $('gate-etat').textContent = ouvert ? 'Offert pour ce bien, jusqu’à la fermeture de cet onglet. Rien n’a été débité.'
@@ -62,6 +69,21 @@ function peindre() {
     mesurer('rapport_debloque', { offre: ouvert.offre, prix: OFFRES[ouvert.offre].total });
   }
 }
+
+// « J'ai déjà un compte » : la fenêtre de connexion. Le lien mène à la page du compte, dans un nouvel onglet par exemple.
+const connecte = () => { try { return localStorage.getItem('compte-acheteur') !== null; } catch { return false; } };
+const peindreCompte = () => { $('gate-compte').hidden = connecte(); };
+$('gate-compte').addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  e.preventDefault();
+  ouvrirConnexion({
+    titre: 'Retrouver mon compte', raison: 'Le rapport reste ouvert. Connecté, vous pouvez y enregistrer cette analyse ; cela ne débloque pas encore le rapport.',
+    dejaCompte: true, origine: $('gate-compte'),
+    surConnecte: () => { peindreCompte(); if ($('gate-compte').hidden) $('gate').querySelector('.debloquer').focus({ preventScroll: true }); },
+  });
+});
+for (const nom of ['connexion-faite', 'storage', 'pageshow', 'focus']) addEventListener(nom, peindreCompte);
+peindreCompte();
 
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a.debloquer');
