@@ -1467,10 +1467,13 @@ function phraseSynthese(C,ap){
 function renderSynthese(C){
   const z=$('#synthese');if(!z)return;const ap=$('#rapport').classList.contains('apercu'),r=niveauRisque(C);
   const ang=Math.PI*(1-r.pos),x=(100+62*Math.cos(ang)).toFixed(1),y=(100-62*Math.sin(ang)).toFixed(1);
-  const jauge=`<svg class="syn-jauge" viewBox="0 0 200 116" role="img" aria-label="${r.lib}"><path d="M20 100 A80 80 0 0 1 73 25" stroke="#2e9e62"/><path d="M80 23 A80 80 0 0 1 120 23" stroke="#e0a100"/><path d="M127 25 A80 80 0 0 1 180 100" stroke="#d64550"/><line x1="100" y1="100" x2="${x}" y2="${y}"/><circle cx="100" cy="100" r="8"/></svg>`;
+  const segs=[['sans','#2e9e62',r.ok-C.filter(c=>c.niv==='indispo').length],['indispo','#a3abb6',C.filter(c=>c.niv==='indispo').length],['document','#3b6fe0',r.d],['vigilance','#e0a100',r.v],['alerte','#d64550',r.a]].filter(x=>x[2]>0);
+  const tot=segs.reduce((t,x)=>t+x[2],0)||1,gap=segs.length>1?2.5:0,pt=d=>{const t=Math.PI*d/180;return `${(100+80*Math.cos(t)).toFixed(1)} ${(100-80*Math.sin(t)).toFixed(1)}`};
+  let deb=180;const arcs=segs.map(([k,col,n])=>{const L=180*n/tot,a1=deb-(deb===180?0:gap/2),a2=deb-L+(deb-L<=0.01?0:gap/2);deb-=L;return `<path d="M${pt(a1)} A80 80 0 0 1 ${pt(a2)}" stroke="${col}"><title>${n} ${NIVX[k].toLowerCase()}</title></path>`}).join('');
+  const jauge=`<svg class="syn-jauge" viewBox="0 0 200 116" role="img" aria-label="${r.lib} : ${r.a} alerte${r.a>1?'s':''}, ${r.v} point${r.v>1?'s':''} de vigilance, ${r.d} document${r.d>1?'s':''} à demander">${arcs}<line x1="100" y1="100" x2="${x}" y2="${y}"/><circle cx="100" cy="100" r="8"/></svg>`;
   const cpt=[['alerte',r.a,r.a>1?'alertes':'alerte'],['vigilance',r.v,'à surveiller'],['document',r.d,r.d>1?'documents':'document'],['sans',r.ok,'sans souci']].filter(x=>x[1]).map(([k,n,l])=>`<span class="cpt ni-${k}"><b>${n}</b> ${l}</span>`).join('');
   z.hidden=false;z.className='synthese r-'+r.niv;
-  z.innerHTML=`<div class="jauge-bloc">${jauge}<b class="risque-lib">${r.lib}</b></div><div class="synth-tx"><p class="phrase">${phraseSynthese(C,ap)}</p><div class="cpts">${cpt}</div><a class="btn petit" href="#s-visite" data-p="s-visite">Préparer ma visite</a></div>`;
+  z.innerHTML=`<div class="jauge-bloc">${jauge}<b class="risque-lib">${r.lib}</b></div><div class="synth-tx"><p class="phrase">${phraseSynthese(C,ap)}</p><a class="btn petit" href="#s-visite" data-p="s-visite">Préparer ma visite</a></div>`;
 }
 function majDeplier(){const ds=[...document.querySelectorAll('#c-impacts details.chap')],b=$('#tout-deplier');if(!b)return;b.hidden=!ds.length;b.textContent=ds.length&&ds.every(d=>d.open)?'Tout replier':'Tout déplier'}
 document.addEventListener('click',e=>{if(!e.target.closest('#tout-deplier'))return;const ds=[...document.querySelectorAll('#c-impacts details.chap')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);majDeplier()});
