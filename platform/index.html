@@ -726,11 +726,13 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 .ex-avis dl{margin:0;display:grid;gap:14px}
 .ex-avis dt{font-family:var(--titres);font-weight:600;font-size:.95rem;color:var(--doux)}
 .ex-avis dd{margin:2px 0 0}
-.ex-limites{margin-top:clamp(56px,7vw,96px)}
+.ex-bande-limites{padding:clamp(48px,6vw,80px) 0}
+.ex-limites h2{margin:0 0 16px;font-size:clamp(26px,3vw,36px);line-height:1.1;text-wrap:balance;color:var(--nuit-encre)}
+.ex-suite-fin{padding-top:clamp(48px,6vw,80px)}
 .ex-limites ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .ex-limites li{border-top:1px solid var(--encre);padding-top:14px;color:var(--doux)}
 .ex-limites strong{display:block;margin-bottom:6px;font-family:var(--titres);font-weight:600;font-size:1.08rem;color:var(--encre)}
-.ex-questions{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ex-questions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
 .ex-questions details{border-bottom:1px solid var(--trait)}
 .ex-questions details:first-child{border-top:1px solid var(--trait)}
 .ex-questions summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;
@@ -782,6 +784,9 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
       </dl>
     </article>
   </section>
+</div>
+<div class="nuit accueil-seul ex-bande ex-bande-limites">
+<div class="page">
   <section class="ex-limites" id="limites" aria-labelledby="t-limites">
     <h2 id="t-limites">Ce que cet avis n’est pas</h2>
     <ul>
@@ -791,6 +796,9 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
       <li><strong>Une garantie.</strong> Ce qui n’est pas sur les photos n’est pas vu.</li>
     </ul>
   </section>
+</div>
+</div>
+<div class="page accueil-seul ex-suite ex-suite-fin">
   <section class="ex-questions" id="questions" aria-labelledby="t-questions">
     <h2 id="t-questions">Questions fréquentes</h2>
     <div>
