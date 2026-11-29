@@ -13,7 +13,7 @@
   --extrait: #ffeec7; --extrait-trait: #f3d48a; --bien: #f86927;
   /* Thème Nuit : en-tête, haut de l'accueil, pied */
   --nuit: #0b1423; --nuit-haut: #0f1b2e; --nuit-creux: #1c2739; --nuit-encre: #ebeff5; --nuit-doux: #a9b2c1; --nuit-trait: #293345; --nuit-contour: #8a93a2;
-  --nuit-ok: #1ec8b4; --nuit-attention: #fd9156; --nuit-urgent: #ef6567;
+  --nuit-ok: #1ec8b4; --nuit-attention: #fd9156; --nuit-urgent: #ef6567; --nuit-soleil: #ffcc59; --nuit-balise: #fd7837;
   --voile: rgb(11 20 35 / .6); --mur: #dad7cf; --mur-joint: #808693; --laiton: #ffc845; --laiton-trait: #7a5c00; --nickel: #ebeff5;
   /* Polices */
   --police: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
