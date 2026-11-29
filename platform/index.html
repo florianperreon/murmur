@@ -945,7 +945,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
   <section class="partie" id="s-autour" aria-labelledby="t-autour">
     <h2 id="t-autour">Autour du bien</h2>
     <p class="note">Les données publiques détaillées, pour ceux qui veulent aller plus loin.</p>
-    <div id="s-carte"><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:#f86927"></i>Le bien</span><span><i class="pt" style="background:#00848f"></i>Maison vendue</span><span><i class="pt" style="background:#808693"></i>Appartement vendu</span><span><i class="pt" style="background:#c52a38"></i>Ancien site industriel</span></div></div>
+    <div id="s-carte"><div id="map" role="img" aria-label="Carte du bien et de son voisinage"></div><div class="legende"><span><i class="pt" style="background:#f86927"></i>Le bien</span><span><i class="pt" style="background:#00848f"></i>Maison vendue</span><span><i class="pt" style="background:#00beab"></i>Appartement vendu</span><span><i class="pt" style="background:#c52a38"></i>Ancien site industriel</span></div></div>
     <div id="som-autour">
       <details class="donnee" id="s-bati"><summary>Le bâtiment</summary><div id="c-bati" class="attente">Chargement…</div></details>
       <details class="donnee" id="s-sol"><summary>Sol et risques à l’adresse</summary><div id="c-sol" class="attente">Chargement…</div></details>
@@ -1661,7 +1661,7 @@ async function prix(ctx){
   if(raw.length<15&&ctx.mode!=='commune'){d=.0068;raw=await rech(d)}
   const ventes=raw.map(([f,t])=>{const p=f.properties,v=+p.valeurfonc,s=+p.sbati;const c=centre(f.geometry);return{t,v,s,pm2:s>=12?v/s:null,date:p.datemut,an:+p.anneemut,lat:c&&c[1],lon:c&&c[0]}}).filter(x=>x.pm2&&x.pm2>400&&x.pm2<25000&&x.v>15000);
   if(!ventes.length){vide('prix','Aucune vente de maison ou d’appartement trouvée à proximité ces dernières années, ou le service des ventes ne répond pas. L’Alsace, la Moselle et Mayotte ne sont pas couvertes par DVF.');voyant('prix','inconnu','Pas de vente récente à proximité.');return}
-  ventes.forEach(x=>{if(x.lat)point(x.lat,x.lon,{radius:4,weight:0,fillColor:x.t==='maison'?'#00848f':'#808693',fillOpacity:.75},`${x.t==='maison'?'Maison':'Appartement'} · ${eur(x.v)} · ${Math.round(x.s)} m² · ${eur(x.pm2)}/m² · ${new Date(x.date).toLocaleDateString('fr-FR')}`)});
+  ventes.forEach(x=>{if(x.lat)point(x.lat,x.lon,{radius:4,weight:0,fillColor:x.t==='maison'?'#00848f':'#00beab',fillOpacity:.75},`${x.t==='maison'?'Maison':'Appartement'} · ${eur(x.v)} · ${Math.round(x.s)} m² · ${eur(x.pm2)}/m² · ${new Date(x.date).toLocaleDateString('fr-FR')}`)});
   const ty=ctx.typeHint||guessType()||(ventes.filter(x=>x.t==='maison').length>=ventes.length/2?'maison':'appartement');
   const sub=ventes.filter(x=>x.t===ty),base=sub.length>=5?sub:ventes,lib=sub.length>=5?(ty==='maison'?'maisons':'appartements'):'logements';
   const yrs=[...new Set(ventes.map(x=>x.an))].sort();const derA=yrs[yrs.length-1],preA=yrs[0];
