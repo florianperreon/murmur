@@ -497,10 +497,10 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
-.scan-compteur{margin:16px auto 0;display:inline-flex;align-items:baseline;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
-.scan-compteur strong{font:600 17px/1 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
-.scan-compteur span{font-size:14px;color:var(--nuit-doux,#a9b2c1)}
-.scan-compteur i{align-self:center;width:7px;height:7px;border-radius:50%;background:var(--nuit-doux,#a9b2c1);animation:scan-pouls 1s ease-in-out infinite}
+.scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
+.scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
+.scan-compteur span{font:400 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:var(--nuit-doux,#a9b2c1);letter-spacing:.01em}
+.scan-compteur i{align-self:center;width:6px;height:6px;border-radius:50%;background:var(--nuit-doux,#a9b2c1);animation:scan-pouls 1s ease-in-out infinite}
 .scan-compteur.fini i{animation:none;background:#5fd3b5}
 @keyframes scan-pouls{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.scan-compteur i{animation:none}}
