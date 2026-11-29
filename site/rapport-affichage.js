@@ -137,12 +137,22 @@ export function afficherTitre(ctx) {
 /** Ce qu'on a lu dans un lien d'annonce. `lien` null : rien à montrer. */
 export function afficherAnnonce(lien, commune) {
   $('annonce').hidden = !lien;
+  $('annonce').replaceChildren();
   if (!lien) return;
   const bien = { maison: 'Maison', appartement: 'Appartement' }[lien.type] ?? 'Bien';
   $('annonce').replaceChildren(
     creer('p', '', creer('strong', '', `Annonce ${lien.site} : ${bien.toLowerCase()}${commune ? ` à ${commune}` : ''}${lien.reference ? `, référence ${lien.reference}` : ''}.`)),
     creer('p', 'note', 'Seul le lien a été lu : la page de l’annonce n’est pas consultée, et le lien ne donne pas l’adresse.'),
   );
+}
+
+/** Le prix et la surface lus dans l'annonce, s'il y a les deux. */
+export function afficherPrix({ prix, surface }) {
+  if (!prix || !surface) return;
+  const n = (v) => new Intl.NumberFormat('fr-FR').format(v);
+  $('annonce').append(creer('p', '', creer('strong', '', `Prix affiché dans l’annonce : ${n(prix)} €, soit ${n(Math.round(prix / surface))} €/m²`), ` pour ${n(surface)} m².`),
+    creer('p', 'note', 'C’est le prix demandé, pas une estimation.'));
+  $('annonce').hidden = false;
 }
 
 export function avancement(faites, total) {
