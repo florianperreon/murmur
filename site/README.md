@@ -1,4 +1,4 @@
-# Site public : accueil et envoi de photos
+# Previo, site public : accueil et envoi de photos
 
 HTML, CSS et modules JS, sans framework ni compilation. Supabase reçoit les
 demandes et les photos. Tant que `config.js` est vide, le site tourne en mode
@@ -49,7 +49,7 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
    lignes gardées : le faire en même temps que la mise en ligne du site.
 3. Authentication > Sign In / Providers : inscriptions ouvertes, connexion anonyme
    désactivée, « Confirm email » désactivé, mot de passe de 8 caractères au moins.
-   Google (facultatif) : client OAuth « Application Web » chez Google, avec l'URI de retour
+   Google (facultatif) : client OAuth « Application Web » chez Google, au nom de Previo, avec l'URI de retour
    `https://<projet>.supabase.co/auth/v1/callback` ; identifiant et secret saisis dans
    Providers > Google, jamais dans le dépôt ; URL Configuration : Site URL et Redirect URLs
    (`…/site/**`).
