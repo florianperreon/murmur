@@ -44,6 +44,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Charte : tous les jetons (couleurs, polices, formes), thèmes Papier et Nuit, mise en forme commune |
+| `scripts/assembler.py` | Ce que GitHub Pages publie : voir « Adresse du site » |
 | `sw.js`, `fraicheur.js` | Service worker qui revalide chaque fichier du site, inscrit par chaque page ; message si « Ouverture… » dure |
 
 Retirer le service worker : dans la même livraison, enlever son inscription de `fraicheur.js` et remplacer tout `sw.js` par
@@ -67,7 +68,7 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
    Google (facultatif) : client OAuth « Application Web » chez Google, au nom de Previo, avec l'URI de retour
    `https://<projet>.supabase.co/auth/v1/callback` ; identifiant et secret saisis dans
    Providers > Google, jamais dans le dépôt ; URL Configuration : Site URL et Redirect URLs
-   (`https://previo.immo/site/**`).
+   (`https://previo.immo/**`).
 4. Project Settings > API Keys : copier l'adresse du projet et la clé
    **publishable** dans `config.js`. Jamais la clé `secret` ni `service_role` :
    le dépôt est public.
@@ -149,8 +150,15 @@ Brevo : [envoi](https://developers.brevo.com/reference/sendtransacemail), [idemp
 
 ## Adresse du site
 
-`https://previo.immo/site/` : fichier `CNAME` à la racine du dépôt, GitHub Pages. `florianperreon.github.io/murmur/` y renvoie (301).
-Elle est aussi écrite dans `scripts/livrer.sh` (`URL_PROD`), dans `SITE` (`supabase/functions/_shared/stripe.ts` : redéployer
+`https://previo.immo/` : fichier `CNAME` à la racine du dépôt, GitHub Pages. `florianperreon.github.io/murmur/` y renvoie (301).
+`.github/workflows/pages.yml` assemble le site à la racine et les pages de l'équipe à leur place (`/equipe/`, et les dossiers
+`artefact`, `platform`, `visuels`), avec une page de renvoi par ancienne adresse `/site/…`. À la main, dans un dossier neuf :
+`python3 -I site/scripts/assembler.py . <dossier>`. Un nouveau dossier à publier se déclare dans ce script.
+
+Bascule : GitHub, Settings > Pages > Source : **GitHub Actions**, puis Actions > Publier > **Run workflow**. Avant, le
+workflow contrôle sans publier et le site reste à `/site/`. Retour arrière : Source : **Deploy from a branch** (`main`, `/`).
+
+L'adresse est aussi écrite dans `scripts/livrer.sh` (`URL_PROD`), dans `SITE` (`supabase/functions/_shared/stripe.ts` : redéployer
 `stripe-session` après un changement) et dans Supabase (URL Configuration). L’URI de retour déclarée chez Google est celle de Supabase : elle ne change pas.
 
 Dès que le certificat est émis : GitHub, Settings > Pages > **Enforce HTTPS**. Jusqu'au 13 décembre 2026, une livraison se vérifie
