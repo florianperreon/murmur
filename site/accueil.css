@@ -57,21 +57,10 @@ main > section.entree.haut-accueil { --dessin-droite: calc(max(0px, (100vw - var
 .choc .choc-src { margin-top: 12px; color: var(--doux); font-size: .85rem; }
 .choc-compte { position: absolute; top: 0; right: 0; white-space: nowrap; }
 .choc strong:has(.choc-compte) > :first-child { opacity: 0; } /* garde la place, et se lit */
-.choc-points { display: flex; align-items: center; gap: 6px; height: 44px; }
-.choc-points button:not(.pause) { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-.choc-points i { display: block; height: 3px; border-radius: var(--rayon-rond); background: linear-gradient(var(--nuit-balise), var(--nuit-balise)) 0 / 0% 100% no-repeat var(--nuit-trait); }
-.choc-points .vu i { background-size: 100% 100%; }
-.choc-points .actif i { background-color: var(--nuit-contour); animation: choc-progres 7s linear forwards; }
-.choc-points.arret i { animation-play-state: paused; }
-.choc .pause { position: static; width: 44px; height: 44px; }
-@keyframes choc-progres { to { background-size: 100% 100%; } }
-@keyframes choc-entre { from { opacity: 0; transform: translateY(14px); } }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .haut-accueil .choc { position: relative; padding-bottom: 48px; }
-  .haut-accueil .choc-une { grid-area: 1 / 1; display: grid; grid-template-rows: 1fr auto; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .35s ease-in, transform .35s ease-in, visibility 0s .35s; }
-  .haut-accueil .choc-une.actif { visibility: visible; opacity: 1; transform: none; transition: none; }
-  .choc-une.entre { animation: choc-entre .6s cubic-bezier(.2, .7, .2, 1) .3s backwards; }
-  .choc-points { position: absolute; bottom: 0; left: 0; }
+  .haut-accueil .choc { padding-bottom: 48px; }
+  .haut-accueil .choc-une { grid-area: 1 / 1; display: grid; grid-template-rows: 1fr auto; opacity: 0; pointer-events: none; transition: opacity .7s ease-in; } /* caché à l'œil seulement */
+  .haut-accueil .choc-une.actif { opacity: 1; pointer-events: auto; transition: opacity 1s ease-out .6s; }
 }
 .haut-accueil .an-bloc { width: 100%; margin-block: 8px 28px; }
 .lecteur { max-width: 722px; margin: 0 var(--decale-lecteur) 0 auto; }
