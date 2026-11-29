@@ -602,6 +602,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 
   <section class="partie" id="s-chap" aria-labelledby="t-chap">
     <div class="chap-tete"><h2 id="t-chap">La maison, chapitre par chapitre</h2><button type="button" class="lien" id="tout-deplier">Tout déplier</button></div>
+    <div id="synthese" class="synthese" hidden></div>
     <div id="c-impacts" class="attente">Analyse en cours…</div>
     <div id="r-debloc"></div>
   </section>
@@ -1435,6 +1436,42 @@ function renderSommaire(){
   $('#voyants').innerHTML=C.map(c=>`<details class="ligne${c.offert?' offert':''}" data-k="${esc(c.titre)}"><summary><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${c.offert?detailChap(c,false):VERROU}</div></details>`).join('');rouvrir('#voyants',dejaV);$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
 const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
+/* Icône de chaque chapitre, teintée selon son niveau */
+const ICP={'Le sol':'<path d="M3 15c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M3 19c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5"/><path d="M3 10h18M3 6h18"/>',
+'Murs et structure':'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+'Toiture':'<path d="M2 12L12 4l10 8"/><path d="M5 10v10h14V10"/>',
+'Fenêtres':'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/>',
+'Électricité':'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+'Chauffage et eau chaude':'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5.5 1-8.5z"/>',
+'Aération':'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+'Plomb et amiante':'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/>',
+'Eaux usées':'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+'Énergie':'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+'Règles de la commune':'<path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/>'};
+const icoChap=c=>`<span class="ico ni-${c.niv}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICP[c.titre]||'<circle cx="12" cy="12" r="8"/>'}</svg></span>`;
+/* Synthèse en haut : jauge de risque + une phrase qui résume le bien */
+function niveauRisque(C){const n=k=>C.filter(c=>c.niv===k).length,a=n('alerte'),v=n('vigilance'),d=n('document');
+  const pts=a*3+v+d*.5,niv=a>=2||pts>=9?'eleve':a===1||v>=3?'modere':'faible';
+  return{a,v,d,ok:C.length-a-v-d,niv,lib:{eleve:'Risque élevé',modere:'Risque modéré',faible:'Risque faible'}[niv],pos:Math.min(1,pts/12)}}
+function phraseSynthese(C,ap){
+  const vis=c=>!ap||c.offert,min=t=>t.charAt(0).toLowerCase()+t.slice(1),liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+  const al=C.filter(c=>c.niv==='alerte'),vg=C.filter(c=>c.niv==='vigilance'),dc=C.filter(c=>c.niv==='document');
+  const noms=a=>a.filter(vis).map(c=>min(c.titre)),pl=(n,s,p)=>(n>1?n:'un')+' '+(n>1?p:s),maj=t=>t.replace(/^(<em>)?(.)/,(m,e,c)=>(e||'')+c.toUpperCase());
+  let p;
+  if(al.length){const nm=noms(al);p=al.length===1&&vg.length<=2?`Bien sain dans l’ensemble, <em>sauf ${nm[0]||'un point'}</em> : à régler avant de faire une offre.`
+    :maj(`<em>${pl(al.length,'point à régler','points à régler')} avant l’offre</em>${nm.length?' ('+liste(nm)+')':''}${vg.length?', et '+pl(vg.length,'point à vérifier','points à vérifier')+' pendant la visite':''}.`)}
+  else if(vg.length){const nm=noms(vg).slice(0,3);p=`Pas d’alerte, mais <em>${pl(vg.length,'point à vérifier','points à vérifier')} pendant la visite</em>${nm.length?' : '+liste(nm):''}.`}
+  else p='Rien d’inquiétant dans les données publiques : <em>appuyez-vous sur les diagnostics du vendeur</em>.';
+  if(dc.length)p+=` ${maj(pl(dc.length,'document','documents'))} à demander au vendeur : ${liste(noms(dc))||pl(dc.length,'diagnostic','diagnostics')}.`;
+  return p}
+function renderSynthese(C){
+  const z=$('#synthese');if(!z)return;const ap=$('#rapport').classList.contains('apercu'),r=niveauRisque(C);
+  const ang=Math.PI*(1-r.pos),x=(100+62*Math.cos(ang)).toFixed(1),y=(100-62*Math.sin(ang)).toFixed(1);
+  const jauge=`<svg class="syn-jauge" viewBox="0 0 200 116" role="img" aria-label="${r.lib}"><path d="M20 100 A80 80 0 0 1 73 25" stroke="#2e9e62"/><path d="M80 23 A80 80 0 0 1 120 23" stroke="#e0a100"/><path d="M127 25 A80 80 0 0 1 180 100" stroke="#d64550"/><line x1="100" y1="100" x2="${x}" y2="${y}"/><circle cx="100" cy="100" r="8"/></svg>`;
+  const cpt=[['alerte',r.a,r.a>1?'alertes':'alerte'],['vigilance',r.v,'à surveiller'],['document',r.d,r.d>1?'documents':'document'],['sans',r.ok,'sans souci']].filter(x=>x[1]).map(([k,n,l])=>`<span class="cpt ni-${k}"><b>${n}</b> ${l}</span>`).join('');
+  z.hidden=false;z.className='synthese r-'+r.niv;
+  z.innerHTML=`<div class="jauge-bloc">${jauge}<b class="risque-lib">${r.lib}</b></div><div class="synth-tx"><p class="phrase">${phraseSynthese(C,ap)}</p><div class="cpts">${cpt}</div><a class="btn petit" href="#s-visite" data-p="s-visite">Préparer ma visite</a></div>`;
+}
 function majDeplier(){const ds=[...document.querySelectorAll('#c-impacts details.chap')],b=$('#tout-deplier');if(!b)return;b.hidden=!ds.length;b.textContent=ds.length&&ds.every(d=>d.open)?'Tout replier':'Tout déplier'}
 document.addEventListener('click',e=>{if(!e.target.closest('#tout-deplier'))return;const ds=[...document.querySelectorAll('#c-impacts details.chap')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);majDeplier()});
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#c-impacts details.chap'))majDeplier()},true);
@@ -1444,9 +1481,9 @@ function renderChapitres(){
   if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=top?top.titre:null;
   renderSommaire();
   const coche=t=>`<li><label><input type="checkbox" data-k="${esc(t)}"${COCHES.has(t)?' checked':''}> ${esc(t)}</label></li>`;
-  const dejaC=ouverts('#c-impacts');$('#c-impacts').className='';
+  renderSynthese(C);const dejaC=ouverts('#c-impacts');$('#c-impacts').className='';
   $('#c-impacts').innerHTML=C.map(c=>{const dem=c.demander.map(question).slice(0,3),reg=c.regarder.slice(0,5),ras=c.niv==='sans';
-    return `<details class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}" data-k="${esc(c.titre)}"><summary class="chap-t"><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="corps">
+    return `<details class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}" data-k="${esc(c.titre)}"><summary class="chap-t">${icoChap(c)}<span class="chap-tx"><h3>${esc(c.titre)}</h3><span class="tldr">${esc(impact(c,160))}</span></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="corps">
     <div class="constat"><b class="t">Le constat</b><ol>${c.constat.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
     ${!ras&&c.effet?`<div class="bloc"><b class="t">Ce que ça peut faire à la maison</b>${esc(c.effet)}</div>`:''}
     ${reg.length?`<div class="bloc"><b class="t">À regarder pendant la visite</b><ol>${reg.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}
@@ -1958,7 +1995,7 @@ function verrouiller(on){
 }
 function masquerFloutes(){
   const on=$('#rapport').classList.contains('apercu');
-  document.querySelectorAll('#resume .tuile:not(.offert) .badge,#resume .tuile:not(.offert) .txt,#resume .tuile:not(.offert) .impact,#voyants .ligne:not(.offert) small,#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
+  document.querySelectorAll('#resume .tuile:not(.offert) .badge,#resume .tuile:not(.offert) .txt,#resume .tuile:not(.offert) .impact,#voyants .ligne:not(.offert) small,#c-impacts .chap:not(.offert) .corps,#c-impacts .chap:not(.offert) .niv,#c-impacts .chap:not(.offert) .tldr,#voyants .ligne:not(.offert) .niv,#c-docs,#c-jur,#c-docs-cartes,#c-jur-cartes,#c-visite,#som-autour').forEach(el=>{if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden')});
 }
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
