@@ -4,7 +4,7 @@ Aujourd'hui, le site ne vend rien et n'appelle ni Stripe ni Brevo. Ces textes re
 ceux du registre et de `legal.html` **dans la livraison qui active le paiement**, après
 accord sur les droits des crédits. Rédigés le 29 novembre 2026, pas relus par un juriste.
 
-## Fiche 11 du registre. Paiements et remboursements
+## Fiche 12 du registre. Paiements et remboursements
 
 | | |
 |---|---|
@@ -25,7 +25,7 @@ accord sur les droits des crédits. Rédigés le 29 novembre 2026, pas relus par
 Destinataires : Stripe ([accord de traitement](https://stripe.com/legal/dpa), version du
 28 septembre 2026 : sous-traitant pour le paiement, responsable pour la fraude et la
 lutte contre le blanchiment ; société contractante à lire dans le contrat) ; Brevo
-(sous-traitant : accord à signer). Hôtes du serveur : `api.stripe.com`, `api.brevo.com` ;
+(sous-traitant : accord à signer). Une réponse à l'e-mail arrive dans la boîte de contact (Gmail, fiche 11). Hôtes du serveur : `api.stripe.com`, `api.brevo.com` ;
 page ouverte dans le navigateur : `checkout.stripe.com`.
 
 ## Politique de protection des données (`legal.html`)

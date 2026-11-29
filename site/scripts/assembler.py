@@ -53,12 +53,15 @@ for nom in pages:
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{sha}'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{sha}'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <title>Nouvelle adresse · Previo</title>
   <script>{script}</script>
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
 <body><p>Cette page a changé d’adresse : <a href="{html.escape(vers)}">continuer</a>.</p></body>
 </html>
@@ -93,6 +96,16 @@ for nom in sorted(noms):
         (erreurs if nous else avis).append(f'/{nom} : « {lien} » introuvable')
 interdits = [n for n in noms if re.match(r'(docs|data)/', n) or n.endswith(tuple(PRIVES)) and n.split('/')[0] not in EQUIPE]
 erreurs += [f'/{n} : ne doit pas être publié' for n in interdits]
+
+# 5. Une seule adresse de contact : config.js, les liens mailto: des pages et l'e-mail de paiement.
+def lue(chemin, motif):
+    m = re.search(motif, (depot / 'site' / chemin).read_text(encoding='utf-8'))
+    return m[1] if m else ''
+contact = lue('config.js', r"contact:\s*'([^']*)'")
+ailleurs = [(f'site/{n}', m) for n in pages for m in re.findall(r'mailto:([^"]+)', (depot / 'site' / n).read_text(encoding='utf-8'))]
+ailleurs.append(('site/supabase/functions/_shared/stripe.ts', lue('supabase/functions/_shared/stripe.ts', r"CONTACT = '([^']*)'")))
+if not contact: erreurs.append('site/config.js : contact absent')
+erreurs += [f'{ou} : contact « {m} », « {contact} » dans config.js' for ou, m in ailleurs if m != contact]
 
 for a in avis: print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else 'À signaler à l’équipe : ') + a)
 for e in erreurs: print(('::error::' if os.environ.get('GITHUB_ACTIONS') else 'ERREUR ') + e)

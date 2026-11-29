@@ -1,6 +1,7 @@
 // Fenêtre « Supprimer mon compte ». Elle demande et affiche, rien de plus : c'est la base qui vérifie que
 // l'identité vient d'être confirmée, par mot de passe ou Google (schema.sql, SUPPRESSION DE SON COMPTE).
 import { LOGO, STYLE } from './compte-formulaire.js';
+import { ecrire } from './contact.js';
 import { connecter, erreurGoogle, etatSuppression, moyensDeConfirmer, preparerGoogle, pret, supprimerCompte, surRetourGoogle } from './session.js';
 
 const MOT = 'SUPPRIMER';
@@ -35,7 +36,7 @@ let oublier = () => {};
 export const suppressionEnCours = () => enCours;
 
 function dire(texte = '') {
-  $('#s-erreur').textContent = texte;
+  ecrire($('#s-erreur'), texte);
   if (texte) $('#s-erreur').scrollIntoView({ block: 'nearest' });
 }
 const texteDe = (e) => MESSAGES[e.code] ?? e.message;
