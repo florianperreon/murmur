@@ -1043,9 +1043,6 @@ function renderIdentite(){
   const surf=a.surface||d.surface_habitable_logement||d.surface_habitable_immeuble||null;if(surf)t.push(['surf',Math.round(surf)+' m²']);
   if(a.terrain)t.push(['parc','Terrain '+nf.format(a.terrain)+' m²']);
   const lettre=(R.docDpe&&R.docDpe.lettre)||a.dpe||R.dpeRef;if(lettre)t.push(['dpe','DPE '+lettre]);
-  const p=R.so&&R.so.parcelle;if(p&&p.section)t.push(['parc','Parcelle '+String(p.section).replace(/^0+/,'')+' '+(+p.numero||'')]);
-  const b3=R.bat3d;if(b3&&(b3.hauteur>0||b3.nombre_d_etages>0))t.push(['haut',[b3.nombre_d_etages>0?b3.nombre_d_etages+' niveau'+(b3.nombre_d_etages>1?'x':''):null,b3.hauteur>0?Math.round(b3.hauteur)+' m de haut':null].filter(Boolean).join(' · ')]);
-  if(R.ctx.city)t.push(['lieu',R.ctx.city]);
   $('#r-tags').innerHTML=t.map(([k,v])=>`<li>${ICO_T[k]}${esc(v)}</li>`).join('');
 }
 /* Fond de carte aux couleurs de la charte (carte-charte.json : tuiles vectorielles OpenFreeMap, données OpenStreetMap).
