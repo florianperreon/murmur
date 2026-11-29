@@ -89,6 +89,7 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
         (re.compile(r'sb_secret_[A-Za-z0-9_-]{6,}'), 'clé secrète'),
         (re.compile(r'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}'), 'jeton JWT'),
         (re.compile(r'service_role\w*["\x27]?\s*[:=]\s*["\x27]?[A-Za-z0-9_-]{6,}', re.I), 'clé service_role'),
+        (re.compile(r'(?:\b[sr]k_(?:test|live)_|whsec_|xkeysib-)[A-Za-z0-9]{8,}'), 'clé Stripe ou Brevo'),
         (re.compile(r'platform/'), 'mention de platform/'),
     ]
     class Liens(HTMLParser):
@@ -207,6 +208,9 @@ sql: (_besoin "docker")
       [ $base != neuve ] || attendue=$structure
       diff <(echo "$attendue") <(echo "$structure") || { echo "La base migrée diffère d'une base neuve." >&2; exit 1; }
       jouer $base < site/tests/droits.sql
+      # Proposé, pas encore dans schema.sql.
+      for fois in 1 2; do jouer $base < site/supabase/stripe.sql; done
+      jouer $base < site/tests/stripe.sql
     done
     echo "schema.sql passe, se relance sans erreur, et migre les anciens noms sans rien perdre."
 

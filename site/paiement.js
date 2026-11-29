@@ -1,0 +1,164 @@
+// Paiement par la page hébergée de Stripe, éteint par défaut (`stripe` dans config.js). Aucun champ de carte ici.
+// Cette page n'envoie que le numéro de l'offre : le compte, le montant et le remboursement sont décidés côté serveur.
+// Rien n'est cru de l'adresse de retour : c'est l'achat lu en base, avec le compte, qui fait foi.
+import { config } from './config.js';
+import { debloquer, euros, lienCommande, lienRapport, lienTarifs, lireDemande, lireOffre } from './guichet.js';
+import { pret, supabase, surChangement, utilisateur } from './session.js';
+
+const $ = (id) => document.getElementById(id);
+const DELAI = 15000;
+
+// --- Le bien, gardé dans l'onglet pendant le passage chez Stripe, qui ne le reçoit pas ---
+const CLE = 'paiement';
+function garder() { try { sessionStorage.setItem(CLE, location.hash); } catch { /* le retour se fera sans le bien */ } }
+function reprendre() { try { return sessionStorage.getItem(CLE) ?? ''; } catch { return ''; } }
+
+// L'adresse de retour est lue une fois, puis nettoyée.
+const p = new URLSearchParams(location.search);
+const session = /^cs_(test|live)_[A-Za-z0-9]{1,200}$/.test(p.get('session_id') ?? '') ? p.get('session_id') : null;
+const annule = p.has('annule');
+if (location.search) history.replaceState(null, '', location.pathname + (location.hash || reprendre()));
+
+let tour = 0;
+const d = () => lireDemande();
+const o = () => lireOffre();
+function elements(nom, textes) { return textes.map((t) => Object.assign(document.createElement(nom), { textContent: t })); }
+function lien(texte, href, sec) { return Object.assign(document.createElement('a'), { textContent: texte, href, className: `bouton${sec ? ' sec' : ''}` }); }
+function bouton(texte, fn) { return Object.assign(document.createElement('button'), { type: 'button', textContent: texte, className: 'bouton', onclick: fn }); }
+function montrer(titre, textes, actions = [], recap = false) {
+  document.title = `${titre} · Previo`;
+  $('titre').textContent = titre;
+  $('texte').replaceChildren(...elements('p', textes));
+  $('actions').replaceChildren(...actions.flatMap((a, i) => (i ? [' ', a] : [a])));
+  $('erreur').textContent = '';
+  $('recap').hidden = !recap;
+  $('titre').focus({ preventScroll: true });
+}
+
+const MESSAGES = {
+  session: 'Votre session a expiré. Reconnectez-vous dans Mon compte, puis réessayez.',
+  reserve: 'Ce paiement d’essai est réservé à l’équipe.',
+  eteint: 'Le paiement n’est pas ouvert. Rien n’est débité.',
+};
+const dire = (e) => MESSAGES[e?.code] ?? 'Le service ne répond pas comme prévu. Réessayez plus tard.';
+async function lire(requete) {
+  const { data, error, status } = await requete.abortSignal(AbortSignal.timeout(DELAI));
+  if (error) throw Object.assign(new Error(error.message), { code: status === 401 ? 'session' : '' });
+  return data;
+}
+
+async function refDe(bien) {
+  const texte = bien.annonce ? `annonce ${bien.annonce}` : `adresse ${bien.adresse.toLowerCase()}`;
+  const octets = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte)));
+  return [...octets].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function ouvrir(sb, offre) {
+  const bien = d();
+  if (!bien || !await lire(sb.rpc('unlock_report', { report: await refDe(bien) }))) return false;
+  debloquer(bien, offre);
+  return true;
+}
+const versRapport = () => [lien('Voir le rapport complet', lienRapport(d()))];
+
+// --- Avant le paiement ---
+async function proposer(sb, n) {
+  const bien = d(), offre = o();
+  if (!bien || !offre) { montrer('Choisissez d’abord une offre', ['Il faut un bien et une offre.'], [lien('Voir les tarifs', lienTarifs(bien))]); return; }
+  const etat = await lire(sb.rpc('report_state', { report: await refDe(bien) }));
+  if (n !== tour) return;
+  if (etat.unlocked) { debloquer(bien, offre.offre); montrer('Rapport déjà ouvert', ['Ce rapport est déjà ouvert pour votre compte. Rien à payer.'], versRapport()); return; }
+  $('r-bien').textContent = bien.adresse ?? 'Le bien de votre annonce';
+  $('r-offre').textContent = offre.nom;
+  $('r-total').textContent = euros(offre.total);
+  if (etat.remaining > 0) {
+    montrer('Il vous reste des rapports', [`Vous avez encore ${etat.remaining} rapport${etat.remaining > 1 ? 's' : ''}. Rien à payer pour celui-ci.`],
+      [bouton('Utiliser un rapport', (e) => agir(e.target, async () => {
+        if (!await ouvrir(sb, offre.offre)) throw new Error('reste');
+        if (n === tour) montrer('Rapport ouvert', ['Ce rapport est ouvert pour votre compte.'], versRapport());
+      }))]);
+    return;
+  }
+  const textes = ['Vous allez payer sur la page de Stripe. Le produit est en test : le paiement est ensuite remboursé en totalité, automatiquement. Le délai du remboursement dépend de votre banque.'];
+  if (annule) textes.unshift('Vous êtes revenu sans payer. Rien n’a été débité.');
+  montrer(annule ? 'Paiement annulé' : 'Votre commande', textes, [bouton(`Payer ${euros(offre.total)} (essai)`, (e) => agir(e.target, () => payer(sb, offre, n))), lien('Annuler', lienCommande(bien, offre), true)], true);
+}
+// Un seul clic à la fois. Le serveur rend aussi la même session si on recommence.
+async function agir(b, fn) {
+  if (b.disabled) return;
+  b.disabled = true;
+  $('erreur').textContent = '';
+  try { await fn(); } catch (e) { console.error(e); $('erreur').textContent = dire(e); b.disabled = false; }
+}
+async function payer(sb, offre, n) {
+  const { data, error } = await sb.functions.invoke('stripe-session', { body: { offre: offre.offre }, signal: AbortSignal.timeout(30000) });
+  if (error) throw Object.assign(error, await error.context?.json?.().catch(() => null));
+  if (n !== tour) return;
+  if (!/^https:\/\/checkout\.stripe\.com\//.test(data?.url)) throw new Error('adresse');
+  garder();
+  location.assign(data.url);
+}
+
+// --- Au retour ---
+const attendre = (ms) => new Promise((r) => { setTimeout(r, ms); });
+function textesAchat(a) {
+  const textes = [];
+  if (a.status === 'refunded' || a.status === 'refund_pending') textes.push(`Merci pour votre engagement. Le produit est en test, donc offert pour l’instant : le remboursement total de ${euros(a.amount_cents / 100)} a été accepté par Stripe. Le délai dépend de votre banque : souvent de 5 à 10 jours ouvrés, parfois plus.`);
+  else if (a.status === 'refund_failed') textes.push('Le produit est en test : ce paiement doit être remboursé en totalité, mais le remboursement n’a pas abouti. L’équipe voit ce paiement et doit s’en occuper.');
+  else textes.push('Le produit est en test : ce paiement doit être remboursé en totalité. La demande est en cours.');
+  if (a.email_status === 'sent') textes.push('Un e-mail de confirmation vient de vous être envoyé.');
+  return textes;
+}
+async function retour(sb, n) {
+  montrer('Paiement en cours de confirmation', ['Nous attendons la confirmation de Stripe. Ne payez pas une seconde fois.']);
+  let achat = null;
+  for (let i = 0; i < 10 && n === tour; i++) {
+    if (i) await attendre(2000);
+    achat = await lire(sb.from('purchases').select('offer,amount_cents,status,email_status').eq('session_id', session).maybeSingle());
+    if (achat && !['paid', 'refund_requested'].includes(achat.status) && achat.email_status !== 'sending' && !(achat.email_status === 'none' && achat.status !== 'refund_failed')) break;
+  }
+  if (n !== tour) return;
+  if (!achat) {
+    montrer('Paiement en attente', ['La confirmation de Stripe n’est pas encore arrivée pour ce compte. Si vous avez payé, elle peut prendre quelques minutes : ne payez pas une seconde fois.'], [bouton('Vérifier à nouveau', demarrer)]);
+    return;
+  }
+  const ouvert = await ouvrir(sb, achat.offer).catch((e) => { console.error(e); return false; });
+  if (n !== tour) return;
+  const textes = textesAchat(achat);
+  if (!ouvert) textes.push('Pour ouvrir un rapport, repartez de l’adresse du bien.');
+  else if (achat.offer > 1) textes.push('Le rapport du bien en cours est ouvert ; les autres attendent dans votre compte.');
+  montrer('Paiement reçu', textes, ouvert ? versRapport() : [lien('Choisir une adresse', './')]);
+}
+
+async function demarrer() {
+  const n = ++tour;
+  if (config.stripe !== 'test' || !pret) { montrer('Le paiement n’est pas ouvert', ['Rien n’est débité, aucune donnée de paiement n’est demandée.'], [lien('Voir les tarifs', lienTarifs(d()))]); return; }
+  $('mode').hidden = false;
+  montrer('Paiement', ['Ouverture…']);
+  try {
+    const compte = await utilisateur();
+    if (n !== tour) return;
+    if (!compte) {
+      const a = lien('Ouvrir Mon compte', 'compte.html');
+      a.target = '_blank';
+      montrer('Connectez-vous d’abord', ['Payer demande un compte. Connectez-vous dans l’autre onglet, puis revenez ici.'], [a]);
+      return;
+    }
+    const sb = await supabase();
+    if (session) { await retour(sb, n); return; }
+    if (await lire(sb.rpc('is_admin')) !== true) {
+      if (n === tour) montrer('Réservé à l’équipe', [MESSAGES.reserve], [lien('Voir les tarifs', lienTarifs(d()))]);
+      return;
+    }
+    if (n === tour) await proposer(sb, n);
+  } catch (e) {
+    console.error(e);
+    if (n !== tour) return;
+    montrer('Le service ne répond pas', session ? ['Si vous avez payé, ne payez pas une seconde fois : la confirmation se fait sans cette page.'] : ['Rien n’a été débité depuis cette page.'], [bouton('Réessayer', demarrer)]);
+    $('erreur').textContent = dire(e);
+  }
+}
+
+if (config.stripe === 'test') surChangement(demarrer);
+addEventListener('pageshow', (e) => { if (e.persisted) demarrer(); }); // retour arrière depuis Stripe
+addEventListener('hashchange', demarrer);
+demarrer();
