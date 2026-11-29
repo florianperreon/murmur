@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src data:; form-action 'none'; base-uri 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Commande · Baraque O Pourquoi ?</title>
+  <meta name="theme-color" content="#f2f4f3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5a1f' d='M16 2 1.5 14.5H5V30h22V14.5h3.5z'/%3E%3Cpath fill='%230c1222' d='m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|instrument-sans:400,500,600,700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="guichet.css">
+</head>
+<body class="guichet">
+  <div class="page">
+    <header class="entete">
+      <a class="marque" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="toit" d="M16 2 1.5 14.5H5V30h22V14.5h3.5z"/><path class="fente" d="m19 7-5 8 4 3-5 12h3l6-13-4-3 4-7z"/></svg> Baraque O Pourquoi&nbsp;?</a>
+      <nav class="liens" aria-label="Compte"><a class="bouton sec petit" href="compte.html">Mon compte</a></nav>
+    </header>
+    <div class="cordeau"></div>
+  </div>
+
+  <main class="etroit">
+    <noscript><p class="bandeau">Cette page a besoin de JavaScript. Rien n’est débité.</p></noscript>
+
+    <section id="rien" hidden>
+      <h1>Choisissez d’abord une offre</h1>
+      <p id="rien-texte"></p>
+      <p><a id="rien-lien" class="bouton" href="tarifs.html" data-tarifs>Voir les tarifs</a></p>
+    </section>
+
+    <section id="commande" hidden>
+      <p><a href="tarifs.html" data-tarifs>Changer d’offre</a></p>
+      <h1>Votre commande</h1>
+      <dl class="recap">
+        <div><dt>Bien</dt><dd id="r-bien"></dd></div>
+        <div><dt>Offre</dt><dd id="r-offre"></dd></div>
+        <div class="somme"><dt>Total</dt><dd id="r-total"></dd></div>
+      </dl>
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>Moyen de paiement</legend>
+          <div class="choix moyens">
+            <label><input type="radio" name="moyen" value="carte" aria-describedby="erreur"> Carte bancaire</label>
+            <label><input type="radio" name="moyen" value="paypal" aria-describedby="erreur"> PayPal</label>
+            <label><input type="radio" name="moyen" value="virement" aria-describedby="erreur"> Virement</label>
+          </div>
+        </fieldset>
+        <p id="erreur" class="erreur" role="alert"></p>
+        <button type="submit" id="payer" class="bouton payer">Payer</button>
+      </form>
+    </section>
+
+    <section id="fait" hidden>
+      <h1 id="t-fait" tabindex="-1" aria-describedby="fait-texte">Le paiement n’est pas encore ouvert</h1>
+      <div id="fait-texte">
+        <p class="fait-dit">Le paiement n’est pas encore ouvert&nbsp;: rien n’est débité, rien n’est enregistré. Votre rapport vous est offert.</p>
+        <p id="fait-seul" hidden>Vous aviez choisi plusieurs rapports&nbsp;: seul celui du bien en cours est débloqué.</p>
+      </div>
+      <p class="note">Ni commande, ni donnée de paiement. Ces étapes et votre réponse servent à savoir si ce prix convient, sans l’adresse du bien&nbsp;: <a href="legal.html#faux-guichet" target="_blank">pourquoi cette page</a>. Le rapport reste ouvert jusqu’à la fermeture de cet onglet.</p>
+      <p><a id="voir" class="bouton">Voir le rapport complet</a></p>
+      <div id="question" class="question" role="group" aria-labelledby="q-titre">
+        <h2 id="q-titre">À ce prix, l’auriez-vous pris&nbsp;?</h2>
+        <p class="note" id="q-prix"></p>
+        <div class="choix">
+          <button type="button" class="bouton sec" data-reponse="oui">Oui</button>
+          <button type="button" class="bouton sec" data-reponse="peut-être">Peut-être</button>
+          <button type="button" class="bouton sec" data-reponse="non">Non</button>
+        </div>
+      </div>
+      <p id="merci" role="status" tabindex="-1"></p>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="tarifs.html" data-tarifs>Tarifs</a> <a href="compte.html">Mon compte</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a> <a href="legal.html#cgv" target="_blank">Conditions de vente</a></nav>
+    <p>Projet du Startup Weekend 2026.</p>
+  </footer>
+
+  <script type="module" src="commande.js"></script>
+  <!-- Pas d'auto-refresh.js ici : un rechargement ferait perdre l'étape en cours. -->
+</body>
+</html>
