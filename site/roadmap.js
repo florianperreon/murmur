@@ -24,6 +24,7 @@ const CHOIX = {
   effort: { low: 'low', medium: 'medium', high: 'high', xhigh: 'xhigh', max: 'max' },
 };
 const DEFAUTS = { model: 'opus', effort: 'medium' };
+const AGENTS = 5; // w1 à w5 : un worktree de plus, changer ce nombre ; au-delà de w9, aussi la liste de schema.sql
 const LUS = '*'; // une colonne nommée qui manque à la base (version) ferait échouer toute la lecture
 const PERIODE = 10000;
 const DELAI = 15000;
@@ -486,6 +487,8 @@ function bouger(id, geste) {
 
 let refusee = null; // colonne survolée où le site ne pose pas de carte
 const zones = new Map(); // colonne -> { section, liste, nombre, vide }
+const agents = el('span', '', 'agents'); // en-tête de En cours
+agents.setAttribute('role', 'img');
 const noeuds = new Map(); // carte -> { li, signature } : une carte inchangée garde son élément
 
 function icone(trace) {
@@ -503,7 +506,7 @@ for (const [cle, nom] of Object.entries(COLONNES)) {
   section.setAttribute('aria-labelledby', h2.id);
   const nombre = el('span', '', 'nombre');
   h2.prepend(icone(ICONES[cle]));
-  h2.append(nombre);
+  h2.append(...(cle === 'in_progress' ? [agents] : []), nombre);
   const liste = el('ol', '', 'cartes');
   liste.setAttribute('aria-labelledby', h2.id);
   const vide = el('p', 'Aucune carte.', 'vide');
@@ -649,9 +652,20 @@ function dessiner() {
     z.nombre.textContent = charge ? liste.length : '';
     z.vide.hidden = !charge || liste.length > 0;
   }
+  dessinerAgents();
   dessinerRappel();
   dessinerPlace();
   if (focus !== document.activeElement && focus.isConnected && document.activeElement === document.body) focus.focus({ preventScroll: true });
+}
+// Un agent travaille s'il a une carte En cours non bloquée.
+function dessinerAgents() {
+  const actifs = Math.min(AGENTS, new Set(cartes('in_progress').filter((t) => t.agent && !bloquee(t)).map((t) => t.agent)).size);
+  const texte = `${pluriel(actifs, 'agent')} au travail sur ${AGENTS}`;
+  agents.hidden = !charge;
+  agents.textContent = `${actifs}/${AGENTS}`;
+  agents.className = `agents ${actifs === AGENTS ? 'tous' : actifs >= AGENTS / 2 ? 'moitie' : ''}`.trim();
+  agents.title = texte;
+  agents.setAttribute('aria-label', texte);
 }
 // Rend l'élément qui a le focus : la carte peut encore changer de colonne.
 function remplacer(ancien, neuf, focus) {
