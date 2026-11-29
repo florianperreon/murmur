@@ -4,7 +4,7 @@ import { NIVEAUX } from './rapport-chapitres.js';
 import { icone, tracer } from './rapport-icones.js';
 import { lireFragment } from './rapport-fragment.js';
 import { SOURCES, lienSur, pannes } from './rapport-sources.js';
-import { pastilles, resumer, synthese } from './rapport-synthese.js';
+import { pastilles, resumer, synthese, themes } from './rapport-synthese.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -70,12 +70,23 @@ export function afficherIdentite(ctx, resultats) {
 
 const CONSTAT = 5, SIGNES = 5, QUESTIONS = 3;
 
+// Sous l'aperçu, « masque » remplace le niveau et le texte floutés (rapport-verrou.js).
+function creerMasque() {
+  const masque = creer('span', 'masque hors-ecran', 'Niveau et résumé dans le rapport complet');
+  masque.setAttribute('aria-hidden', 'true');
+  return masque;
+}
+
+function tuile({ titre, chapitre: c, texte }, offert) {
+  const a = creer('a', '', creer('span', 'tuile-tete', creer('b', '', titre), niveau(c.niveau)), creer('span', 'resume', texte), creerMasque());
+  a.dataset.vers = `ch-${c.cle}`;
+  return creer('li', `tuile c-${c.niveau}${offert ? ' offert' : ''}`, a);
+}
+
 function chapitre(c) {
   const ico = creer('span', `ico n-${c.niveau}`, icone(c.cle));
-  const masque = creer('span', 'masque hors-ecran', 'Niveau et résumé dans le rapport complet'); // rapport-verrou.js
-  masque.setAttribute('aria-hidden', 'true');
   const article = creer('details', `chap c-${c.niveau}`, creer('summary', '', ico,
-    creer('span', 'chap-texte', creer('h3', '', c.titre), creer('span', 'resume', resumer(c)), masque), niveau(c.niveau)));
+    creer('span', 'chap-texte', creer('h3', '', c.titre), creer('span', 'resume', resumer(c)), creerMasque()), niveau(c.niveau)));
   article.id = `ch-${c.cle}`;
   const corps = creer('div', 'corps');
   article.append(corps);
@@ -109,6 +120,7 @@ $('chapitres').addEventListener('toggle', majDeplier, true);
 /** Affiche la synthèse et les chapitres. `deja` : le même bien est déjà affiché, ce qui est déplié le reste. */
 export function afficherChapitres(chapitres, resultats, deja) {
   const ouverts = deja ? deplies().filter((d) => d.open).map((d) => d.id) : [`ch-${chapitres[0].cle}`];
+  $('tuiles').replaceChildren(...themes(chapitres).map((t) => tuile(t, t.chapitre === chapitres[0])));
   $('chapitres').replaceChildren(...chapitres.map(chapitre));
   for (const d of deplies()) d.open = ouverts.includes(d.id);
   majDeplier();
