@@ -48,8 +48,8 @@ avis sur le code, puis seulement compare.
 - **Fonctionnement** : erreurs réseau, double clic, session expirée, retour arrière
   et reprise ne perdent pas la saisie et ne laissent pas d'état faux.
 - **Textes** : ni « pas besoin d'expert », ni « diagnostic » pour nommer notre avis (le mot
-  reste juste pour les diagnostics obligatoires du vendeur), ni chiffrage de travaux, délai,
-  témoignage ou chiffre inventé. Les exemples sont marqués « Exemple fictif ».
+  reste juste pour les diagnostics obligatoires du vendeur), ni chiffrage de travaux, délai
+  ou témoignage inventé. Les exemples sont marqués « Exemple fictif ».
 
 **À signaler, sans bloquer**
 
