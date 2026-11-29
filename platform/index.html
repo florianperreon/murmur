@@ -466,6 +466,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .id-fonds{position:absolute;left:8px;bottom:8px;z-index:500;display:flex;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden}
 .id-fonds button{border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;padding:5px 9px;color:var(--doux);cursor:pointer}.id-fonds button[aria-pressed="true"]{background:var(--encre);color:#fff}
 .id-texte{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.identite #r-titre{font-size:clamp(1.35rem,2.6vw,1.8rem);letter-spacing:-.02em;margin:0}.identite #r-meta{margin:0;font-size:.88rem}
 .id-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .id-tags li{display:inline-flex;align-items:center;gap:5px;font-size:.88rem;font-weight:500;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:4px 9px}
 .id-tags svg{width:15px;height:15px;color:var(--doux)}
@@ -594,7 +595,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <main id="rapport" class="page rapport" aria-live="polite">
   <div class="titre-rapport identite">
     <div class="id-carte"><div id="mini-carte" role="img" aria-label="Carte de localisation du bien"></div><div class="id-fonds" role="group" aria-label="Fond de carte"><button type="button" data-fond="photo" aria-pressed="true">Vue aérienne</button><button type="button" data-fond="plan" aria-pressed="false">Plan</button></div></div>
-    <div class="id-texte"><h1 id="r-titre" hidden></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta" hidden></p><p id="r-enr" hidden></p>
+    <div class="id-texte"><h1 id="r-titre"></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta"></p><p id="r-enr" hidden></p>
     <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button><a class="secondaire petit" id="r-gmaps" target="_blank" rel="noopener" href="#">Ouvrir dans Google Maps</a></div></div>
   </div>
   <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
