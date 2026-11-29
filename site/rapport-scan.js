@@ -1,34 +1,50 @@
 // Le scan de la maison, pendant la lecture des sources (animation-scan.html, dans un cadre). Décoratif : il se joue en
 // entier, à sa vitesse, et se passe à tout moment ; les sources plus lentes que lui finissent sur la barre de progression.
-// Ses comptes finissent sur le vrai nombre. Mouvement réduit ou économie de données : pas de scan, la barre suffit.
+// scan-depart.js le montre avant l'arrivée de ce module. Ses comptes finissent sur le vrai nombre. Mouvement réduit ou économie de données : pas de scan, la barre suffit.
 // Rien n'est annoncé à chaque pas au lecteur d'écran.
 const $ = (id) => document.getElementById(id);
 const boite = $('scan');
-const ATTENTE = 250;  // ms : une adresse refusée aussitôt n'ouvre pas de scan
 const PLAN = 6000;    // ms de montée du plan, dans l'animation : le compte des sources monte avec lui
 const MONTEE = 7000;  // ms de montée du compte des données
 const GARDE = 15000;  // ms : l'animation ne répond pas
 const LENTE = 5000;   // ms sans nouvelle source
 
-let cadre = null, charge = false, ouverture = null, lenteur, garde, image, debut = 0, recu = null, montre = 0, vues = 0, liberer = null;
-const scan = () => cadre?.contentWindow?.scan;
+const racine = document.documentElement;
+let cadre = null, lenteur, garde, echec, image, debut = 0, recu = null, montre = 0, vues = 0, liberer = null;
+const scene = $('scan-scene');
+const scan = () => (cadre?.contentDocument ? cadre.contentWindow.scan : null); // page d'erreur du navigateur : illisible
+// Page d'erreur comprise ; le cadre passe par about:blank avant.
+const charge = () => { const d = cadre.contentDocument; return !d || (d.URL !== 'about:blank' && d.readyState === 'complete'); };
 
 function animer() {
   if (!boite.open) return;
-  if (!scan()) { boite.close(); return; } // l'animation ne s'est pas chargée
+  if (!scan()) { // pas d'animation : l'image reste, le temps du compte, et l'analyse suivante réessaie
+    cadre.remove();
+    cadre = null;
+    echec = setTimeout(() => boite.close(), Math.max(0, debut + MONTEE - performance.now()));
+    return;
+  }
   debut = performance.now();
   scan().demarrer(() => boite.close());
+  // L'animation prend la place de l'image une fois dessinée.
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (cadre) scene.classList.add('anime'); }));
 }
 function charger() {
-  if (cadre) { if (charge) animer(); return; }
-  cadre = Object.assign(document.createElement('iframe'), { title: 'Scan de la maison', tabIndex: -1, src: 'animation-scan.html?fond=transparent' });
-  cadre.setAttribute('aria-hidden', 'true');
-  cadre.addEventListener('load', () => { charge = true; animer(); });
-  $('scan-scene').append(cadre);
+  scene.classList.remove('anime');
+  if (!cadre) {
+    cadre = scene.querySelector('iframe'); // déjà lancé par scan-depart.js
+    if (!cadre) {
+      scene.append($('scan-modele').content.cloneNode(true));
+      cadre = scene.querySelector('iframe');
+    }
+    cadre.addEventListener('load', animer);
+  }
+  if (charge()) animer();
 }
 
 /** Ouvre le scan d'une nouvelle analyse. `lieu` : ce qui est cherché. */
 export function ouvrirScan(lieu) {
+  const passe = racine.dataset.scan === 'passe';
   arreter();
   recu = null;
   montre = vues = 0;
@@ -37,13 +53,10 @@ export function ouvrirScan(lieu) {
   $('scan-sources').textContent = '';
   $('scan-pastille').classList.remove('fini');
   if (boite.open) { lancer(); return; }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  ouverture = setTimeout(() => {
-    ouverture = null;
-    if (document.querySelector('dialog[open]')) { lacher(); return; } // la fenêtre de connexion passe avant
-    boite.showModal();
-    lancer();
-  }, ATTENTE);
+  if (passe || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  if (document.querySelector('dialog[open]')) return; // la fenêtre de connexion passe avant
+  boite.showModal();
+  lancer();
 }
 
 function lancer() {
@@ -80,17 +93,17 @@ export function avancerScan(faites, total, lus) {
 
 /** Attend la fin du scan, s'il y en a un : l'animation, « Passer » ou Échap. Le rapport est alors prêt. */
 export function tenirScan() {
-  return boite.open || ouverture ? new Promise((ok) => { liberer = ok; }) : undefined;
+  return boite.open ? new Promise((ok) => { liberer = ok; }) : undefined;
 }
 function lacher() {
   liberer?.();
   liberer = null;
 }
 function arreter() {
-  clearTimeout(ouverture);
-  ouverture = null;
+  delete racine.dataset.scan;
   clearTimeout(lenteur);
   clearTimeout(garde);
+  clearTimeout(echec);
   cancelAnimationFrame(image);
   scan()?.arreter();
   lacher();
@@ -106,12 +119,13 @@ export function fermerScan() {
 
 $('scan-passer').addEventListener('click', () => boite.close());
 boite.addEventListener('close', () => {
-  if (boite.open || ouverture) return; // une nouvelle analyse a pris la suite
+  if (boite.open) return; // une nouvelle analyse a pris la suite
   arreter();
   arriver();
 });
 
 // Fin de l'animation, bouton, Échap ou rapport prêt : on arrive sur le titre, sans faire bouger la page.
+// Le focus, déjà sur « Passer » avant l'ouverture en fenêtre, y revient à la fermeture.
 function arriver() {
-  if (document.activeElement === document.body) $('titre').focus({ preventScroll: true });
+  if (document.activeElement === document.body || boite.contains(document.activeElement)) $('titre').focus({ preventScroll: true });
 }
