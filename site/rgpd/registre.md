@@ -185,7 +185,9 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 | Écarts | Les journaux de ces services suivent leurs propres règles |
 
 Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans le
-navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
+navigateur seulement. Profil choisi avant la recherche (`profil.js`, clé `profil`, « acheteur » ou
+« proprietaire ») : finalité « Adapter le rapport », exécution du service, localStorage seulement, jamais
+envoyé ; durée : jusqu'à l'effacement des données du site, modifiable sous la recherche. Autres stockages du navigateur (connexion, saisie du formulaire,
 cartes déjà lues) : liste dans
 [legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
 technique (fichiers du site à jour, pas ceux des pages de l'équipe) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
@@ -239,7 +241,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Destinataires | PostHog, région UE. jsDelivr : fichier du SDK, après accord |
 | Hors UE | À confirmer avec l'accord de traitement |
 | Durée | « un an pour les étapes et les clics, 30 jours au plus pour les enregistrements » [réglage à confirmer]. Réponse gardée dans le navigateur ; numéro de visite : fermeture de l'onglet ou refus |
-| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté ou que la fenêtre de connexion s'ouvre |
+| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Profil (`profil.js`) : bloc et mouvements exclus, page adaptée par CSS seul, valeur d'attribut masquée. Arrêt sur la page dès qu'un PDF est ajouté ou que la fenêtre de connexion s'ouvre |
 | Refus | Bannière (Refuser et Accepter pareils), puis lien « Mesure d’audience » : refuser, accepter, « Ne rien mesurer » |
 | Réglages du projet | Déclarés par l'utilisateur le 29 novembre 2026, non vérifiés dans PostHog : région UE, « Cookieless server hash mode », « Discard client IP data » |
 | Écarts | L'adresse IP arrive chez PostHog avec chaque envoi, même si elle n'est pas gardée ; longueur des mots et place des clics visibles dans un enregistrement ; preuve de l'accord gardée seulement dans le navigateur ; durées et accord de traitement à confirmer |
@@ -346,6 +348,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.64 | Profil acheteur ou propriétaire, demandé avant la recherche : une clé dans le navigateur (fiche 7), rien d'envoyé ; hors des clics, des cartes de chaleur et de l'enregistrement (fiche 10) |
 | 29 novembre 2026 | suivant la 0.1.54 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.57 | Fiche 11 : mise en relation proposée aussi dans le rapport (encart) ; aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.54 | Fiche 11 : e-mail préparé, évaluation du bien ; aucune donnée collectée en plus par le site |
