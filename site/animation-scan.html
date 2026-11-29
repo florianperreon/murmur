@@ -10,9 +10,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <!--
-  Le scan du rapport, repris de la maquette, dans un cadre : voir rapport-scan.js. Un plan monte du pied de la colline
-  au faîte de la maison, à la hauteur de la part des sources reçues, donnée par la page : ni durée, ni pourcentage écrit
-  ici. Aucune ressource externe. La page le pilote par window.scan : demarrer(), avancer(part), arreter().
+  Le scan du rapport, repris de la maquette, dans un cadre : voir rapport-scan.js. Il se joue en entier, à sa vitesse :
+    0 à 6 s     un plan monte du pied de la colline au faîte de la maison, pendant un tour complet
+    6 à 6,6 s   validation : le volume lu s'éclaire une fois (jamais plus de 3 éclats par seconde, WCAG 2.3.1)
+    6,6 à 7,6 s le sol disparaît
+    7,6 à 9,3 s la maison tourne, rétrécit et disparaît
+  Aucune ressource externe. La page le pilote par window.scan : demarrer(surFin), arreter(), ou().
   Réglage : ?fond=transparent.
 -->
 <style>
@@ -340,8 +343,9 @@
     tracerEtats(traits, largeur, lue, gris);
   }
 
-  let texteRepere = "", alphaRepere = 0; // le repère chiffré de la maquette reste vide : la page écrit le compte des sources
-  const FLASH = 0, SOL_PARTI = 0, SOL_VU = 1, ECHELLE = 1, DESCENTE = 0;
+  let texteRepere = "", alphaRepere = 0; // le repère chiffré de la maquette reste vide : la page écrit les comptes
+  const SOL_VU = 1;
+  let FLASH = 0, SOL_PARTI = 0, ECHELLE = 1, DESCENTE = 0;
   function dessiner() {
     const vmax = sol();
     const bandes = hachures(0), aretes = aretesParBande();
@@ -432,34 +436,43 @@
   // ---------------------------------------------------------------- pilotage par la page
   cadre = calculerCadre();
   redimensionner();
-  const TOUR = 18; // secondes par tour : la vue tourne sans rien dire de l'avancement
-  let cible = 0, marche = false, avant = 0, tours = 0, image;
-  function etatScan() {
-    zf = Z0 + (Z1 - Z0) * progres;
-    tourner(tours * 2 * Math.PI);
-    alphaRepere = 0;
+  const ease = (p) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, p)));
+  // déroulé (en s) : scan, éclat, sol qui part, maison qui tourne et disparaît
+  const T1 = 6, T2 = T1 + 0.6, T3 = T2 + 1, T4 = T3 + 1.7;
+  function etatScan(x) {
+    progres = Math.min(1, Math.max(0, x / T1));
+    zf = Z0 + (Z1 - Z0) * ease(progres);
+    ECHELLE = 1; DESCENTE = 0;
+    // un tour complet pendant le scan, lent au départ et à l'arrivée
+    if (progres < 1) tourner(2 * Math.PI * ease(progres));
+    else if (x < T3) tourner(0);
+    else {
+      // la maison tourne sur elle-même de plus en plus vite (deux tours) en rétrécissant jusqu'à disparaître
+      const u = Math.min(1, (x - T3) / (T4 - T3));
+      tourner(4 * Math.PI * u * u);
+      ECHELLE = Math.max(0, 1 - u * u * (1.6 - 0.6 * u));
+      DESCENTE = 1 - (1 - u) * (1 - u);
+    }
+    FLASH = x >= T1 && x < T2 ? Math.pow(Math.sin(Math.PI * (x - T1) / (T2 - T1)), 2) : 0;
+    SOL_PARTI = Math.min(1, Math.max(0, (x - T2) / (T3 - T2)));
   }
+  let xCourant = 0, depart = 0, marche = false, avant = -1e9, image, finir = null;
   function boucle(now) {
     if (!marche) return;
-    const dt = Math.min(0.2, (now - avant) / 1000);
-    if (dt >= 1 / IPS - 0.004) {
-      avant = now;
-      tours += dt / TOUR;
-      // Le plan rejoint la part des sources reçues sans jamais la dépasser.
-      progres = Math.min(cible, progres + (cible - progres) * (1 - Math.exp(-dt / 0.25)));
-      etatScan();
-      dessiner();
-    }
-    image = requestAnimationFrame(boucle);
+    xCourant = Math.max(0, (now - depart) / 1000);
+    const finie = xCourant >= T4;
+    if (finie || now - avant >= 1000 / IPS - 4) { avant = now; etatScan(xCourant); dessiner(); }
+    if (!finie) { image = requestAnimationFrame(boucle); return; }
+    marche = false;
+    finir?.();
   }
-  addEventListener("resize", () => { redimensionner(); etatScan(); dessiner(); });
+  addEventListener("resize", () => { redimensionner(); etatScan(xCourant); dessiner(); });
   window.scan = {
-    demarrer() { if (marche) return; marche = true; cible = progres = 0; avant = performance.now(); image = requestAnimationFrame(boucle); },
-    avancer(part) { cible = Math.max(0, Math.min(1, part)); },
+    demarrer(surFin) { cancelAnimationFrame(image); finir = surFin; marche = true; depart = performance.now(); avant = -1e9; image = requestAnimationFrame(boucle); },
     arreter() { marche = false; cancelAnimationFrame(image); },
-    ou: () => ({ cible, progres, marche }),
+    ou: () => ({ x: xCourant, progres, marche }),
   };
-  etatScan();
+  etatScan(0);
   dessiner();
 })();
 </script>

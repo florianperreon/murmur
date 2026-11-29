@@ -17,7 +17,7 @@
 .outils { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 2px; }
 .outils .lien { font-size: .85rem; }
 .vue { flex: 0 0 290px; min-width: 0; margin: 0; }
-.vue-boite { position: relative; height: 180px; border-radius: var(--rayon-tuile); overflow: hidden; background: var(--creux); box-shadow: var(--ombre-tuile); isolation: isolate; }
+.vue-boite { position: relative; height: 180px; border-radius: var(--rayon-tuile); overflow: hidden; background: var(--creux); box-shadow: var(--ombre-tuile), 0 10px 28px rgb(11 20 35 / .1); isolation: isolate; }
 .vue-carte { position: absolute; inset: 0; overflow: hidden; }
 /* Ce que MapLibre demande à sa propre feuille, qui n'est pas chargée. */
 .vue-carte canvas { position: absolute; inset: 0; } .vue-carte .maplibregl-canvas-container { width: 100%; height: 100%; }
@@ -27,27 +27,36 @@
 .vue-plan { position: absolute; inset: 0; }
 .vue-plan img { position: absolute; max-width: none; filter: grayscale(.9) sepia(.22) saturate(.8) brightness(1.05) contrast(.88); }
 .vue-point { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border: 3px solid var(--carte); border-radius: 50%; background: var(--bien); }
-.vue-legende { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); margin: 0; padding: 4px 10px 4px 8px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); font-size: .8rem; font-weight: var(--gras); line-height: 1.3; }
+/* Commandes en pastilles translucides, lisibles sur toute la carte. */
+.vue-legende, .vue-choix, .vue-maps > span:first-child, .vue-mentions summary > span:first-child { background: var(--carte); background: color-mix(in srgb, var(--carte) 78%, transparent); backdrop-filter: saturate(1.8) blur(14px); box-shadow: 0 1px 3px rgb(11 20 35 / .16); }
+.vue-legende { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 60px); margin: 0; padding: 4px 10px 4px 8px; border-radius: var(--rayon-rond); font-size: .75rem; font-weight: var(--gras); line-height: 1.3; }
 .vue-legende i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bien); }
 .sans-point :is(.vue-legende i, .vue-point) { display: none; }
 .vue-bas { position: absolute; inset: auto 6px 2px 4px; z-index: 1; display: flex; flex-wrap: wrap; pointer-events: none; }
 .vue-bas > * { pointer-events: auto; }
-.vue-choix { display: flex; }
-.vue-choix button { min-height: 44px; min-width: 44px; padding: 0 3px; border: 0; background: none; color: var(--doux); font: var(--gras) .75rem/1.3 var(--police); cursor: pointer; }
-.vue-choix span { display: block; padding: 4px 9px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
-.vue-choix [aria-pressed=true] span { background: var(--encre); color: var(--carte); }
+.vue-choix { display: flex; margin: 8px 4px; border-radius: var(--rayon-rond); }
+.vue-choix button { min-height: 44px; min-width: 44px; margin: -8px 0; padding: 0 2px; border: 0; background: none; color: var(--doux); font: var(--gras) .75rem/1.3 var(--police); cursor: pointer; }
+.vue-choix span { display: block; padding: 4px 9px; border-radius: var(--rayon-rond); }
+.vue-choix [aria-pressed=true] span { background: var(--carte); color: var(--encre); box-shadow: 0 1px 2px rgb(11 20 35 / .3); }
 .vue-choix button:focus-visible { outline-offset: -4px; }
 /* Au survol ou au clavier ; toujours là quand rien ne survole. */
 .vue-maps { display: flex; margin-left: auto; align-items: center; min-height: 44px; color: var(--encre); font: var(--gras) .75rem/1.3 var(--police); text-decoration: none; }
-.vue-maps > span:first-child { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
+.vue-maps > span:first-child { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--rayon-rond); }
 .vue-maps svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .vue-maps:hover { text-decoration: underline; }
 .vue-maps:focus-visible { outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) { .vue-maps { opacity: 0; transition: opacity .2s; } .vue-boite:hover .vue-maps, .vue-maps:focus-visible { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vue-maps { transition: none; } }
-.vue figcaption { margin-top: 6px; color: var(--doux); font-size: .8rem; }
+.vue-mentions { position: absolute; inset: 0 auto auto 0; z-index: 2; max-width: 100%; }
+.vue-mentions summary { display: grid; place-items: center; width: 44px; height: 44px; list-style: none; cursor: pointer; }
+.vue-mentions summary::-webkit-details-marker { display: none; }
+.vue-mentions summary > span:first-child { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: var(--gras) .8rem/1 var(--mono); }
+.vue-mentions summary:focus-visible { outline-offset: -4px; }
+.vue-mentions p { margin: 0 8px; padding: 8px 12px; border-radius: var(--rayon-carte); background: var(--carte); box-shadow: var(--ombre-tuile); font-size: .8rem; line-height: 1.4; }
 .annonce, .imprecis { margin: 16px 0 0; padding: 12px 16px; border-radius: var(--rayon-carte); background: var(--teinte); overflow-wrap: anywhere; }
 .annonce p { margin: 0; }
+.evaluation { margin-top: 12px; }
+.evaluation p { margin-top: 6px; }
 .imprecis { background: var(--attention-pale); color: var(--encre); }
 
 /* La recherche, sur une ligne en haut dès qu'un bien est demandé ; sous le titre sinon. */
@@ -74,7 +83,10 @@ body:has(.scan[open]) { overflow: hidden; }
 .scan-sur { color: var(--nuit-attention); font: 500 .82rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .scan-lieu { max-width: 100%; font: var(--gras) clamp(1.25rem, 2.4vw, 1.9rem)/1.2 var(--titres); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .scan-pastille { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border: 1px solid var(--nuit-trait); border-radius: var(--rayon-rond); background: var(--nuit-haut); color: var(--doux); font-size: .88rem; font-variant-numeric: tabular-nums; }
-.scan-pastille i { width: 7px; height: 7px; border-radius: 50%; background: var(--nuit-ok); }
+.scan-pastille i { width: 7px; height: 7px; border-radius: 50%; background: var(--doux); animation: pouls 1s ease-in-out infinite; }
+.scan-pastille.fini i { animation: none; background: var(--nuit-ok); }
+.scan-sources { min-height: 1.4em; color: var(--doux); font-size: .88rem; font-variant-numeric: tabular-nums; }
+@keyframes pouls { 50% { opacity: .25; } }
 .scan-scene { position: relative; flex: 0 1 380px; width: min(560px, 100%); min-height: 120px; }
 .scan-scene iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; color-scheme: normal; }
 .scan button { min-height: 44px; padding: 0 22px; border: 1px solid var(--nuit-contour); border-radius: var(--rayon); background: none; color: var(--encre); font: var(--gras) 1rem/1 var(--titres); cursor: pointer; }
@@ -107,9 +119,8 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .synthese .a-voir { color: var(--urgent); }
 .synthese:not(:has(.jauge .n-alerte)) .a-voir { color: var(--attention); }
 .synthese-texte { flex: 1; min-width: 0; }
-.phrase { margin: 0; font: var(--gras) clamp(1.1rem, 2vw, 1.3rem)/1.35 var(--titres); letter-spacing: -.01em; overflow-wrap: anywhere; }
-.comptes { display: flex; flex-wrap: wrap; gap: 2px 16px; list-style: none; margin: 10px 0 14px; padding: 0; font-size: .9rem; }
-/* Niveau : toujours écrit. Dans la synthèse, une pastille ronde et le mot ; dans un chapitre, une étiquette pleine. */
+.phrase { margin: 0 0 14px; font: var(--gras) clamp(1.1rem, 2vw, 1.3rem)/1.35 var(--titres); letter-spacing: -.01em; overflow-wrap: anywhere; }
+/* Niveau : toujours écrit, dans une étiquette pleine. */
 .niv { font-weight: var(--gras); white-space: nowrap; }
 .niv::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .4em; border-radius: var(--rayon-rond); vertical-align: .05em; background: var(--aplat); }
 .n-alerte { --aplat: var(--urgent-aplat); color: var(--urgent); } .n-vigilance { --aplat: var(--attention-aplat); color: var(--attention); } .n-document { --aplat: var(--document-aplat); color: var(--doux); }
@@ -171,7 +182,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
 @media print {
   @page { margin: 14mm; }
   body { font-size: 10pt; }
-  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .recherche, .scan, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
+  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .evaluation, .recherche, .scan, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
   .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }

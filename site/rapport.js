@@ -5,7 +5,7 @@ import { brancherAnnonce } from './annonce-collee.js';
 import { brancherRecherche } from './rapport-recherche.js';
 import { estLien, lireLien } from './rapport-lien.js';
 import { fragmentAdresse, lireFragment } from './rapport-fragment.js';
-import { avancerScan, fermerScan, ouvrirScan } from './rapport-scan.js';
+import { avancerScan, fermerScan, ouvrirScan, tenirScan } from './rapport-scan.js';
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
 import { afficherAnnonce, afficherChapitres, afficherIdentite, afficherPrix, afficherTitre, avancement } from './rapport-affichage.js';
@@ -160,15 +160,17 @@ async function analyser(viser) {
   if (demande.vers) montrerPartie(demande.vers);
 }
 
-function surAvance(faites, total) {
+function surAvance(faites, total, lus) {
   avancement(faites, total);
-  avancerScan(faites, total);
+  avancerScan(faites, total, lus);
 }
 
 async function lireEtAfficher(signal) {
   let deja;
   try {
     const lus = await lireSources(bien, { signal, surAvance, deja: resultats });
+    await tenirScan();
+    signal.throwIfAborted();
     deja = Boolean(resultats);
     resultats = lus;
   } catch { return; } // annulée : une autre analyse a pris la suite
@@ -209,7 +211,7 @@ $('copier').addEventListener('click', async () => {
   p.delete('prix');
   p.delete('surface');
   let texte = 'Lien copié';
-  try { await navigator.clipboard.writeText(`${location.href.split('#')[0]}#${p}`); } catch { texte = 'Copie impossible'; }
+  try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${p}`); } catch { texte = 'Copie impossible'; }
   $('copier').textContent = texte;
   setTimeout(() => { $('copier').textContent = 'Copier le lien'; }, 1800);
 });

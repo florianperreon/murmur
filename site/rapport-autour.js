@@ -1,6 +1,6 @@
 // « Autour du bien » : la carte du quartier, puis les données détaillées, lues seulement quand on les ouvre.
 import { surDossier } from './rapport-dossier.js';
-import { creer, lienExterne } from './rapport-affichage.js';
+import { creer, lienExterne, evaluation } from './rapport-affichage.js';
 import { MINIMUM, RAYON_DPE, anciensSites, batiment, catastrophes, energieAutour, environnement, prixVentes, sansDvf, solEtRisques } from './rapport-autour-sources.js';
 import { dessinerCarte } from './rapport-carte.js';
 
@@ -129,7 +129,7 @@ function montrerPrix({ valeurs: v, pannes }) {
     const un = (t) => [`Commune, ${pluriel[t]}`, c[t].mediane ? `${rond(c[t].mediane)} €/m²` : 'Trop peu de ventes', c[t].mediane ? `${nf.format(c[t].nombre)} ventes` : ''];
     blocs.push(chiffres([un('maison'), un('appartement')]), note(`Ventes signées de ${mois(c.debut)} à ${mois(c.fin)}.`));
   }
-  blocs.push(note('Ventes d’un seul logement, déclarées aux impôts. Ce sont des prix passés, pas une estimation de ce logement : l’état, l’étage et le terrain n’y sont pas. Aucune vente n’est montrée séparément.'));
+  blocs.push(note('Ventes d’un seul logement, déclarées aux impôts. Ce sont des prix passés, pas une estimation de ce logement : l’état, l’étage et le terrain n’y sont pas. Aucune vente n’est montrée séparément.'), evaluation());
   return blocs;
 }
 

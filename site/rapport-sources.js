@@ -1,7 +1,7 @@
 // Les sources publiques du rapport. Aucune clé, aucun DOM. Chacune est indépendante : délai, panne isolée,
 // réessai. Une réponse qui n'a pas la forme attendue est une panne, jamais un « rien à signaler ».
 // Vérifiées le 28/11/2026 depuis un navigateur (CORS) : Géorisques, BRGM, API Carto (IGN), ADEME, BDNB.
-import { lire } from './contexte.js';
+import { lire as appeler } from './contexte.js';
 
 export const GEORISQUES = 'https://www.georisques.gouv.fr/api/v1';
 const BRGM = 'https://geoservices.brgm.fr';
@@ -9,6 +9,23 @@ const CARTO = 'https://apicarto.ign.fr/api';
 export const ADEME = 'https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines';
 export const BDNB = 'https://api.bdnb.io/v1/bdnb/donnees';
 const DELAI = 12000; // ms par source ; les réponses arrivent d'ordinaire en 1 à 3 s
+
+// Les enregistrements reçus, par source en cours de lecture (son signal) : seules les réponses d'une source lue comptent.
+const recus = new WeakMap();
+/** Nombre d'enregistrements d'une réponse : les lignes d'une liste, sinon un. */
+export function enregistrements(r) {
+  if (Array.isArray(r)) return r.length;
+  if (!r || typeof r !== 'object') return 0;
+  const liste = r.data ?? r.features ?? r.results;
+  if (Array.isArray(liste)) return liste.length;
+  const parties = Object.values(r).filter((x) => Array.isArray(x?.data)); // sols pollués : une liste par base
+  return parties.length ? parties.reduce((n, x) => n + x.data.length, 0) : Number(Object.keys(r).length > 0);
+}
+async function lire(url, signal, delai, brut) {
+  const r = await appeler(url, signal, delai, brut);
+  if (recus.has(signal)) recus.set(signal, recus.get(signal) + (brut ? Number(/ = '.+'/.test(r)) : enregistrements(r)));
+  return r;
+}
 
 // --- Lecture prudente des valeurs ---
 export const inattendu = () => new Error('Réponse inattendue');
@@ -275,7 +292,8 @@ const TAILLES = { adresse: 0, rue: 1, commune: 2 };
 /**
  * Lit les sources du bien `ctx` ({ lat, lon, code, id, echelle }). `deja` : résultats gardés d'une première
  * lecture ; seules les pannes sont relues. Chaque résultat vaut { etat: 'ok', valeur }, { etat: 'panne' } ou
- * { etat: 'hors-portee' } (la donnée ne se lit qu'à une échelle plus fine). `surAvance(faites, total)`.
+ * { etat: 'hors-portee' } (la donnée ne se lit qu'à une échelle plus fine). `surAvance(faites, total, lus)` ;
+ * `lus` : les enregistrements reçus des sources lues.
  * Rejette seulement si `signal` est annulé.
  */
 export async function lireSources(ctx, { signal, surAvance, deja = {} } = {}) {
@@ -287,23 +305,25 @@ export async function lireSources(ctx, { signal, surAvance, deja = {} } = {}) {
     const horsPortee = TAILLES[ctx.echelle] > TAILLES[source.portee] || (source.portee === 'adresse' && source.cle !== 'cadastre' && !ctx.id);
     if (horsPortee) resultats[source.cle] = { etat: 'hors-portee' }; else aLire.push(source);
   }
-  let faites = 0;
-  surAvance?.(0, aLire.length);
+  let faites = 0, lus = 0;
+  surAvance?.(0, aLire.length, 0);
   await Promise.all(aLire.map(async ({ cle, trouver }) => {
     // Le délai couvre la source entière, même si elle demande plusieurs appels.
     const arret = new AbortController();
     const annuler = () => arret.abort();
     const minuteur = setTimeout(annuler, DELAI);
+    recus.set(arret.signal, 0);
     signal?.addEventListener('abort', annuler);
     try {
       resultats[cle] = { etat: 'ok', valeur: await trouver(ctx, arret.signal) };
+      lus += recus.get(arret.signal);
     } catch {
       resultats[cle] = { etat: 'panne' };
     } finally {
       clearTimeout(minuteur);
       signal?.removeEventListener('abort', annuler);
     }
-    if (!signal?.aborted) surAvance?.(++faites, aLire.length);
+    if (!signal?.aborted) surAvance?.(++faites, aLire.length, lus);
   }));
   signal?.throwIfAborted();
   return resultats;
