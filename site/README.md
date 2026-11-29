@@ -41,6 +41,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rgpd/paypal.md` | Textes préparés pour le paiement, pas publiés |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `connexion.js`, `.css` ; `connexion-lien.js` | Fenêtre de connexion (`ouvrirConnexion`) par-dessus une page ; lien « Se connecter » / « Mon compte » des en-têtes |
+| `menu-compte.js`, `.css` | Menu du compte des en-têtes, une fois connecté (monté par `connexion-lien.js`) |
 | `contact.js` | Adresse de contact (`config.js`) et e-mails préparés (`lienContact`) ; le site n'envoie rien |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
