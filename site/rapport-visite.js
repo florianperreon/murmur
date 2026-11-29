@@ -41,7 +41,7 @@ function garder() {
 function stockageMarche() {
   try { localStorage.setItem('visite:essai', '1'); localStorage.removeItem('visite:essai'); return true; } catch { return false; }
 }
-const ICI = 'Vos coches restent sur cet appareil, pour cette adresse seulement. Rien n’est envoyé.';
+const ICI = 'Vos coches restent sur cet appareil, pour cette adresse seulement. Elles ne sont pas envoyées.';
 const PERDUES = 'Ce navigateur refuse d’enregistrer : vos coches seront perdues en quittant cette page. Copiez la liste avant de partir.';
 const dire = (marche) => { $('visite-ou').textContent = marche ? ICI : PERDUES; $('visite-ou').classList.toggle('perdues', !marche); };
 

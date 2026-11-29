@@ -124,7 +124,7 @@ export function brancherAnnonce(recherche) {
     }
     formulaire.hidden = false;
     changer();
-    dire(lus ? `Annonce lue : ${lus} critère${lus > 1 ? 's' : ''} sur ${CHAMPS.length}. Rien n’est envoyé.` : 'Rien de reconnu dans ce texte : remplissez les critères que vous connaissez.');
+    dire(lus ? `Annonce lue : ${lus} critère${lus > 1 ? 's' : ''} sur ${CHAMPS.length}. Le texte n’est pas envoyé.` : 'Rien de reconnu dans ce texte : remplissez les critères que vous connaissez.');
   }
 
   // Les critères tels que la personne les voit. `faux` : les champs dont la valeur n'est pas lisible.
@@ -279,7 +279,7 @@ export function brancherAnnonce(recherche) {
     e.stopPropagation();
     if (saut) { const colle = champ.value; avant = 0; ouvrir(colle); return; }
     recherche.afficher(champ.value); // annule la recherche d'adresse prévue
-    recherche.dire('Texte d’annonce : lancez l’analyse pour le lire. Rien n’est envoyé.');
+    recherche.dire('Texte d’annonce : lancez l’analyse pour le lire. Le texte n’est pas envoyé.');
   }, true);
   document.addEventListener('submit', (e) => {
     if (e.target.id !== 'form-adresse' || !estAnnonce(champ.value)) return;

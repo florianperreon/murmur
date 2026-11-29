@@ -84,10 +84,10 @@ body.avec-rapport .scene-anim{display:none}
 .nuit .accroche{grid-template-columns:minmax(0,560px) minmax(0,1fr);min-height:min(calc(100svh - 190px),640px);padding-bottom:12px}
 body.avec-rapport .nuit .accroche{min-height:0}
 .lecteur-page{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-bottom:28px}
-.lecteur{display:flex;align-items:stretch;gap:6px;width:100%;max-width:640px}
+.lecteur{display:flex;align-items:stretch;gap:6px;width:100%;max-width:780px}
 .lecteur ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;margin:0;padding:0;list-style:none}
 .lecteur .scene,.lecteur .pause{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px 10px;border:0;border-radius:var(--rayon-bouton);background:rgba(11,20,35,.55);color:var(--nuit-gris);font:inherit;text-align:left;overflow:hidden}
-.lecteur .scene .nom{font:600 15px/1.2 var(--titres)}
+.lecteur .scene .nom{font:600 15px/1.2 var(--titres);white-space:nowrap}
 .lecteur .scene .src{font:12.5px/1.3 var(--mono);margin-top:3px;opacity:.85}
 .lecteur .scene .barre{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform-origin:left;transform:scaleX(0)}
 .lecteur .scene:not(.actif) .barre{transform:scaleX(0)!important}
@@ -103,7 +103,7 @@ body.avec-rapport .nuit .accroche{min-height:0}
   .lecteur ol{order:2;flex-basis:100%}
   .lecteur .pause{order:1;margin-left:auto;min-height:44px}
   .lecteur .scene .src{display:none}
-  .lecteur .scene .nom{font-size:14px}
+  .lecteur .scene .nom{font-size:14px;white-space:normal}
 }
 
 /* ---------- pied de page en thème Nuit, sur la vue aérienne du hameau en courbes de niveau ---------- */
@@ -257,3 +257,32 @@ body.scan-en-cours{overflow:hidden}
 .apercu .deblocage{background:var(--balise-pale);border-color:#fcc3a9}
 .apercu .chap.offert header h3::before{background:var(--lagon);color:var(--encre-fixe)}
 .credits{background:var(--soleil);color:var(--encre-fixe)}
+
+/* ---------- rapport : synthèse (jauge + phrase) et chapitres en lignes ---------- */
+.synthese{display:flex;align-items:center;gap:28px;background:#fff;border-radius:16px;padding:22px 26px;margin:0 0 18px;box-shadow:0 1px 2px rgba(22,33,55,.06),0 0 0 1px rgba(22,33,55,.06)}
+.jauge-bloc{display:flex;flex-direction:column;align-items:center;flex:none}
+.syn-jauge{width:190px;height:auto}.syn-jauge path{fill:none;stroke-width:14;stroke-linecap:round}.syn-jauge line{stroke:#162137;stroke-width:4;stroke-linecap:round}.syn-jauge circle{fill:#162137}
+.risque-lib{font-family:var(--titres);font-size:1.1rem;margin-top:-4px}
+.r-eleve .risque-lib{color:#B3261E}.r-modere .risque-lib{color:#7A5300}.r-faible .risque-lib{color:#146C3A}
+.synth-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.phrase{font-family:var(--titres);font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0}
+.r-eleve .phrase em,.r-modere .phrase em{font-style:normal;color:#B3261E}.r-faible .phrase em{font-style:normal;color:#146C3A}
+.cpts{display:flex;flex-wrap:wrap;gap:8px}
+.cpt{font-size:.88rem;padding:5px 11px;border-radius:999px}.cpt b{font-family:var(--titres);font-size:1rem}
+.ni-alerte{background:#FCE4E2;color:#B3261E}.ni-vigilance{background:#FFF1C2;color:#7A5300}.ni-document{background:#E6EDFD;color:#1F4FB8}.ni-indispo{background:#ECEEF1;color:#535E72}.ni-sans{background:#DDF3E5;color:#146C3A}
+@media(max-width:640px){.synthese{flex-direction:column;align-items:stretch;gap:12px;padding:18px}.jauge-bloc{align-self:center}}
+#c-impacts .chap{border:0;border-radius:14px;padding:0;margin:0 0 8px;background:#fff;box-shadow:0 1px 2px rgba(22,33,55,.06),0 0 0 1px rgba(22,33,55,.06)}
+#c-impacts .chap>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:0;border-radius:14px}
+#c-impacts .chap>summary:hover{background:rgba(22,33,55,.025)}
+#c-impacts .chap[open]>summary{margin:0}
+#c-impacts .chap .ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+#c-impacts .chap .ico svg{width:21px;height:21px}
+#c-impacts .chap-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#c-impacts .chap h3{font-size:1.02rem;font-weight:600;letter-spacing:0;margin:0;flex:none}
+#c-impacts .tldr{font-size:.92rem;color:var(--doux);line-height:1.4}
+#c-impacts .chap .niv{font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+#c-impacts .chap .n-alerte{background:#FCE4E2;color:#B3261E}#c-impacts .chap .n-vigilance{background:#FFF1C2;color:#7A5300}#c-impacts .chap .n-document{background:#E6EDFD;color:#1F4FB8}#c-impacts .chap .n-indispo{background:#ECEEF1;color:#535E72}#c-impacts .chap .n-sans{background:#DDF3E5;color:#146C3A}
+#c-impacts .chap .corps{padding:4px 18px 18px 70px}
+.apercu #c-impacts .chap:not(.offert) .tldr{filter:blur(5px);user-select:none}
+@media(max-width:640px){#c-impacts .chap>summary{flex-wrap:wrap;gap:10px}#c-impacts .chap-tx{flex-basis:calc(100% - 90px)}#c-impacts .chap .niv{margin-left:52px}#c-impacts .chap .corps{padding:4px 16px 16px}}
+.apercu #c-impacts .chap:not(.offert) .ico{background:#ECEEF1;color:#8a93a2}

@@ -17,6 +17,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `tarifs.html`, `.js` ; `commande.html`, `.js` ; `guichet.js`, `.css` | Offres et faux guichet : ni vente, ni champ de paiement (`AGENTS.md`) |
 | `rapport-verrou.js` | Aperçu du rapport : simple affichage, sans protection |
+| `mesure.js`, `mesure.css` | Mesure d'audience (PostHog) : étapes sans cookie ; clics et visite après accord, masqués |
 | `departs.js` | Comptage des départs vers l'envoi de photos |
 | `diagnostic.html`, `diagnostic.js` | Parcours photo ; les vues demandées sont dans `VUES` |
 | `avis.html`, `avis.js`, `avis.css` | Lecture et impression d'un avis, par son lien |
@@ -30,7 +31,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rgpd/registre.md` | Registre RGPD, à tenir à jour avec `legal.html` (contrôlé par `just check`) |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
-| `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché |
+| `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Mise en forme commune |
 | `sw.js`, `fraicheur.js` | Service worker qui revalide chaque fichier du site, inscrit par chaque page ; message si « Ouverture… » dure |
