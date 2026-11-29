@@ -126,7 +126,7 @@ Pas encore fait : le nombre de crédits dans Mon compte, et le rapport qui s'ouv
 
 Mettre en route le mode test (l'utilisateur) :
 
-1. Accorder les droits des crédits (ceux des achats sont dans `DROITS.md`), puis coller `supabase/paypal.sql` dans SQL Editor. Retrait écrit en tête du fichier.
+1. Les droits sont dans `DROITS.md`. Le coordinateur applique `supabase/paypal.sql` après relecture. Retrait écrit en tête du fichier.
 2. [developer.paypal.com](https://developer.paypal.com) > Apps & Credentials, **Sandbox** : Default Application, ou Create App.
    Copier le Client ID et le Secret dans Supabase > Edge Functions > Secrets : `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`. Nulle part ailleurs.
 3. Testing Tools > Sandbox Accounts : un compte Business (vendeur) et un compte Personal (acheteur) existent déjà ; e-mail et mot de passe
