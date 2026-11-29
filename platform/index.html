@@ -589,7 +589,13 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 .rn-s{font-size:.78rem;line-height:1.25;color:var(--doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rn-s b{color:#bf4306;font-weight:600}
 @media(max-width:760px){#rapport .r-nav{gap:6px;margin:16px -14px 10px;padding:8px 14px;scroll-snap-type:x mandatory}#rapport .r-nav a{min-width:0;flex:none;scroll-snap-align:start;padding:8px 12px 8px 8px}.rn-ic{width:30px;height:30px;border-radius:9px}.rn-s{display:none}}
-@media(prefers-reduced-motion:reduce){#rapport .r-nav a,.rn-ic{transition:none}}
+/* Collée sous la barre au défilement (classe .colle posée par le script) : la ligne passe en lagon sur toute la largeur, elle devient le menu de la page.
+   L'ombre sans flou, rognée en hauteur, prolonge le fond jusqu'aux bords ; hors de la carte en cours, textes et icônes passent en encre pour rester lisibles. */
+#rapport .r-nav{box-shadow:0 0 0 100vmax transparent;clip-path:inset(0 -100vmax);transition:background-color .25s,box-shadow .25s}
+#rapport .r-nav.colle{background:var(--lagon,#00beab);box-shadow:0 0 0 100vmax var(--lagon,#00beab)}
+#rapport .r-nav.colle a:not([aria-current="true"]) .rn-s,#rapport .r-nav.colle a:not([aria-current="true"]) .rn-s b{color:var(--encre)}
+#rapport .r-nav.colle a:not([aria-current="true"]) .rn-ic{background:rgba(255,255,255,.45);color:var(--encre)}
+@media(prefers-reduced-motion:reduce){#rapport .r-nav,#rapport .r-nav a,.rn-ic{transition:none}}
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
 .scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
 .scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
@@ -2677,6 +2683,11 @@ else if(init){input.value=init;traiter(init)}
     const a=nav.querySelector(`a[data-p="${actif}"]`);if(a&&nav.scrollWidth>nav.clientWidth)a.scrollIntoView({block:'nearest',inline:'nearest'});
   },{rootMargin:'-35% 0px -55% 0px'});
   liens.forEach(a=>{const sec=document.getElementById(a.dataset.p);if(sec)io.observe(sec)});
+  /* Collée : son haut a atteint la hauteur où elle colle (sa valeur top, qui suit --h-barre sur téléphone) */
+  let rc=0;const colle=()=>{rc=0;const b=nav.getBoundingClientRect();nav.classList.toggle('colle',b.height>0&&b.top<=(parseFloat(getComputedStyle(nav).top)||0)+.5)};
+  const guetter=()=>{if(!rc)rc=requestAnimationFrame(colle)};
+  addEventListener('scroll',guetter,{passive:true});addEventListener('resize',guetter);
+  new MutationObserver(guetter).observe($('#rapport'),{attributes:true,attributeFilter:['class','style']});guetter();
 })();
 /* Bandeau « À savoir » : la liste est doublée pour boucler sans saut, vitesse constante quelle que soit la largeur.
    Le bouton cherche un bien, ou, si le rapport affiché est en aperçu, mène au déblocage. */
