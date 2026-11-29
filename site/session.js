@@ -3,7 +3,7 @@
 // Toute erreur levée est une `Error` au message français affichable, avec un `code` :
 // 'existant', 'identifiants', 'a-confirmer', 'email', 'faible', 'trop', 'session', 'reseau', 'serveur',
 // et ceux de la connexion Google : 'google-annule', 'google-refus', 'google-bloque', 'google-ferme',
-// 'google-expire', 'google-ailleurs', 'google-sans-email'.
+// 'google-expire', 'google-ailleurs', 'google-sans-email', 'google-autre' ; suppression du compte : 'equipe', 'preuve', 'efface'.
 import { config } from './config.js';
 
 export const pret = Boolean(config.supabaseUrl && config.supabaseKey);
@@ -27,6 +27,10 @@ const ERREURS = {
   'google-ferme': 'La fenêtre Google s’est fermée avant la fin. Réessayez, ou utilisez votre e-mail.',
   'google-expire': 'Cette connexion Google a expiré. Recommencez.',
   'google-ailleurs': 'Cette connexion Google n’a pas été lancée ici. Recommencez depuis la page de connexion.',
+  'google-autre': 'Ce compte Google n’est pas celui de votre compte. Rien n’a été effacé. Choisissez le bon compte Google.',
+  equipe: 'Ce compte appartient à l’équipe (expert ou admin). Pour le supprimer, demandez à l’équipe.',
+  preuve: 'Votre confirmation a expiré. Confirmez de nouveau pour finir.',
+  efface: 'Ce compte n’existe plus.',
   'google-sans-email': 'Ce compte Google ne donne pas d’adresse e-mail, nécessaire pour votre compte. Choisissez-en un autre, ou utilisez votre e-mail.',
 };
 const echec = (code, cause) => erreur(code, ERREURS[code], cause);
@@ -153,6 +157,16 @@ function supabaseGoogle() {
 }
 const FLUX = 'sb_flow_id'; // nom fixé par supabase-js
 
+// Connexion lancée pour confirmer une suppression : la fenêtre de retour doit retrouver le même compte.
+const CONFIRMATION = 'confirmation-google';
+function estConfirmation(flux) {
+  try {
+    if (!flux || localStorage.getItem(CONFIRMATION) !== flux) return false;
+    localStorage.removeItem(CONFIRMATION);
+    return true;
+  } catch { return false; }
+}
+
 function refusGoogle(p) {
   const code = p.get('error_code');
   const connu = Object.hasOwn(CODES_GOOGLE, code) && CODES_GOOGLE[code];
@@ -166,6 +180,12 @@ function refusGoogle(p) {
 // Ce que la fenêtre de retour dit à la page d'origine : jamais un code ni un jeton, seulement un nom d'erreur.
 // Un BroadcastChannel ne sort pas de cette origine.
 const CANAL = 'retour-google';
+const CONFIRME = 'confirme'; // une simple annonce : c'est la base qui vérifie
+function dire(flux, code) {
+  const canal = new BroadcastChannel(CANAL);
+  canal.postMessage({ flux, code });
+  canal.close();
+}
 
 const reduire = (u) => (u ? { id: u.id, email: u.email } : null);
 
@@ -220,27 +240,40 @@ const reel = {
     return reduire(data.user);
   },
 
-  async preparerGoogle() {
+  async preparerGoogle(confirmer) {
     const { data, error } = await (await supabaseGoogle()).auth.signInWithOAuth({
       provider: 'google',
-      options: { skipBrowserRedirect: true, redirectTo: new URL('retour-google.html', import.meta.url).href, queryParams: { prompt: 'select_account' } },
+      options: { skipBrowserRedirect: true, redirectTo: new URL('retour-google.html', import.meta.url).href, queryParams: { prompt: 'select_account', ...(confirmer && { login_hint: confirmer }) } },
     });
     if (error) throw error;
+    if (confirmer) localStorage.setItem(CONFIRMATION, data.flowId);
     return { url: data.url, flux: data.flowId };
   },
 
   async finirGoogle(p) {
+    const confirmation = estConfirmation(p.get(FLUX));
     if (p.get('error') || p.get('error_code')) throw refusGoogle(p);
     const [code, flux] = [p.get('code'), p.get(FLUX)];
     if (!code || !flux) throw echec('google-ailleurs');
     // On ne remplace jamais en silence un compte déjà ouvert.
-    if (await reel.utilisateur()) return { nouveau: false };
+    const actuel = await reel.utilisateur();
+    if (actuel && !confirmation) return { nouveau: false };
+    if (!actuel && confirmation) throw echec('session');
     const { data, error } = await (await supabaseGoogle()).auth.exchangeCodeForSession(code, { flowId: flux });
     if (error) throw Object.hasOwn(CODES_GOOGLE, error.code) ? echec(CODES_GOOGLE[error.code], error) : error;
     if (!data.user.email) throw echec('google-sans-email');
     const { access_token, refresh_token } = data.session;
-    const { error: e } = await (await supabase()).auth.setSession({ access_token, refresh_token });
+    const { auth } = await supabase();
+    if (confirmation && data.user.id !== actuel.id) {
+      await auth.admin.signOut(access_token, 'local').catch(() => {}); // cette session ne servira pas
+      throw echec('google-autre');
+    }
+    const { error: e } = await auth.setSession({ access_token, refresh_token });
     if (e) throw e;
+    if (confirmation) {
+      dire(p.get(FLUX), CONFIRME);
+      return { nouveau: false };
+    }
     // Deux dates du serveur : égales, à peu de chose près, à la première connexion seulement.
     return { nouveau: Math.abs(Date.parse(data.user.last_sign_in_at) - Date.parse(data.user.created_at)) < 10000 };
   },
@@ -283,7 +316,79 @@ const reel = {
     }
     if (await fonction('delete_request', { ref: demande.id }) !== true) throw echec('serveur');
   },
+
+  async etatSuppression() {
+    const etat = await fonction('deletion_status');
+    if (etat === 'gone') throw echec('efface');
+    if (etat === 'team') throw echec('equipe');
+    return etat !== 'signin';
+  },
+
+  async moyens() {
+    const { data, error } = await (await supabase()).auth.getUser();
+    if (error) throw error;
+    const p = data.user.app_metadata?.providers ?? [];
+    return { google: p.includes('google'), motDePasse: p.includes('email') || !p.includes('google') };
+  },
+
+  async supprimerCompte(compte, progres) {
+    const sb = await supabase();
+    const { data } = await sb.auth.getSession();
+    if (data.session?.user.id !== compte.id) throw echec('session');
+    // Toujours ce jeton : un autre onglet peut changer de compte pendant la suppression.
+    const jeton = data.session.access_token;
+    const appeler = async (nom) => {
+      const r = await sb.rpc(nom).setHeader('Authorization', `Bearer ${jeton}`).abortSignal(AbortSignal.timeout(DELAI));
+      if (!r.error) return r.data;
+      if (r.status === 401) throw echec('session', r.error);
+      if (!r.status) throw echec('reseau', r.error);
+      console.error(r.error);
+      throw echec('serveur', r.error);
+    };
+    const refuser = (etat) => {
+      if (etat === 'team') throw echec('equipe');
+      if (etat === 'signin') throw echec('preuve');
+    };
+    const effacerPhotos = async () => {
+      let faites = 0;
+      for (let noms = await appeler('my_photos'); noms.length; noms = await appeler('my_photos')) {
+        const total = faites + noms.length;
+        progres({ faites, total });
+        const lot = noms.slice(0, 50);
+        const { data: effacees, error } = await limiter(sb.storage.from('photos').remove(lot));
+        if (error) throw depuisStorage(error);
+        if (!effacees.length) throw echec((await reel.utilisateur())?.id === compte.id ? 'serveur' : 'session');
+        faites += effacees.length;
+      }
+    };
+
+    // Avant de rien effacer. Une photo arrivée d'un autre appareil entre-temps : on recommence.
+    let etat = await appeler('deletion_status');
+    refuser(etat);
+    for (let essai = 0; etat !== 'gone' && etat !== 'deleted'; essai++) {
+      if (essai === 3) throw echec('serveur');
+      await effacerPhotos();
+      progres(null);
+      etat = await appeler('delete_account');
+      refuser(etat);
+    }
+    // Envoi resté en vol sur un autre appareil : le jeton permet encore d'effacer dans ce dossier.
+    await effacerPhotos().catch((e) => console.error(e));
+  },
+
+  // Sans toucher à la session d'un autre compte, ouverte entre-temps. Sans attendre le réseau.
+  async oublierCompte(compte) {
+    const { auth } = await supabase();
+    const { data } = await auth.getSession();
+    if (!data.session || data.session.user.id === compte.id) await auth.signOut({ scope: 'local' });
+  },
 };
+// storage-js n'a pas de délai : une réponse qui n'arrive pas ne doit pas bloquer la page.
+function limiter(promesse) {
+  let minuteur;
+  const delai = new Promise((_, rate) => { minuteur = setTimeout(() => rate(echec('reseau')), 2 * DELAI); });
+  return Promise.race([promesse, delai]).finally(() => clearTimeout(minuteur));
+}
 const depuisStorage = (e) => {
   if (Number(e.status) === 401) return echec('session', e);
   if (!e.status) return echec('reseau', e);
@@ -322,6 +427,10 @@ const demo = {
   surChangement(fn) { abonnes.add(fn); return () => abonnes.delete(fn); },
   async mesDemandes() { if (!connecte) throw echec('session'); return structuredClone(fictives); },
   async supprimerDemande({ id }) { if (!connecte) throw echec('session'); fictives = fictives.filter((d) => d.id !== id); },
+  async etatSuppression() { if (!connecte) throw echec('session'); return false; },
+  async moyens() { const google = connecte?.email === 'google-fictif@example.org'; return { google, motDePasse: !google }; },
+  async supprimerCompte(compte, progres) { progres(null); comptes.delete(compte.email); fictives = []; },
+  async oublierCompte() { changer(null); },
 };
 
 const base = pret ? reel : demo;
@@ -335,25 +444,23 @@ export const inscrire = (email, mdp) => essayer(() => { verifier(email = email.t
 /** -> { id, email } */
 export const connecter = (email, mdp) => essayer(() => { verifier(email = email.trim(), mdp, false); return base.connecter(email, mdp); });
 
-/** Prépare une connexion Google : { url, flux } à ouvrir. En démo, { utilisateur } : c'est déjà fait. */
-export const preparerGoogle = () => essayer(() => base.preparerGoogle());
+/** Prépare une connexion Google : { url, flux } à ouvrir. En démo, { utilisateur } : c'est déjà fait.
+ *  `confirmer` : e-mail du compte déjà connecté, pour le confirmer sans jamais en ouvrir un autre. */
+export const preparerGoogle = ({ confirmer } = {}) => essayer(() => base.preparerGoogle(confirmer));
 
 /** Termine la connexion avec les paramètres de l'adresse de retour. -> { nouveau } */
 export const finirGoogle = (parametres) => essayer(() => base.finirGoogle(parametres));
 
 /** Prévient la page d'origine d'un échec. */
-export function annoncerGoogle(parametres, code) {
-  const canal = new BroadcastChannel(CANAL);
-  canal.postMessage({ flux: parametres.get(FLUX), code });
-  canal.close();
-}
+export const annoncerGoogle = (parametres, code) => dire(parametres.get(FLUX), code);
 
-/** Appelle fn(erreur) si cette connexion échoue dans sa fenêtre. Rend l'arrêt. */
-export function surEchecGoogle(flux, fn) {
+/** Appelle fn(erreur) si cette connexion échoue dans sa fenêtre, fn(null) si elle confirme le compte. Rend l'arrêt. */
+export function surRetourGoogle(flux, fn) {
   const canal = new BroadcastChannel(CANAL);
   canal.onmessage = ({ origin, data }) => {
-    if (origin !== location.origin || data?.flux !== flux || !Object.hasOwn(ERREURS, data.code)) return;
-    fn(echec(data.code));
+    if (origin !== location.origin || data?.flux !== flux) return;
+    if (data.code === CONFIRME) fn(null);
+    else if (Object.hasOwn(ERREURS, data.code)) fn(echec(data.code));
   };
   return () => canal.close();
 }
@@ -369,3 +476,16 @@ export const mesDemandes = () => essayer(() => base.mesDemandes());
 
 /** Efface les photos puis la demande, définitivement. Peut être relancée après un échec. */
 export const supprimerDemande = (demande) => essayer(() => base.supprimerDemande(demande));
+
+/** Vrai si l'identité vient d'être confirmée. Rejette 'equipe' ou 'efface' si ce compte ne peut pas l'être ou n'existe plus. */
+export const etatSuppression = () => essayer(() => base.etatSuppression());
+
+/** -> { motDePasse, google } : les façons de confirmer que ce compte permet. */
+export const moyensDeConfirmer = () => essayer(() => base.moyens());
+
+/** Efface les photos, puis le compte et tout le reste. `progres` reçoit { faites, total }, puis null pour le compte.
+ *  Peut être relancée après un échec : ce qui est fait le reste, et un compte déjà supprimé est une réussite. */
+export const supprimerCompte = (compte, progres) => essayer(() => base.supprimerCompte(compte, progres));
+
+/** Ferme sur ce navigateur la session du compte supprimé, dans tous les onglets. */
+export const oublierCompte = (compte) => essayer(() => base.oublierCompte(compte));
