@@ -89,13 +89,14 @@ contrat.
 | Base légale (à valider) | Exécution du service, avec accord coché avant l'envoi : choisir l'une ou l'autre |
 | Personnes | Résidents ; occupants ou vendeurs que les photos ou le texte libre pourraient montrer |
 | Données | « type de logement, époque, étape de l’achat, ce qui vous inquiète, e-mail du compte ; adresse ou commune et description si vous les donnez » ; 1 à 12 photos ; date ; accord |
-| Tables | `requests` ; espace de fichiers `photos` |
+| Tables | `requests` ; espace de fichiers `photos` ; `erasures` (journal : heure et nombre de demandes effacées, sans donnée personnelle, lu par personne sur le site) |
 | Accès | La personne : les siennes. « Lue par l’équipe et l’expert. » Aucune modification après le dépôt |
 | Destinataires | Supabase |
 | Hors UE | Voir les destinataires communs |
-| Durée | « supprimés au plus tard trois mois après l’envoi. » La personne peut les supprimer plus tôt dans Mon compte |
+| Durée | Demandes et avis : « effacés automatiquement par la base trois mois après l’envoi, pendant la nuit. » Photos : « leurs fichiers ne s’effacent pas encore tout seuls. L’équipe les efface à la main, parfois après trois mois. » La personne peut supprimer le tout plus tôt dans Mon compte |
+| Effacement | Fonction `erase_expired_requests`, chaque nuit par le planificateur de la base (pg_cron) ; aucun compte ne peut la lancer ; 500 demandes au plus par passage ; tout ou rien |
 | Sécurité | Photo redessinée dans le navigateur avant l'envoi, sans position GPS ; compte et e-mail fixés par la base ; 10 demandes et 200 photos par compte |
-| Écarts | Aucune suppression automatique à trois mois ; photos non effacées avec le compte (un membre les efface dans l'espace expert) ; experts et admins non distingués par la base (DROITS.md) ; pas de protection contre les robots |
+| Écarts | Fichiers photo non effacés automatiquement, ni à trois mois, ni avec le compte (un membre les efface dans l'espace expert, « Photos sans demande ») ; experts et admins non distingués par la base (DROITS.md) ; pas de protection contre les robots |
 
 ## Fiche 3. Avis d'expert
 
@@ -281,7 +282,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
 | `DROITS.md` | Lignes « Accès » |
-| Une durée, une suppression automatique | Lignes « Durée » et « Écarts », politique |
+| Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
 | `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
 | Un crédit, un paiement, une vente réelle | CGV entières, nouvelle fiche « Ventes » |
@@ -293,7 +294,7 @@ relire à la main.
 ## Écarts connus, à traiter
 
 1. Contact vide dans `config.js` : personne ne peut exercer ses droits par le site.
-2. Trois mois annoncés, sans suppression automatique ; photos non effacées avec le compte.
+2. Fichiers photo effacés à la main : ni à trois mois, ni avec le compte, rien ne les efface seul.
 3. Adresses e-mail non vérifiées ; suppression du compte à la main.
 4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
 5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
@@ -314,6 +315,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.23 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
 | 29 novembre 2026 | suivant la 0.1.21 | Fiche 10 : mesure d'audience PostHog ; fiche 9 complétée |
 | 29 novembre 2026 | suivant la 0.1.19 | Fiche 9 : aperçu, tarifs et faux guichet |
 | 29 novembre 2026 | suivant la 0.1.17 | Création : huit fiches, hôtes, règle de mise à jour |
