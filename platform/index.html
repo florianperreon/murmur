@@ -53,8 +53,10 @@ button{font:inherit;cursor:pointer}
 .precise .ligne{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .precise input{flex:1 1 260px;font:inherit;font-size:16px;border:1.5px solid #AEB8BC;border-radius:10px;padding:10px 12px;min-height:44px}
 .deblocage{display:none}
-.apercu .deblocage{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;margin:4px 0 16px;background:#EEF2FE;border:1.5px solid var(--cordeau);border-radius:12px;padding:16px 18px}
-.deblocage b{font-family:var(--titre);font-size:1.15rem}.deblocage p{color:#2B3B44;margin-top:2px;font-size:.95rem;max-width:58ch}
+/* Seul le bouton, posé par-dessus les chapitres floutés, juste sous le chapitre offert */
+#r-debloc{position:relative;height:0;z-index:5}
+.apercu .deblocage{display:flex;justify-content:center;position:absolute;left:0;right:0;top:70px}
+.deblocage .btn{box-shadow:0 6px 20px rgba(12,18,34,.25)}
 .deblocage .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #gate{margin-top:6px}
 .gate{display:grid;gap:16px;background:var(--blanc);border:1.5px solid var(--ardoise);border-radius:16px;padding:20px 22px;box-shadow:6px 6px 0 var(--ardoise)}
@@ -406,9 +408,6 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .gate{display:grid;gap:16px;background:var(--carte);border:1px solid var(--trait);border-top:4px solid var(--accent);border-radius:8px;padding:20px 22px;box-shadow:none;margin-top:20px}
 @media(min-width:820px){.gate{grid-template-columns:1fr auto;align-items:center}}
 .gate h2{font-size:1.5rem;margin-bottom:6px}.gate .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.deblocage{display:none}
-.apercu .deblocage{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff6f1;border:1px solid #ffc7b0;border-radius:8px;padding:16px 18px;margin:14px 0}
-.deblocage b{font-size:1.15rem}.deblocage p{color:var(--doux);margin-top:2px;max-width:58ch}.deblocage .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* Aperçu gratuit : le chapitre le plus important est offert, le reste est flouté ; le dépôt de fichiers reste ouvert */
 .apercu #copier{display:none}
 .apercu .chap:not(.offert) .corps,.apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{filter:blur(6px);user-select:none;pointer-events:none}
@@ -2167,8 +2166,7 @@ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#ju
 function clicDebloquer(){if(user&&credits()>0){debloquer();return}afficherTarifs()}
 document.addEventListener('click',e=>{if(e.target.closest('.btn-debloquer'))clicDebloquer()});
 function carteDeblocage(C){
-  const n=C.length-1,pts=C.slice(1).filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
-  return `<div class="deblocage"><div><b>${n} chapitres floutés ci-dessous</b><p>${pts?`Dont ${pts} avec une alerte ou un point de vigilance. `:''}Avec votre liste pour la visite, les ventes autour, l'énergie et le sol.</p></div><div class="actions"><span class="solde"></span><button class="btn btn-debloquer" type="button">Débloquer le rapport</button><button class="secondaire gate-connecter" type="button">J’ai déjà un compte</button></div></div>`;
+  return `<div class="deblocage"><button class="btn btn-debloquer" type="button">Débloquer le rapport</button></div>`;
 }
 $('#gate-tarifs').onclick=()=>afficherTarifs();
 document.addEventListener('click',e=>{if(e.target.closest('.gate-connecter'))ouvrirCompte('connexion')});
