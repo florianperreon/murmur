@@ -1032,8 +1032,14 @@ async function initMiniCarte(ctx){
   miniCarte.getSource('bati').setData({type:'FeatureCollection',features:fs.filter(f=>f!==cible)});
   miniCarte.getSource('bien').setData({type:'FeatureCollection',features:cible?[cible]:[]});
   if(R){R.bat3d=cible?cible.properties:null;renderIdentite()}
-  if(cible){const[cx,cy]=centre(cible.geometry);miniCarte.jumpTo({center:[cx,cy],zoom:16.5,pitch:45,bearing:-25,padding:{top:40,bottom:0,left:0,right:0}})}
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t0=null;const tour=t=>{if(t0===null)t0=t;miniCarte.setBearing(-25+((t-t0)/1000)*6%360);if((t-t0)<20000)miniTour=requestAnimationFrame(tour);else miniTour=null};miniTour=requestAnimationFrame(tour)}
+  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,vol=/[?&]vol(=|&|$)/.test(location.search);
+  const tourner=()=>{if(calme)return;let t0=null;const b0=miniCarte.getBearing();const tour=t=>{if(t0===null)t0=t;miniCarte.setBearing(b0+((t-t0)/1000)*6%360);if((t-t0)<20000)miniTour=requestAnimationFrame(tour);else miniTour=null};miniTour=requestAnimationFrame(tour)};
+  const fin={zoom:16.5,pitch:45,bearing:-25,padding:{top:40,bottom:0,left:0,right:0}};
+  if(cible){const[cx,cy]=centre(cible.geometry);fin.center=[cx,cy]}else fin.center=[ctx.lon,ctx.lat];
+  /* Essai « arrivée sur le bien » (?vol=1) : la caméra part de la ville et descend en tournant jusqu'au bien */
+  if(vol&&!calme){miniCarte.jumpTo({center:fin.center,zoom:12.8,pitch:0,bearing:70});
+    setTimeout(()=>{miniCarte.flyTo({...fin,duration:5200,curve:1.25,essential:true});miniCarte.once('moveend',tourner)},500)}
+  else{miniCarte.jumpTo(fin);tourner()}
 }
 function renderIdentite(){
   if(!R)return;const d=R.dpe||{},b=(R.bdnb&&R.bdnb.ffo)||{},a=R.ctx.annonce||{},t=[];
