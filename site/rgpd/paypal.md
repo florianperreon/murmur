@@ -11,15 +11,15 @@ accord sur les droits des crédits. Rédigés le 29 novembre 2026, pas relus par
 | Finalité | Encaisser un paiement, le rembourser en totalité, l'expliquer à l'acheteur, ouvrir le rapport |
 | Base légale (à valider) | Contrat ; obligation légale pour les pièces comptables (mode réel) |
 | Personnes | Comptes qui paient. Mode test : admins seulement |
-| Données chez nous | Compte, nombre de rapports, montant, mode test ou réel, numéros de commande et d'encaissement PayPal, états du paiement, du remboursement, d'un litige et de l'e-mail, dates ; empreinte du bien dont le rapport est ouvert (SHA-256 de l'adresse : pseudonyme, pas anonyme) |
+| Données chez nous | Page de paiement ouverte : compte, offre, prix, numéro de commande, empreinte du bien. Paiement : compte, nombre de rapports, montant, mode test ou réel, numéros de commande et d'encaissement PayPal, numéro du remboursement, états du paiement, du remboursement, d'un litige et de l'e-mail, dates ; empreinte du bien dont le rapport est ouvert (SHA-256 de l'adresse : pseudonyme, pas anonyme) |
 | Jamais gardé chez nous | Moyen de paiement, nom, adresse, e-mail PayPal de l'acheteur ; l'e-mail du compte n'est pas recopié. Les réponses de PayPal peuvent contenir le nom et l'e-mail PayPal : ils ne sont ni lus, ni enregistrés, ni journalisés |
-| Tables | `purchases`, `purchase_reports` |
-| Accès | La personne : ses achats. Admin : tous les achats, pas les empreintes. Seul le serveur de paiement écrit, par cinq fonctions |
-| Destinataires | PayPal : numéro du compte, nombre de rapports, montant, et ce que la personne saisit sur sa page. Brevo : e-mail du compte, texte du message, donc le montant. Ni l'un ni l'autre ne reçoit l'adresse du bien de notre part |
+| Tables | `purchase_orders`, `purchases`, `purchase_reports` |
+| Accès | La personne : ses achats. Admin : tous les achats, pas les empreintes. Personne ne lit les pages ouvertes. Seul le serveur de paiement écrit, par ses fonctions |
+| Destinataires | PayPal : nombre de rapports, montant (ni le compte, ni son e-mail, ni le bien), et ce que la personne saisit sur sa page. Brevo : e-mail du compte, texte du message, donc le montant. Ni l'un ni l'autre ne reçoit l'adresse du bien de notre part |
 | Rôles (à valider) | PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 boulevard Royal, Luxembourg, est une banque : responsable de ses propres traitements. Brevo : sous-traitant, accord à signer. Une réponse à l'e-mail arrive dans la boîte de contact (Gmail, fiche 11) |
 | Hors UE | PayPal : sa maison mère, PayPal Holdings, Inc., est aux États-Unis ; transferts et garanties à lire dans sa déclaration de confidentialité. Brevo : à confirmer |
-| Durée | Mode test : [à décider, proposé : 3 mois après la fin des essais]. Mode réel : pièces comptables, 10 ans (article L. 123-22 du code de commerce, à valider). Empreintes : avec le compte. Chez PayPal et Brevo : leurs durées, [à confirmer] |
-| Compte supprimé | L'achat reste, sans lien avec le compte chez nous ; les empreintes partent. PayPal garde le numéro du compte (`custom_id`) et nous les numéros de commande et d'encaissement : le rapprochement reste possible par PayPal, durée à décider |
+| Durée | Page ouverte sans paiement : 30 jours, effacée à l'ouverture suivante d'une page. Mode test : [à décider, proposé : 3 mois après la fin des essais]. Mode réel : pièces comptables, 10 ans (article L. 123-22 du code de commerce, à valider). Empreintes : avec le compte. Chez PayPal et Brevo : leurs durées, [à confirmer] |
+| Compte supprimé | L'achat reste, sans lien avec le compte chez nous ; les empreintes partent. La page ouverte perd aussi ce lien. PayPal connaît l'acheteur, et nous gardons les numéros de commande et d'encaissement : le rapprochement reste possible avec PayPal, durée à décider |
 | Sécurité | Aucun champ ni script de paiement : page hébergée par PayPal. Montant fixé par le serveur. Événements vérifiés par PayPal, puis relus chez lui. Secrets dans les réglages de la fonction. E-mail sans lien ni image ; suivi à couper dans Brevo |
 | Écarts | États « à traiter » lus à la main dans Supabase ; rapport encore déverrouillé à l'affichage seulement |
 
@@ -38,7 +38,7 @@ version du 22 janvier 2026, lue le 29 novembre 2026. Une version plus récente p
 - Navigateur : « Pendant le paiement, le bien choisi est gardé dans l'onglet, jusqu'à sa
   fermeture (`paiement`, sessionStorage). PayPal ne le reçoit pas. »
 - Suppression du compte : « L'achat est gardé, sans lien avec votre compte chez nous, le
-  temps demandé par la loi. PayPal garde le numéro de votre compte avec le paiement. »
+  temps demandé par la loi. PayPal garde votre paiement de son côté. »
 - À retirer : « Rien n'est vendu », « aucun prestataire de paiement n'est appelé », et la
   partie « Pourquoi des prix et un bouton Payer » si le faux guichet ferme.
 
