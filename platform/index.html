@@ -496,10 +496,14 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 #mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 
-/* Compteur du scan : les enregistrements publics lus, qui montent en accélérant */
-.scan-compteur{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.scan-compteur strong{font:600 clamp(34px,4.4vw,52px)/1 var(--titres,inherit);letter-spacing:-.02em;color:#fd9156;font-variant-numeric:tabular-nums;min-width:4ch}
-.scan-compteur span{font:500 12px/1.4 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--nuit-doux,#a9b2c1)}
+/* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
+.scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
+.scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
+.scan-compteur span{font:400 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:var(--nuit-doux,#a9b2c1);letter-spacing:.01em}
+.scan-compteur i{align-self:center;width:6px;height:6px;border-radius:50%;background:var(--nuit-doux,#a9b2c1);animation:scan-pouls 1s ease-in-out infinite}
+.scan-compteur.fini i{animation:none;background:#5fd3b5}
+@keyframes scan-pouls{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.scan-compteur i{animation:none}}
 /* Accueil : pour qui, et le chiffre qui pose le problème */
 .pour-qui{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
@@ -724,7 +728,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </footer>
 
 <div class="scan-analyse" id="scan-analyse" role="dialog" aria-modal="true" aria-labelledby="scan-sur" aria-describedby="scan-adresse" hidden>
-  <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p><p class="scan-compteur" aria-live="off"><strong id="scan-n">0</strong><span id="scan-n-lib">données publiques analysées</span></p></div>
+  <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p><p class="scan-compteur" id="scan-compteur" aria-live="off"><i aria-hidden="true"></i><strong id="scan-n">0</strong><span>données publiques analysées</span></p></div>
   <div class="scan-scene" id="scan-scene"></div>
   <div class="scan-pied"><button class="scan-passer" id="scan-passer" type="button">Voir les résultats</button></div>
 </div>
@@ -940,10 +944,10 @@ function scanAnalyse(ctx){
 }
 /* Le compteur monte en accélérant vers le nombre réel d'enregistrements lus, qui grandit à mesure que les sources répondent */
 function compteurScan(jeton){
-  const el=$('#scan-n'),lib=$('#scan-n-lib'),nf0=new Intl.NumberFormat('fr-FR');let v=0,t0=performance.now();el.textContent='0';
+  const el=$('#scan-n'),bloc=$('#scan-compteur'),nf0=new Intl.NumberFormat('fr-FR');let v=0,t0=performance.now();el.textContent='0';bloc.classList.remove('fini');
   const pas=t=>{if(jeton!==scanJeton||SCAN.hidden)return;const e=(t-t0)/1000,cible=LUS.n;
     const f=Math.min(1,Math.pow(e/7,2.4)),vise=Math.floor(cible*f);if(vise>v)v=vise; /* lent au début, de plus en plus vite, total atteint vers 7 s */
-    el.textContent=nf0.format(Math.floor(v));const n=LUS.src.size;lib.textContent=`données publiques analysées${n>1?' · '+n+' sources officielles':''}`;
+    el.textContent=nf0.format(Math.floor(v));if(e>7&&v>=cible&&cible>0)bloc.classList.add('fini');
     requestAnimationFrame(pas)};
   requestAnimationFrame(pas);
 }
