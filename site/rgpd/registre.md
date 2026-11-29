@@ -251,7 +251,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Finalité | « Vous répondre, devis, mise en relation avec un expert et évaluation du bien compris », exercice des droits et mot de passe oublié compris |
 | Base légale (à valider) | Intérêt légitime ; obligation légale pour une demande de droits (articles 12 à 22) |
 | Personnes | Toute personne qui écrit à previo.immo@gmail.com ; celles qu'elle cite |
-| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone), ou, depuis un rapport, son adresse et lignes à compléter (sujet, disponibilités, téléphone) ; évaluation, l’adresse du rapport, le prix et la surface de l’annonce s’ils sont affichés, lignes à compléter (surface, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
+| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone), ou, depuis un rapport, son adresse et lignes à compléter (sujet, disponibilités, téléphone), ou, depuis l’accueil, ces lignes seules ; évaluation, l’adresse du rapport, le prix et la surface de l’annonce s’ils sont affichés, lignes à compléter (surface, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
 | Tables | Aucune : « le site n’en voit rien ». Lien `mailto:`, avec un objet, parfois un texte, que la personne relit et envoie de sa messagerie |
 | Accès | L'équipe, hors du site [personnes à confirmer] |
 | Destinataires | Google (Gmail) |
@@ -346,6 +346,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.74 | Fiche 11 : mise en relation proposée aussi sur l'accueil (encart), sans logement ; aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.69 | Profil retiré : le choix n'est plus demandé ni gardé (fiches 7 et 10 comme avant la 0.1.68). L'ancienne valeur, clé `profil`, est effacée à la prochaine visite par `fraicheur.js` |
 | 29 novembre 2026 | suivant la 0.1.64 | Profil acheteur ou propriétaire, demandé avant la recherche : une clé dans le navigateur (fiche 7), rien d'envoyé ; hors des clics, des cartes de chaleur et de l'enregistrement (fiche 10) |
 | 29 novembre 2026 | suivant la 0.1.54 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
