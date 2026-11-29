@@ -306,7 +306,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `schema.sql` : `tasks`, `task_comments` ; `roadmap.*` ; outils des agents | Fiche 6 |
 | `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
-| `session.js`, `compte-formulaire.js`, `connexion*.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
+| `session.js`, `compte-formulaire.js`, `connexion*.js`, `menu-compte.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
 | `config.js` : projet Supabase, contact, prix ; `contact.js` ; hébergeur ou durée de la boîte de contact | Hôtes, responsable, fiche 11, CGV |
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
@@ -344,6 +344,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.52 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.44 | HTTPS imposé sur previo.immo, écart levé ; publication par GitHub Actions ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
