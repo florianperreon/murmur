@@ -4,7 +4,8 @@ import { publierDossier } from './rapport-dossier.js';
 import { brancherAnnonce } from './annonce-collee.js';
 import { brancherRecherche } from './rapport-recherche.js';
 import { estLien, lireLien } from './rapport-lien.js';
-import { fragmentAdresse, fragmentLien, lireFragment } from './rapport-fragment.js';
+import { fragmentAdresse, lireFragment } from './rapport-fragment.js';
+import { avancerScan, fermerScan, ouvrirScan } from './rapport-scan.js';
 import { lireSources } from './rapport-sources.js';
 import { chapitres, identifier } from './rapport-chapitres.js';
 import { afficherAnnonce, afficherChapitres, afficherIdentite, afficherPrix, afficherTitre, avancement } from './rapport-affichage.js';
@@ -27,7 +28,7 @@ monterEnregistrement($('enregistrer'));
 const recherche = brancherRecherche({
   // Préciser l'adresse garde le prix et la surface de l'annonce ; une autre adresse est un autre bien.
   surAdresse: (adresse) => aller(fragmentAdresse({ ...adresse, type: typeAnnonce, ...(demande && bien?.echelle !== 'adresse' && { prix: demande.prix, surface: demande.surface }) })),
-  surLien: (lien) => aller(fragmentLien(lien)),
+  surLien: (lien) => annonce.ouvrirLien(lien), // comme l'accueil
 });
 const annonce = brancherAnnonce(recherche);
 // Un lien du panneau vers le bien déjà affiché ne change pas le fragment.
@@ -66,8 +67,8 @@ function etat(nom) {
   $('outils').hidden = nom !== 'pret';
   $('progression-bloc').hidden = nom !== 'lecture';
   $('rapport').hidden = nom !== 'pret';
-  $('autre').open = nom === 'accueil' || nom === 'echec' || (nom === 'pret' && bien.echelle !== 'adresse');
-  $('autre').querySelector('summary').textContent = nom === 'pret' && bien.echelle !== 'adresse' ? 'Préciser l’adresse' : nom === 'accueil' || nom === 'echec' ? 'Adresse, lien ou texte d’annonce' : 'Analyser une autre adresse';
+  $('vie-privee-bloc').open = nom === 'accueil' || nom === 'echec';
+  if (nom !== 'lecture') fermerScan();
 }
 
 function vider(titre, meta = '') {
@@ -121,6 +122,7 @@ async function analyser(viser) {
   recherche.afficher(demande.adresse ?? demande.annonce);
   etat('lecture');
   avancement(0, 1);
+  ouvrirScan(demande.adresse ?? 'Annonce');
   $('progression-texte').textContent = 'Recherche de l’adresse…';
   $('titre').textContent = demande.adresse ?? 'Annonce';
   let lien = null;
@@ -158,10 +160,15 @@ async function analyser(viser) {
   if (demande.vers) montrerPartie(demande.vers);
 }
 
+function surAvance(faites, total) {
+  avancement(faites, total);
+  avancerScan(faites, total);
+}
+
 async function lireEtAfficher(signal) {
   let deja;
   try {
-    const lus = await lireSources(bien, { signal, surAvance: avancement, deja: resultats });
+    const lus = await lireSources(bien, { signal, surAvance, deja: resultats });
     deja = Boolean(resultats);
     resultats = lus;
   } catch { return; } // annulée : une autre analyse a pris la suite
