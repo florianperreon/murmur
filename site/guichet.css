@@ -27,7 +27,7 @@
 .guichet main > section { max-width: none; padding: 0; }
 .guichet main p:not(.note) > a:not(.bouton) { display: inline-flex; align-items: center; min-height: 44px; }
 .pour { margin: 18px 0 0; padding: 12px 16px; border-radius: var(--rayon-carte); background: var(--teinte); overflow-wrap: anywhere; }
-.offres { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 0; padding: 0; }
+.offres { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 22px 0 0; padding: 0; }
 .offre { display: flex; flex-direction: column; padding: 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
 .offre h2, .pro h2, .question h2 { font-size: 1.3rem; }
 .offre p { margin: 0; }
@@ -35,8 +35,8 @@
 .offre .prix strong { display: block; font: var(--gras) 2.2rem/1.1 var(--titres); }
 .offre .total { margin: 6px 0 16px; font-weight: var(--gras); }
 .offre .bouton { margin-top: auto; }
-.offre .obtenu { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; padding-top: 14px; border-top: 1px solid var(--trait); font-size: .95rem; }
-.obtenu svg { flex: none; width: 16px; height: 16px; }
+.offre .obtenu { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 20px; padding-top: 14px; border-top: 1px solid var(--trait); font-size: .95rem; }
+.obtenu svg { flex: none; width: 16px; height: 16px; margin-top: 4px; }
 .guichet main > .pourquoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--trait); }
 .pourquoi h2 { font-size: 1.15rem; }
 .pourquoi p { margin: 4px 0 0; color: var(--doux); }
@@ -59,6 +59,9 @@
 #merci { font-weight: var(--gras); }
 #merci:focus { outline: none; }
 
+@media (max-width: 980px) {
+  .offres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .offres, .guichet main > .pourquoi { grid-template-columns: 1fr; gap: 14px; }
   .pro .bouton { width: 100%; }

@@ -7,7 +7,7 @@
 // Jamais d'adresse, d'e-mail, de texte, de compte : ni `identify`, ni réglage distant.
 //
 //   import { mesurer } from './mesure.js';
-//   mesurer('offre_choisie', { offre: 3, prix: 59.97 }); // étape et valeurs écrites dans ETAPES, sinon écartées
+//   mesurer('offre_choisie', { offre: 3, prix: 4.99 }); // étape et valeurs écrites dans ETAPES, sinon écartées
 
 import { config } from './config.js';
 

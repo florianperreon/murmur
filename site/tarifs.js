@@ -9,6 +9,8 @@ function peindre() {
   if (d) $('retour-lien').href = lienRapport(d);
   $('pour').textContent = !d ? 'L’aperçu est gratuit : commencez par l’adresse du bien.'
     : `${d.annonce ? 'Pour le rapport de votre annonce.' : `Pour le rapport : ${d.adresse}.`}${trouver(d) ? ' Il est déjà débloqué dans cet onglet.' : ''}`;
+  $('apercu').href = d ? lienRapport(d) : './';
+  $('apercu').textContent = !d ? 'Choisir une adresse' : trouver(d) ? 'Voir le rapport' : 'Voir l’aperçu';
   for (const a of document.querySelectorAll('[data-offre]')) {
     const o = OFFRES[a.dataset.offre];
     a.href = d ? lienCommande(d, o) : './';

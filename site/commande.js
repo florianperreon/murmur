@@ -1,6 +1,6 @@
 // Aucun champ de paiement, aucun envoi. Après le clic, la page dit aussitôt que rien n'est débité.
 import { config } from './config.js';
-import { OFFRES, debloquer, euros, lienRapport, lienTarifs, lireDemande, lireOffre, mesurer, noter, trouver } from './guichet.js';
+import { OFFRES, debloquer, euros, lUn, lienRapport, lienTarifs, lireDemande, lireOffre, mesurer, noter, trouver } from './guichet.js';
 
 const $ = (id) => document.getElementById(id);
 let d, o;
@@ -21,7 +21,7 @@ function peindre() {
   }
   if (trouver(d)) { reveler(); return; }
   $('r-bien').textContent = d.adresse ?? 'Le bien de votre annonce';
-  $('r-offre').textContent = o.offre > 1 ? `${o.nom} à ${euros(o.unite)} l’un` : o.nom;
+  $('r-offre').textContent = o.offre > 1 ? `${o.nom}, ${lUn(o)}` : o.nom;
   $('r-total').textContent = euros(o.total);
   $('payer').textContent = `Payer ${euros(o.total)}`;
   $('erreur').textContent = '';
@@ -33,7 +33,7 @@ function reveler() {
   document.title = 'Le paiement n’est pas encore ouvert · Previo';
   $('fait-seul').hidden = offre < 2;
   $('voir').href = lienRapport(d);
-  $('q-prix').textContent = offre > 1 ? `${OFFRES[offre].nom} à ${euros(OFFRES[offre].unite)} l’un. Facultatif.` : `${euros(OFFRES[offre].total)} le rapport. Facultatif.`;
+  $('q-prix').textContent = offre > 1 ? `${OFFRES[offre].nom} pour ${euros(OFFRES[offre].total)}, ${lUn(OFFRES[offre])}. Facultatif.` : `${euros(OFFRES[offre].total)} le rapport. Facultatif.`;
   $('question').hidden = Boolean(repondu);
   $('merci').textContent = '';
   montrer('fait');
