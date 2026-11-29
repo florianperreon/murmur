@@ -51,6 +51,7 @@ export async function suggerer(texte, signal, { communes = false } = {}) {
       code: motif(p.citycode, /^[0-9][0-9AB][0-9]{3}$/),
       commune: String(p.city ?? p.name ?? '').slice(0, 80),
       cp: motif(p.postcode, /^\d{5}$/),
+      score: Number.isFinite(p.score) ? p.score : 0,
     }];
   }).slice(0, 5);
 }
