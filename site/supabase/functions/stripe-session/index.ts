@@ -62,7 +62,7 @@ Deno.serve(async (requete) => {
     }
     return repondre(200, { id: session.id, url: session.url });
   } catch (e) {
-    console.error(e);
+    console.error('session', (e as Error)?.name);
     return refuser(502, 'serveur');
   }
 });
