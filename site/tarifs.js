@@ -22,7 +22,7 @@ document.addEventListener('click', (e) => {
 $('devis').hidden = false;
 $('devis').addEventListener('click', () => {
   if (!$('devis-etat').textContent) mesurer('offre_choisie', { offre: 'pro' });
-  $('devis-etat').textContent = 'Les devis ne sont pas encore ouverts : rien n’est envoyé, rien n’est enregistré.';
+  $('devis-etat').textContent = 'Les devis ne sont pas encore ouverts : aucune demande n’est transmise.';
 });
 addEventListener('hashchange', peindre);
 addEventListener('pageshow', (e) => { if (e.persisted) peindre(); });
