@@ -1,6 +1,8 @@
 // Un lien d'annonce n'est lu que dans ce qu'il contient : la page de l'annonce n'est jamais appelée.
 
-const SITES = [['leboncoin.fr', 'Leboncoin'], ['seloger.com', 'SeLoger'], ['pap.fr', 'PAP'], ['bienici.com', 'Bien’ici'], ['logic-immo.com', 'Logic-Immo'], ['lefigaro.fr', 'Figaro Immobilier'], ['orpi.com', 'Orpi'], ['century21.fr', 'Century 21'], ['laforet.com', 'Laforêt'], ['iadfrance.fr', 'iad'], ['safti.fr', 'Safti'], ['meilleursagents.com', 'Meilleurs Agents'], ['paruvendu.fr', 'ParuVendu'], ['ouestfrance-immo.com', 'Ouest-France Immo']];
+// « .example » est réservé : aucun site n'y existe, l'exemple de l'accueil ne désigne aucune annonce.
+export const EXEMPLE = 'd’exemple';
+const SITES = [['leboncoin.fr', 'Leboncoin'], ['seloger.com', 'SeLoger'], ['pap.fr', 'PAP'], ['bienici.com', 'Bien’ici'], ['logic-immo.com', 'Logic-Immo'], ['lefigaro.fr', 'Figaro Immobilier'], ['orpi.com', 'Orpi'], ['century21.fr', 'Century 21'], ['laforet.com', 'Laforêt'], ['iadfrance.fr', 'iad'], ['safti.fr', 'Safti'], ['meilleursagents.com', 'Meilleurs Agents'], ['paruvendu.fr', 'ParuVendu'], ['ouestfrance-immo.com', 'Ouest-France Immo'], ['annonce.example', EXEMPLE]];
 
 // Avec ou sans « https:// ». Une adresse postale ne ressemble jamais à un lien : elle contient des espaces.
 export const estLien = (texte) => /^(https?:\/\/|www\.)/i.test(texte.trim())

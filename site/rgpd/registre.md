@@ -11,7 +11,7 @@ Registre de l'article 30 du RGPD pour le site Previo (`site/`). Il décrit ce qu
 - `just check` échoue si un service appelé par le site ou une table de `schema.sql`
   n'est pas cité ici entre accents graves.
 
-Responsable du traitement : l'équipe « Barak Oh Pourquoi ». Previo est un prototype
+Responsable du traitement : l'équipe Previo. Previo est un prototype
 réalisé pendant le Startup Weekend Nantes 2026 ; aucune société n'est créée, rien n'est
 vendu. Siège, SIREN, représentant et délégué à la protection des données : sans objet à
 ce stade, à compléter à la création de la société. Contact, et exercice des droits :

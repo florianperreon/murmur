@@ -1,6 +1,6 @@
 // Le panneau « texte d'annonce » de l'accueil et du rapport. Tout est écrit par textContent ; rien n'est gardé.
 import { fragmentAdresse, fragmentLien } from './rapport-fragment.js';
-import { lireLien } from './rapport-lien.js';
+import { EXEMPLE, lireLien } from './rapport-lien.js';
 import { AUTOUR, chercher, classer, trouverCommune } from './annonce-recherche.js';
 import { estAnnonce, lireAnnonce } from './annonce-lecture.js';
 
@@ -36,6 +36,7 @@ const CHAMPS = [
  * contient, et `ouvrirLien(url)`, qui propose de coller le texte ou de ne voir que la commune. Le lien n'est pas appelé.
  */
 export function brancherAnnonce(recherche) {
+  // Sans bouton #ouvrir-annonce (accueil), le panneau s'ouvre par un lien ou un texte mis dans le champ.
   const bloc = $('annonce-collee'), ouvreur = $('ouvrir-annonce'), champ = $('adresse');
   let lecture;      // dernière lecture du texte
   let lien = null;  // { site, type, ville, cp, departement } lus dans un lien d'annonce
@@ -76,7 +77,8 @@ export function brancherAnnonce(recherche) {
     creer('p', { id: 'an-vie-privee', className: 'note', textContent: 'Le texte est lu dans votre navigateur. Il n’est ni envoyé, ni gardé. Le prix et la surface suivent dans le lien du rapport que vous ouvrez.' }),
     creer('label', { className: 'an-texte' }, 'Texte de l’annonce', texte),
     formulaire, message, resultat);
-  ouvreur.hidden = false;
+  if (ouvreur) ouvreur.hidden = false;
+  const deplie = (oui) => ouvreur?.setAttribute('aria-expanded', String(oui));
 
   const dire = (t, erreur = false) => { message.textContent = t; message.classList.toggle('en-erreur', erreur); };
   function oublierResultat() {
@@ -101,20 +103,20 @@ export function brancherAnnonce(recherche) {
     const quoi = { maison: 'Maison', appartement: 'Appartement' }[lien.type] ?? 'Bien';
     duLien.replaceChildren(
       creer('p', { textContent: communeDuLien() ? `${quoi}, commune lue dans le lien : ${communeDuLien()}.` : 'Le lien ne dit pas dans quelle commune est le bien.' }),
-      creer('p', { textContent: 'La page de l’annonce n’est pas ouverte : seul le lien a été lu. Collez son texte pour retrouver l’adresse probable.' }));
+      creer('p', { textContent: lien.site === EXEMPLE ? 'Ce lien est un exemple : il ne mène à aucune annonce. Avec une vraie annonce, collez son texte pour retrouver l’adresse probable.' : 'La page de l’annonce n’est pas ouverte : seul le lien a été lu. Collez son texte pour retrouver l’adresse probable.' }));
     const suite = creer('div', { className: 'an-suite' });
     if (communeDuLien()) suite.append(creer('a', { className: 'bouton sec petit', href: `rapport.html#${fragmentLien(url)}`, textContent: 'Voir seulement la commune' }));
     suite.append(aLaMain());
     duLien.append(suite);
     duLien.hidden = false;
     bloc.hidden = false;
-    ouvreur.setAttribute('aria-expanded', 'true');
+    deplie(true);
     montrer(titre);
   }
   function ouvrir(colle) {
     if (colle === undefined && bloc.hidden) oublierLien();
     bloc.hidden = false;
-    ouvreur.setAttribute('aria-expanded', 'true');
+    deplie(true);
     if (colle === undefined) { texte.focus(); return; }
     recherche.afficher(''); // le champ d'adresse ne cherche plus rien
     texte.value = colle;
@@ -136,8 +138,8 @@ export function brancherAnnonce(recherche) {
   function refermer() {
     toutEffacer();
     bloc.hidden = true;
-    ouvreur.setAttribute('aria-expanded', 'false');
-    ouvreur.focus();
+    deplie(false);
+    (ouvreur ?? champ).focus();
   }
 
   // --- Lecture ---
@@ -302,7 +304,7 @@ export function brancherAnnonce(recherche) {
     changer();
   });
   texte.addEventListener('input', () => { clearTimeout(minuteur); oublierResultat(); minuteur = setTimeout(lire, 250); });
-  ouvreur.addEventListener('click', () => ouvrir());
+  ouvreur?.addEventListener('click', () => ouvrir());
   fermer.addEventListener('click', refermer);
   effacer.addEventListener('click', () => { toutEffacer(); texte.focus(); });
 
@@ -339,7 +341,7 @@ export function brancherAnnonce(recherche) {
       if (bloc.hidden) return;
       if (enCours) oublierResultat();
       bloc.hidden = true;
-      ouvreur.setAttribute('aria-expanded', 'false');
+      deplie(false);
     },
   };
 }
