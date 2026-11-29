@@ -40,6 +40,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+:root[data-profil=proprietaire] .si-acheteur { display: none !important; } /* profil.js */
 body { margin: 0; background: var(--fond); color: var(--encre); font: 400 var(--t-corps)/1.55 var(--police); }
 body:has(> footer) { min-height: 100vh; min-height: 100dvh; }
 h1, h2, h3 { font-family: var(--titres); font-weight: var(--gras); line-height: 1.08; text-wrap: balance; margin: 0; }
