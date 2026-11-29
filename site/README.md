@@ -52,7 +52,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `style.css` | Charte : tous les jetons (couleurs, polices, formes), thèmes Papier et Nuit, mise en forme commune |
 | `scripts/assembler.py` | Ce que GitHub Pages publie : voir « Adresse du site » |
 | `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` | Icône du site, liée dans chaque page, renvois `/site/` compris |
-| `pied-3d.js`, `pied-3d-donnees.js` | Pied de page : la vue aérienne se couche en perspective (canvas, sans réseau) ; mêmes fichiers que `platform/`, données tirées de `fond-pied.svg` |
+| `pied-3d.js`, `pied-3d-donnees.js` | Pied de page : la vue aérienne se couche en perspective (canvas, sans réseau) ; repris de la maquette, données tirées de `fond-pied.svg` |
 | `sw.js`, `fraicheur.js` | Service worker qui revalide chaque fichier du site, inscrit par chaque page ; message si « Ouverture… » dure |
 
 Retirer le service worker : dans la même livraison, enlever son inscription de `fraicheur.js` et remplacer tout `sw.js` par
