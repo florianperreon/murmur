@@ -1,5 +1,6 @@
 // Le panneau « texte d'annonce » de l'accueil et du rapport. Tout est écrit par textContent ; rien n'est gardé.
-import { fragmentAdresse } from './rapport-fragment.js';
+import { fragmentAdresse, fragmentLien } from './rapport-fragment.js';
+import { lireLien } from './rapport-lien.js';
 import { AUTOUR, chercher, classer, trouverCommune } from './annonce-recherche.js';
 import { estAnnonce, lireAnnonce } from './annonce-lecture.js';
 
@@ -30,15 +31,20 @@ const CHAMPS = [
   ['etage', 'Étage', 0, 60],
 ];
 
-/** `recherche` : le champ d'adresse (rapport-recherche.js). Rend `replier()`, qui ferme le panneau sans effacer ce qu'il contient. */
+/**
+ * `recherche` : le champ d'adresse (rapport-recherche.js). Rend `replier()`, qui ferme le panneau sans effacer ce qu'il
+ * contient, et `ouvrirLien(url)`, qui propose de coller le texte ou de ne voir que la commune. Le lien n'est pas appelé.
+ */
 export function brancherAnnonce(recherche) {
   const bloc = $('annonce-collee'), ouvreur = $('ouvrir-annonce'), champ = $('adresse');
   let lecture;      // dernière lecture du texte
+  let lien = null;  // { site, type, ville, cp, departement } lus dans un lien d'annonce
   let enCours = null;
   let minuteur;
 
   // --- Le panneau ---
   const titre = creer('h2', { id: 't-annonce', tabIndex: -1, textContent: 'Texte d’une annonce' });
+  const duLien = creer('div', { className: 'an-lien', hidden: true });
   const fermer = creer('button', { type: 'button', className: 'lien', textContent: 'Fermer' });
   const texte = creer('textarea', { rows: 5, autocomplete: 'off', spellcheck: false, placeholder: 'Sur la page de l’annonce, sélectionnez tout, copiez, puis collez ici.' });
   texte.setAttribute('aria-describedby', 'an-vie-privee');
@@ -66,7 +72,8 @@ export function brancherAnnonce(recherche) {
   const resultat = creer('div', { className: 'an-resultat', hidden: true });
   bloc.replaceChildren(
     creer('div', { className: 'an-tete' }, titre, fermer),
-    creer('p', { id: 'an-vie-privee', className: 'note', textContent: 'Le texte est lu dans votre navigateur. Il n’est ni envoyé, ni gardé.' }),
+    duLien,
+    creer('p', { id: 'an-vie-privee', className: 'note', textContent: 'Le texte est lu dans votre navigateur. Il n’est ni envoyé, ni gardé. Le prix et la surface suivent dans le lien du rapport que vous ouvrez.' }),
     creer('label', { className: 'an-texte' }, 'Texte de l’annonce', texte),
     formulaire, message, resultat);
   ouvreur.hidden = false;
@@ -79,7 +86,33 @@ export function brancherAnnonce(recherche) {
     resultat.replaceChildren();
     dire('');
   }
+  // --- Lien d'annonce ---
+  const communeDuLien = () => (lien?.ville ? `${lien.ville.replace(/(^|\s)(\p{L})/gu, (_, a, b) => a + b.toUpperCase())} ${lien.cp ?? (lien.departement ? `(${lien.departement.toUpperCase()})` : '')}`.trim() : '');
+  function oublierLien() {
+    lien = null;
+    duLien.hidden = true;
+    duLien.replaceChildren();
+    titre.textContent = 'Texte d’une annonce';
+  }
+  function ouvrirLien(url) {
+    toutEffacer();
+    lien = lireLien(url);
+    titre.textContent = `Annonce ${lien.site}`;
+    const quoi = { maison: 'Maison', appartement: 'Appartement' }[lien.type] ?? 'Bien';
+    duLien.replaceChildren(
+      creer('p', { textContent: communeDuLien() ? `${quoi}, commune lue dans le lien : ${communeDuLien()}.` : 'Le lien ne dit pas dans quelle commune est le bien.' }),
+      creer('p', { textContent: 'La page de l’annonce n’est pas ouverte : seul le lien a été lu. Collez son texte pour retrouver l’adresse probable.' }));
+    const suite = creer('div', { className: 'an-suite' });
+    if (communeDuLien()) suite.append(creer('a', { className: 'bouton sec petit', href: `rapport.html#${fragmentLien(url)}`, textContent: 'Voir seulement la commune' }));
+    suite.append(aLaMain());
+    duLien.append(suite);
+    duLien.hidden = false;
+    bloc.hidden = false;
+    ouvreur.setAttribute('aria-expanded', 'true');
+    montrer(titre);
+  }
   function ouvrir(colle) {
+    if (colle === undefined && bloc.hidden) oublierLien();
     bloc.hidden = false;
     ouvreur.setAttribute('aria-expanded', 'true');
     if (colle === undefined) { texte.focus(); return; }
@@ -89,8 +122,12 @@ export function brancherAnnonce(recherche) {
     montrer(titre);
   }
   function toutEffacer() {
-    clearTimeout(minuteur);
     texte.value = '';
+    oublierLien();
+    effacerTexte();
+  }
+  function effacerTexte() {
+    clearTimeout(minuteur);
     lecture = undefined;
     for (const [cle] of CHAMPS) champs[cle].value = '';
     formulaire.hidden = true;
@@ -112,7 +149,7 @@ export function brancherAnnonce(recherche) {
   function lire() {
     clearTimeout(minuteur);
     oublierResultat();
-    if (!texte.value.trim()) { toutEffacer(); return; }
+    if (!texte.value.trim()) { effacerTexte(); return; }
     lecture = lireAnnonce(texte.value);
     let lus = 0;
     for (const [cle] of CHAMPS) {
@@ -121,6 +158,12 @@ export function brancherAnnonce(recherche) {
       champs[cle].removeAttribute('aria-invalid');
       signaler(cle, plusieurs ? `L’annonce en cite plusieurs : ${plusieurs.map((v) => ecrit(cle, v)).join(', ')}.` : '');
       if (valeur !== null) lus++;
+    }
+    // Ce que le texte ne dit pas, le lien le dit parfois.
+    for (const [cle, valeur] of [['commune', communeDuLien()], ['type', lien?.type]]) {
+      if (!valeur || champs[cle].value || lecture[cle].plusieurs) continue;
+      champs[cle].value = valeur;
+      signaler(cle, 'Lu dans le lien.');
     }
     formulaire.hidden = false;
     changer();
@@ -162,7 +205,8 @@ export function brancherAnnonce(recherche) {
     return true;
   }
 
-  const lienRapport = (a, t) => creer('a', { className: 'bouton sec', href: `rapport.html#${fragmentAdresse(a)}`, textContent: t });
+  // Le prix et la surface suivent dans le fragment, qui n'est envoyé à personne.
+  const lienRapport = (a, t, c = criteres()) => creer('a', { className: 'bouton sec', href: `rapport.html#${fragmentAdresse({ ...a, type: c.type, prix: lecture?.prix, surface: c.surface })}`, textContent: t });
   function aLaMain() {
     const b = creer('button', { type: 'button', className: 'lien', textContent: 'Saisir une adresse' });
     b.addEventListener('click', () => champ.focus());
@@ -290,6 +334,7 @@ export function brancherAnnonce(recherche) {
   }, true);
 
   return {
+    ouvrirLien,
     replier() {
       if (bloc.hidden) return;
       if (enCours) oublierResultat();

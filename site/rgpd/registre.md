@@ -195,12 +195,12 @@ technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf 
 | Finalité | « Retrouver l’adresse probable du logement », « Les lire pour vous » |
 | Base légale (à valider) | Exécution du service |
 | Personnes | Visiteurs ; vendeur, occupant ou diagnostiqueur cités dans un document |
-| Données | Texte d'annonce collé, texte des PDF : lus dans le navigateur, ni envoyés, ni gardés |
+| Données | Texte d'annonce collé, texte des PDF : lus dans le navigateur, ni envoyés, ni gardés. Prix et surface d'une annonce : dans le fragment du rapport ouvert depuis elle, jamais envoyés |
 | Tables | Aucune |
 | Accès | La personne seule |
 | Destinataires | Si la personne lance la recherche : Géoplateforme (commune), ADEME (« le code de la commune, le type, la surface à 5 m² près et les classes DPE et GES » ; ou « le numéro du DPE »). jsDelivr : fichiers de pdf.js et Tesseract, rien du document |
 | Hors UE | jsDelivr |
-| Durée | Aucune : oublié à la fermeture de la page |
+| Durée | Aucune : oublié à la fermeture de la page ; prix et surface : historique du navigateur |
 | Sécurité | Lecture dans un espace isolé, réseau coupé ; envois listés avant la recherche |
 | Écarts | Un texte non reconnu comme annonce est cherché comme une adresse |
 
@@ -264,6 +264,11 @@ Supabase).
 
 Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
 la position du logement), `aida.ineris.fr`,
+Préparé, **non activé**, jamais appelé aujourd'hui : paiement par Stripe (`checkout.stripe.com`, et `api.stripe.com`
+côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
+Textes prêts : [stripe.md](stripe.md).
+
+Liens à cliquer, présents dans le JS, jamais appelés par le site : `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
@@ -289,7 +294,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
 | `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
-| Un crédit, un paiement, une vente réelle | CGV entières, nouvelle fiche « Ventes » |
+| `stripe` dans `config.js`, `paiement.*`, `supabase/` ; un crédit, un paiement, une vente réelle | [stripe.md](stripe.md) à reprendre ici, CGV entières |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
 tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
@@ -319,7 +324,8 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.31 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
+| 29 novembre 2026 | suivant la 0.1.34 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
+| 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |

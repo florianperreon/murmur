@@ -1,6 +1,20 @@
 import { suggerer } from './contexte.js';
 import { estLien, lireLien } from './rapport-lien.js';
 
+const simple = (t) => t.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** L'adresse écrite en entier, avec son numéro, si une seule lui ressemble ; sinon null, et la personne choisit. */
+export function certaine(texte, choix) {
+  const t = simple(texte);
+  const egales = choix.filter((a) => a.echelle === 'adresse' && a.score >= 0.9
+    && [a.libelle, a.libelle.replace(/ \d{5} /, ' ')].some((l) => simple(l) === t));
+  if (egales.length !== 1) return null;
+  const [a] = egales;
+  // Sans code postal, une autre commune peut porter le même nom.
+  const proche = !a.cp || !t.split(' ').includes(a.cp) ? choix.some((x) => x !== a && x.echelle === 'adresse' && x.score > a.score - 0.05) : false;
+  return proche ? null : a;
+}
+
 /**
  * Branche le champ « adresse ou lien d'annonce » : #form-adresse, #adresse, #suggestions, #message-adresse
  * et les boutons [data-exemple]. `surAdresse(adresse)` et `surLien(lien)` reçoivent le choix.
@@ -123,7 +137,8 @@ export function brancherRecherche({ surAdresse, surLien }) {
     champ.focus();
     dire('Recherche de l’adresse…');
     if (!await chercher() || !choix.length) return;
-    if (choix.length === 1) retenir(choix[0]);
+    const sure = certaine(texte, choix);
+    if (sure) retenir(sure);
     else dire('Choisissez l’adresse dans la liste.');
   });
   for (const exemple of document.querySelectorAll('[data-exemple]')) {

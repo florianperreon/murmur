@@ -1,0 +1,10 @@
+# Réglages de déploiement des fonctions, lus par la CLI Supabase (--workdir site). Aucun secret ici : dépôt public.
+project_id = "previo"
+
+# Le visiteur doit présenter un jeton de compte ; la fonction le vérifie à nouveau.
+[functions.stripe-session]
+verify_jwt = true
+
+# Stripe n'a pas de jeton : c'est la signature de l'envoi qui est vérifiée.
+[functions.stripe-webhook]
+verify_jwt = false
