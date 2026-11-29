@@ -12,7 +12,7 @@
                 d'une teinte d'altitude, plus vive juste sous la trace du plan
     6 à 6,6 s   validation : le volume analysé clignote trois fois en bleu-vert
     6,6 à 7,6 s le sol disparaît, des courbes du bas vers le plateau
-    7,6 à 9,3 s la maison tourne sur elle-même en accélérant et rétrécit jusqu'à disparaître
+    7,6 à 9,3 s la maison tourne sur elle-même en accélérant, rétrécit et descend jusqu'à disparaître
   « Analyser à nouveau » fait revenir la maison sur sa colline, puis relance le scan. Sa trace sur le relief et sur la
   maison est une ligne de niveau orange lumineuse ; sous le plan, les lignes passent du gris (pas encore
   lu) aux couleurs d'altitude (analysé), le toit passe à l'orange. Un repère « ANALYSE xx % » suit le plan.
@@ -383,7 +383,7 @@
   }
 
   let texteRepere = "", alphaRepere = 0;
-  let FLASH = 0, SOL_PARTI = 0, SOL_VU = 1, ECHELLE = 1;
+  let FLASH = 0, SOL_PARTI = 0, SOL_VU = 1, ECHELLE = 1, DESCENTE = 0; // DESCENTE : part de la hauteur de dessin
   function dessiner() {
     const vmax = sol();
     const bandes = hachures(0), aretes = aretesParBande();
@@ -393,7 +393,8 @@
     if (ECHELLE <= 0.002) return;
     // la maison rétrécit autour de son centre (à mi-hauteur), traits compris
     const [uc, vc] = proj(cx, cy, (ZC + DATA.zmax) / 2), X = ox + uc * ech, Y = oy + vc * ech;
-    ctx.setTransform(dpr * ECHELLE, 0, 0, dpr * ECHELLE, dpr * X * (1 - ECHELLE), dpr * Y * (1 - ECHELLE));
+    const dy = DESCENTE * (H - (BOUTON ? 84 : 0));
+    ctx.setTransform(dpr * ECHELLE, 0, 0, dpr * ECHELLE, dpr * X * (1 - ECHELLE), dpr * (Y * (1 - ECHELLE) + dy));
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     const pas = dz * COS_EL * ech;           // décalage vertical entre deux niveaux, à l'écran
     const balayage = [0, 0.31 * pas, 0.62 * pas, 0.93 * pas];
@@ -480,7 +481,7 @@
   const T1 = DUREE_SCAN, T2 = T1 + T_FLASH, T3 = T2 + T_SOL, T4 = T3 + T_DISP;
   // état à un instant x ; x < 0 : maison au repos, ou qui revient (entre -T_APP et 0) après une disparition
   function etatScan(x, revient) {
-    FLASH = 0; SOL_PARTI = 0; SOL_VU = 1; ECHELLE = 1;
+    FLASH = 0; SOL_PARTI = 0; SOL_VU = 1; ECHELLE = 1; DESCENTE = 0;
     if (x < 0) {
       progres = 0; zf = Z0; alphaRepere = 0; texteRepere = ""; tourner(0);
       if (revient) {
@@ -499,6 +500,8 @@
       const u = Math.min(1, (x - T3) / T_DISP);
       tourner(SENS * 4 * Math.PI * u * u);
       ECHELLE = Math.max(0, 1 - u * u * (1.6 - 0.6 * u));
+      // et elle descend en même temps, de plus en plus vite, vers le bas du cadre
+      DESCENTE = 0.6 * Math.pow(u, 1.7);
     }
     // validation : trois clignotements rapides
     if (x >= T1 && x < T2) FLASH = Math.pow(Math.sin(3 * Math.PI * (x - T1) / T_FLASH), 2);
