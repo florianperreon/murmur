@@ -4,6 +4,7 @@
 //
 //   const docs = monter(conteneur, { dossier, surAnalyse, titre }); // titre : un h2, facultatif
 //   docs.majDossier(dossier);   // quand le rapport change (rapport-dossier.js, surDossier)
+//   docs.apercu(oui);           // aperçu du rapport : les diagnostics non déposés ne montrent que leur nom
 //   docs.demonter();
 //
 // `dossier` (tous les champs facultatifs) : { pret, libelle, adresse, echelle, codeCommune, parcelle: { section, numero },
@@ -25,7 +26,7 @@ let compteur = 0;
 
 export function monter(conteneur, { dossier = null, surAnalyse = null, titre = null } = {}) {
   const fin = new AbortController();
-  let bien = dossier, documents = [], arret = null, enCours = false;
+  let bien = dossier, documents = [], arret = null, enCours = false, enApercu = false;
 
   // ---------- Structure ----------
   const entree = el('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: true, hidden: true });
@@ -223,7 +224,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
       const plusieurs = (c) => liste.filter((x) => x.deposee && x.type === c.type).length > 1 || l.length > 1;
       const details = liste.map((c) => carte(c, { plusieurs })).filter(Boolean);
       resultat.replaceChildren(
-        el('h3', {}, 'Les diagnostics du vendeur'), el('p', { class: 'doc-bilan' }, bilan(liste, l.length)), tableau(liste, { plusieurs }),
+        el('h3', {}, 'Les diagnostics du vendeur'), el('p', { class: 'doc-bilan' }, bilan(liste, l.length)), tableau(liste, { plusieurs, apercu: enApercu }),
         ...(details.length ? [el('h3', { class: 'doc-sous' }, 'Le détail'), ...details] : []),
         el('p', { class: 'note' }, 'Lecture automatique d’une liste fermée de points. Elle ne remplace ni la lecture des documents, ni un professionnel, et ne dit pas s’il faut acheter.'));
     }
@@ -234,6 +235,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
 
   return {
     majDossier(nouveau) { bien = nouveau; if (documents.length || bien?.pret) peindre(); else resultat.replaceChildren(); },
+    apercu(oui) { if (oui === enApercu) return; enApercu = oui; if (documents.length || bien?.pret) peindre(); },
     demonter() { fin.abort(); arret?.abort(); documents.forEach((d) => d.dpe?.arret?.abort()); documents = []; contrats.peindre([]); racine.remove(); },
   };
 }
