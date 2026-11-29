@@ -457,6 +457,20 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .maison .niveau{margin-top:16px;background:#F4F5F7;border-radius:12px;padding:12px 14px;display:grid;gap:6px}
 .maison .niveau .l{font-size:.85rem;color:var(--doux)}.maison .niveau .v{font-weight:700;font-size:1.15rem}
 .apercu .maison .zones a:not(.offert){filter:blur(5px);background:var(--trait)!important;color:var(--doux)!important;pointer-events:none}
+
+/* Fiche d'identité du bien, comme la carte du véhicule chez carVertical : la carte tient la place de la photo */
+.titre-rapport.identite{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:stretch}
+@media(max-width:760px){.titre-rapport.identite{grid-template-columns:1fr}}
+.id-carte{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--trait);min-height:210px;background:#e9ecef}
+#mini-carte{position:absolute;inset:0;z-index:0}
+.id-fonds{position:absolute;left:8px;bottom:8px;z-index:500;display:flex;background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow:hidden}
+.id-fonds button{border:0;background:none;font:inherit;font-size:.8rem;font-weight:600;padding:5px 9px;color:var(--doux);cursor:pointer}.id-fonds button[aria-pressed="true"]{background:var(--encre);color:#fff}
+.id-texte{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.id-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.id-tags li{display:inline-flex;align-items:center;gap:5px;font-size:.88rem;font-weight:500;background:var(--fond);border:1px solid var(--trait);border-radius:6px;padding:4px 9px}
+.id-tags svg{width:15px;height:15px;color:var(--doux)}
+.id-actions{display:flex;flex-wrap:wrap;gap:8px}.id-actions a{text-decoration:none;display:inline-flex;align-items:center}
+.epingle{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#ff5a1f;border:3px solid #fff;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 /* Accueil : pour qui, et le chiffre qui pose le problème */
 .pour-qui{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
@@ -578,9 +592,10 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   </section>
 </div>
 <main id="rapport" class="page rapport" aria-live="polite">
-  <div class="titre-rapport">
-    <div><h1 id="r-titre" hidden></h1><p class="note" id="r-meta" hidden></p><p id="r-enr" hidden></p></div>
-    <button class="secondaire petit" id="copier" type="button">Copier le lien</button>
+  <div class="titre-rapport identite">
+    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Carte de localisation du bien"></div><div class="id-fonds" role="group" aria-label="Fond de carte"><button type="button" data-fond="photo" aria-pressed="true">Vue aérienne</button><button type="button" data-fond="plan" aria-pressed="false">Plan</button></div></div>
+    <div class="id-texte"><h1 id="r-titre" hidden></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta" hidden></p><p id="r-enr" hidden></p>
+    <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button><a class="secondaire petit" id="r-gmaps" target="_blank" rel="noopener" href="#">Ouvrir dans Google Maps</a></div></div>
   </div>
   <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
 
@@ -937,7 +952,7 @@ function lancer(ctx){
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
-  $('#r-titre').textContent=ctx.label;
+  $('#r-titre').textContent=ctx.label;initMiniCarte(ctx);renderIdentite();
   $('#r-meta').textContent=(ctx.mode==='commune'?'Rapport à l’échelle de la commune':ctx.precision==='street'?'Rapport à l’échelle de la rue':'Rapport à l’adresse')+' · généré le '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
   ['impacts','docs','visite','bati','sol','catnat','energie','prix','env'].forEach(k=>{$('#c-'+k).className='attente';$('#c-'+k).textContent='Chargement…'});
   $('#b-alerte').textContent='…';$('#b-texte').textContent='Lecture des sources en cours';renderVoyants();
@@ -948,6 +963,42 @@ function lancer(ctx){
 }
 $('#copier').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('#copier').textContent='Lien copié'}catch(e){$('#copier').textContent='Copie impossible'}setTimeout(()=>$('#copier').textContent='Copier le lien du rapport',1800)};
 
+/* Fiche d'identité : mini-carte (vue aérienne IGN ou plan OSM) et étiquettes du bien */
+let miniCarte=null,miniFonds={},miniPin=null;
+const ICO_T={type:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5V13h-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  an:'<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4"/></svg>',
+  surf:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 7h4V3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
+  dpe:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h6M3 8h8M3 12h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  lieu:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.8 8 14 8 14z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>',
+  parc:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5 7 2.5l6.5 3v6l-4.5 2-6.5-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
+function initMiniCarte(ctx){
+  const el=$('#mini-carte');if(!el||!window.L||ctx.lat==null)return;
+  if(!miniCarte){
+    miniCarte=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,dragging:!matchMedia('(pointer:coarse)').matches,doubleClickZoom:true});
+    miniFonds.photo=L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',{maxZoom:19,attribution:'© IGN'});
+    miniFonds.plan=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'});
+    miniFonds.photo.addTo(miniCarte);
+    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{const f=b.dataset.fond;Object.entries(miniFonds).forEach(([k,l])=>{if(k===f)l.addTo(miniCarte);else l.remove()});
+      document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  }
+  miniCarte.setView([ctx.lat,ctx.lon],ctx.mode==='commune'?13:18);
+  if(miniPin)miniPin.remove();
+  miniPin=L.marker([ctx.lat,ctx.lon],{icon:L.divIcon({className:'',html:'<div class="epingle"></div>',iconSize:[22,22],iconAnchor:[11,26]}),keyboard:false}).addTo(miniCarte);
+  setTimeout(()=>miniCarte.invalidateSize(),120);
+  const g=$('#r-gmaps');if(g)g.href=`https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
+}
+function renderIdentite(){
+  if(!R)return;const d=R.dpe||{},b=(R.bdnb&&R.bdnb.ffo)||{},a=R.ctx.annonce||{},t=[];
+  const type=(a.type||d.type_batiment||'').toString().toLowerCase();
+  if(type)t.push(['type',type.startsWith('app')?'Appartement':type.startsWith('mai')?'Maison':type[0].toUpperCase()+type.slice(1)]);
+  if(R.an)t.push(['an','Construit en '+R.an]);
+  const surf=a.surface||d.surface_habitable_logement||d.surface_habitable_immeuble||null;if(surf)t.push(['surf',Math.round(surf)+' m²']);
+  if(a.terrain)t.push(['parc','Terrain '+nf.format(a.terrain)+' m²']);
+  const lettre=(R.docDpe&&R.docDpe.lettre)||a.dpe||R.dpeRef;if(lettre)t.push(['dpe','DPE '+lettre]);
+  const p=R.so&&R.so.parcelle;if(p&&p.section)t.push(['parc','Parcelle '+String(p.section).replace(/^0+/,'')+' '+(+p.numero||'')]);
+  if(R.ctx.city)t.push(['lieu',R.ctx.city]);
+  $('#r-tags').innerHTML=t.map(([k,v])=>`<li>${ICO_T[k]}${esc(v)}</li>`).join('');
+}
 function initCarte(ctx){
   if(!window.L){$('#map').innerHTML='<p class="absent" style="padding:20px">Carte indisponible.</p>';return}
   if(!carte){carte=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(carte)}
@@ -969,7 +1020,7 @@ function bilan(){
   const b=R.voy.bati;if(b&&b.niv==='inconnu'&&R.anneeDpe&&R.ctx.id)R.voy.bati={niv:R.anneeDpe<1949?'verif':'info',txt:`Construit vers ${R.anneeDpe}, d’après le DPE.`};
   VOY.forEach(([k])=>{if(!R.voy[k])R.voy[k]={niv:'inconnu',txt:'Source indisponible pour le moment.'}});renderVoyants();
   const vs=Object.values(R.voy),a=vs.filter(v=>v.niv==='alerte').length,w=vs.filter(v=>v.niv==='verif').length,o=vs.filter(v=>v.niv==='ok').length;
-  R.an=R.an||R.anneeDpe||null;R.fini=true;renderChapitres();majGate();enregistrer()}
+  R.an=R.an||R.anneeDpe||null;R.fini=true;renderChapitres();renderIdentite();majGate();enregistrer()}
 const vide=(k,t)=>{const el=$('#c-'+k);el.className='absent';el.textContent=t};
 const fill=(k,h)=>{const el=$('#c-'+k);el.className='';el.innerHTML=h};
 const chiffre=(l,v,n)=>`<div class="chiffre"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div>${n?`<div class="n">${esc(n)}</div>`:''}</div>`;
