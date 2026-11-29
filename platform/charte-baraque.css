@@ -164,16 +164,17 @@ html{scroll-padding-top:calc(var(--h-barre) + 56px)}
 @media(max-width:600px){.barre #compte .lien,.barre #btn-mes{padding:8px 6px}}
 
 /* ---------- scan de la maison entre « Voir le bien » et le rapport (animation-scan.html) ---------- */
-.scan-analyse{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;background:var(--nuit);color:var(--nuit-encre);
-  opacity:0;transition:opacity .45s ease}
+.scan-analyse{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(10px,3vh,28px);background:var(--nuit);color:var(--nuit-encre);opacity:0;transition:opacity .45s ease}
 .scan-analyse[hidden]{display:none}
 .scan-analyse.visible{opacity:1}
-.scan-tete{width:100%;box-sizing:border-box;padding-top:clamp(20px,5vh,48px);text-align:center}
+.scan-tete{width:100%;box-sizing:border-box;text-align:center}
 .scan-sur{margin:0;font:500 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fd9156}
 .scan-adresse{margin:8px 0 0;font:600 clamp(20px,2.4vw,30px)/1.2 var(--titres);letter-spacing:-.02em;color:var(--nuit-encre)}
-.scan-scene{position:relative;flex:1;min-height:0}
+/* cadre de taille fixe et modeste : l'animation se dessine sur peu de pixels, même sur un grand écran */
+.scan-scene{position:relative;flex:none;width:min(560px,92vw);height:min(380px,48vh)}
 .scan-scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
-.scan-pied{display:flex;justify-content:center;padding:0 20px clamp(20px,5vh,40px)}
+.scan-pied{display:flex;justify-content:center;padding:0 20px}
 .scan-passer{min-height:44px;padding:0 22px;border:1px solid rgba(235,239,245,.45);border-radius:var(--rayon-bouton);background:transparent;
   color:var(--nuit-encre);font:600 15px/1 var(--titres);cursor:pointer}
 .scan-passer:hover{border-color:var(--nuit-encre);background:rgba(235,239,245,.06)}

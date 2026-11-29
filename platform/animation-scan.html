@@ -38,6 +38,8 @@
   L'animation prévient la page : message { type: "scan-termine" } à la fin du scan (au clignotement),
   puis { type: "analyse-terminee" } quand la maison a disparu.
     ?pause=1          sans animation : le clic sur « Analyser » montre directement la maison analysée
+    ?dpr=1            résolution plafonnée (1 : un pixel de dessin par pixel CSS, plus léger sur écran haute densité)
+    ?ips=30           images par seconde plafonnées (moins de calcul ; par défaut, celles de l'écran)
   Si le visiteur a demandé moins d'animations dans son système (prefers-reduced-motion), le clic
   sur « Analyser » affiche directement la maison analysée, sans clignotement ni disparition.
 -->
@@ -71,6 +73,8 @@
   const PERIODE = 16; // rythme des hachures si elles défilent
   const HACH_FIXES = Q.get("hachures") !== "mobiles";
   const BOUTON = Q.get("bouton") !== "0", AUTO = Q.get("auto") === "1";
+  const DPR_MAX = Math.min(2, Math.max(0.5, parseFloat(Q.get("dpr")) || 2));
+  const IPS = Math.max(0, parseFloat(Q.get("ips")) || 0);
   const FIXE = Q.get("pause") === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   // thème : ?theme=... dans l'adresse, sinon data-theme posé par la page hôte, sinon nuit
   let pal;
@@ -315,7 +319,7 @@
   }
 
   function redimensionner() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, DPR_MAX);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     const marge = 0.07;
@@ -515,13 +519,19 @@
     bouton.textContent = "Analyser à nouveau";
     prevenir("analyse-terminee");
   }
+  let dernierDessin = -1e9;
   function image(now) {
     if (depart === null) depart = now;
     xCourant = (now - depart) / 1000 - (revient ? T_APP : 0);
-    etatScan(xCourant, revient);
-    dessiner();
+    const finie = xCourant >= T4;
+    // avec ?ips=, on saute les images en trop (la dernière est toujours dessinée)
+    if (finie || !IPS || now - dernierDessin >= 1000 / IPS - 4) {
+      dernierDessin = now;
+      etatScan(xCourant, revient);
+      dessiner();
+    }
     if (!scanSignale && xCourant >= T1) { scanSignale = true; prevenir("scan-termine"); }
-    if (xCourant < T4) requestAnimationFrame(image);
+    if (!finie) requestAnimationFrame(image);
     else { disparue = true; fin(); }
   }
   function lancer() {

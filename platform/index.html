@@ -446,7 +446,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-1">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-2">
 </head>
 <body>
 <div class="nuit barre">
@@ -700,7 +700,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-1" defer></script>
+<script src="charte-baraque.js?v=20261129-2" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -873,7 +873,7 @@ function prechargerScan(){
   if(scanPret)return scanPret;
   const f=document.createElement('iframe');f.title='Scan de la maison : un plan lumineux la balaie de bas en haut';f.tabIndex=-1;
   scanPret=new Promise(ok=>f.addEventListener('load',ok,{once:true}));
-  f.src='animation-scan.html?fond=transparent&theme=nuit&bouton=0';
+  f.src='animation-scan.html?fond=transparent&theme=nuit&bouton=0&dpr=1&ips=30'; // cadre réduit, résolution simple, 30 images/s : léger
   $('#scan-scene').replaceChildren(f);scanCadre=f;return scanPret;
 }
 function scanAnalyse(ctx){
