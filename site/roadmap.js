@@ -52,6 +52,19 @@ function moment(iso) {
 const quand = (iso) => `${moment(iso).jour} à ${moment(iso).heure}`;
 // Année dite seulement si ce n'est pas la nôtre.
 const livree = (iso) => `le ${date(iso, { day: 'numeric', month: 'short', ...(new Date(iso).getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) })} à ${moment(iso).heure}`;
+// Les jours et les heures seulement s'il y en a, les secondes toujours : « 1 h 04 min 09 s ».
+function duree(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const parts = [[Math.floor(s / 86400), 'j'], [Math.floor(s / 3600) % 24, 'h'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 's']];
+  const debut = parts.findIndex(([n], i) => n || i === 3);
+  return parts.slice(debut).map(([n, u], i) => `${i ? String(n).padStart(2, '0') : n}\u00a0${u}`).join('\u00a0');
+}
+// La même en mots, pour le lecteur d'écran : à la minute, sans les minutes au-delà d'un jour.
+function dureeEnMots(ms) {
+  const m = Math.max(0, Math.floor(ms / 60000));
+  const [j, h, reste] = [Math.floor(m / 1440), Math.floor(m / 60) % 24, m % 60];
+  return [j && pluriel(j, 'jour'), h && pluriel(h, 'heure'), !j && reste && pluriel(reste, 'minute')].filter(Boolean).join(' ') || 'moins d’une minute';
+}
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const erreur = (code, message, cause) => Object.assign(new Error(message, { cause }), { code });
 
@@ -121,7 +134,7 @@ const demo = {
   taches: async () => structuredClone([...fictives.values()]),
   async creer(v) {
     const maintenant = new Date().toISOString();
-    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, blocked: false, blocked_at: null, ...DEFAUTS, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
+    const t = { id: crypto.randomUUID(), description: null, status: 'backlog', assignee_id: null, agent: null, report: null, version: null, blocked: false, blocked_at: null, started_at: null, ...DEFAUTS, created_by: moi?.id ?? null, created_at: maintenant, updated_at: maintenant, completed_at: null, ...v };
     if (t.status === 'done') t.completed_at = maintenant;
     fictives.set(t.id, t);
     return structuredClone(t);
@@ -196,14 +209,14 @@ function alerter(message = '') {
 }
 
 if (!pret) {
+  const ilYA = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();
   [['backlog', 'Exemple fictif : imprimer un avis en une page'], ['backlog', 'Exemple fictif : traduire l’accueil', { description: 'En anglais d’abord, pour les acheteurs étrangers.', model: 'sonnet', effort: 'high' }],
     ['ready', 'Exemple fictif : prévenir quand une photo est floue', { description: 'Avant l’envoi, sur le téléphone, sans bloquer la personne.' }], ['ready', 'Exemple fictif : relire la mention RGPD', { assignee_id: 'fictif' }],
-    ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2' }],
+    ['in_progress', 'Exemple fictif : page roadmap', { agent: 'w2', started_at: ilYA(64) }],
     ['done', 'Exemple fictif : aperçu des risques à une adresse', { agent: 'w3', version: '0.1.0', report: 'Fusionné dans main.\nTests passés sur mobile et bureau.' }],
   ].forEach(([status, title, plus], i) => demo.creer({ status, title, position: (i + 1) * PAS, created_by: null, ...plus }));
-  const ilYA = (minutes) => new Date(Date.now() - minutes * 60000).toISOString();
   const id = crypto.randomUUID();
-  demo.creer({ id, status: 'in_progress', title: 'Exemple fictif : envoyer l’avis en PDF', agent: 'w4', position: 20 * PAS, created_by: null, blocked: true, blocked_at: ilYA(25) });
+  demo.creer({ id, status: 'in_progress', title: 'Exemple fictif : envoyer l’avis en PDF', agent: 'w4', position: 20 * PAS, created_by: null, blocked: true, blocked_at: ilYA(25), started_at: ilYA(40) });
   [['Exemple fictif : faut-il garder les photos dans le PDF ?\nOption A : toutes. Option B : les trois utiles à l’avis (recommandée).', 25, { author_agent: 'w4' }],
     ['Exemple fictif : à mon avis B, le fichier reste léger.', 8, { author_id: 'fictif', author_email: 'camille@example.org' }],
   ].forEach(([body, age, auteur], i) => fictifs.push({ id: `fictif-${i}`, task_id: id, author_id: null, author_email: null, author_agent: null, body, created_at: ilYA(age), ...auteur }));
@@ -347,6 +360,7 @@ async function charger() {
     if (n !== tour) return false;
     if (!admin) { refuser(); return false; }
     if (l !== lecture || attente || v !== version) return false; // une autre lecture suit
+    for (const t of recues) caler(Date.parse(t.updated_at) - Date.now()); // écrite par la base, donc passée
     serveur = new Map(recues.map((t) => [t.id, t]));
     taches = new Map(serveur);
     charge = true;
@@ -566,9 +580,49 @@ function dessinerCarte(t) {
   const infos = [marque(t), t.completed_at && `Livrée ${livree(t.completed_at)}`, reglage(t)].filter(Boolean).join(' · ');
   const tete = el('div', '', 'tete');
   tete.append(h3, ...(li.draggable ? [boutonEnvoi(t, lien)] : []));
-  li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
+  li.append(tete, ...(posee ? [el('p', abreger(posee.body, 200), 'extrait posee')] : []), ...(t.description ? [el('p', abreger(t.description, 200), 'extrait')] : []), ...dessinerTemps(t), dessinerResponsable(t), ...(infos ? [el('p', infos, 'qui')] : []), ...echanges(t));
   return li;
 }
+
+// ---------- Temps écoulé ----------
+
+// Écart entre l'horloge de la base et celle du navigateur, en ms. Une horloge juste à une seconde près n'est pas touchée.
+let decalage = 0;
+const heureBase = () => Date.now() + decalage;
+function caler(min, max = Infinity) {
+  if (pret && min <= max) decalage = Math.ceil(Math.min(Math.max(decalage, min), max));
+}
+// L'instant du passage En cours, ou NaN : départ inconnu, rien n'est affiché.
+const debutDe = (t) => (t.status === 'in_progress' ? Date.parse(t.started_at ?? '') : NaN);
+// Comptés en secondes entières : toutes les cartes changent au même instant, aucune seconde n'est sautée.
+const ecouleDepuis = (debut) => Math.floor(heureBase() / 1000) * 1000 - Math.floor(debut / 1000) * 1000;
+function dessinerTemps(t) {
+  const debut = debutDe(t);
+  if (Number.isNaN(debut)) return [];
+  const [p, chiffres, mots] = [el('p', '', 'qui temps'), el('strong', duree(ecouleDepuis(debut))), el('span', dureeEnMots(ecouleDepuis(debut)), 'lecteur')];
+  p.dataset.debut = debut;
+  p.title = `En cours depuis ${quand(t.started_at)}`;
+  chiffres.setAttribute('aria-hidden', 'true');
+  p.append('Temps écoulé : ', chiffres, mots);
+  return [p];
+}
+// Seuls les chiffres changent, la carte n'est pas redessinée. Sans carte à compter, page cachée ou quittée : arrêt.
+let minuteurTemps;
+function battre() {
+  clearTimeout(minuteurTemps);
+  if (document.hidden || vue !== 'tableau') return;
+  let actif = false;
+  for (const { li } of noeuds.values()) {
+    const p = li.querySelector('.temps');
+    if (!p) continue;
+    actif = true;
+    const ecoule = ecouleDepuis(Number(p.dataset.debut));
+    for (const [noeud, texte] of [[p.children[0], duree(ecoule)], [p.children[1], dureeEnMots(ecoule)]]) if (noeud.textContent !== texte) noeud.firstChild.data = texte;
+  }
+  if (actif) minuteurTemps = setTimeout(battre, 1000 - heureBase() % 1000);
+}
+document.addEventListener('visibilitychange', battre);
+
 const depuis = (t) => (t.blocked_at ? `depuis ${memeJour(new Date(t.blocked_at), new Date()) ? moment(t.blocked_at).heure : quand(t.blocked_at)}` : '');
 // La question posée : dernier commentaire d'un agent ou du coordinateur depuis le blocage.
 const questionDe = (t) => fils(t.id).findLast((c) => c.author_agent && Date.parse(c.created_at) >= Date.parse(t.blocked_at) - MARGE);
@@ -639,7 +693,7 @@ function dessiner() {
   for (const [colonne, z] of zones) {
     const liste = cartes(colonne).sort(pourEcran);
     liste.forEach((t, i) => {
-      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), ENVOIS[t.status]?.vers,
+      const signature = JSON.stringify([t.title, t.description, responsable(t.assignee_id), emailDe(t.assignee_id), marque(t), reglage(t), t.completed_at && livree(t.completed_at), Number.isNaN(debutDe(t)) || [t.started_at, quand(t.started_at)], ENVOIS[t.status]?.vers,
         bloquee(t) && [demande(t), suite(t), questionDe(t)?.body], fils(t.id).length, nouveaux(t.id), ebauches.has(t.id)]);
       let n = noeuds.get(t.id);
       if (n?.signature !== signature) {
@@ -652,6 +706,7 @@ function dessiner() {
     z.nombre.textContent = charge ? liste.length : '';
     z.vide.hidden = !charge || liste.length > 0;
   }
+  battre();
   dessinerAgents();
   dessinerRappel();
   dessinerPlace();
@@ -1368,7 +1423,12 @@ addEventListener('beforeunload', (e) => { if (!depart && (saisieEnCours() || att
 // Version publiée. L'adresse unique évite aussi le cache de GitHub Pages.
 async function lireVersion() {
   try {
-    const r = await fetch(`version.json?v=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(DELAI) });
+    const avant = Date.now();
+    const r = await fetch(`version.json?v=${avant}`, { cache: 'no-store', signal: AbortSignal.timeout(DELAI) });
+    // L'heure du serveur, à la seconde, remet le temps écoulé à l'heure si l'horloge d'ici est fausse.
+    const heure = r.ok ? Date.parse(r.headers.get('date') ?? '') : NaN;
+    caler(heure - Date.now(), heure + 1000 - avant);
+    battre();
     const numero = r.ok && (await r.json()).version;
     if (numero) $('#version').textContent = `Version en ligne : ${numero}`;
   } catch { /* sans réseau, le dernier numéro lu reste affiché */ }
