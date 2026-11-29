@@ -121,7 +121,7 @@ main > section.avec-encadre { padding-top: clamp(8px, 1.5vw, 16px); }
 .encadre .pause { position: static; width: 44px; height: 44px; margin-inline: -8px -13px; }
 
 /* « Montrez-le à un expert » : trois icônes animées (SVG animés par leur propre CSS, arrêtés par accueil-icones.js) */
-#expert { --papier: var(--nuit); --balise: var(--nuit-balise); --lagon: var(--nuit-ok); --soleil: var(--nuit-soleil); --alt-1: #21a3bc; --alt-2: #1dc5ae; --alt-3: #95db6c; --alt-4: #ffd24b; --alt-5: #ffa14c; }
+#expert { --balise: var(--nuit-balise); --lagon: var(--nuit-ok); --soleil: var(--nuit-soleil); } /* les autres couleurs sont dans les SVG, les mêmes à l'écran et sur papier */
 .expert-etapes { --ico: clamp(112px, 11vw, 140px); position: relative; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.5vw, 48px); margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; }
 .expert-etapes::before { content: ''; position: absolute; top: calc(var(--ico) / 2); left: calc(var(--ico) / 2); right: calc(33.3% - var(--ico) / 2); border-top: 2px dotted rgb(33 163 188 / .55); }
 .expert-etapes li { position: relative; min-width: 0; }
