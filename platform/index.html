@@ -983,16 +983,17 @@ async function initMiniCarte(ctx){
   if(!miniCarte){
     miniCarte=new maplibregl.Map({container:el,style:{version:8,sources:{ortho:{type:'raster',tiles:[ortho],tileSize:256,maxzoom:19,attribution:'© IGN'},bati:{type:'geojson',data:{type:'FeatureCollection',features:[]}},bien:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
       layers:[{id:'ortho',type:'raster',source:'ortho'},
-        {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#e8e4dc','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.82}},
-        {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff5a1f','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.95}},
-        {id:'bien-sol',type:'line',source:'bien',paint:{'line-color':'#ff5a1f','line-width':3}}]},
-      center:[ctx.lon,ctx.lat],zoom:ville?13:17.4,pitch:ville?0:58,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
+        {id:'bien-fond',type:'fill',source:'bien',paint:{'fill-color':'#ff5a1f','fill-opacity':.45}},
+        {id:'bien-sol',type:'line',source:'bien',paint:{'line-color':'#ff5a1f','line-width':2.5}},
+        {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#f4f1ea','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.55}},
+        {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff5a1f','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}}]},
+      center:[ctx.lon,ctx.lat],zoom:ville?13:17.7,pitch:ville?0:50,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
     miniCarte.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
-    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?58:0,bearing:v==='3d'?-25:0,duration:900});
+    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?50:0,bearing:v==='3d'?-25:0,duration:900});
       document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
     await new Promise(r=>miniCarte.loaded()?r():miniCarte.once('load',r));
-  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:17.4,pitch:ville?0:58,bearing:-25});
+  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:17.7,pitch:ville?0:50,bearing:-25});
   if(ville){miniCarte.getSource('bati').setData({type:'FeatureCollection',features:[]});miniCarte.getSource('bien').setData({type:'FeatureCollection',features:[]});return}
   const d=0.0013,u=`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&SRSNAME=EPSG:4326&OUTPUTFORMAT=application/json&BBOX=${ctx.lat-d},${ctx.lon-d},${ctx.lat+d},${ctx.lon+d},urn:ogc:def:crs:EPSG::4326&COUNT=400`;
   let fs=[];try{const r=await j(u,12000);fs=(r.features||[]).filter(f=>f.geometry)}catch(e){}
