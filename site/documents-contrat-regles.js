@@ -117,7 +117,7 @@ export function lireContrat(piece, reponses = {}, maintenant = new Date()) {
       const garde = direct.length ? 'Une phrase fait verser une somme au vendeur.' : notaire.length ? 'Une phrase parle du notaire pour garder la somme.' : agence.length ? 'Une phrase parle de l’agence ou du mandataire pour garder la somme.' : 'Qui garde la somme : pas trouvé dans le document, à demander au notaire.';
       poser('argent', direct.length ? 'alerte' : 'vigilance', distincts([...direct, ...(avec ? [avec] : [xs[0]]), ...notaire, ...agence]), m, { ...o, lu, somme: s,
         sens: [lu, garde, direct.length ? 'En règle générale, aucune somme n’est reçue de l’acquéreur avant la fin du délai de rétractation, sauf exceptions, par exemple un professionnel qui a une garantie financière.' : 'En règle générale, la somme est rendue si une condition suspensive ne se réalise pas, et peut rester au vendeur si l’acquéreur renonce hors des cas prévus.'],
-        arrive: `Hors des cas prévus au contrat, ${s ? `ces ${euros(s)} peuvent` : 'la somme versée peut'} ne pas être rendue${s ? 's' : ''}.` });
+        arrive: `Hors des cas prévus au contrat, ${s ? `ces ${euros(s)} peuvent` : 'la somme versée peut'} ne pas être rendu${s ? 's' : 'e'}.` });
     }
   }
   const somme = T.argent.somme ?? null;
