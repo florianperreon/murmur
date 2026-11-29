@@ -12,7 +12,8 @@
 set -Eeuo pipefail
 shopt -s inherit_errexit
 
-URL_PROD=https://florianperreon.github.io/murmur/site
+URL_PROD=https://previo.immo/site
+REPLI_HTTP_FIN=2026-12-13 # ensuite, plus de vérification en http : voir choisir_adresse
 DEPOT_PROD='[:/]florianperreon/murmur(\.git)?$'
 DUREE_MAX=540   # toute la commande : le lanceur de l'agent coupe à 600 secondes
 PAUSE=10
@@ -501,11 +502,27 @@ lire_prod() { # chemin, fichier : affiche le code HTTP
     "$URL_PROD/$chemin?sans-cache=$RANDOM$RANDOM" 2>/dev/null || true
 }
 
+# https, sauf si le certificat est refusé (code 60 de curl) pendant que GitHub émet celui du
+# domaine : http jusqu'à REPLI_HTTP_FIN. Toute autre panne reste une panne.
+choisir_adresse() {
+  local code=0 reste=$((DUREE_MAX + 30 - SECONDS))
+  HTTP=0
+  curl -sS --max-time "$((reste < 1 ? 1 : reste > 20 ? 20 : reste))" -o /dev/null "$URL_PROD/version.json" 2>/dev/null || code=$?
+  [ "$code" = 60 ] || return 0
+  [[ $(date +%F) < $REPLI_HTTP_FIN ]] \
+    || arret 25 "Le certificat HTTPS de $URL_PROD est refusé, et la vérification en http n’est plus admise depuis le $REPLI_HTTP_FIN." \
+      "faites réparer le certificat (GitHub, Settings > Pages), puis relancez la même commande."
+  URL_PROD=http:${URL_PROD#https:} HTTP=1
+  dire_http
+}
+dire_http() { [ "$HTTP" = 0 ] || dire "ATTENTION : certificat HTTPS refusé, vérification en http, sans chiffrement ($URL_PROD). Admis jusqu’au $REPLI_HTTP_FIN exclu."; }
+
 attendre() {
   etape "6/8 déploiement"
   local attendue annoncee code
   attendue=$(version_de "$ORIGINE")
   [ -n "$attendue" ] || arret 25 "site/version.json de GitHub est illisible."
+  choisir_adresse
   while :; do
     rm -f -- "$TMP/version"
     code=$(lire_prod version.json "$TMP/version")
@@ -617,6 +634,7 @@ livrer() {
   attendre
   verifier_prod
   nettoyer
+  dire_http
   dire "LIVRE version=$VERSION sha=$ORIGINE url=$URL_PROD/"
 }
 
