@@ -69,7 +69,7 @@ function etat(nom) {
 
 function vider(titre, meta = '') {
   $('titre').textContent = titre;
-  document.title = 'Rapport d’un logement · Baraque O Pourquoi ?';
+  document.title = 'Rapport d’un logement · Previo';
   $('meta').textContent = meta;
   $('imprecis').hidden = true;
   $('reprendre').hidden = true;
