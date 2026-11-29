@@ -407,7 +407,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 @media(min-width:820px){.gate{grid-template-columns:1fr auto;align-items:center}}
 .gate h2{font-size:1.5rem;margin-bottom:6px}.gate .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .deblocage{display:none}
-.apercu .deblocage{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff6f1;border:1px solid #ffc7b0;border-radius:8px;padding:16px 18px;margin-top:14px}
+.apercu .deblocage{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#fff6f1;border:1px solid #ffc7b0;border-radius:8px;padding:16px 18px;margin:14px 0}
 .deblocage b{font-size:1.15rem}.deblocage p{color:var(--doux);margin-top:2px;max-width:58ch}.deblocage .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* Aperçu gratuit : le chapitre le plus important est offert, le reste est flouté ; le dépôt de fichiers reste ouvert */
 .apercu #copier{display:none}
@@ -626,7 +626,6 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   <section id="gate" hidden>
     <div class="gate">
       <div><h2>Aperçu gratuit</h2><p id="gate-etat">Analyse en cours…</p><p class="note" id="gate-prix">32,99&nbsp;€ le rapport, dès 19,99&nbsp;€ en pack. <button class="discret" type="button" id="gate-tarifs">Voir les tarifs</button></p></div>
-      <div class="actions"><button class="btn btn-debloquer" id="gate-creer" type="button">Débloquer le rapport</button><button class="secondaire" id="gate-connecter" type="button">J’ai déjà un compte</button></div>
     </div>
   </section>
   <div class="fiche" id="r-annonce" style="display:none"></div>
@@ -1563,7 +1562,7 @@ function renderSommaire(){
   const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();renderResume(C);renderMaison(C);
   $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres.`;
   const dejaV=ouverts('#voyants');
-  $('#voyants').innerHTML=C.map(c=>`<details class="ligne${c.offert?' offert':''}" data-k="${esc(c.titre)}"><summary><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${c.offert?detailChap(c,false):VERROU}</div></details>`).join('');rouvrir('#voyants',dejaV);$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
+  $('#voyants').innerHTML=C.map(c=>`<details class="ligne${c.offert?' offert':''}" data-k="${esc(c.titre)}"><summary><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${c.offert?detailChap(c,false):VERROU}</div></details>`).join('');rouvrir('#voyants',dejaV);$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';placerDebloc();
 }
 const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
 /* Icône de chaque chapitre, teintée selon son niveau */
@@ -1608,20 +1607,22 @@ function renderSynthese(C){
 function majDeplier(){const ds=[...document.querySelectorAll('#c-impacts details.chap')],b=$('#tout-deplier');if(!b)return;b.hidden=!ds.length;b.textContent=ds.length&&ds.every(d=>d.open)?'Tout replier':'Tout déplier'}
 document.addEventListener('click',e=>{if(!e.target.closest('#tout-deplier'))return;const ds=[...document.querySelectorAll('#c-impacts details.chap')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);majDeplier()});
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#c-impacts details.chap'))majDeplier()},true);
+/* La carte « Débloquer » se place sur la partie floutée : juste après le chapitre offert. */
+function placerDebloc(){const d=$('#r-debloc'),o=document.querySelector('#c-impacts .chap.offert');if(o)o.after(d);else $('#c-impacts').after(d)}
 function renderChapitres(){
   const C=chapitres().map((c,i)=>({...c,ordre:i})).sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.ordre-b.ordre).map((c,i)=>({...c,n:i+1}));
   const top=C[0];if(top)top.offert=true;R.chap=C;
   if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=top?top.titre:null;
   renderSommaire();
   const coche=t=>`<li><label><input type="checkbox" data-k="${esc(t)}"${COCHES.has(t)?' checked':''}> ${esc(t)}</label></li>`;
-  renderSynthese(C);const dejaC=ouverts('#c-impacts');$('#c-impacts').className='';
+  renderSynthese(C);$('#c-impacts').after($('#r-debloc'));const dejaC=ouverts('#c-impacts');$('#c-impacts').className='';
   $('#c-impacts').innerHTML=C.map(c=>{const dem=c.demander.map(question).slice(0,3),reg=c.regarder.slice(0,5),ras=c.niv==='sans';
     return `<details class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}" data-k="${esc(c.titre)}"><summary class="chap-t">${icoChap(c)}<span class="chap-tx"><h3>${esc(c.titre)}</h3><span class="tldr">${esc(impact(c,160))}</span></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="corps">
     <div class="constat"><b class="t">Le constat</b><ol>${c.constat.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
     ${!ras&&c.effet?`<div class="bloc"><b class="t">Ce que ça peut faire à la maison</b>${esc(c.effet)}</div>`:''}
     ${reg.length?`<div class="bloc"><b class="t">À regarder pendant la visite</b><ol>${reg.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}
     ${dem.length?`<div class="bloc"><b class="t">À demander au vendeur</b><ul>${dem.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul></div>`:''}
-    ${CH_SRC[c.titre]?`<p class="src">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div></details>`}).join('');rouvrir('#c-impacts',dejaC);majDeplier();
+    ${CH_SRC[c.titre]?`<p class="src">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div></details>`}).join('');rouvrir('#c-impacts',dejaC);majDeplier();placerDebloc();
   renderDocsAnalyse();const D=(R.docCartes||[]).filter(c=>c.S);
   const G=C.filter(c=>c.niv!=='sans');
   const vis=[...new Set([...G.flatMap(c=>c.regarder.slice(0,3)),...D.flatMap(c=>c.regarder.slice(0,2))])],qs=[...new Set([...G.flatMap(c=>c.demander.slice(0,2)),...D.flatMap(c=>c.demander.slice(0,2))].map(question))],v=$('#c-visite');
@@ -2133,9 +2134,9 @@ function masquerFloutes(){
 function majGate(){
   if(!R)return;const g=$('#gate-etat');masquerFloutes();if(typeof carte!=='undefined'&&carte)setTimeout(()=>carte.invalidateSize(),80);
   const c=credits(),aCredit=!!(user&&c>0);
-  document.querySelectorAll('.btn-debloquer').forEach(b=>b.textContent=aCredit?'Utiliser 1 crédit':'Débloquer le rapport');
+  document.querySelectorAll('.btn-debloquer').forEach(b=>b.textContent=aCredit?'Débloquer le rapport (1 crédit)':'Débloquer le rapport');
   document.querySelectorAll('.solde').forEach(e=>{e.textContent=aCredit?`Il vous reste ${c} crédit${c>1?'s':''}`:'32,99 € le rapport, dès 19,99 € en pack';e.hidden=false});
-  $('#gate-connecter').hidden=!!user;$('#gate-prix').hidden=aCredit;
+  document.querySelectorAll('.gate-connecter').forEach(b=>b.hidden=!!user);$('#gate-prix').hidden=aCredit;
   if(!R.fini){g.textContent='Analyse en cours : sol, eau, bâtiment, énergie, environnement, prix…';return}
   const pts=nbPoints();
   g.innerHTML=`<b>${pts} chapitre${pts>1?'s':''} sur 11</b> avec une alerte ou un point de vigilance. Le plus important est offert ; vos documents peuvent déjà être déposés. Un crédit débloque tout le rapport.`;
@@ -2150,10 +2151,10 @@ function clicDebloquer(){if(user&&credits()>0){debloquer();return}afficherTarifs
 document.addEventListener('click',e=>{if(e.target.closest('.btn-debloquer'))clicDebloquer()});
 function carteDeblocage(C){
   const n=C.length-1,pts=C.slice(1).filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
-  return `<div class="deblocage"><div><b>${n} autres chapitres dans le rapport complet</b><p>${pts?`Dont ${pts} avec une alerte ou un point de vigilance. `:''}Avec votre liste pour la visite, les ventes autour, l'énergie et le sol.</p></div><div class="actions"><span class="solde"></span><button class="btn btn-debloquer" type="button">Débloquer le rapport</button></div></div>`;
+  return `<div class="deblocage"><div><b>${n} chapitres floutés ci-dessous</b><p>${pts?`Dont ${pts} avec une alerte ou un point de vigilance. `:''}Avec votre liste pour la visite, les ventes autour, l'énergie et le sol.</p></div><div class="actions"><span class="solde"></span><button class="btn btn-debloquer" type="button">Débloquer le rapport</button><button class="secondaire gate-connecter" type="button">J’ai déjà un compte</button></div></div>`;
 }
 $('#gate-tarifs').onclick=()=>afficherTarifs();
-$('#gate-connecter').onclick=()=>ouvrirCompte('connexion');
+document.addEventListener('click',e=>{if(e.target.closest('.gate-connecter'))ouvrirCompte('connexion')});
 $('#f-compte').addEventListener('submit',e=>{e.preventDefault();
   const email=$('#f-email').value.trim(),mdp=$('#f-mdp').value,nom=$('#f-nom').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('#f-err').textContent='Adresse e-mail invalide.';return}
