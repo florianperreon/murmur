@@ -8,7 +8,7 @@ let d, o;
 const montrer = (nom) => { for (const s of ['rien', 'commande', 'fait']) $(s).hidden = s !== nom; };
 
 function peindre() {
-  if (config.stripe === 'test' && new URLSearchParams(location.hash.slice(1)).get('stripe') === 'test') { location.replace(`paiement.html${location.hash}`); return; }
+  if (config.paypal === 'test' && new URLSearchParams(location.hash.slice(1)).get('paypal') === 'test') { location.replace(`paiement.html${location.hash}`); return; }
   d = lireDemande(); o = lireOffre();
   for (const a of document.querySelectorAll('[data-tarifs]')) a.href = lienTarifs(d);
   document.title = 'Commande · Previo';

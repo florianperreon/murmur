@@ -90,6 +90,8 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
         (re.compile(r'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}'), 'jeton JWT'),
         (re.compile(r'service_role\w*["\x27]?\s*[:=]\s*["\x27]?[A-Za-z0-9_-]{6,}', re.I), 'clé service_role'),
         (re.compile(r'(?:\b[sr]k_(?:test|live)_|whsec_|xkeysib-)[A-Za-z0-9]{8,}'), 'clé Stripe ou Brevo'),
+        # Identifiant (A…) et secret (E…) PayPal : 80 caractères.
+        (re.compile(r'(?<![\w+/-])[AE][A-Za-z0-9_-]{79}(?![\w+/=-])|PAYPAL_(?:CLIENT_ID|CLIENT_SECRET|WEBHOOK_ID|WEBHOOK_CLE)["\x27]?\s*[:=]\s*["\x27]?[A-Za-z0-9_-]{8,}'), 'clé PayPal'),
         (re.compile(r'platform/'), 'mention de platform/'),
     ]
     class Liens(HTMLParser):
@@ -122,6 +124,22 @@ check dossier=justfile_directory(): (_besoin "python3" "node")
                 vise = os.path.normpath(os.path.join(racine, cible))
                 if os.path.isdir(vise): vise = os.path.join(vise, 'index.html')
                 if not os.path.isfile(vise): soucis.append('%s : « %s » introuvable' % (chemin, lien))
+    # Les offres : une liste côté page, une côté serveur, et les pages lisibles sans script.
+    def lu(chemin):
+        return open(chemin, encoding='utf-8', errors='replace').read() if os.path.isfile(chemin) else ''
+    def offres(chemin, nom, unite):
+        bloc = re.search(nom + r'[^=]*= \{([^}]*)\}', lu(chemin))
+        return {int(k): round(float(v) * unite) for k, v in re.findall(r'(\d+): ([\d.]+)', bloc[1] if bloc else '')}
+    page, serveur = offres('site/guichet.js', 'const TOTAUX', 100), offres('site/supabase/functions/_shared/offres.ts', 'export const PRIX', 1)
+    if page or serveur:
+        if page != serveur: soucis.append('offres différentes : guichet.js %s, offres.ts %s' % (page, serveur))
+        for chemin in ('site/tarifs.html', 'site/legal.html'):
+            prix = {t.replace('&nbsp;', ' ').replace('\xa0', ' ') for t in re.findall(r'\d+,\d\d(?:&nbsp;|\xa0| )€', lu(chemin))}
+            for n, cents in page.items():
+                if '%d,%02d €' % divmod(cents, 100) not in prix: soucis.append('%s : le prix de %d rapport(s) manque' % (chemin, n))
+        if {int(n) for n in re.findall(r'data-offre="(\d+)"', lu('site/tarifs.html'))} != set(page): soucis.append('site/tarifs.html : data-offre différents des offres')
+        for f in sorted(os.listdir('site')):
+            if f.endswith('.js'): soucis += ['site/%s : OFFRES[%s] n’existe pas' % (f, n) for n in re.findall(r'OFFRES\[(\d+)\]', lu('site/' + f)) if int(n) not in page]
     if soucis: print("\n".join(soucis))
     sys.exit(bool(soucis))
     PY
@@ -208,9 +226,12 @@ sql: (_besoin "docker")
       [ $base != neuve ] || attendue=$structure
       diff <(echo "$attendue") <(echo "$structure") || { echo "La base migrée diffère d'une base neuve." >&2; exit 1; }
       jouer $base < site/tests/droits.sql
-      # Proposé, pas encore dans schema.sql.
-      for fois in 1 2; do jouer $base < site/supabase/stripe.sql; done
-      jouer $base < site/tests/stripe.sql
+      # Hors de schema.sql : chaque site/supabase/*.sql, avec ses contrôles du même nom dans site/tests/.
+      for f in site/supabase/*.sql; do
+        [ -f "$f" ] && [ -f "site/tests/${f##*/}" ] || { echo "Introuvable : $f, ou site/tests/${f##*/}. Rien n'a été contrôlé hors de schema.sql." >&2; exit 1; }
+        for fois in 1 2; do jouer $base < "$f"; done
+        jouer $base < "site/tests/${f##*/}"
+      done
     done
     echo "schema.sql passe, se relance sans erreur, et migre les anciens noms sans rien perdre."
 

@@ -18,7 +18,10 @@ const PROCHE = 20;    // au-delà, le bâtiment le plus proche n'est pas désign
 const RELIEF = { pitch: 45, bearing: -25 }, DESSUS = { pitch: 0, bearing: 0 };
 const VIDE = { type: 'FeatureCollection', features: [] };
 const LEGENDES = { adresse: 'Point de l’adresse', rue: 'Un point de la rue', commune: 'La commune' };
-const SOURCE = 'Plan IGN et BD TOPO (IGN, Géoplateforme).';
+const SOURCE = 'Plan IGN et BD TOPO (IGN).';
+
+// Le bâtiment en couleur vient du point de l'adresse : ce n'est peut-être pas le logement.
+const A_VERIFIER = ' Bâtiment à vérifier.';
 
 let carte = null, tours = null, vie = null, chargement;
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,7 +113,7 @@ function creerCarte(maplibregl, boite, camera) {
   const doigt = matchMedia('(pointer: coarse)').matches;
   // Au doigt, la page doit continuer à défiler : la vue ne bouge que par ses deux boutons.
   carte = new maplibregl.Map({
-    container: boite, style: style(), ...camera, minZoom: 11, maxZoom: 19, attributionControl: false, scrollZoom: false,
+    container: boite, style: style(), ...camera, minZoom: 11, maxZoom: 19, attributionControl: false, scrollZoom: false, trackResize: false,
     dragPan: !doigt, dragRotate: !doigt, touchZoomRotate: false, touchPitch: false, doubleClickZoom: !doigt,
     pixelRatio: Math.min(devicePixelRatio || 1, 2), fadeDuration: calme() ? 0 : 300,
     locale: { 'Map.Title': 'Vue du quartier. Flèches : déplacer. Maj et flèches : tourner.' },
@@ -119,6 +122,9 @@ function creerCarte(maplibregl, boite, camera) {
   carte.on('sourcedata', (e) => { if (e.sourceId === 'plan' && e.tile?.state === 'loaded') carte.fondLu = true; });
   carte.on('mousedown', () => carte.stop());
 }
+
+// Cachée (impression), la vue garde sa taille : MapLibre la croirait plus grande et chargerait d'autres morceaux.
+new ResizeObserver(([e]) => { if (e.contentRect.width) carte?.resize(); }).observe($('vue-carte'));
 
 // --- Le plan en images, quand la 3D n'est pas possible ---
 function enImages(ctx, signal) {
@@ -141,7 +147,7 @@ function enImages(ctx, signal) {
   $('vue-carte').replaceChildren(plan);
   $('vue-choix').hidden = true;
   $('vue-legende').textContent = LEGENDES[ctx.echelle];
-  $('vue-source').textContent = 'Plan IGN (Géoplateforme).';
+  $('vue-source').textContent = 'Plan IGN.';
 }
 
 function choisir(nom) {
@@ -155,9 +161,19 @@ $('vue-choix').addEventListener('click', (e) => {
   carte.easeTo({ ...(b.dataset.vue === '3d' ? RELIEF : DESSUS), duration: calme() ? 0 : 900 });
 });
 
+// Un clic sur la vue ouvre le bien dans Google Maps. Ni un glisser, ni le double-clic qui zoome : d'où l'attente.
+let appui = null, ouverture;
+$('vue-carte').addEventListener('pointerdown', (e) => { appui = { x: e.clientX, y: e.clientY }; });
+$('vue-carte').addEventListener('click', (e) => {
+  clearTimeout(ouverture);
+  if (e.button || e.detail > 1 || !appui || Math.hypot(e.clientX - appui.x, e.clientY - appui.y) > 4) return;
+  ouverture = setTimeout(() => $('google-maps').click(), 300);
+});
+
 export function cacherVue() {
   vie?.abort();
   clearTimeout(tours);
+  clearTimeout(ouverture);
   $('vue').hidden = true;
 }
 
@@ -168,6 +184,7 @@ export async function montrerVue(ctx) {
   const { signal } = vie = new AbortController();
   const commune = ctx.echelle === 'commune', centre = [ctx.lon, ctx.lat];
   const camera = { center: centre, zoom: commune ? 13 : 16.5, ...(commune ? DESSUS : RELIEF) };
+  $('google-maps').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ctx.libelle)}`;
   $('vue').hidden = false;
   $('vue-legende').textContent = LEGENDES[ctx.echelle];
   $('vue-source').textContent = SOURCE;
@@ -197,11 +214,11 @@ export async function montrerVue(ctx) {
     const { autres, bien, dit } = await batiments(ctx, signal);
     if (signal.aborted) return;
     poser('autres', ...autres);
-    if (bien) { poser('bien', bien); poser('point'); }
+    if (bien) { poser('bien', bien); poser('point'); $('vue-source').textContent = SOURCE + A_VERIFIER; }
     $('vue-legende').textContent = dit;
   } catch {
     if (signal.aborted) return;
-    $('vue-source').textContent = 'Plan IGN (Géoplateforme). Bâtiments en 3D indisponibles : la source ne répond pas.';
+    $('vue-source').textContent = 'Plan IGN. Bâtiments en 3D indisponibles : la source ne répond pas.';
     // Ni fond ni bâtiments : rien à montrer.
     carte.once('idle', () => { if (!signal.aborted && !carte.fondLu) cacherVue(); });
     return;

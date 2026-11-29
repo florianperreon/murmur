@@ -1,3 +1,4 @@
+import { lienContact, montrerAdresse } from './contact.js';
 import { OFFRES, lienCommande, lienRapport, lireDemande, mesurer, trouver } from './guichet.js';
 
 const $ = (id) => document.getElementById(id);
@@ -19,11 +20,16 @@ document.addEventListener('click', (e) => {
   const o = OFFRES[e.target.closest?.('[data-offre]')?.dataset.offre];
   if (o && lireDemande()) mesurer('offre_choisie', { offre: o.offre, prix: o.total });
 });
-$('devis').hidden = false;
-$('devis').addEventListener('click', () => {
-  if (!$('devis-etat').textContent) mesurer('offre_choisie', { offre: 'pro' });
-  $('devis-etat').textContent = 'Les devis ne sont pas encore ouverts : aucune demande n’est transmise.';
+const devis = lienContact({
+  sujet: 'Previo : demande de devis pro',
+  lignes: ['Bonjour,', '', 'Je souhaite recevoir un devis pour l’offre professionnels de Previo.', '',
+    'Profession (agent immobilier, notaire, courtier…) : ', 'Société : ', 'Nombre de rapports par mois : ', 'Téléphone : '],
 });
+$('devis').href = devis;
+$('devis').hidden = $('devis-note').hidden = !devis;
+montrerAdresse($('devis-adresse'));
+// Le clic, une fois par page : ni le message, ni son envoi ne sont connus du site.
+$('devis').addEventListener('click', () => mesurer('offre_choisie', { offre: 'pro' }), { once: true });
 addEventListener('hashchange', peindre);
 addEventListener('pageshow', (e) => { if (e.persisted) peindre(); });
 peindre();
