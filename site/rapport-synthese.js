@@ -6,7 +6,7 @@ const enListe = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')
 const minuscule = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const compte = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
 const NOMS = 3; // chapitres cités au plus par niveau : tous sont dans la liste, juste dessous
-const noms = (l) => enListe([...l.slice(0, NOMS).map((c) => minuscule(c.titre)), ...(l.length > NOMS ? [compte(l.length - NOMS, 'autre', 'autres')] : [])]);
+const enumerer = (l) => enListe([...l.slice(0, NOMS).map((c) => minuscule(c.titre)), ...(l.length > NOMS ? [compte(l.length - NOMS, 'autre', 'autres')] : [])]);
 
 /**
  * Ce qu'on sait du bien : { liste: [{ sorte, texte }], note }. Une donnée absente n'a pas de pastille ;
@@ -41,25 +41,27 @@ const MOTS = { sans: ['sans vigilance', 'sans vigilance'], indispo: ['sans donn�
 
 /**
  * { nombre, total, parts: [{ niveau, nombre, texte }], bilan, fort, phrase }. « Points à regarder » : les chapitres en
- * alerte ou en point de vigilance. `fort` est le début de la phrase à mettre en valeur.
+ * alerte ou en point de vigilance. `fort` est le début de la phrase à mettre en valeur. `nommes` : en aperçu, les seules
+ * clés de chapitres que la phrase peut nommer ; un niveau dont un chapitre n'y est pas est seulement compté.
  */
-export function synthese(liste) {
+export function synthese(liste, nommes = null) {
+  const noms = (l, avant, apres = '') => (!nommes || l.every((c) => nommes.includes(c.cle)) ? `${avant}${enumerer(l)}${apres}` : '');
   const de = (niveau) => liste.filter((c) => c.niveau === niveau);
   const alertes = de('alerte'), vigilances = de('vigilance'), documents = de('document'), muets = de('indispo');
   const nombre = aRegarder(liste), total = liste.length;
   let fort, suite;
   if (alertes.length) {
     fort = compte(alertes.length, 'alerte', 'alertes');
-    suite = ` (${noms(alertes)})${vigilances.length ? ` et ${compte(vigilances.length, 'point', 'points')} de vigilance` : ''}, à vérifier pendant la visite et avec le vendeur.`;
+    suite = `${noms(alertes, ' (', ')')}${vigilances.length ? ` et ${compte(vigilances.length, 'point', 'points')} de vigilance` : ''}, à vérifier pendant la visite et avec le vendeur.`;
   } else if (vigilances.length) {
     fort = `${compte(vigilances.length, 'point', 'points')} de vigilance`;
-    suite = ` à vérifier pendant la visite : ${noms(vigilances)}. Aucune alerte dans les données lues.`;
+    suite = ` à vérifier pendant la visite${noms(vigilances, ' : ')}. Aucune alerte dans les données lues.`;
   } else {
     fort = muets.length ? 'On ne peut pas conclure' : 'Aucun point signalé';
     suite = muets.length ? ' : aucun point signalé, mais des données manquent.' : ' par ces sources. Cela n’exclut pas un défaut.';
   }
-  if (documents.length) suite += ` ${compte(documents.length, 'document', 'documents')} à demander au vendeur : ${noms(documents)}.`;
-  if (muets.length) suite += ` ${compte(muets.length, 'chapitre', 'chapitres')} sans donnée disponible : ${noms(muets)}.`;
+  if (documents.length) suite += ` ${compte(documents.length, 'document', 'documents')} à demander au vendeur${noms(documents, ' : ')}.`;
+  if (muets.length) suite += ` ${compte(muets.length, 'chapitre', 'chapitres')} sans donnée disponible${noms(muets, ' : ')}.`;
   return {
     nombre, total, fort, phrase: suite,
     bilan: nombre ? ` point${nombre > 1 ? 's' : ''} à regarder de près, sur ${total} chapitres.`
