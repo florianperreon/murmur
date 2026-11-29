@@ -919,7 +919,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 </dialog>
 <div class="tip" id="tip"></div>
 <!-- Encart Expert · Baraque O Pourquoi ?
-     À coller juste avant </body>. Remplacer href="#specialiste" par la page de prise de contact.
+     À coller juste avant </body>. Le lien ouvre un e-mail prêt vers previo.immo@gmail.com (à adapter).
      Valeurs Nuit de la charte écrites en dur : l'encart garde son thème quelle que soit la page.
      Polices attendues : Space Grotesk 600, IBM Plex Sans 400 (Google Fonts). -->
 <style>
@@ -946,9 +946,11 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 .bop-cta__lien:focus-visible{outline:2px solid var(--bop-focus);outline-offset:2px}
 .bop-cta__pastille{display:block;width:var(--bop-pastille);height:var(--bop-pastille)}
 .bop-cta__pastille svg{display:block;width:100%;height:100%;overflow:visible}
-.bop-cta__texte{display:grid;gap:8px;min-width:0}
+.bop-cta__texte{display:grid;gap:6px;min-width:0}
 .bop-cta__titre{display:block;font:600 17px/22px var(--bop-titres);letter-spacing:-.01em;text-wrap:balance}
-.bop-cta__plus{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:20px;color:var(--bop-douce)}
+.bop-cta__plus{display:grid;gap:2px;margin:0;padding:0;list-style:none;font-size:14px;line-height:20px;color:var(--bop-encre)}
+.bop-cta__plus li{margin:0;padding:0}
+.bop-cta__note{display:block;font-size:12px;line-height:16px;color:var(--bop-douce)}
 .bop-cta__plus b{font:600 16px/1 var(--bop-titres);color:var(--bop-lagon);margin-right:3px}
 .bop-cta__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bop-cta__fleche{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;
@@ -971,7 +973,8 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
  .bop-cta{--bop-pastille:64px;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:auto}
  .bop-cta__lien{gap:12px;padding:12px 56px 12px 12px;min-height:calc(var(--bop-pastille) + 24px)}
  .bop-cta__titre{font-size:15px;line-height:20px}
- .bop-cta__plus{font-size:13px;line-height:18px;gap:2px 12px}
+ .bop-cta__plus{font-size:13px;line-height:18px}
+ .bop-cta__note{font-size:11.5px;line-height:15px}
  .bop-cta__plus b{font-size:15px}
  .bop-cta__fleche{right:10px;bottom:10px;width:34px;height:34px}
  .bop-cta__reduire{top:6px;right:9px}
@@ -980,6 +983,10 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 @media (max-width:360px){
  .bop-cta{--bop-pastille:52px}
  .bop-cta__titre{font-size:14px;line-height:19px}
+ .bop-cta__lien{gap:10px;padding-right:46px}
+ .bop-cta__plus{font-size:12.5px;line-height:17px}
+ .bop-cta__fleche{width:30px;height:30px;right:8px;bottom:8px}
+ .bop-cta__reduire{right:5px}
 }
 /* Écran bas (téléphone à l'horizontale) */
 @media (max-height:500px) and (min-width:641px){
@@ -1025,12 +1032,13 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 }
 </style>
 <aside class="bop-cta" data-theme="dark" aria-label="Consulter un spécialiste">
- <a class="bop-cta__lien" href="#specialiste">
+ <a class="bop-cta__lien" href="mailto:previo.immo@gmail.com?subject=Previo%20%3A%20mise%20en%20relation%20avec%20un%20expert">
   <span class="bop-cta__pastille"><svg class="bop-expert" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="bop-cta-deg" gradientUnits="userSpaceOnUse" x1="0" y1="114" x2="0" y2="28"><stop offset="0" stop-color="#21a3bc"/><stop offset="0.2" stop-color="#1dc5ae"/><stop offset="0.45" stop-color="#95db6c"/><stop offset="0.66" stop-color="#ffd24b"/><stop offset="0.82" stop-color="#ffa14c"/><stop offset="1" stop-color="#fd7837"/></linearGradient><clipPath id="bop-cta-disque"><circle cx="60" cy="60" r="51"/></clipPath><clipPath id="bop-cta-buste"><path d="M12 124 C13 103 29 91.5 51 86.5 L60 116 L69 86.5 C91 91.5 107 103 108 124 Z"/></clipPath></defs><circle cx="60" cy="60" r="57" fill="#0b1423"/><circle cx="60" cy="60" r="56.5" fill="none" stroke="url(#bop-cta-deg)" stroke-width="3"/><circle cx="60" cy="60" r="51.5" fill="none" stroke="url(#bop-cta-deg)" stroke-width="1.4" stroke-linecap="round" pathLength="96" stroke-dasharray="0.001 1" opacity=".75"/><g clip-path="url(#bop-cta-disque)" fill="none" stroke="url(#bop-cta-deg)" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#bop-cta-buste)"><path d="M-40 126 L4 84 M-33.5 126 L10.5 84 M-27 126 L17 84 M-20.5 126 L23.5 84 M-14 126 L30 84 M-7.5 126 L36.5 84 M-1 126 L43 84 M5.5 126 L49.5 84 M12 126 L56 84 M18.5 126 L62.5 84 M25 126 L69 84 M31.5 126 L75.5 84 M38 126 L82 84 M44.5 126 L88.5 84 M51 126 L95 84 M57.5 126 L101.5 84 M64 126 L108 84 M70.5 126 L114.5 84 M77 126 L121 84 M83.5 126 L127.5 84 M90 126 L134 84 M96.5 126 L140.5 84 M103 126 L147 84 M109.5 126 L153.5 84" stroke-width="1.6"/></g><path d="M12 124 C13 103 29 91.5 51 86.5 L60 116 L69 86.5 C91 91.5 107 103 108 124" stroke-width="2.6"/><path d="M57.4 89 H62.6 L61.6 93 H58.4 Z M58.4 93 L56.9 102 L60 105.5 L63.1 102 L61.6 93" stroke-width="1.8"/><path d="M54.5 74.5 V84 L57.4 89 M65.5 74.5 V84 L62.6 89" stroke-width="2.4"/><g class="bop-ex-tete"><path d="M44.5 51.5 C44.5 66 51 76.5 60 76.5 C69 76.5 75.5 66 75.5 51.5" stroke-width="2.6"/><path d="M44.6 57.5 C41.2 57 40.6 65 45 65.5 M75.4 57.5 C78.8 57 79.4 65 75 65.5" stroke-width="2.2"/><path d="M56 28.8 C54.6 35 54.4 43 54.8 50.5 M64 28.8 C65.4 35 65.6 43 65.2 50.5" stroke-width="1.8"/><path d="M42 50 C42 36.5 50 28 60 28 C70.5 28 78 36.5 78 50" stroke-width="2.6"/><path class="bop-ex-sourcils" d="M50.8 55 Q54 53.4 57.2 54.8 M62.8 54.8 Q66 53.4 69.2 55" stroke-width="1.8"/><path d="M36.5 50 Q60 55.5 83.5 50" stroke-width="3"/><g class="bop-ex-yeux" fill="url(#bop-cta-deg)" stroke="none"><circle cx="54" cy="59.8" r="2.1"/><circle cx="66" cy="59.8" r="2.1"/></g><path class="bop-ex-yeux-joie" d="M51 61.2 Q54 56.8 57 61.2 M63 61.2 Q66 56.8 69 61.2" stroke-width="2.2"/><path class="bop-ex-bouche" d="M52.5 66.2 Q60 76 67.5 66.2 Z" stroke-width="2.2" fill="url(#bop-cta-deg)" fill-opacity=".22"/></g><path class="bop-ex-plus bop-ex-plus-1" d="M22 42 H30 M26 38 V46" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-2" d="M89.4 37 H98.6 M94 32.4 V41.6" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-3" d="M96 65 H102 M99 62 V68" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-4" d="M18.2 68 H23.8 M21 65.2 V70.8" stroke-width="2"/></g></svg></span>
-  <span class="bop-cta__texte">
-   <span class="bop-cta__titre">Consulter un spécialiste pour certifier votre résultat</span>
-   <span class="bop-cta__plus"><span><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>de sécurité</span><span class="bop-cta__sr">, </span><span><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>de garantie</span></span>
-  </span>
+  <div class="bop-cta__texte">
+   <span class="bop-cta__titre">Consulter un spécialiste</span>
+   <ul class="bop-cta__plus"><li><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>une visite sur place</li><li><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>un avis de professionnel</li><li><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>de sécurité avant de décider</li></ul>
+   <span class="bop-cta__note">E-mail prêt, à envoyer vous-même</span>
+  </div>
   <span class="bop-cta__fleche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg></span>
  </a>
  <button class="bop-cta__reduire" type="button" aria-expanded="true" aria-label="Réduire l’encart"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button>
