@@ -24,12 +24,13 @@ const creer = (balise, proprietes = {}, ...enfants) => {
 
 /**
  * @param {HTMLElement} conteneur
- * @param {{ surConnecte: (utilisateur: { id: string, email: string }, infos: { nouveau: boolean }) => void, redirection?: boolean }} options
+ * @param {{ surConnecte: (utilisateur: { id: string, email: string }, infos: { nouveau: boolean }) => void, redirection?: boolean, dejaCompte?: boolean }} options
  *   appelé une fois ; `nouveau` : le compte vient d'être créé ici (à compter, `compter('compte_cree')`)
  *   `redirection` : cette page peut être quittée sans rien perdre, et le retour se fait sur compte.html.
  *   Google s'ouvre alors dans la page même sur mobile, ou si la fenêtre est bloquée. Sinon, jamais.
+ *   `dejaCompte` : « J'ai déjà un compte » coché au départ.
  */
-export function monter(conteneur, { surConnecte, redirection = false }) {
+export function monter(conteneur, { surConnecte, redirection = false, dejaCompte: connu = false }) {
   const id = `compte-${++numero}`;
   let creation = true;
   let termine = false;
@@ -213,7 +214,7 @@ export function monter(conteneur, { surConnecte, redirection = false }) {
   // Connexion faite dans un autre onglet, par exemple après avoir confirmé l'e-mail.
   const arreter = surChangement((u) => { if (u && !enCours) fini(u); });
 
-  mode(true);
+  mode(!connu);
   attente(false);
   conteneur.append(formulaire);
   return { demonter };
