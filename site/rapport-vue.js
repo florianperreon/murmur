@@ -11,7 +11,7 @@ const MAPLIBRE = {
   src: 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js',
   integrity: 'sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp',
 };
-const IGN = 'https://data.geopf.fr';
+const IGN = 'https://data.geopf.fr', PROTOCOLE = 'ign://geopf';
 const PLAN = (z, x, y) => `${IGN}/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}`;
 const AUTOUR = 145;   // mètres de bâtiments dessinés de chaque côté
 const PROCHE = 20;    // au-delà, le bâtiment le plus proche n'est pas désigné
@@ -22,7 +22,16 @@ const SOURCE = 'Plan IGN et BD TOPO (IGN, Géoplateforme).';
 
 let carte = null, tours = null, vie = null, chargement;
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const charger = () => (chargement ??= ajouter('script', MAPLIBRE).then(() => window.maplibregl).catch((e) => { chargement = null; throw e; }));
+// MapLibre lirait les tuiles dans un worker, avec l'adresse du site en référent : elles passent par ici.
+async function tuile({ url }, arret) {
+  const r = await fetch(url.replace(PROTOCOLE, IGN), { signal: arret.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return { data: await r.arrayBuffer() };
+}
+const charger = () => (chargement ??= ajouter('script', MAPLIBRE).then(() => {
+  window.maplibregl.addProtocol('ign', tuile);
+  return window.maplibregl;
+}).catch((e) => { chargement = null; throw e; }));
 function webgl() {
   try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch { return false; }
 }
@@ -72,15 +81,16 @@ function style() {
     plan(`rue${x}${n}`, `routier_route${x}`, 'line', { 'line-color': c('--carte'), 'line-width': large(1, 15) }, { layout: { 'line-cap': 'round', 'line-join': 'round' } }),
   ]);
   return {
-    version: 8, glyphs: `${IGN}/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf`,
+    version: 8, glyphs: `${PROTOCOLE}/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf`,
     sources: {
-      plan: { type: 'vector', tiles: [`${IGN}/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf`], minzoom: 0, maxzoom: 18 },
+      plan: { type: 'vector', tiles: [`${PROTOCOLE}/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf`], minzoom: 11, maxzoom: 18 },
       autres: { type: 'geojson', data: VIDE }, bien: { type: 'geojson', data: VIDE }, point: { type: 'geojson', data: VIDE },
     },
     light: { anchor: 'viewport', intensity: 0.35, position: [1.4, 215, 35] },
     layers: [
       { id: 'papier', type: 'background', paint: { 'background-color': c('--fond') } },
       plan('vert', 'ocs_vegetation_surf', 'fill', { 'fill-color': c('--ok'), 'fill-opacity': 0.09 }),
+      plan('ville', 'bati_zone_surf', 'fill', { 'fill-color': c('--trait'), 'fill-opacity': 0.55 }, { maxzoom: 15 }),
       plan('eau', 'hydro_surf', 'fill', { 'fill-color': c('--trace'), 'fill-opacity': 0.2 }, { filter: ['!=', ['get', 'symbo'], 'ZONE_D_ESTRAN'] }),
       plan('ruisseau', 'hydro_reseau', 'line', { 'line-color': c('--trace'), 'line-opacity': 0.3, 'line-width': 1.5 }),
       plan('chemin', 'routier_chemin', 'line', { 'line-color': c('--trait'), 'line-dasharray': [2, 2] }),
@@ -161,6 +171,7 @@ export async function montrerVue(ctx) {
   $('vue').hidden = false;
   $('vue-legende').textContent = LEGENDES[ctx.echelle];
   $('vue-source').textContent = SOURCE;
+  $('vue').classList.toggle('sans-point', commune);
   $('vue-choix').hidden = commune;
   choisir('3d');
   try {
