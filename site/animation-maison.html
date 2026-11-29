@@ -1982,15 +1982,18 @@ function creerScene3(CANVAS) {
     calqueIntro.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${ech.toFixed(4)})`;
     calqueIntro.style.opacity = Math.min(1, x / 0.35).toFixed(3);
   }
-  // 30 images par seconde au plus : le dessin occupe peu le processeur d'un téléphone
+  // 30 images par seconde au plus, moins si l'appareil est lent : le dessin prend au plus un tiers du temps
+  let pas = 30;
   function boucle(now) {
     if (pause) return;
     requestAnimationFrame(boucle);
-    if (avant !== null && now - avant < 30) return;
-    if (avant !== null) temps = (temps + Math.min(0.1, (now - avant) / 1000)) % TOTAL;
+    if (avant !== null && now - avant < pas) return;
+    if (avant !== null) temps = (temps + Math.min(0.2, (now - avant) / 1000)) % TOTAL;
     avant = now;
     intro(now);
+    const debut = performance.now();
     dessiner(temps);
+    pas += (Math.min(150, Math.max(30, 3 * (performance.now() - debut))) - pas) / 8;
   }
   window.maison = {
     temps: () => temps,
