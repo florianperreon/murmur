@@ -125,9 +125,16 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .niv::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .4em; border-radius: var(--rayon-rond); vertical-align: .05em; background: var(--aplat); }
 .n-alerte { --aplat: var(--urgent-aplat); color: var(--urgent); } .n-vigilance { --aplat: var(--attention-aplat); color: var(--attention); } .n-document { --aplat: var(--document-aplat); color: var(--doux); }
 .n-sans { --aplat: var(--ok-aplat); color: var(--ok); } .n-indispo { --aplat: var(--indispo-aplat); color: var(--doux); }
-.chap .niv { padding: 3px 11px; border-radius: var(--rayon-rond); background: var(--aplat); color: var(--sur-aplat); font-size: .88rem; }
-.chap .niv::before { content: none; }
-.chap .n-alerte { color: var(--sur-urgent); } .chap .n-indispo { background: var(--fond); color: var(--doux); box-shadow: inset 0 0 0 1px var(--contour); }
+:is(.chap, .tuile) .niv { padding: 3px 11px; border-radius: var(--rayon-rond); background: var(--aplat); color: var(--sur-aplat); font-size: .88rem; }
+:is(.chap, .tuile) .niv::before { content: none; }
+.tuile .niv { font-size: .8rem; }
+:is(.chap, .tuile) .n-alerte { color: var(--sur-urgent); } :is(.chap, .tuile) .n-indispo { background: var(--fond); color: var(--doux); box-shadow: inset 0 0 0 1px var(--contour); }
+.tuiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0 0 14px; padding: 0; }
+.tuile a { display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 44px; padding: 14px 16px; border-radius: var(--rayon-tuile); background: var(--carte); box-shadow: var(--ombre-tuile); color: var(--encre); text-decoration: none; overflow-wrap: anywhere; }
+.tuile a:hover { background: var(--creux); }
+.tuile-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.tuile b { font: var(--gras) 1.02rem/1.25 var(--titres); }
+.tuile .resume { margin: 0; }
 .pannes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 14px; padding: 12px 16px; border: 1px dashed var(--contour); border-radius: var(--rayon-carte); }
 .pannes p { flex: 1 1 30ch; margin: 0; font-size: .93rem; }
 .legende { margin-top: 10px; }
@@ -162,7 +169,10 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .rapport .suite-photos { margin-top: 32px; padding: 20px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
 .fin-rapport { margin: 36px 0 0; padding-top: 12px; border-top: 1px solid var(--trait); color: var(--doux); font-size: .85rem; }
 
+@media (max-width: 820px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
+  .tuiles { grid-template-columns: 1fr; }
+  .tuile a { padding: 12px 14px; }
   .r-nav { margin: 14px calc(-1 * var(--marge)) 0; padding: 0 var(--marge); }
   .synthese { flex-direction: column; align-items: stretch; padding: 18px; }
   .jauge { flex: none; width: 190px; align-self: center; }
@@ -182,7 +192,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
 @media print {
   @page { margin: 14mm; }
   body { font-size: 10pt; }
-  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .evaluation, .recherche, .scan, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
+  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .chap .resume, .liens, .outils, .evaluation, .recherche, .scan, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
   .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
@@ -190,6 +200,8 @@ body:has(#documents:empty) .nav-documents { display: none; }
   .chap::details-content { display: block; content-visibility: visible; block-size: auto; }
   .chap > summary, .corps { padding: 0; }
   .chap > summary { justify-content: space-between; margin-bottom: 4pt; }
+  .tuile { break-inside: avoid; }
+  .tuile a { padding: 6pt 8pt; border: 1px solid var(--trait); box-shadow: none; }
   .synthese { padding: 10pt 12pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
   .constat details { margin: 0; }
   .chap li { margin-bottom: 0; }
