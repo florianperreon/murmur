@@ -53,6 +53,16 @@
         <p>Sur ce site, vous seul voyez vos analyses&nbsp;: ni les autres comptes, ni l’expert. Elles sont gardées chez notre hébergeur, Supabase, que l’équipe du projet administre, jusqu’à ce que vous les supprimiez ici ou que votre compte soit supprimé. 50 analyses au plus par compte.</p>
         <p>Rouvrir une analyse interroge de nouveau les sources publiques&nbsp;: le nombre de points peut avoir changé.</p>
       </details>
+
+      <h2 id="t-suppression">Supprimer mon compte</h2>
+      <p>Vos photos, vos demandes, vos avis, vos analyses et votre compte sont effacés, définitivement.</p>
+      <p class="action"><button type="button" id="ouvrir-suppression" class="discret">Supprimer mon compte</button></p>
+    </section>
+
+    <section data-vue="supprime" hidden>
+      <h1 tabindex="-1">Votre compte est supprimé</h1>
+      <p>Vos photos, vos demandes, vos avis, vos analyses et votre compte sont effacés. Vous êtes déconnecté sur ce navigateur&nbsp;; ailleurs, la connexion s’arrête en une heure au plus.</p>
+      <p class="action"><a class="bouton" href="./">Retour à l’accueil</a></p>
     </section>
   </main>
   <footer><nav class="pied-liens" aria-label="Pied de page"><a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav></footer>
@@ -62,6 +72,40 @@
       <h2 id="t-confirmer"></h2>
       <p id="d-confirmer"><strong id="quoi"></strong><br><span id="perte"></span></p>
       <div class="boutons"><button value="" class="discret" autofocus>Garder</button><button value="oui" class="bouton danger">Supprimer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="suppression" aria-labelledby="t-fenetre" aria-describedby="s-compte">
+    <form novalidate>
+      <h2 id="t-fenetre" tabindex="-1">Supprimer mon compte&nbsp;?</h2>
+      <p id="s-compte">Compte&nbsp;: <strong id="s-email"></strong></p>
+      <p id="s-attente" role="status"></p>
+      <div id="s-corps" hidden>
+        <h3>Effacé, sans retour possible</h3>
+        <ul>
+          <li>toutes vos photos, même sans demande&nbsp;;</li>
+          <li>vos demandes et vos avis&nbsp;: leurs liens ne s’ouvriront plus, pour personne&nbsp;;</li>
+          <li>vos analyses enregistrées&nbsp;;</li>
+          <li>votre compte, votre profil et vos connexions, sur tous vos appareils.</li>
+        </ul>
+        <h3>Pas effacé</h3>
+        <ul>
+          <li>les comptages et mesures d’audience, sans lien avec votre compte&nbsp;;</li>
+          <li>les sauvegardes et journaux techniques de Supabase, notre hébergeur, selon ses propres règles&nbsp;;</li>
+          <li>ce que ce navigateur garde, comme vos coches de visite&nbsp;;</li>
+          <li>ce que vous ou d’autres avez imprimé ou copié&nbsp;;</li>
+          <li id="s-note-google" hidden>votre compte Google.</li>
+        </ul>
+        <fieldset id="s-champs">
+          <div id="s-google" hidden><p id="s-aide-google">Confirmez que c’est bien vous&nbsp;:</p></div>
+          <p id="s-ou" class="google-ou" hidden>ou avec votre mot de passe</p>
+          <label id="s-mdp" class="champ">Votre mot de passe <input type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="s-erreur"></label>
+          <label class="champ">Écrivez SUPPRIMER <input id="s-mot" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        </fieldset>
+      </div>
+      <p id="s-progres" role="status"></p>
+      <p id="s-erreur" class="erreur" role="alert"></p>
+      <div class="boutons"><button type="button" id="s-garder" class="discret">Garder mon compte</button><button id="s-oui" class="bouton danger" disabled hidden>Supprimer définitivement</button></div>
     </form>
   </dialog>
 
