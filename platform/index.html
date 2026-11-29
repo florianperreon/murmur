@@ -356,7 +356,11 @@ body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}bod
 .n-alerte{color:var(--urgent)}.n-vigilance{color:var(--attention)}.n-sans,.n-protection{color:var(--ok)}.n-indispo,.n-document{color:var(--doux)}
 .chap,.dchap{background:var(--carte);border:1px solid var(--trait);border-left:10px solid var(--doux);border-radius:8px;padding:18px 22px;margin:0 0 18px;scroll-margin-top:64px}
 .c-alerte{border-left-color:var(--urgent)}.c-vigilance{border-left-color:var(--attention)}.c-sans,.c-protection{border-left-color:var(--ok)}.c-document,.c-indispo{border-left-color:#8b94a7}
-.chap header,.dchap header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+.chap>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px 14px}.chap>summary::-webkit-details-marker{display:none}.chap>summary h3{flex:1}
+.chap .chev{flex:none;width:10px;height:10px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);transition:transform .2s;margin-left:4px}.chap[open] .chev{transform:rotate(-135deg)}
+.chap[open]>summary{margin-bottom:12px}.chap{padding:16px 22px}
+.chap-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.dchap header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline;margin-bottom:12px}
 .chap h3,.dchap h3{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
 .constat{background:var(--fond);border-radius:6px;padding:12px 16px}
 .chap b.t,.dchap b.t,.constat b.t{display:block;font-weight:600;margin-bottom:2px}
@@ -399,7 +403,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .apercu #c-docs,.apercu #c-jur,.apercu #s-lecture>div,.apercu #c-visite,.apercu #som-autour{max-height:260px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
 .apercu .chap:not(.offert) .niv,.apercu #voyants .ligne:not(.offert) .niv{filter:blur(5px);color:var(--doux)!important}
 .apercu .chap:not(.offert){border-left-color:#8b94a7}
-.apercu .chap.offert header h3::before{content:"Offert";font-size:.75rem;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:.2em}
+.apercu .chap.offert summary h3::before{content:"Offert";font-size:.75rem;font-weight:700;color:#fff;background:var(--ok);border-radius:6px;padding:2px 8px;margin-right:10px;vertical-align:.2em}
 .pied-site{display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1120px;margin:56px auto 0;padding:28px 20px 48px;border-top:1px solid var(--trait);font-size:.92rem}.pied-site a{color:var(--doux)}
 dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pack{border-radius:8px}.pack[aria-checked="true"]{border:2px solid var(--encre);transform:none}.pack .badge,.t-pro em{background:var(--accent);color:#1a0d05}
@@ -578,7 +582,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <div><h1 id="r-titre" hidden></h1><p class="note" id="r-meta" hidden></p><p id="r-enr" hidden></p></div>
     <button class="secondaire petit" id="copier" type="button">Copier le lien</button>
   </div>
-  <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-impacts" data-p="s-impacts">En bref</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
+  <nav class="r-nav" aria-label="Parties du rapport"><a href="#s-chap" data-p="s-chap">Chapitre par chapitre</a><a href="#s-docs" data-p="s-docs">Vos documents</a><a href="#s-lecture" data-p="s-lecture">Vos documents en clair</a><a href="#s-visite" data-p="s-visite">Liste de visite</a><a href="#s-autour" data-p="s-autour">Autour du bien</a></nav>
 
   <section id="gate" hidden>
     <div class="gate">
@@ -588,12 +592,17 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   </section>
   <div class="fiche" id="r-annonce" style="display:none"></div>
 
-  <section class="partie" id="s-impacts" aria-labelledby="t-bref">
+  <section class="partie" id="s-impacts" hidden aria-labelledby="t-bref">
     <h2 id="t-bref">En bref</h2>
     <div id="resume" class="resume" aria-label="Résumé du rapport"></div>
     <div id="maison" class="maison"></div>
     <p class="bilan"><span id="b-alerte">…</span> <span id="b-texte">Lecture des sources en cours</span></p>
     <div id="voyants" class="sum"></div>
+  </section>
+
+  <section class="partie" id="s-chap" aria-labelledby="t-chap">
+    <div class="chap-tete"><h2 id="t-chap">La maison, chapitre par chapitre</h2><button type="button" class="lien" id="tout-deplier">Tout déplier</button></div>
+    <div id="c-impacts" class="attente">Analyse en cours…</div>
     <div id="r-debloc"></div>
   </section>
 
@@ -619,10 +628,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <div id="c-jur" class="attente">Déposez le compromis ou la promesse de vente.</div>
   </section>
 
-  <section class="partie" id="s-chap" aria-labelledby="t-chap">
-    <h2 id="t-chap">La maison, chapitre par chapitre</h2>
-    <div id="c-impacts" class="attente">Analyse en cours…</div>
-  </section>
+
 
   <section class="partie" id="s-lecture" aria-labelledby="t-lecture" hidden>
     <h2 id="t-lecture">Ce que disent vos documents</h2>
@@ -916,10 +922,10 @@ input.addEventListener('focus',()=>prechargerScan(),{once:true});
 $('#f').addEventListener('pointerenter',()=>prechargerScan(),{once:true});
 
 /* ---------- Rapport ---------- */
-let carte,calque,R,VUE={p:'s-impacts',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
+let carte,calque,R,VUE={p:'s-chap',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
 function lancer(ctx){
   scanAnalyse(ctx);
-  R={ctx,voy:{},chap:null};VUE={p:'s-impacts',t:null};COCHES.clear();document.body.classList.add('avec-rapport');blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
+  R={ctx,voy:{},chap:null};VUE={p:'s-chap',t:null};COCHES.clear();document.body.classList.add('avec-rapport');blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
   $('#rapport').style.display='block';
@@ -1331,7 +1337,7 @@ const question=t=>t.replace(/^Demandez : /,'').replace(/\.$/,'').replace(/^./,c=
 /* Une seule colonne : les liens du rapport font défiler jusqu'à la partie ou au chapitre */
 function montrer(p,t){VUE.p=p;if(t){VUE.t=t;VUE.choisi=true}}
 document.addEventListener('click',e=>{const b=e.target.closest('#rapport [data-p],#rapport [data-ch]');if(!b)return;e.preventDefault();
-  if(b.dataset.ch){const d=document.querySelector(`#voyants details[data-k="${CSS.escape(b.dataset.ch)}"]`);if(d){d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}}
+  if(b.dataset.ch){const d=document.querySelector(`#c-impacts details[data-k="${CSS.escape(b.dataset.ch)}"]`);if(d){d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}}
   montrer(b.dataset.p||'s-chap',b.dataset.ch);const cible=b.dataset.ch?document.querySelector(`#c-impacts .chap[data-t="${CSS.escape(b.dataset.ch)}"]`):document.getElementById(b.dataset.p);
   if(cible)cible.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('input[data-k]'))return;const k=i.dataset.k;
@@ -1422,20 +1428,23 @@ function renderSommaire(){
   $('#voyants').innerHTML=C.map(c=>`<details class="ligne${c.offert?' offert':''}" data-k="${esc(c.titre)}"><summary><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${c.offert?detailChap(c,false):VERROU}</div></details>`).join('');rouvrir('#voyants',dejaV);$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
 const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
+function majDeplier(){const ds=[...document.querySelectorAll('#c-impacts details.chap')],b=$('#tout-deplier');if(!b)return;b.hidden=!ds.length;b.textContent=ds.length&&ds.every(d=>d.open)?'Tout replier':'Tout déplier'}
+document.addEventListener('click',e=>{if(!e.target.closest('#tout-deplier'))return;const ds=[...document.querySelectorAll('#c-impacts details.chap')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);majDeplier()});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#c-impacts details.chap'))majDeplier()},true);
 function renderChapitres(){
   const C=chapitres().map((c,i)=>({...c,ordre:i})).sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.ordre-b.ordre).map((c,i)=>({...c,n:i+1}));
   const top=C[0];if(top)top.offert=true;R.chap=C;
   if(!VUE.choisi||!C.some(c=>c.titre===VUE.t))VUE.t=top?top.titre:null;
   renderSommaire();
   const coche=t=>`<li><label><input type="checkbox" data-k="${esc(t)}"${COCHES.has(t)?' checked':''}> ${esc(t)}</label></li>`;
-  $('#c-impacts').className='';
+  const dejaC=ouverts('#c-impacts');$('#c-impacts').className='';
   $('#c-impacts').innerHTML=C.map(c=>{const dem=c.demander.map(question).slice(0,3),reg=c.regarder.slice(0,5),ras=c.niv==='sans';
-    return `<article class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}"><header><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></header><div class="corps">
+    return `<details class="chap c-${c.niv}${c.offert?' offert':''}" id="${c.id}" data-t="${esc(c.titre)}" data-k="${esc(c.titre)}"><summary class="chap-t"><h3>${c.n}. ${esc(c.titre)}</h3><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="corps">
     <div class="constat"><b class="t">Le constat</b><ol>${c.constat.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>${c.liens.map(l=>`<p class="src"><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a></p>`).join('')}</div>
     ${!ras&&c.effet?`<div class="bloc"><b class="t">Ce que ça peut faire à la maison</b>${esc(c.effet)}</div>`:''}
     ${reg.length?`<div class="bloc"><b class="t">À regarder pendant la visite</b><ol>${reg.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}
     ${dem.length?`<div class="bloc"><b class="t">À demander au vendeur</b><ul>${dem.map(t=>`<li>${esc(t)}.</li>`).join('')}</ul></div>`:''}
-    ${CH_SRC[c.titre]?`<p class="src">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div></article>`}).join('');
+    ${CH_SRC[c.titre]?`<p class="src">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div></details>`}).join('');rouvrir('#c-impacts',dejaC);majDeplier();
   renderDocsAnalyse();const D=(R.docCartes||[]).filter(c=>c.S);
   const G=C.filter(c=>c.niv!=='sans');
   const vis=[...new Set([...G.flatMap(c=>c.regarder.slice(0,3)),...D.flatMap(c=>c.regarder.slice(0,2))])],qs=[...new Set([...G.flatMap(c=>c.demander.slice(0,2)),...D.flatMap(c=>c.demander.slice(0,2))].map(question))],v=$('#c-visite');
