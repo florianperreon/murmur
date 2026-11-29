@@ -2,7 +2,6 @@
 // du compte. Déconnecté : la fenêtre de connexion s'ouvre par-dessus le rapport, qui reste en place ; une fois
 // connecté, l'enregistrement demandé se fait, une seule fois.
 import { enregistrer } from './analyses.js';
-import { ouvrirConnexion } from './connexion.js';
 import { surDossier } from './rapport-dossier.js';
 import { aRegarder } from './rapport-chapitres.js';
 import { pret } from './session.js';
@@ -38,16 +37,25 @@ export function monter(conteneur) {
   let tour = 0;          // une réponse venue pour un autre rapport ne s'affiche pas
   let fenetre = null;    // connexion demandée pour ce rapport
 
-  function dire(texte, { erreur = false, lien = false } = {}) {
+  function dire(texte, { erreur = false, lien = false, nom = 'Voir mes analyses' } = {}) {
     etat.classList.toggle('en-erreur', erreur);
     etat.replaceChildren(texte);
     if (!lien) return;
-    const a = creer('a', { href: 'compte.html', target: '_blank', rel: 'noopener', textContent: 'Voir mes analyses' });
-    a.setAttribute('aria-label', 'Voir mes analyses (nouvel onglet)');
+    const a = creer('a', { href: 'compte.html', target: '_blank', rel: 'noopener', textContent: nom });
+    a.setAttribute('aria-label', `${nom} (nouvel onglet)`);
     etat.append(' ', a);
   }
 
-  function demanderCompte(message) {
+  async function demanderCompte(message) {
+    const cet = tour;
+    let ouvrirConnexion;
+    try { ({ ouvrirConnexion } = await import('./connexion.js')); } catch (e) {
+      console.error(e);
+      // Le rapport et les documents déposés restent : le compte s'ouvre à côté.
+      if (cet === tour) dire('La fenêtre de connexion ne se charge pas. Connectez-vous à côté, puis recommencez.', { erreur: true, lien: true, nom: 'Ouvrir mon compte' });
+      return;
+    }
+    if (cet !== tour) return; // un autre bien est affiché
     fenetre = ouvrirConnexion({
       titre: 'Un compte pour garder cette analyse',
       raison: 'Le rapport reste ouvert. Dès que vous êtes connecté, cette analyse est enregistrée dans votre compte.',
