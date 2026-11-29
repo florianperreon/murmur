@@ -162,3 +162,98 @@ html{scroll-padding-top:calc(var(--h-barre) + 56px)}
 .barre .menu button{background:rgba(235,239,245,.07);color:var(--nuit-encre)}
 .barre .menu button:hover{background:rgba(235,239,245,.14)}
 @media(max-width:600px){.barre #compte .lien,.barre #btn-mes{padding:8px 6px}}
+
+/* ---------- scan de la maison entre « Voir le bien » et le rapport (animation-scan.html) ---------- */
+.scan-analyse{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(10px,3vh,28px);background:var(--nuit);color:var(--nuit-encre);opacity:0;transition:opacity .45s ease}
+.scan-analyse[hidden]{display:none}
+.scan-analyse.visible{opacity:1}
+.scan-tete{width:100%;box-sizing:border-box;text-align:center}
+.scan-sur{margin:0;font:500 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fd9156}
+.scan-adresse{margin:8px 0 0;font:600 clamp(20px,2.4vw,30px)/1.2 var(--titres);letter-spacing:-.02em;color:var(--nuit-encre)}
+/* cadre de taille fixe et modeste : l'animation se dessine sur peu de pixels, même sur un grand écran */
+.scan-scene{position:relative;flex:none;width:min(560px,92vw);height:min(380px,48vh)}
+.scan-scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}
+.scan-pied{display:flex;justify-content:center;padding:0 20px}
+.scan-passer{min-height:44px;padding:0 22px;border:1px solid rgba(235,239,245,.45);border-radius:var(--rayon-bouton);background:transparent;
+  color:var(--nuit-encre);font:600 15px/1 var(--titres);cursor:pointer}
+.scan-passer:hover{border-color:var(--nuit-encre);background:rgba(235,239,245,.06)}
+.scan-passer:focus-visible{outline:2px solid #fd9156;outline-offset:2px}
+body.scan-en-cours{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.scan-analyse{transition:none}}
+
+/* ---------- page de résultats : couleurs de la charte (thème Papier), fonds clairs ----------
+   Seuls l'en-tête et le pied de page sont en thème Nuit. Sur le rapport, la charte donne les couleurs,
+   le papier reste clair. Niveaux de vigilance de la charte :
+     Rien à signaler = lagon · À vérifier (document à demander) = soleil · Vigilance = balise · Alerte = alerte
+   En pastille : aplat, libellé toujours écrit (encre-fixe dessus, blanc sur alerte).
+   En texte seul : couleur lisible sur papier (alerte, balise-texte, lagon-texte) et une pastille ronde devant. */
+:root{
+  --attention:var(--balise-texte);
+  --lagon:#00beab;--lagon-texte:#007a6e;--soleil:#ffc845;--alerte:#c52a38;--sur-alerte:#fff;--donnee-publique:#808693;
+  --alt-1:#00848f;--alt-2:#009070;--alt-3:#699630;--alt-4:#b97d00;--alt-5:#d76900;--alt-6:#d24011;
+  /* teintes pâles pour les fonds d'encadrés : la couleur du niveau à 12 à 30 % sur blanc */
+  --alerte-pale:#f8e5e7;--balise-pale:#feede5;--soleil-pale:#ffeec7;--lagon-pale:#dbf6f3;--surlignage:#ffe8b1;
+  --ok:var(--lagon-texte);
+}
+
+/* pastilles de niveau (résumé, schéma de la maison, zones) */
+.resume .badge,.maison .puce,.maison .zones a{border-radius:999px}
+.resume .b-alerte,.maison .p-alerte{background:var(--alerte);color:var(--sur-alerte)}
+.resume .b-vigilance,.maison .p-vigilance{background:var(--balise);color:var(--encre-fixe)}
+.resume .b-document,.maison .p-document{background:var(--soleil);color:var(--encre-fixe)}
+.resume .b-sans,.maison .p-sans{background:var(--lagon);color:var(--encre-fixe)}
+.resume .b-indispo{background:var(--fond);color:var(--doux);box-shadow:inset 0 0 0 1px var(--trait)}
+.n-protection{color:var(--lagon-texte)}
+
+/* niveaux écrits en texte seul (« En bref », chapitres) : couleur lisible et pastille ronde */
+.niv::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:.4em;vertical-align:.05em;background:var(--pt,currentColor)}
+.n-alerte{color:var(--alerte);--pt:var(--alerte)}
+.n-vigilance{color:var(--balise-texte);--pt:var(--balise)}
+.n-document{color:var(--doux);--pt:var(--soleil)}
+.n-sans,.n-protection{--pt:var(--lagon)}
+.n-indispo{color:var(--doux);--pt:var(--donnee-publique)}
+.n-sans{color:var(--lagon-texte)}
+
+/* filets de gauche des chapitres et des voyants */
+.c-alerte{border-left-color:var(--alerte)}
+.c-vigilance{border-left-color:var(--balise)}
+.c-document{border-left-color:var(--soleil)}
+.c-indispo,.apercu .chap:not(.offert){border-left-color:var(--donnee-publique)}
+.c-sans,.c-protection,.dchap.c-protection{border-left-color:var(--lagon)}
+.v-alerte{border-color:var(--alerte)}.v-alerte .s{color:var(--alerte)}
+.v-verif{border-color:var(--balise)}.v-verif .s{color:var(--balise-texte)}
+.v-ok{border-color:var(--lagon)}.v-ok .s{color:var(--lagon-texte)}
+.v-info{border-color:var(--donnee-publique)}.v-info .s{color:var(--doux)}
+.voyant p,.gate p,.deblocage p,#tarifs .t-sous,.t-pro-bloc p{color:var(--encre)}
+.voyant:hover{background:#f1efe8}
+
+/* bandeau du schéma de la maison : fond pâle, texte en encre, icône dans la couleur du niveau */
+.maison .bd-alerte{background:var(--alerte-pale);color:var(--encre)}.maison .bd-alerte svg{color:var(--alerte)}
+.maison .bd-vigilance{background:var(--balise-pale);color:var(--encre)}.maison .bd-vigilance svg{color:var(--balise-texte)}
+.maison .bd-calme{background:var(--lagon-pale);color:var(--encre)}.maison .bd-calme svg{color:var(--lagon-texte)}
+.maison .schema,.maison .niveau{background:var(--fond)}
+
+/* puces, risques, jauge, DPE */
+.puces li::before{background:var(--donnee-publique)}
+.puces li.a::before{background:var(--alerte)}.puces li.w::before{background:var(--balise)}.puces li.o::before{background:var(--lagon)}
+.risque.on{border-color:var(--balise);background:var(--balise-pale)}
+.risque.fort{border-color:var(--alerte);background:var(--alerte-pale)}
+.dpe .r b{color:#fff}
+
+/* citations des documents : surlignage soleil */
+.ext{background:var(--surlignage)}
+.extrait{background:var(--soleil-pale);border-color:#f3d48a;color:var(--encre)}.extrait .pg{color:var(--doux)}
+
+/* adresse retrouvée (notre lecture) et dépôt de documents */
+.adresse-probable{border-left-color:var(--balise);background:var(--balise-pale)}
+.cand.on{border-color:var(--balise)}
+.depot,.choix label,.champ input{border-color:var(--donnee-publique)}
+.depot.survol,.depot-global.survol{border-color:var(--lagon);background:var(--lagon-pale)}
+.depot-docs,.depot-global{background:var(--fond)}
+.precise input,#dlg input,.google,.jur-q .champ input,.deux-voies textarea{border-color:var(--donnee-publique)}
+
+/* aperçu gratuit et mentions « Offert » */
+.apercu .deblocage{background:var(--balise-pale);border-color:#fcc3a9}
+.apercu .chap.offert header h3::before{background:var(--lagon);color:var(--encre-fixe)}
+.credits{background:var(--soleil);color:var(--encre-fixe)}
