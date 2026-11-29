@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; connect-src https://eu.i.posthog.com; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Tarifs · Previo</title>
-  <meta name="description" content="Le prix du rapport d’un bien : un, deux ou trois rapports, et une offre pour les professionnels.">
+  <meta name="description" content="Le prix du rapport d’un bien : un aperçu gratuit, puis un, trois ou dix rapports, et une offre pour les professionnels.">
   <meta name="theme-color" content="#0b1423">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -36,25 +36,32 @@
     <p id="pour" class="pour">L’aperçu est gratuit&nbsp;: commencez par l’adresse du bien.</p>
     <ul class="offres">
         <li class="offre">
-          <h2>Vérifier 3 biens</h2>
-          <p class="prix"><strong>19,99&nbsp;€</strong> par rapport</p>
-          <p class="total">Prix total 59,97&nbsp;€</p>
-          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>3 rapports</p>
-          <a class="bouton" href="./" data-offre="3">Choisir une adresse</a>
-        </li>
-        <li class="offre">
-          <h2>Vérifier 2 biens</h2>
-          <p class="prix"><strong>21,99&nbsp;€</strong> par rapport</p>
-          <p class="total">Prix total 43,98&nbsp;€</p>
-          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>2 rapports</p>
-          <a class="bouton" href="./" data-offre="2">Choisir une adresse</a>
+          <h2>Voir l’aperçu</h2>
+          <p class="prix"><strong>Gratuit</strong></p>
+          <p class="total">Sans compte</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>La synthèse, le chapitre le plus grave et vos documents</p>
+          <a id="apercu" class="bouton sec" href="./">Choisir une adresse</a>
         </li>
         <li class="offre">
           <h2>Vérifier 1 bien</h2>
-          <p class="prix"><strong>32,99&nbsp;€</strong> par rapport</p>
-          <p class="total">Prix total 32,99&nbsp;€</p>
-          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 rapport</p>
+          <p class="prix"><strong>1,99&nbsp;€</strong></p>
+          <p class="total">Le rapport</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>1 rapport complet</p>
           <a class="bouton" href="./" data-offre="1">Choisir une adresse</a>
+        </li>
+        <li class="offre">
+          <h2>Vérifier 3 biens</h2>
+          <p class="prix"><strong>4,99&nbsp;€</strong></p>
+          <p class="total">Environ 1,66&nbsp;€ l’un</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>3 rapports complets</p>
+          <a class="bouton" href="./" data-offre="3">Choisir une adresse</a>
+        </li>
+        <li class="offre">
+          <h2>Vérifier 10 biens</h2>
+          <p class="prix"><strong>9,99&nbsp;€</strong></p>
+          <p class="total">Environ 1,00&nbsp;€ l’un</p>
+          <p class="obtenu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 8.2l2 1.9 4-4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>10 rapports complets</p>
+          <a class="bouton" href="./" data-offre="10">Choisir une adresse</a>
         </li>
     </ul>
     <section class="pro" aria-labelledby="t-pro">

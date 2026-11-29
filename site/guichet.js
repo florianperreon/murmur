@@ -6,13 +6,15 @@ export { mesurer } from './mesure.js'; // ni adresse, ni texte saisi : ce qui n'
 
 // Seul endroit des scripts de page où vivent les offres : nombre de rapports → prix total en euros. Le serveur a le sien,
 // PRIX (supabase/functions/_shared/offres.ts) ; `just check` refuse un écart, ou un prix absent de tarifs.html ou legal.html.
-const TOTAUX = { 1: 32.99, 2: 43.98, 3: 59.97 };
-/** Prix en euros : `unite` par rapport, `total` pour l'offre. */
+const TOTAUX = { 1: 1.99, 3: 4.99, 10: 9.99 };
+/** Prix en euros : `total` pour l'offre, `unite` par rapport, arrondi au centime (`rond` : sans reste). */
 export const OFFRES = Object.fromEntries(Object.entries(TOTAUX).map(([cle, total]) => {
   const offre = Number(cle);
-  return [cle, { offre, nom: `${cle} rapport${offre > 1 ? 's' : ''}`, unite: Math.round(total * 100 / offre) / 100, total }];
+  const cents = Math.round(total * 100);
+  return [cle, { offre, nom: `${cle} rapport${offre > 1 ? 's' : ''}`, unite: Math.round(cents / offre) / 100, rond: cents % offre === 0, total }];
 }));
 export const euros = (n) => `${n.toFixed(2).replace('.', ',')} €`;
+export const lUn = ({ unite, rond }) => `${rond ? '' : 'environ '}${euros(unite)} l’un`;
 
 // --- Le bien demandé, toujours dans le fragment ---
 /** `bien` est celui trouvé par le rapport ; une annonce garde son lien. */
@@ -34,7 +36,8 @@ function stockage() {
 function lire() {
   try {
     const lu = JSON.parse(sessionStorage.getItem(CLE) ?? '[]');
-    return Array.isArray(lu) ? lu.filter((x) => typeof x?.cle === 'string' && OFFRES[x.offre]) : [];
+    // Une offre retirée depuis : le rapport reste ouvert jusqu'à la fermeture de l'onglet, sans être compté à un autre prix.
+    return Array.isArray(lu) ? lu.filter((x) => typeof x?.cle === 'string' && x.offre > 0).map((x) => (OFFRES[x.offre] ? x : { ...x, offre: 1, vu: true, repondu: true })) : [];
   } catch { return memoire; }
 }
 function garder(liste) {
