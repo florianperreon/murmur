@@ -157,9 +157,9 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 | Finalité | « Organiser le travail » |
 | Base légale (à valider) | Intérêt légitime |
 | Personnes | Admins (l'équipe) |
-| Données | Cartes : titre, description, colonne, ordre, responsable, auteur, modèle et effort de l'agent, agent, compte rendu, version, blocage, dates. Commentaires : texte, auteur, e-mail de l'auteur, date |
+| Données | Cartes : titre, description, colonne, ordre, responsable, auteur, modèle et effort de l'agent, agent, compte rendu, version, blocage, dates (création, modification, passage En cours, blocage, fin). Commentaires : texte, auteur, e-mail de l'auteur, date |
 | Tables | `tasks`, `task_comments` |
-| Accès | Admins. Agent, compte rendu, version, blocage : écrits par le coordinateur, hors du site |
+| Accès | Admins. Agent, compte rendu, version, blocage : écrits par le coordinateur, hors du site. Passage En cours : daté par la base seule |
 | Destinataires | Supabase ; Anthropic (les agents Claude lisent les cartes et commentaires pour faire le travail) |
 | Hors UE | Supabase et Anthropic, voir les destinataires communs |
 | Durée | « [durée à décider] » |
@@ -320,6 +320,7 @@ données et de demande de droits.
 | Date | Version du site | Changement |
 |---|---|---|
 | 29 novembre 2026 | suivant la 0.1.31 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
+| 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
 | 29 novembre 2026 | suivant la 0.1.24 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
