@@ -405,6 +405,54 @@ select essai('coordinateur, bloquée puis '||q,'post','update public.tasks set '
  essai('bloquée à nouveau, '||q,'post','update public.tasks set blocked=true where title=''b in_progress''','1')
 from (values ('status=''done''','false 0'),('status=''done'',blocked=true','false 0'),('status=''ready''','true 1'),('status=''backlog''','true 1'),('status=''ready'',blocked=true','true 1')) t(q,a);
 delete from public.tasks where title like 'b %' and title<>'b in_progress';
+-- TEMPS ÉCOULÉ : started_at, écrit par la base seule, lu par les admins seuls.
+select essai('coordinateur crée en '||s,'post',format('insert into public.tasks(title,status,position,started_at) values(%L,%L,%s,''2020-01-01'')','s '||s,s,p),'1'),
+ essai('départ à la création en '||s,'D',format('V:select coalesce((started_at=created_at)::text,''-'') from public.tasks where title=%L','s '||s),a)
+from (values ('backlog',31,'-'),('ready',32,'-'),('in_progress',33,'true'),('done',34,'-')) t(s,p,a);
+-- s in_progress : partie en 2020. s ancienne : déjà En cours avant la colonne.
+insert into public.tasks(title,status,position) values('s ancienne','in_progress',35);
+alter table public.tasks disable trigger user;
+update public.tasks set started_at='2020-01-01' where title='s in_progress';
+update public.tasks set started_at=null where title='s ancienne';
+alter table public.tasks enable trigger user;
+create function public.departs() returns text language sql as
+ $$ select string_agg(title||' '||coalesce(extract(year from started_at)::text,'-'),', ' order by position) from public.tasks where title like 's %' $$;
+\set DEPARTS 's backlog -, s ready -, s in_progress 2020, s done -, s ancienne -'
+select essai('visiteur '||q,'anon',q,'42501') from (values ('select started_at from public.tasks'),('update public.tasks set started_at=now()'),('update public.tasks set started_at=null'),
+ ('insert into public.tasks(title,position,started_at) values(''x'',1,now())'),('select public.stamp_task_start()')) t(q);
+select essai(w||' '||q,w,q,case when q like 'select started_at%' then '0' else '42501' end) from (values ('A'),('B'),('M'),('F'),('X'),('vide')) u(w), (values ('select started_at from public.tasks'),('update public.tasks set started_at=now()'),
+ ('update public.tasks set started_at=null'),('insert into public.tasks(title,position,started_at) values(''x'',1,now())'),('select public.stamp_task_start()')) t(q);
+select essai(w||' '||q,w,q,'42501') from (values ('D'),('E')) u(w), (values ('update public.tasks set started_at=now()'),('update public.tasks set started_at=null where title=''s in_progress'''),('update public.tasks set started_at=started_at'),
+ ('update public.tasks set title=title,started_at=''2019-01-01'' where title=''s backlog'''),('insert into public.tasks(title,position,started_at) values(''x'',1,now())'),('insert into public.tasks(title,position,started_at) values(''x'',1,null)'),
+ ('select public.stamp_task_start()')) t(q);
+select essai('droits sur started_at de '||w,'post',format('V:select string_agg(p,'','') from unnest(array[''select'',''insert'',''update'',''references'']) p where has_column_privilege(%L,''public.tasks'',''started_at'',p)',w),r) from (values ('anon',null),('authenticated','select')) t(w,r);
+select essai('lu par les admins',w,'V:select extract(year from started_at) from public.tasks where title=''s in_progress''','2020') from (values ('D'),('E')) u(w);
+-- Même si le droit d'écrire la colonne était accordé, la base garde la main.
+grant insert (started_at), update (started_at) on public.tasks to authenticated;
+select essai(w||', droit accordé, '||q,w,'update public.tasks set '||q||' where title like ''s %''',r) from (values ('A','0'),('M','0'),('F','0'),('D','5'),('E','5')) u(w,r), (values ('started_at=now()'),('started_at=null'),('started_at=''2019-01-01'',title=title')) t(q);
+select essai('admin, droit accordé, création','D','insert into public.tasks(title,position,started_at) values(''s créée'',30,now())','1'),
+ essai('carte créée sans départ','D','V:select count(started_at) from public.tasks where title=''s créée''','0');
+delete from public.tasks where title='s créée';
+revoke insert (started_at), update (started_at) on public.tasks from authenticated;
+select essai('aucun départ n''a bougé','post','V:select public.departs()',:'DEPARTS');
+-- Ni la base, ni un admin, ni un blocage ne change l'heure d'une carte qui reste En cours.
+select essai(w||', '||q,w,'update public.tasks set '||q||' where title in (''s in_progress'',''s ancienne'')','2'),
+ essai('départs gardés après '||w||' '||q,'post','V:select public.departs()',:'DEPARTS')
+from (values ('D','description=''d'''),('E','model=''sonnet'''),('D','status=status'),('post','blocked=true'),('post','blocked=false'),('post','agent=''w2'''),('post','position=position+0.25'),
+ ('post','status=''in_progress'''),('post','started_at=now()'),('post','started_at=null'),('post','status=''in_progress'',started_at=''2019-01-01''')) t(w,q);
+select essai(w||' ne passe rien En cours',w,'update public.tasks set status=''in_progress'' where title=''s ready''',r) from (values ('A','0'),('F','0'),('D','42501 deplacement_interdit'),('E','42501 deplacement_interdit'),('anon','42501')) t(w,r);
+select essai('admin, '||s||' reste sans départ','D',format('update public.tasks set status=%L where title=''s backlog''',s),'1'),
+ essai('pas de départ en '||s,'post','V:select public.departs()',:'DEPARTS') from (values ('ready'),('backlog')) t(s);
+-- Dans les deux sens, de chaque colonne : effacée à la sortie, posée à l'entrée, jamais reprise.
+select essai('coordinateur, '||n||' sort vers '||s,'post',format('update public.tasks set status=%L,started_at=''2019-01-01'' where title=%L',s,n),'1'),
+ essai('sans départ, '||n||' en '||s,'D',format('V:select status||'' ''||count(started_at) from public.tasks where title=%L group by status',n),s||' 0'),
+ essai('coordinateur, '||n||' revient de '||s,'post',format('update public.tasks set status=''in_progress'',started_at=''2019-01-01'' where title=%L',n),'1'),
+ essai('départ neuf, '||n||' venue de '||s,'D',format('V:select started_at=updated_at from public.tasks where title=%L',n),'true')
+from (values ('s in_progress'),('s ancienne'),('s backlog')) c(n), (values ('ready'),('backlog'),('done')) t(s);
+select essai('coordinateur, passe et bloque','post','update public.tasks set status=''in_progress'',blocked=true where title=''s ready''','1'),
+ essai('bloquée, départ posé','D','V:select blocked and started_at=blocked_at from public.tasks where title=''s ready''','true');
+drop function public.departs();
+delete from public.tasks where title like 's %';
 -- COMMENTAIRES : les admins lisent et écrivent en leur nom, le coordinateur écrit pour un agent.
 create table public.depart as select * from public.tasks;
 create function public.com(cols text default '', vals text default '', t text default '70000000-0000-4000-8000-000000000007') returns text language sql as
