@@ -326,6 +326,14 @@ form.cherche>label{display:block;font-weight:600;margin-bottom:8px}
 .etapes{padding:24px 0 56px}.etapes ol{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:28px 0 0;padding:0}
 .etapes li{counter-increment:n;border-top:3px solid var(--encre);padding-top:16px}.etapes li::before{content:counter(n);display:block;font-weight:800;font-size:1.6rem;margin-bottom:8px}.etapes p{margin:8px 0 0}
 body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}body.avec-rapport .accroche{grid-template-columns:1fr;max-width:840px;margin:0 auto;padding:8px 0 28px}body.avec-rapport .accroche h1,body.avec-rapport .chapeau{display:none}
+/* Rapport ouvert : en haut, seulement la barre de recherche sur une ligne ; l'adresse est dans la fiche d'identité */
+body.avec-rapport .accroche{padding:2px 0 16px}
+body.avec-rapport .accroche .indice,body.avec-rapport .accroche .choc,body.avec-rapport .accroche .pour-qui,body.avec-rapport form.cherche>label{display:none}
+body.avec-rapport form.cherche{max-width:none}
+body.avec-rapport .saisie{flex-direction:row!important;gap:8px}
+body.avec-rapport .saisie input{min-height:44px;font-size:1rem}
+body.avec-rapport .saisie .btn{min-height:44px;padding:0 18px;white-space:nowrap;width:auto}
+body.avec-rapport .titre-rapport.identite{border-top:0;padding-top:26px}
 /* Rapport : une colonne de lecture */
 .rapport{max-width:880px;display:none}
 .titre-rapport{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:32px;border-top:3px solid var(--encre)}
@@ -999,13 +1007,14 @@ async function initMiniCarte(ctx){
       {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
       {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff6a2b','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
       ...noms];
-    miniCarte=new maplibregl.Map({container:el,style:st,center:[ctx.lon,ctx.lat],zoom:ville?13:17.6,pitch:ville?0:52,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
-    miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.42,position:[1.4,215,35]})}catch(e){}});
+    miniCarte=new maplibregl.Map({container:el,style:st,center:[ctx.lon,ctx.lat],zoom:ville?13:16.5,pitch:ville?0:45,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
+    miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.35,position:[1.4,215,35]})}catch(e){}});
+    const replier=()=>{const a=el.querySelector('.maplibregl-ctrl-attrib');if(a){a.classList.remove('maplibregl-compact-show');a.removeAttribute('open')}};miniCarte.once('idle',replier);setTimeout(replier,1500);
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
-    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?52:0,bearing:v==='3d'?-25:0,duration:900});
+    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?45:0,bearing:v==='3d'?-25:0,duration:900});
       document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
     await new Promise(r=>miniCarte.loaded()?r():miniCarte.once('load',r));
-  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:17.6,pitch:ville?0:52,bearing:-25});
+  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:16.5,pitch:ville?0:45,bearing:-25});
   if(ville){miniCarte.getSource('bati').setData({type:'FeatureCollection',features:[]});miniCarte.getSource('bien').setData({type:'FeatureCollection',features:[]});return}
   const d=0.0013,u=`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&SRSNAME=EPSG:4326&OUTPUTFORMAT=application/json&BBOX=${ctx.lat-d},${ctx.lon-d},${ctx.lat+d},${ctx.lon+d},urn:ogc:def:crs:EPSG::4326&COUNT=400`;
   let fs=[];try{const r=await j(u,12000);fs=(r.features||[]).filter(f=>f.geometry)}catch(e){}
@@ -1015,7 +1024,7 @@ async function initMiniCarte(ctx){
   miniCarte.getSource('bati').setData({type:'FeatureCollection',features:fs.filter(f=>f!==cible)});
   miniCarte.getSource('bien').setData({type:'FeatureCollection',features:cible?[cible]:[]});
   if(R){R.bat3d=cible?cible.properties:null;renderIdentite()}
-  if(cible){const[cx,cy]=centre(cible.geometry);miniCarte.jumpTo({center:[cx,cy]})}
+  if(cible){const[cx,cy]=centre(cible.geometry);miniCarte.jumpTo({center:[cx,cy],zoom:16.5,pitch:45,bearing:-25,padding:{top:40,bottom:0,left:0,right:0}})}
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let t0=null;const tour=t=>{if(t0===null)t0=t;miniCarte.setBearing(-25+((t-t0)/1000)*6%360);if((t-t0)<20000)miniTour=requestAnimationFrame(tour);else miniTour=null};miniTour=requestAnimationFrame(tour)}
 }
 function renderIdentite(){

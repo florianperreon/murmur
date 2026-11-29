@@ -311,6 +311,55 @@ $$;
 revoke all on function public.read_opinion(uuid) from public, anon, authenticated;
 grant execute on function public.read_opinion(uuid) to anon, authenticated;
 
+-- EFFACEMENT AUTOMATIQUE, par le planificateur de la base seul : aucun compte ne peut le lancer.
+-- Journal : l'heure de chaque passage et le nombre de demandes effacées, rien sur elles.
+create table if not exists public.erasures (
+  id               bigint generated always as identity primary key,
+  ran_at           timestamptz not null default now(),
+  requests_erased  integer not null check (requests_erased >= 0)
+);
+alter table public.erasures enable row level security;
+revoke all on public.erasures from public, anon, authenticated, service_role;
+
+-- La durée de trois mois n'est écrite qu'ici : une demande part le jour, à Paris, où elle les atteint, avis
+-- publié ou non. Au plus 500 par passage, le reste au suivant. Tout ou rien : une erreur n'efface rien.
+-- Les fichiers photo ne s'effacent pas par SQL : ils passent dans orphan_photos().
+create or replace function public.erase_expired_requests() returns integer
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  n integer;
+begin
+  with expired as (
+    select d.id from public.requests d
+    where (d.created_at at time zone 'Europe/Paris')::date + interval '3 months' <= (now() at time zone 'Europe/Paris')::date
+    order by d.created_at limit 500
+  )
+  delete from public.requests d using expired e where d.id = e.id;
+  get diagnostics n = row_count;
+  insert into public.erasures (requests_erased) values (n);
+  return n;
+end $$;
+revoke all on function public.erase_expired_requests() from public, anon, authenticated, service_role;
+
+-- Chaque nuit à 23 h 10 UTC, 0 h 10 ou 1 h 10 à Paris. Même nom : la tâche est remplacée, jamais doublée.
+-- Pour l'arrêter : select cron.alter_job(jobid, active := false) from cron.job where jobname = 'erase-expired-requests';
+do $$ begin
+  if not exists (select 1 from pg_extension where extname = 'pg_cron')
+     and exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension pg_cron with schema pg_catalog;
+    grant usage on schema cron to postgres;
+    grant all privileges on all tables in schema cron to postgres;
+  end if;
+  if to_regnamespace('cron') is null then
+    raise exception 'pg_cron absent : l''effacement automatique ne serait pas planifié';
+  end if;
+  if has_schema_privilege('anon', 'cron', 'usage') or has_schema_privilege('authenticated', 'cron', 'usage') then
+    raise exception 'le schéma cron est ouvert aux comptes du site';
+  end if;
+  perform cron.schedule('erase-expired-requests', '10 23 * * *', 'select public.erase_expired_requests()');
+end $$;
+
 -- ROADMAP, pour les admins seulement.
 
 -- Une ligne par compte. is_admin ne se change que dans le tableau de bord Supabase (Table Editor >
