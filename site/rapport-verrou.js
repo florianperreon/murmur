@@ -49,7 +49,7 @@ function peindre() {
   $('t-gate').textContent = ouvert ? 'Rapport complet' : 'Aperçu gratuit';
   $('gate-etat').textContent = ouvert ? 'Offert pour ce bien, jusqu’à la fermeture de cet onglet. Rien n’a été débité.'
     : `${n ? `${n} chapitre${n > 1 ? 's' : ''} sur ${liste.length} avec une alerte ou un point de vigilance. ` : ''}La synthèse et le premier chapitre sont lisibles, et vos documents peuvent être déposés. Le rapport complet ouvre les ${liste.length - 1} autres chapitres, votre liste pour la visite et ce qui entoure le bien.`;
-  $('gate-prix').textContent = `${euros(OFFRES[1].total)} le rapport, ${euros(OFFRES[3].unite)} l’un pour trois.`;
+  $('gate-prix').textContent = `${euros(OFFRES[1].total)} le rapport, ${euros(OFFRES[3].total)} les 3, ${euros(OFFRES[10].total)} les 10.`;
   $('gate-actions').hidden = Boolean(ouvert);
   $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent} ${ouvert ? 'Rapport complet.' : 'Aperçu gratuit.'}`;
   if (ouvert && !ouvert.vu) {
