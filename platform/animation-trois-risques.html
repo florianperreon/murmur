@@ -266,7 +266,8 @@ function creerScene1(CANVAS) {
     }
     return out;
   }
-  const tracerVoiles = (liste) => { for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } };
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
 
   // ---------------------------------------------------------------- fissures
   let graine = 4413;
@@ -728,7 +729,8 @@ function creerScene2(CANVAS) {
     }
     return out;
   }
-  const tracerVoiles = (liste) => { for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } };
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
 
   // ---------------------------------------------------------------- carte thermique
   // tuiles carrées posées sur les faces visibles, rangées par bande de niveau (par leur point le plus haut)
@@ -1515,7 +1517,8 @@ function creerScene3(CANVAS) {
     }
     return out;
   }
-  const tracerVoiles = (liste) => { for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } };
+  // le gommage des tranches se sert du remplissage courant : on rend celui d'avant, sinon il ne gommerait plus qu'à moitié
+  const tracerVoiles = (liste) => { if (!liste.length) return; const avant = ctx.fillStyle; for (const [p, c] of liste) { ctx.fillStyle = c; ctx.fill(p); } ctx.fillStyle = avant; };
 
   // ---------------------------------------------------------------- moisissures et salpêtre, épurés
   let graine2 = 9031;
