@@ -157,6 +157,9 @@ const PARTIES = [
   { cle: 'environnement', titre: 'Environnement proche', source: 'Géorisques.', lire: environnement, montrer: montrerEnvironnement },
 ];
 
+/** Les titres des parties qui se lisent pour ce bien. */
+export const rubriques = (ctx) => PARTIES.filter((p) => !p.bloque?.(ctx)).map((p) => p.titre);
+
 // --- Ouverture d'une partie ---
 // data-etat : 'a-lire', 'lecture', 'panne', 'ok' (seules les parties « ok » s'impriment).
 async function ouvrir(p) {

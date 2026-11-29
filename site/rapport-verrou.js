@@ -4,7 +4,8 @@ import { afficherSynthese, creer } from './rapport-affichage.js';
 import { icone } from './rapport-icones.js';
 import { bandeauApercu } from './bandeau.js';
 import { aRegarder } from './rapport-chapitres.js';
-import { surDossier } from './rapport-dossier.js';
+import { dossier, surDossier } from './rapport-dossier.js';
+import { rubriques } from './rapport-autour.js';
 import { OFFRES, accepterLien, demandeDe, euros, lienTarifs, mesurer, noter, trouver } from './guichet.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,8 +16,28 @@ const bouton = creer('a', 'bouton debloquer', 'Débloquer le rapport');
 bouton.setAttribute('aria-describedby', 'gate-prix');
 const pose = creer('div', 'verrou verrou-bouton', bouton);
 const verrou = (texte) => creer('p', 'verrou', icone('cadenas'), creer('span', '', texte));
-$('visite').append(verrou('Dans le rapport complet : ce qu’il faut regarder sur place, et demander au vendeur.'));
-$('autour').append(verrou('Dans le rapport complet : la carte, le bâtiment, le sol, l’énergie, les prix de vente et l’environnement proche.'));
+const visiteDit = verrou(''), visiteFloue = creer('div', 'verrou verrou-themes visite-liste');
+const autourDit = verrou(''), autourFlou = creer('div', 'verrou verrou-themes rubriques');
+$('visite').append(visiteDit, visiteFloue);
+$('autour').append(autourDit, autourFlou);
+
+// Les thèmes restent écrits, leur contenu est un faux texte flouté : rien à lire, à cocher ni à copier dessous.
+const FAUX = ['Cette ligne se lit dans le rapport complet de ce bien.', 'La suite est à débloquer avec le rapport complet.', 'Une autre ligne, dans le rapport complet de ce bien.', 'Le reste est dans le rapport complet.'];
+function lignesFloues(n) {
+  const ul = creer('ul', 'flou', ...FAUX.slice(0, n).map((t) => creer('li', '', t)));
+  ul.setAttribute('aria-hidden', 'true');
+  return ul;
+}
+function peindreThemes() {
+  // Les colonnes de la vraie liste, déjà sans celles qui seraient vides.
+  const colonnes = [...$('visite-liste').querySelectorAll('.visite-colonne')].map((c) => ({ titre: c.querySelector('h3').textContent, n: c.querySelectorAll('li').length }));
+  visiteFloue.replaceChildren(...colonnes.map((c) => creer('div', 'visite-colonne', creer('h3', '', c.titre), lignesFloues(c.n))));
+  visiteDit.lastChild.textContent = colonnes.length ? 'Les lignes à cocher sont dans le rapport complet.' : 'Rien de particulier à vérifier en plus des diagnostics obligatoires.';
+  const titres = dossier.pret ? rubriques(dossier) : [];
+  autourFlou.replaceChildren(...titres.map((t) => creer('div', 'rubrique', creer('h3', '', t), lignesFloues(2))));
+  autourDit.lastChild.textContent = 'La carte et ces données sont dans le rapport complet.';
+}
+new MutationObserver(peindreThemes).observe($('visite-liste'), { childList: true });
 
 surDossier((d) => { if (!d.pret) bandeauApercu(); }); // nouvelle recherche
 
@@ -49,11 +70,12 @@ function peindre() {
     if (cache) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
   }
   if (!ouvert) for (const c of liste.slice(1)) $(`ch-${c.cle}`).open = false;
+  peindreThemes();
   bandeauApercu(ouvert ? null : lienTarifs(d));
   for (const a of [bouton, ...document.querySelectorAll('a[data-tarifs]')]) a.href = lienTarifs(d);
   $('t-gate').textContent = ouvert ? 'Rapport complet' : 'Aperçu gratuit';
   $('gate-etat').replaceChildren(...(ouvert ? ['Offert pour ce bien, jusqu’à la fermeture de cet onglet. Rien n’a été débité.']
-    : [`${n ? `${n} point${n > 1 ? 's' : ''} sur ${liste.length} en alerte ou en vigilance. ` : ''}La synthèse et le premier point sont lisibles, et vos documents peuvent être déposés. Le rapport complet ouvre les ${liste.length - 1} autres points`, creer('span', 'si-acheteur', ', votre liste pour la visite'), ' et ce qui entoure le bien.']));
+    : [`${n ? `${n} point${n > 1 ? 's' : ''} sur ${liste.length} en alerte ou en vigilance. ` : ''}La synthèse et le premier point sont lisibles, et vos documents peuvent être déposés. Le rapport complet ouvre les ${liste.length - 1} autres points, ce qui est attendu de chaque diagnostic`, creer('span', 'si-acheteur', ', votre liste pour la visite'), ' et ce qui entoure le bien.']));
   $('gate-prix').textContent = `${euros(OFFRES[1].total)} le rapport, ${euros(OFFRES[3].total)} les 3, ${euros(OFFRES[10].total)} les 10.`;
   $('gate-actions').hidden = Boolean(ouvert);
   $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent} ${ouvert ? 'Rapport complet.' : 'Aperçu gratuit.'}`;
