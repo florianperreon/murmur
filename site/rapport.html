@@ -57,12 +57,12 @@
         <div class="vue-boite">
           <div id="vue-carte" class="vue-carte"></div>
           <p class="vue-legende"><i></i><span id="vue-legende"></span></p>
+          <details id="vue-mentions" class="vue-mentions"><summary><span aria-hidden="true">i</span><span class="hors-ecran">Sources de la carte</span></summary><p id="vue-source"></p></details>
           <div class="vue-bas">
             <div id="vue-choix" class="vue-choix" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true"><span>3D</span></button><button type="button" data-vue="dessus" aria-pressed="false"><span>Vue du dessus</span></button></div>
             <a id="google-maps" class="vue-maps" target="_blank" rel="noopener noreferrer"><span>Google Maps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg></span><span class="hors-ecran"> : chercher l’adresse (nouvel onglet)</span></a>
           </div>
         </div>
-        <figcaption id="vue-source"></figcaption>
       </figure>
       <div class="identite">
         <h1 id="titre" tabindex="-1">Quel logement regardez-vous&nbsp;?</h1>
@@ -107,7 +107,6 @@
             <div class="jauge"><div id="jauge"></div><p id="bilan" class="bilan"></p></div>
             <div class="synthese-texte">
               <p id="phrase" class="phrase"></p>
-              <ul id="comptes" class="comptes"></ul>
               <a class="bouton petit" href="#" data-vers="visite">Préparer ma visite</a>
             </div>
           </div>
@@ -174,7 +173,7 @@
   <dialog id="scan" class="scan" aria-labelledby="scan-titre" aria-describedby="scan-lieu">
     <p id="scan-titre" class="scan-sur">Analyse du bien</p>
     <p id="scan-lieu" class="scan-lieu"></p>
-    <p class="scan-pastille"><i aria-hidden="true"></i><span id="scan-compte"></span></p>
+    <p id="scan-pastille" class="scan-pastille"><i aria-hidden="true"></i><span id="scan-compte"></span></p>
     <div id="scan-scene" class="scan-scene"></div>
     <p id="scan-lent" hidden>Une source tarde. Le rapport s’ouvrira même sans elle.</p>
     <button type="button" id="scan-passer" autofocus>Passer</button>
