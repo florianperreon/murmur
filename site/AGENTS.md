@@ -39,6 +39,12 @@ affiché reste celui du site tant que l'équipe n'a pas tranché. Ce qui est sim
 la maquette (compte, paiement, promesses) est fait pour de vrai, ou signalé comme
 absent, jamais simulé en ligne.
 
+Exception décidée par l'utilisateur (29/11/2026) : le **faux guichet**, pour mesurer
+l'envie de payer. Aucun champ de carte ni donnée de paiement, jamais. Après le clic sur
+« Payer », la page dit aussitôt que rien n'est débité et que le paiement n'est pas
+ouvert, et offre le rapport. Pas de faux reçu, de promotion sans prix de référence, de
+compteur ni d'urgence inventés.
+
 ## Qui change les règles
 
 **Seul le coordinateur modifie les règles** : tous les `AGENTS.md` et `CLAUDE.md`,

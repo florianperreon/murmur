@@ -38,6 +38,9 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Fonctionnalité | Visiteur | Résident | Expert | Admin | État |
 |---|---|---|---|---|---|
 | Voir le rapport d'une adresse (données publiques) | Oui | Oui | Oui | Oui | Fait |
+| Aperçu du rapport, puis rapport complet après le faux guichet (rien n'est vendu ni débité) | Oui | Oui | Oui | Oui | En cours |
+| Être mesuré sans cookie (étapes du parcours) ; enregistrement de visite seulement après accord | Oui | Oui | Oui | Oui | En cours |
+| Voir les mesures et enregistrements | Non | Non | Non | Non | En cours (tableau de bord PostHog de l'équipe, hors du site) |
 | Enregistrer une analyse (adresse, position, commune, date, nombre de points ; 50 par compte) | Non | Siennes | Siennes | Siennes | Fait |
 | Voir, rouvrir, supprimer une analyse enregistrée | Non | Siennes | Siennes | Siennes | Fait |
 | Voir les analyses des autres | Non | Non | Non | Non | Fait |
