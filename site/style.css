@@ -32,7 +32,7 @@
 }
 @media print { :root { --fond: #fff; --nuit: #fff; --nuit-encre: #000; --nuit-doux: #333; --ombre-tuile: 0 0 0 1px #999; } }
 /* Les mêmes noms, aux couleurs de la nuit : tout ce qui vit dedans suit sans règle de plus. */
-.haut, .page:has(> .entete), main > section.entree:not(.doc-page-seule), footer, #zoom {
+.haut, .page:has(> .entete), main > section.entree:not(.doc-page-seule), footer, #zoom, .encadre {
   --fond: var(--nuit); --carte: var(--nuit-haut); --creux: var(--nuit-creux); --teinte: var(--nuit-creux); --attention-pale: var(--nuit-creux); --encre: var(--nuit-encre); --doux: var(--nuit-doux); --trait: var(--nuit-trait); --contour: var(--nuit-contour);
   --lien: var(--nuit-encre); --focus: var(--nuit-attention); --ok: var(--nuit-ok); --attention: var(--nuit-attention); --urgent: var(--nuit-urgent); --trace: var(--nuit-ok);
   background: var(--fond); color: var(--encre); color-scheme: dark;
