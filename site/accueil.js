@@ -20,3 +20,9 @@ const annonce = brancherAnnonce(brancherRecherche({
   surAdresse: (adresse) => { location.href = `rapport.html#${fragmentAdresse(adresse)}`; },
   surLien: (lien) => annonce.ouvrirLien(lien),
 }));
+
+// L'exemple de lien passe par le même chemin qu'un lien collé.
+const champ = document.getElementById('adresse');
+for (const bouton of document.querySelectorAll('[data-lien]')) {
+  bouton.addEventListener('click', () => { champ.value = bouton.dataset.lien; champ.form.requestSubmit(); });
+}
