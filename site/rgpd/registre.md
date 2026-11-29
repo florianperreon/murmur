@@ -64,7 +64,8 @@ contrat.
   fragment, que GitHub ne reçoit pas ; `no-referrer` ; rapport non indexé.
 - **Session** : jetons Google, nom et photo retirés de ce que le navigateur garde ;
   session de l'expert limitée à l'onglet.
-- HTTPS : GitHub Pages et Supabase. Journaux d'accès aux données : [à confirmer].
+- HTTPS : Supabase et PostHog ; GitHub Pages aussi, dès que le certificat de previo.immo est en service
+  et « Enforce HTTPS » coché. D'ici là, les pages et le code arrivent en http : écart connu. Journaux d'accès aux données : [à confirmer].
 
 ## Fiche 1. Comptes, par e-mail ou avec Google
 
@@ -187,6 +188,8 @@ navigateur seulement. Autres stockages du navigateur (connexion, saisie du formu
 cartes déjà lues) : liste dans
 [legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
 technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
+Ces stockages sont propres à chaque adresse : ceux de florianperreon.github.io (avant le 29 novembre 2026)
+n'ont pas suivi à previo.immo et restent dans le navigateur, service worker compris.
 
 ## Fiche 8. Lecture locale d'annonces et de PDF
 
@@ -309,7 +312,9 @@ relire à la main.
 5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
 6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic.
 7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
-8. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
+8. previo.immo en http tant que le certificat n'est pas émis et HTTPS imposé : pages modifiables en route,
+   mot de passe compris. Ne pas diffuser le lien avant.
+9. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
    dépôt, comptes rendus publiés avec un prénom) et les e-mails reçus par l'équipe.
 
 ## À faire valider par un juriste
@@ -324,6 +329,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
 | 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
 | 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
