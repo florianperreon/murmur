@@ -64,7 +64,6 @@ export function afficherIdentite(ctx, resultats) {
   $('pastilles').replaceChildren(...l.map((p) => creer('li', '', icone(p.sorte), p.texte)));
   $('pastilles').hidden = $('pastilles-note').hidden = !l.length;
   $('pastilles-note').textContent = note;
-  if (resultats) $('google-maps').href = `https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
 }
 
 const CONSTAT = 5, SIGNES = 5, QUESTIONS = 3;
@@ -121,7 +120,7 @@ export function afficherChapitres(chapitres, resultats, deja) {
   $('rapport-officiel').replaceChildren(...(officiel ? [lienExterne('Rapport officiel Géorisques pour cette position', officiel)] : []));
 }
 
-const ECHELLES = { adresse: 'Rapport à l’adresse', rue: 'Rapport à l’échelle de la rue', commune: 'Rapport à l’échelle de la commune' };
+const ECHELLES = { adresse: 'Rapport', rue: 'Rapport à l’échelle de la rue', commune: 'Rapport à l’échelle de la commune' };
 const IMPRECIS = {
   rue: 'Sans numéro de rue, les données sont lues à un seul point de la rue. Elles peuvent différer devant le logement.',
   commune: 'À l’échelle de la commune, la plupart des données ne disent rien du logement. Précisez l’adresse, en haut de la page, dès que vous l’avez.',
@@ -131,7 +130,7 @@ export function afficherTitre(ctx) {
   $('titre').textContent = ctx.libelle;
   document.title = `${ctx.libelle} · Rapport Previo`;
   const jour = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('meta').textContent = `${ECHELLES[ctx.echelle]} · ${jour}`;
+  $('meta').textContent = `${ECHELLES[ctx.echelle]} du ${jour}`;
   $('imprecis').textContent = IMPRECIS[ctx.echelle] ?? '';
   $('imprecis').hidden = !IMPRECIS[ctx.echelle];
 }

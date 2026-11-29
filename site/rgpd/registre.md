@@ -38,7 +38,7 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 |---|---|---|---|---|
 | Supabase Pte. Ltd. | Sous-traitant : base, comptes, photos | Singapour ; serveurs : Union européenne | Tout ce qui est gardé en ligne, les connexions | accord de traitement : à signer ; [sauvegardes : durée], sous-traitants ultérieurs (leur [liste](https://supabase.com/legal/subprocessors) date du 12 octobre 2026) |
 | GitHub, Inc. (GitHub Pages) | Sous-traitant ou responsable : à valider | États-Unis | Adresse IP, page demandée | Cadre UE–États-Unis déclaré par GitHub |
-| Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; la position du logement, si elle clique sur « Ouvrir dans Google Maps » | Vérification de l'application chez Google |
+| Google | Responsable de sa connexion et de Google Maps | États-Unis, Irlande | La connexion, si la personne la choisit ; l'adresse du logement, si elle clique sur la carte du bien (Google Maps) | Vérification de l'application chez Google |
 | Google (Gmail, société à confirmer) | Sous-traitant : boîte de contact ; à valider | États-Unis possibles | Les messages reçus et leurs réponses (fiche 11) | Adresse Gmail ordinaire : aucun accord de traitement signé ; qui lit la boîte, double authentification, lieux de traitement |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
@@ -285,7 +285,7 @@ Hors du code : GitHub Pages (hébergement) et Google (fenêtre de connexion ouve
 Supabase).
 
 Liens à cliquer, présents dans le JS, jamais appelés par le site : `www.google.com` (Google Maps, avec
-la position du logement), `aida.ineris.fr`,
+l'adresse du logement), `aida.ineris.fr`,
 `www.legifrance.gouv.fr`, `www.service-public.gouv.fr`, `ficheinfoterre.brgm.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
@@ -348,6 +348,7 @@ données et de demande de droits.
 | Date | Version du site | Changement |
 |---|---|---|
 | 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.43 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 11 : e-mails préparés (devis, mise en relation avec un expert, objets) ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.41 | Fiche 11 : adresse de contact ouverte (boîte Gmail), messages reçus ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.40 | Adresse previo.immo : http le temps du certificat, stockages de l'ancienne adresse ; pages de renvoi `/site/…` qui n'envoient rien ; publication par GitHub Actions (même hébergeur) ; aucune donnée en plus |
