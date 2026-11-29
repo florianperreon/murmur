@@ -472,7 +472,15 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .id-tags svg{width:15px;height:15px;color:var(--doux)}
 .id-actions{display:flex;flex-wrap:wrap;gap:8px}.id-actions a{text-decoration:none;display:inline-flex;align-items:center}
 .id-leg{position:absolute;right:8px;top:8px;z-index:2;margin:0;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;background:var(--carte);border:1px solid var(--trait);border-radius:8px;padding:4px 8px}.id-leg i{width:12px;height:12px;border-radius:3px;background:#ff5a1f}
-.titre-rapport.identite{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.id-carte{min-height:250px}
+.titre-rapport.identite{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;padding-top:22px}
+.id-carte{min-height:0;height:180px;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(12,18,34,.06),0 10px 28px rgba(12,18,34,.10);background:#f8f6f0}
+@media(max-width:760px){.id-carte{height:200px}}
+.id-fonds,.id-leg{backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);background:rgba(255,255,255,.72)!important;border:0!important;box-shadow:0 1px 3px rgba(12,18,34,.12)}
+.id-fonds{left:10px;bottom:10px;border-radius:999px;padding:2px}.id-fonds button{border-radius:999px;padding:4px 10px;font-size:.74rem}
+.id-fonds button[aria-pressed="true"]{background:#fff!important;color:var(--encre)!important;box-shadow:0 1px 2px rgba(12,18,34,.18)}
+.id-leg{right:10px;top:10px;border-radius:999px;font-size:.72rem;padding:3px 9px 3px 7px}.id-leg i{width:9px;height:9px;border-radius:50%}
+.identite #r-titre{font-size:clamp(1.25rem,2.2vw,1.55rem)}.id-tags li{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--carte)}.id-texte{gap:8px}
+#mini-carte .maplibregl-ctrl-bottom-right{transform:scale(.85);transform-origin:bottom right}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 /* Accueil : pour qui, et le chiffre qui pose le problème */
 .pour-qui{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
@@ -596,7 +604,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </div>
 <main id="rapport" class="page rapport" aria-live="polite">
   <div class="titre-rapport identite">
-    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D sur la vue aérienne, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p></div>
+    <div class="id-carte"><div id="mini-carte" role="img" aria-label="Le bien en 3D au milieu de son quartier, en orange"></div><div class="id-fonds" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true">3D</button><button type="button" data-vue="dessus" aria-pressed="false">Vue du dessus</button></div><p class="id-leg"><i></i>Le bien</p></div>
     <div class="id-texte"><h1 id="r-titre"></h1><ul class="id-tags" id="r-tags"></ul><p class="note" id="r-meta"></p><p id="r-enr" hidden></p>
     <div class="id-actions"><button class="secondaire petit" id="copier" type="button">Copier le lien</button><a class="secondaire petit" id="r-gmaps" target="_blank" rel="noopener" href="#">Ouvrir dans Google Maps</a></div></div>
   </div>
@@ -965,8 +973,10 @@ const ICO_T={type:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5
 function chargerMapLibre(){
   if(window.maplibregl)return Promise.resolve();
   if(chargerMapLibre.p)return chargerMapLibre.p;
-  chargerMapLibre.p=new Promise((ok,ko)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(c);
-    const sc=document.createElement('script');sc.src='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)});
+  /* même version que le fond de carte de la charte (FOND_MAPLIBRE), chargée une seule fois */
+  if(!document.querySelector(`link[href="${FOND_MAPLIBRE.css}"]`)){const c=document.createElement('link');c.rel='stylesheet';c.href=FOND_MAPLIBRE.css;document.head.appendChild(c)}
+  const deja=document.querySelector(`script[src="${FOND_MAPLIBRE.js}"]`);
+  chargerMapLibre.p=deja?new Promise((ok,ko)=>{if(window.maplibregl)return ok();deja.addEventListener('load',ok);deja.addEventListener('error',ko);setTimeout(()=>window.maplibregl?ok():null,8000)}):chargerScript(FOND_MAPLIBRE.js);
   return chargerMapLibre.p;
 }
 function dansAnneau(x,y,r){let d=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>y)!==(yj>y))&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)d=!d}return d}
@@ -978,22 +988,24 @@ async function initMiniCarte(ctx){
   const g=$('#r-gmaps');if(g)g.href=`https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
   if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}
   try{await chargerMapLibre()}catch(e){el.innerHTML='<p class="absent" style="padding:16px">Vue 3D indisponible.</p>';return}
-  const ortho='https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
-  const ville=ctx.mode==='commune';
+    const ville=ctx.mode==='commune';
   if(!miniCarte){
-    miniCarte=new maplibregl.Map({container:el,style:{version:8,sources:{ortho:{type:'raster',tiles:[ortho],tileSize:256,maxzoom:19,attribution:'© IGN'},bati:{type:'geojson',data:{type:'FeatureCollection',features:[]}},bien:{type:'geojson',data:{type:'FeatureCollection',features:[]}}},
-      layers:[{id:'ortho',type:'raster',source:'ortho'},
-        {id:'bien-fond',type:'fill',source:'bien',paint:{'fill-color':'#ff5a1f','fill-opacity':.45}},
-        {id:'bien-sol',type:'line',source:'bien',paint:{'line-color':'#ff5a1f','line-width':2.5}},
-        {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#f4f1ea','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.55}},
-        {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff5a1f','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}}]},
-      center:[ctx.lon,ctx.lat],zoom:ville?13:17.7,pitch:ville?0:50,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
-    miniCarte.addControl(new maplibregl.NavigationControl({showCompass:true,visualizePitch:true}),'top-left');
+    /* Fond « Papier » de la charte (carte-charte.json), sans numéros ni noms de quartier ; nos couches 3D posées avant les noms de rues */
+    let st;try{st=await (await fetch('carte-charte.json?v=20261129-1')).json()}catch(e){st={version:8,sources:{},layers:[{id:'fond',type:'background',paint:{'background-color':'#f8f6f0'}}]}}
+    st.sources.bati={type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'Bâtiments © IGN BD TOPO'};st.sources.bien={type:'geojson',data:{type:'FeatureCollection',features:[]}};
+    const base=st.layers.filter(l=>l.type!=='symbol'&&l.id!=='batiments'),noms=st.layers.filter(l=>l.type==='symbol'&&!['numeros','noms-quartiers'].includes(l.id));
+    st.layers=[...base,
+      {id:'bien-fond',type:'fill',source:'bien',paint:{'fill-color':'#ff5a1f','fill-opacity':.25}},
+      {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
+      {id:'bien',type:'fill-extrusion',source:'bien',paint:{'fill-extrusion-color':'#ff6a2b','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}},
+      ...noms];
+    miniCarte=new maplibregl.Map({container:el,style:st,center:[ctx.lon,ctx.lat],zoom:ville?13:17.6,pitch:ville?0:52,bearing:-25,attributionControl:{compact:true},cooperativeGestures:matchMedia('(pointer:coarse)').matches});
+    miniCarte.on('style.load',()=>{try{miniCarte.setLight({anchor:'viewport',color:'#ffffff',intensity:.42,position:[1.4,215,35]})}catch(e){}});
     const stop=()=>{if(miniTour){cancelAnimationFrame(miniTour);miniTour=null}};['mousedown','touchstart','wheel'].forEach(ev=>miniCarte.on(ev,stop));
-    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?50:0,bearing:v==='3d'?-25:0,duration:900});
+    document.querySelectorAll('.id-fonds button').forEach(b=>b.onclick=()=>{stop();const v=b.dataset.vue;miniCarte.easeTo({pitch:v==='3d'?52:0,bearing:v==='3d'?-25:0,duration:900});
       document.querySelectorAll('.id-fonds button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
     await new Promise(r=>miniCarte.loaded()?r():miniCarte.once('load',r));
-  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:17.7,pitch:ville?0:50,bearing:-25});
+  }else miniCarte.jumpTo({center:[ctx.lon,ctx.lat],zoom:ville?13:17.6,pitch:ville?0:52,bearing:-25});
   if(ville){miniCarte.getSource('bati').setData({type:'FeatureCollection',features:[]});miniCarte.getSource('bien').setData({type:'FeatureCollection',features:[]});return}
   const d=0.0013,u=`https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=BDTOPO_V3:batiment&SRSNAME=EPSG:4326&OUTPUTFORMAT=application/json&BBOX=${ctx.lat-d},${ctx.lon-d},${ctx.lat+d},${ctx.lon+d},urn:ogc:def:crs:EPSG::4326&COUNT=400`;
   let fs=[];try{const r=await j(u,12000);fs=(r.features||[]).filter(f=>f.geometry)}catch(e){}
