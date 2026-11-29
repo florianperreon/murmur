@@ -4,11 +4,36 @@
 .rapport > .bandeau { margin-top: 18px; }
 .hors-ecran { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.titre-rapport { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 24px; padding-top: clamp(24px, 4vw, 40px); }
-.titre-rapport > div:first-child { flex: 1 1 22ch; min-width: 0; }
+/* Fiche d'identité : la vue du bien à gauche, son titre et ses pastilles à droite. */
+.titre-rapport { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding-top: clamp(24px, 4vw, 40px); }
+.identite { flex: 1 1 22ch; min-width: 0; }
 .titre-rapport h1 { overflow-wrap: anywhere; }
+[data-etat=lecture] .titre-rapport h1, [data-etat=pret] .titre-rapport h1 { font-size: clamp(1.4rem, 2.8vw, 1.8rem); line-height: 1.15; letter-spacing: -.02em; }
 .titre-rapport .note { margin: 8px 0 0; }
-.outils { display: flex; flex-wrap: wrap; gap: 10px; }
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
+.pastilles li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 8px; border: 1px solid var(--trait); border-radius: var(--rayon-rond); background: var(--carte); font-size: .9rem; font-weight: 500; }
+.icone { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pastilles .icone { width: 22px; height: 22px; color: var(--doux); }
+.outils { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.vue { flex: 0 0 300px; min-width: 0; margin: 0; }
+.vue-boite { position: relative; height: 210px; border-radius: var(--rayon-tuile); overflow: hidden; background: var(--creux); box-shadow: var(--ombre-tuile); isolation: isolate; }
+.vue-carte { position: absolute; inset: 0; overflow: hidden; }
+/* Ce que MapLibre demande à sa propre feuille, qui n'est pas chargée. */
+.vue-carte canvas { position: absolute; inset: 0; } .vue-carte .maplibregl-canvas-container { width: 100%; height: 100%; }
+.vue-carte canvas:focus-visible { outline-offset: -4px; }
+@media (pointer: fine) { .vue-carte canvas { cursor: grab; } .vue-carte canvas:active { cursor: grabbing; } }
+.maplibregl-control-container, .maplibregl-canary { display: none; }
+.vue-plan { position: absolute; inset: 0; }
+.vue-plan img { position: absolute; max-width: none; filter: grayscale(.9) sepia(.22) saturate(.8) brightness(1.05) contrast(.88); }
+.vue-point { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border: 3px solid var(--carte); border-radius: 50%; background: var(--bien); }
+.vue-legende { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); margin: 0; padding: 4px 10px 4px 8px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); font-size: .8rem; font-weight: var(--gras); line-height: 1.3; }
+.vue-legende i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bien); }
+.vue-choix { position: absolute; left: 4px; bottom: 2px; z-index: 1; display: flex; }
+.vue-choix button { min-height: 44px; min-width: 44px; padding: 0 3px; border: 0; background: none; color: var(--doux); font: var(--gras) .8rem/1.3 var(--police); cursor: pointer; }
+.vue-choix span { display: block; padding: 4px 10px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
+.vue-choix [aria-pressed=true] span { background: var(--encre); color: var(--carte); }
+.vue-choix button:focus-visible { outline-offset: -4px; }
+.vue figcaption { margin-top: 6px; color: var(--doux); font-size: .8rem; }
 .annonce, .imprecis { margin: 16px 0 0; padding: 12px 16px; border-radius: var(--rayon-carte); background: var(--teinte); overflow-wrap: anywhere; }
 .annonce p { margin: 0; }
 .imprecis { background: var(--attention-pale); color: var(--encre); }
@@ -35,16 +60,21 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .partie { padding-top: 36px; scroll-margin-top: calc(var(--barre) - 12px); }
 .partie > h2 { margin-bottom: 14px; }
 .partie h2:focus, .chap h3:focus, .titre-rapport h1:focus { outline: none; }
-.bilan { margin: 0 0 14px; font-size: 1.15rem; }
-.bilan strong { font: var(--gras) 1.6rem/1 var(--titres); }
-.bilan .a-voir { color: var(--urgent); }
-.sum { list-style: none; margin: 0; padding: 0; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); overflow: hidden; }
-.sum li + li { border-top: 1px solid var(--trait); }
-.sum .ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 18px; color: inherit; text-decoration: none; }
-.sum .ligne:hover { background: var(--creux); }
-.sum .ligne:focus-visible { outline-offset: -4px; border-radius: var(--rayon-carte); }
-.sum b { font-weight: var(--gras); }
-/* Niveau : toujours écrit. Dans « En bref », une pastille ronde et le mot ; dans un chapitre, une étiquette pleine. */
+.chap-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; margin-bottom: 10px; }
+.chap-tete .lien { min-height: 44px; }
+#en-bref { scroll-margin-top: calc(var(--barre) + 12px); }
+.synthese { display: flex; align-items: center; gap: 20px 30px; margin-bottom: 14px; padding: 22px 26px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); }
+.jauge { flex: 0 0 190px; text-align: center; }
+.jauge svg { display: block; width: 100%; height: auto; }
+.jauge path { fill: none; stroke: var(--aplat); stroke-width: 16; }
+.bilan { margin: 6px 0 0; font-size: .95rem; line-height: 1.35; }
+.bilan .a-voir { display: block; margin: -58px 0 12px; font: var(--gras) 2.6rem/1 var(--titres); }
+.synthese .a-voir { color: var(--urgent); }
+.synthese:not(:has(.jauge .n-alerte)) .a-voir { color: var(--attention); }
+.synthese-texte { flex: 1; min-width: 0; }
+.phrase { margin: 0; font: var(--gras) clamp(1.1rem, 2vw, 1.3rem)/1.35 var(--titres); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.comptes { display: flex; flex-wrap: wrap; gap: 2px 16px; list-style: none; margin: 10px 0 14px; padding: 0; font-size: .9rem; }
+/* Niveau : toujours écrit. Dans la synthèse, une pastille ronde et le mot ; dans un chapitre, une étiquette pleine. */
 .niv { font-weight: var(--gras); white-space: nowrap; }
 .niv::before { content: ''; display: inline-block; width: .6em; height: .6em; margin-right: .4em; border-radius: var(--rayon-rond); vertical-align: .05em; background: var(--aplat); }
 .n-alerte { --aplat: var(--urgent-aplat); color: var(--urgent); } .n-vigilance { --aplat: var(--attention-aplat); color: var(--attention); } .n-document { --aplat: var(--document-aplat); color: var(--doux); }
@@ -58,9 +88,21 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .legende summary, .constat summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--lien); text-decoration: underline; cursor: pointer; }
 .legende dl { margin: 4px 0 0; } .legende dd:last-child { margin-bottom: 0; }
 
-.chap { margin: 0 0 18px; padding: 18px 22px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); scroll-margin-top: calc(var(--barre) + 12px); overflow-wrap: anywhere; }
-.chap header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; margin-bottom: 12px; }
-.chap h3 { font-size: 1.3rem; font-weight: var(--gras); letter-spacing: -.01em; }
+.chap { margin: 0 0 10px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); scroll-margin-top: calc(var(--barre) + 12px); overflow-wrap: anywhere; }
+.chap > summary { display: flex; align-items: center; gap: 10px 16px; padding: 14px 18px; border-radius: var(--rayon-tuile); list-style: none; cursor: pointer; }
+.chap > summary::-webkit-details-marker { display: none; }
+.chap > summary:hover { background: var(--creux); }
+.chap > summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -4px 4px 0 2px; border: solid var(--doux); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chap[open] > summary::after { margin-top: 6px; transform: rotate(-135deg); }
+.ico { position: relative; flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: var(--rayon-tuile); background: var(--pale, var(--fond)); }
+.ico .icone { width: 36px; height: 36px; }
+.ico .icone + .icone { position: absolute; right: -5px; bottom: -5px; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--carte); box-shadow: var(--ombre-tuile); stroke-width: 2.4; }
+.chap .ico { color: var(--doux); } .chap .ico.n-alerte { color: var(--urgent); } .chap .ico.n-vigilance { color: var(--attention); } .chap .ico.n-sans { color: var(--ok); }
+.ico.n-alerte { --pale: var(--urgent-pale); } .ico.n-vigilance { --pale: var(--attention-pale); } .ico.n-document { --pale: var(--avertissement); } .ico.n-sans { --pale: var(--teinte); }
+.chap-texte { flex: 1; min-width: 0; }
+.chap h3 { font-size: 1.1rem; }
+.resume { display: block; margin-top: 3px; color: var(--doux); font-size: .94rem; line-height: 1.4; }
+.corps { padding: 2px 22px 20px 94px; }
 .chap h4 { margin: 0 0 2px; font: var(--gras) 1rem/1.4 var(--police); }
 .chap p { margin: 0; }
 .chap ul { margin: 4px 0 0; padding-left: 20px; }
@@ -76,8 +118,17 @@ body:has(#documents:empty) .nav-documents { display: none; }
 
 @media (max-width: 600px) {
   .r-nav { margin: 14px calc(-1 * var(--marge)) 0; padding: 0 var(--marge); }
-  .sum .ligne { padding: 11px 14px; }
-  .chap { padding: 16px; }
+  .synthese { flex-direction: column; align-items: stretch; padding: 18px; }
+  .jauge { flex: none; width: 190px; align-self: center; }
+  .synthese .bouton { width: 100%; }
+  .titre-rapport { gap: 14px; }
+  .vue { flex: 1 0 100%; }
+  .chap > summary { display: grid; grid-template-columns: 52px 1fr auto; padding: 14px; }
+  .ico { width: 52px; height: 52px; grid-row: span 2; align-self: start; } .ico .icone { width: 31px; height: 31px; }
+  .chap-texte { grid-column: 2; }
+  .chap > summary .niv { grid-column: 2; grid-row: 2; justify-self: start; }
+  .chap > summary::after { grid-column: 3; grid-row: 1; }
+  .corps { padding: 2px 16px 16px; }
   .outils { width: 100%; }
   .outils .bouton { flex: 1; }
   .chap li, .legende dd { font-size: 1rem; }
@@ -86,16 +137,18 @@ body:has(#documents:empty) .nav-documents { display: none; }
 @media print {
   @page { margin: 14mm; }
   body { font-size: 10pt; }
-  .liens, .outils, .autre, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
+  .vue, .chap-tete .lien, .synthese .bouton, .chap > summary::after, .ico, .resume, .liens, .outils, .autre, .r-nav, .pannes button, .vers-expert, .rapport .suite-photos, .pied-liens, .legende summary, .constat summary { display: none !important; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
   .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
+  .chap > summary, .corps { padding: 0; }
+  .chap > summary { justify-content: space-between; margin-bottom: 4pt; }
+  .synthese { padding: 10pt 12pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
   .constat details { margin: 0; }
   .chap li { margin-bottom: 0; }
   .bloc { margin-top: 6pt; }
   .legende { break-inside: avoid; }
-  .chap header, h2, h3, h4 { break-after: avoid; }
+  .chap > summary, h2, h3, h4 { break-after: avoid; }
   .constat { padding: 0; }
-  .sum { break-inside: avoid; }
-  .niv, .chap, .bilan strong { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .niv, .chap, .jauge, .bilan strong { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
