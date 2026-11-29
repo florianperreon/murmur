@@ -35,7 +35,7 @@ Le dossier `platform` (« Previo ») est la maquette de référence, comme un fi
 Figma : le site se construit à partir d'elle, contenu, présentation et code. Il
 appartient à un coéquipier : **lecture seule**. On copie ce qu'on reprend dans
 `site/` ; aucune page du site ne renvoie vers lui ni n'en charge un fichier. Le nom
-affiché reste celui du site tant que l'équipe n'a pas tranché. Ce qui est simulé dans
+affiché est **Previo** (décision du 29/11/2026, domaine previo.immo). Ce qui est simulé dans
 la maquette (compte, paiement, promesses) est fait pour de vrai, ou signalé comme
 absent, jamais simulé en ligne.
 

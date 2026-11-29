@@ -53,7 +53,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Créer un compte (toujours résident) | Oui | – | – | – | Fait |
 | Créer un compte ou se connecter avec Google (toujours résident) | Oui | Oui | Oui | Oui | Fait |
 | Se connecter, se déconnecter | Oui | Oui | Oui | Oui | Fait |
-| Supprimer son propre compte | Non | Le sien | Le sien | Le sien | Prévu (à la main dans Supabase) |
+| Supprimer son propre compte, avec ses demandes, photos et analyses (confirmation par mot de passe ou Google) | Non | Le sien | Le sien | Le sien | En cours |
 | Voir la liste des comptes | Non | Non | Non | Oui | Prévu (tableau de bord Supabase) |
 | Donner ou retirer le rôle expert | Non | Non | Non | Oui | Prévu (SQL à la main) |
 | Donner ou retirer le rôle admin | Non | Non | Non | Non | Tableau de bord Supabase seulement |
@@ -70,6 +70,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Voir les photos | Non | Siennes | Toutes | Toutes | Fait |
 | Modifier une demande déposée | Non | Non | Non | Non | Fait |
 | Supprimer une demande et ses photos | Non | Siennes | Siennes | Toutes | Écart |
+| Effacement automatique des demandes et photos, trois mois après l'envoi (par la base, personne ne le déclenche) | – | – | – | – | En cours |
 | Supprimer les photos sans demande | Non | Siennes | Siennes | Toutes | Écart |
 
 ### Avis
