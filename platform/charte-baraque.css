@@ -84,10 +84,10 @@ body.avec-rapport .scene-anim{display:none}
 .nuit .accroche{grid-template-columns:minmax(0,560px) minmax(0,1fr);min-height:min(calc(100svh - 190px),640px);padding-bottom:12px}
 body.avec-rapport .nuit .accroche{min-height:0}
 .lecteur-page{position:relative;z-index:2;display:flex;justify-content:flex-end;padding-bottom:28px}
-.lecteur{display:flex;align-items:stretch;gap:6px;width:100%;max-width:640px}
+.lecteur{display:flex;align-items:stretch;gap:6px;width:100%;max-width:780px}
 .lecteur ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;margin:0;padding:0;list-style:none}
 .lecteur .scene,.lecteur .pause{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px 10px;border:0;border-radius:var(--rayon-bouton);background:rgba(11,20,35,.55);color:var(--nuit-gris);font:inherit;text-align:left;overflow:hidden}
-.lecteur .scene .nom{font:600 15px/1.2 var(--titres)}
+.lecteur .scene .nom{font:600 15px/1.2 var(--titres);white-space:nowrap}
 .lecteur .scene .src{font:12.5px/1.3 var(--mono);margin-top:3px;opacity:.85}
 .lecteur .scene .barre{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform-origin:left;transform:scaleX(0)}
 .lecteur .scene:not(.actif) .barre{transform:scaleX(0)!important}
@@ -103,7 +103,7 @@ body.avec-rapport .nuit .accroche{min-height:0}
   .lecteur ol{order:2;flex-basis:100%}
   .lecteur .pause{order:1;margin-left:auto;min-height:44px}
   .lecteur .scene .src{display:none}
-  .lecteur .scene .nom{font-size:14px}
+  .lecteur .scene .nom{font-size:14px;white-space:normal}
 }
 
 /* ---------- pied de page en thème Nuit, sur la vue aérienne du hameau en courbes de niveau ---------- */
