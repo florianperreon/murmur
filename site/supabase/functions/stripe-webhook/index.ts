@@ -1,7 +1,8 @@
 // Reçoit les événements de Stripe : enregistre l'achat, le rembourse en totalité, puis écrit à l'acheteur.
 // Le remboursement n'a pas d'interrupteur : le produit est en test, il est offert, en mode test comme en mode réel.
 // Chaque étape est notée en base et se reprend sans doublon quand Stripe répète l'événement.
-// 2xx : reçu, Stripe n'insiste pas. 4xx et 5xx : visible dans Stripe, qui réessaie pendant trois jours.
+// 2xx : reçu, Stripe n'insiste pas. 4xx et 5xx : visible dans Stripe, qui réessaie (mode test : trois fois en quelques
+// heures ; mode réel : trois jours), puis seulement si on clique « Renvoyer ».
 import { MARQUE, PRIX, cleStripe, secretWebhook, signatureValide, stripe, supabase } from '../_shared/stripe.ts';
 import { envoyer } from './email.ts';
 declare const Deno: { serve(fn: (r: Request) => Promise<Response>): void };
@@ -11,7 +12,10 @@ const dire = (status: number, texte: string) => new Response(texte, { status });
 async function base(fonction: string, corps: unknown) {
   const r = await supabase(`/rest/v1/rpc/${fonction}`, null, corps);
   const lu = r.status === 204 ? null : await r.json();
-  if (!r.ok) throw new Error(`${fonction} ${r.status} ${lu?.code ?? ''}`);
+  if (!r.ok) {
+    console.error('base', fonction, r.status, lu?.code);
+    throw new Error('base');
+  }
   return lu;
 }
 const noter = (session: string, outcome: string) => base('set_purchase_refund', { session, outcome });
@@ -86,7 +90,7 @@ Deno.serve(async (requete) => {
     }
     return await ecrire(session, total, offre, acces.reel) ? dire(200, 'fait') : dire(500, 'email');
   } catch (e) {
-    console.error(String(e));
+    console.error('webhook', (e as Error)?.name);
     return dire(500, 'serveur');
   }
 });
