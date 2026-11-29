@@ -1006,7 +1006,8 @@ async function initMiniCarte(ctx){
     /* Fond « Papier » de la charte (carte-charte.json), sans numéros ni noms de quartier ; nos couches 3D posées avant les noms de rues */
     let st;try{st=await (await fetch('carte-charte.json?v=20261129-1')).json()}catch(e){st={version:8,sources:{},layers:[{id:'fond',type:'background',paint:{'background-color':'#f8f6f0'}}]}}
     st.sources.bati={type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'Bâtiments © IGN BD TOPO'};st.sources.bien={type:'geojson',data:{type:'FeatureCollection',features:[]}};
-    const base=st.layers.filter(l=>l.type!=='symbol'&&l.id!=='batiments'),noms=st.layers.filter(l=>l.type==='symbol'&&!['numeros','noms-quartiers'].includes(l.id));
+    const bat2d=st.layers.find(l=>l.id==='batiments');if(bat2d){bat2d.paint={...(bat2d.paint||{}),'fill-color':'#ffffff','fill-outline-color':'#e3e0d6','fill-opacity':['interpolate',['linear'],['zoom'],15.2,1,16.2,0]}}
+    const base=st.layers.filter(l=>l.type!=='symbol'),noms=st.layers.filter(l=>l.type==='symbol'&&!['numeros','noms-quartiers'].includes(l.id));
     st.layers=[...base,
       {id:'bien-fond',type:'fill',source:'bien',paint:{'fill-color':'#ff5a1f','fill-opacity':.25}},
       {id:'bati',type:'fill-extrusion',source:'bati',paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':.92,'fill-extrusion-vertical-gradient':true}},
