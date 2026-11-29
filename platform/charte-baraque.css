@@ -286,3 +286,10 @@ body.scan-en-cours{overflow:hidden}
 .apercu #c-impacts .chap:not(.offert) .tldr{filter:blur(5px);user-select:none}
 @media(max-width:640px){#c-impacts .chap>summary{flex-wrap:wrap;gap:10px}#c-impacts .chap-tx{flex-basis:calc(100% - 90px)}#c-impacts .chap .niv{margin-left:52px}#c-impacts .chap .corps{padding:4px 16px 16px}}
 .apercu #c-impacts .chap:not(.offert) .ico{background:#ECEEF1;color:#8a93a2}
+
+/* ---------- carte du rapport : fond OpenStreetMap adouci en tons papier (le temps que le fond de la charte se charge,
+   ou à sa place si le navigateur ne fait pas de WebGL) ; nos données restent seules en couleur ---------- */
+.fond-osm{filter:grayscale(.9) sepia(.22) saturate(.8) brightness(1.05) contrast(.88)}
+#map.leaflet-container{background:var(--fond)}
+#map .leaflet-control-attribution{background:rgba(248,246,240,.85);color:var(--doux)}
+#map .leaflet-control-attribution a{color:var(--doux)}

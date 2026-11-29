@@ -479,7 +479,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-3">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-4">
 </head>
 <body>
 <div class="nuit barre">
@@ -723,7 +723,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js?v=20261129-3" defer></script>
+<script src="charte-baraque.js?v=20261129-4" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -1018,9 +1018,35 @@ function renderIdentite(){
   if(R.ctx.city)t.push(['lieu',R.ctx.city]);
   $('#r-tags').innerHTML=t.map(([k,v])=>`<li>${ICO_T[k]}${esc(v)}</li>`).join('');
 }
+/* Fond de carte aux couleurs de la charte (carte-charte.json : tuiles vectorielles OpenFreeMap, données OpenStreetMap).
+   Le fond OpenStreetMap habituel s'affiche tout de suite, adouci en tons papier (.fond-osm) ; si le navigateur sait faire
+   du WebGL, le fond vectoriel de la charte le remplace dès qu'il est prêt. Sans WebGL ou si un fichier manque, on garde
+   le fond OpenStreetMap adouci. */
+const FOND_MAPLIBRE={js:'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js',css:'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css',
+  pont:'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js',style:'carte-charte.json?v=20261129-1'};
+const ATTRIB_CHARTE='<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>';
+function chargerScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+function aWebGL(){try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}}
+function fondDeCarte(m){
+  const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap',className:'fond-osm'}).addTo(m);
+  if(!aWebGL())return;
+  const l=document.createElement('link');l.rel='stylesheet';l.href=FOND_MAPLIBRE.css;document.head.appendChild(l);
+  (window.maplibregl?Promise.resolve():chargerScript(FOND_MAPLIBRE.js))
+    .then(()=>L.maplibreGL?null:chargerScript(FOND_MAPLIBRE.pont))
+    .then(()=>{
+      const v=L.maplibreGL({style:FOND_MAPLIBRE.style,attribution:ATTRIB_CHARTE,interactive:false}).addTo(m);
+      const gl=v.getMaplibreMap&&v.getMaplibreMap();
+      if(!gl)return;
+      // le fond OpenStreetMap ne part que si le fond de la charte s'est vraiment dessiné (style et tuiles chargés sans erreur)
+      let panne=false;
+      gl.on('error',e=>{panne=true;console.warn('Fond de carte de la charte :',e&&e.error&&e.error.message)});
+      gl.once('idle',()=>{if(!panne&&gl.isStyleLoaded()&&gl.areTilesLoaded())osm.remove();else v.remove()});
+    })
+    .catch(e=>console.warn('Fond de carte de la charte indisponible, fond OpenStreetMap gardé',e));
+}
 function initCarte(ctx){
   if(!window.L){$('#map').innerHTML='<p class="absent" style="padding:20px">Carte indisponible.</p>';return}
-  if(!carte){carte=L.map('map',{scrollWheelZoom:false});L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(carte)}
+  if(!carte){carte=L.map('map',{scrollWheelZoom:false});fondDeCarte(carte)}
   if(calque)calque.remove();calque=L.layerGroup().addTo(carte);
   carte.setView([ctx.lat,ctx.lon],ctx.mode==='commune'?13:16);
   if(ctx.mode!=='commune'){L.circle([ctx.lat,ctx.lon],{radius:500,color:'#535e72',weight:1,fillOpacity:.04,dashArray:'4 4'}).addTo(calque);
