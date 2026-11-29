@@ -1,5 +1,5 @@
-// Paiement par la page hébergée de Stripe, éteint par défaut (`stripe` dans config.js). Aucun champ de carte ici.
-// Cette page n'envoie que le numéro de l'offre : le compte, le montant et le remboursement sont décidés côté serveur.
+// Paiement par la page hébergée de PayPal, éteint par défaut (`paypal` dans config.js). Aucun champ de carte ici.
+// Cette page n'envoie que l'offre, puis le numéro de la commande au retour : le compte, le montant et le remboursement sont décidés côté serveur.
 // Rien n'est cru de l'adresse de retour : c'est l'achat lu en base, avec le compte, qui fait foi.
 import { config } from './config.js';
 import { debloquer, euros, lienCommande, lienRapport, lienTarifs, lireDemande, lireOffre } from './guichet.js';
@@ -8,15 +8,16 @@ import { pret, supabase, surChangement, utilisateur } from './session.js';
 const $ = (id) => document.getElementById(id);
 const DELAI = 15000;
 
-// --- Le bien, gardé dans l'onglet pendant le passage chez Stripe, qui ne le reçoit pas ---
+// --- Le bien, gardé dans l'onglet pendant le passage chez PayPal, qui ne le reçoit pas ---
 const CLE = 'paiement';
 function garder() { try { sessionStorage.setItem(CLE, location.hash); } catch { /* le retour se fera sans le bien */ } }
 function reprendre() { try { return sessionStorage.getItem(CLE) ?? ''; } catch { return ''; } }
 
-// L'adresse de retour est lue une fois, puis nettoyée.
+// L'adresse de retour est lue une fois, puis nettoyée. PayPal y ajoute `token`, le numéro de la commande.
 const p = new URLSearchParams(location.search);
-const session = /^cs_(test|live)_[A-Za-z0-9]{1,200}$/.test(p.get('session_id') ?? '') ? p.get('session_id') : null;
 const annule = p.has('annule');
+const commande = !annule && /^[A-Z0-9]{8,20}$/.test(p.get('token') ?? '') ? p.get('token') : null;
+let refuse = false; // refusé par PayPal au retour : on propose de nouveau
 if (location.search) history.replaceState(null, '', location.pathname + (location.hash || reprendre()));
 
 let tour = 0;
@@ -39,6 +40,7 @@ const MESSAGES = {
   session: 'Votre session a expiré. Reconnectez-vous dans Mon compte, puis réessayez.',
   reserve: 'Ce paiement d’essai est réservé à l’équipe.',
   eteint: 'Le paiement n’est pas ouvert. Rien n’est débité.',
+  en_cours: 'Un paiement vient d’être approuvé et se termine. Attendez quelques minutes, sans payer une seconde fois.',
 };
 const dire = (e) => MESSAGES[e?.code] ?? 'Le service ne répond pas comme prévu. Réessayez plus tard.';
 async function lire(requete) {
@@ -80,22 +82,27 @@ async function proposer(sb, n) {
   $('r-bien').textContent = bien.adresse ?? 'Le bien de votre annonce';
   $('r-offre').textContent = offre.nom;
   $('r-total').textContent = euros(offre.total);
-  const textes = ['Vous allez payer sur la page de Stripe. Le produit est en test : le paiement est ensuite remboursé en totalité, automatiquement. Le délai du remboursement dépend de votre banque.'];
-  if (annule) textes.unshift('Vous êtes revenu sans payer. Rien n’a été débité.');
-  montrer(annule ? 'Paiement annulé' : 'Votre commande', textes, [bouton(`Payer ${euros(offre.total)} (essai)`, (e) => agir(e.target, () => payer(sb, offre, n))), lien('Annuler', lienCommande(bien, offre), true)], true);
+  const textes = ['Vous allez payer sur la page de PayPal. Le produit est en test : le paiement est ensuite remboursé en totalité, automatiquement. Le délai du remboursement dépend de votre moyen de paiement et de votre banque.'];
+  if (refuse) textes.unshift('PayPal a refusé ce paiement, ou ne l’a pas terminé. Rien n’a été débité ; vous pouvez essayer un autre moyen.');
+  else if (annule) textes.unshift('Vous êtes revenu sans payer. Rien n’a été débité.');
+  montrer(refuse ? 'Paiement refusé' : annule ? 'Paiement annulé' : 'Votre commande', textes, [bouton(`Payer ${euros(offre.total)} (essai)`, (e) => agir(e.target, () => payer(sb, offre, n))), lien('Annuler', lienCommande(bien, offre), true)], true);
 }
-// Un seul clic à la fois. Le serveur rend aussi la même session si on recommence.
+// Un seul clic à la fois. Le serveur rend aussi la même commande si on recommence.
 async function agir(b, fn) {
   if (b.disabled) return;
   b.disabled = true;
   $('erreur').textContent = '';
   try { await fn(); } catch (e) { console.error(e); $('erreur').textContent = dire(e); b.disabled = false; }
 }
-async function payer(sb, offre, n) {
-  const { data, error } = await sb.functions.invoke('stripe-session', { body: { offre: offre.offre }, signal: AbortSignal.timeout(30000) });
+async function appeler(sb, body) {
+  const { data, error } = await sb.functions.invoke('paypal-commande', { body, signal: AbortSignal.timeout(50000) });
   if (error) throw Object.assign(error, await error.context?.json?.().catch(() => null));
+  return data;
+}
+async function payer(sb, offre, n) {
+  const data = await appeler(sb, { offre: offre.offre });
   if (n !== tour) return;
-  if (!/^https:\/\/checkout\.stripe\.com\//.test(data?.url)) throw new Error('adresse');
+  if (!/^https:\/\/www\.(sandbox\.)?paypal\.com\//.test(data?.url)) throw new Error('adresse');
   garder();
   location.assign(data.url);
 }
@@ -104,36 +111,49 @@ async function payer(sb, offre, n) {
 const attendre = (ms) => new Promise((r) => { setTimeout(r, ms); });
 function textesAchat(a) {
   const textes = [];
-  if (a.status === 'refunded' || a.status === 'refund_pending') textes.push(`Merci pour votre engagement. Le produit est en test, donc offert pour l’instant : le remboursement total de ${euros(a.amount_cents / 100)} a été accepté par Stripe. Le délai dépend de votre banque : souvent de 5 à 10 jours ouvrés, parfois plus.`);
+  if (a.status === 'refunded' || a.status === 'refund_pending') textes.push(`Merci pour votre engagement. Le produit est en test, donc offert pour l’instant : le remboursement total de ${euros(a.amount_cents / 100)} a été accepté par PayPal. Le délai dépend de votre moyen de paiement et de votre banque : le jour même sur un solde PayPal, souvent 5 jours ouvrés sur une carte ou un compte bancaire, parfois 30 jours.`);
   else if (a.status === 'refund_failed') textes.push('Le produit est en test : ce paiement doit être remboursé en totalité, mais le remboursement n’a pas abouti. L’équipe voit ce paiement et doit s’en occuper.');
   else textes.push('Le produit est en test : ce paiement doit être remboursé en totalité. La demande est en cours.');
   if (a.email_status === 'sent') textes.push('Un e-mail de confirmation vient de vous être envoyé.');
   return textes;
 }
 async function retour(sb, n) {
-  montrer('Paiement en cours de confirmation', ['Nous attendons la confirmation de Stripe. Ne payez pas une seconde fois.']);
+  montrer('Paiement en cours de confirmation', ['Nous demandons la confirmation à PayPal. Ne payez pas une seconde fois.']);
+  // Le serveur encaisse, ou constate que c'est fait. Sans réponse, le webhook de PayPal prend le relais : on lit la base.
+  const issue = await appeler(sb, { commande }).then((x) => x?.issue, (e) => { if (['reserve', 'session', 'eteint'].includes(e.code)) throw e; console.error(e); return null; });
+  if (n !== tour) return;
+  if (['refusee', 'non_approuvee', 'inattendue'].includes(issue)) {
+    refuse = true;
+    if (d() && o()) { await proposer(sb, n); return; }
+    montrer('Paiement refusé', ['PayPal a refusé ce paiement, ou ne l’a pas terminé. Rien n’a été débité.'], [lien('Voir les tarifs', lienTarifs(d()))]);
+    return;
+  }
   let achat = null;
   for (let i = 0; i < 10 && n === tour; i++) {
     if (i) await attendre(2000);
-    achat = await lire(sb.from('purchases').select('offer,amount_cents,status,email_status').eq('session_id', session).maybeSingle());
+    achat = await lire(sb.from('purchases').select('reports,amount_cents,status,email_status').eq('order_id', commande).maybeSingle());
+    if (achat && (achat.status === 'pending' || achat.status === 'declined')) break;
     if (achat && !['paid', 'refund_requested'].includes(achat.status) && achat.email_status !== 'sending' && !(achat.email_status === 'none' && achat.status !== 'refund_failed')) break;
+    if (issue === 'inconnue') break;
   }
   if (n !== tour) return;
-  if (!achat) {
-    montrer('Paiement en attente', ['La confirmation de Stripe n’est pas encore arrivée pour ce compte. Si vous avez payé, elle peut prendre quelques minutes : ne payez pas une seconde fois.'], [bouton('Vérifier à nouveau', demarrer)]);
+  if (achat?.status === 'declined') { montrer('Paiement refusé', ['PayPal a refusé ce paiement. Rien n’a été débité.'], [lien('Voir les tarifs', lienTarifs(d()))]); return; }
+  if (!achat || achat.status === 'pending') {
+    montrer('Paiement en attente', [achat ? 'PayPal contrôle ce paiement : cela peut prendre quelques jours. Le rapport s’ouvrira, et le remboursement partira, quand PayPal aura terminé.'
+      : 'La confirmation de PayPal n’est pas encore arrivée pour ce compte. Si vous avez payé, elle peut prendre quelques minutes : ne payez pas une seconde fois.'], [bouton('Vérifier à nouveau', demarrer)]);
     return;
   }
-  const ouvert = await ouvrir(sb, achat.offer).catch((e) => { console.error(e); return false; });
+  const ouvert = await ouvrir(sb, achat.reports).catch((e) => { console.error(e); return false; });
   if (n !== tour) return;
   const textes = textesAchat(achat);
   if (!ouvert) textes.push('Pour ouvrir un rapport, repartez de l’adresse du bien.');
-  else if (achat.offer > 1) textes.push('Le rapport du bien en cours est ouvert ; les autres attendent dans votre compte.');
+  else if (achat.reports > 1) textes.push('Le rapport du bien en cours est ouvert ; les autres attendent dans votre compte.');
   montrer('Paiement reçu', textes, ouvert ? versRapport() : [lien('Choisir une adresse', './')]);
 }
 
 async function demarrer() {
   const n = ++tour;
-  if (config.stripe !== 'test' || !pret) { montrer('Le paiement n’est pas ouvert', ['Rien n’est débité, aucune donnée de paiement n’est demandée.'], [lien('Voir les tarifs', lienTarifs(d()))]); return; }
+  if (config.paypal !== 'test' || !pret) { montrer('Le paiement n’est pas ouvert', ['Rien n’est débité, aucune donnée de paiement n’est demandée.'], [lien('Voir les tarifs', lienTarifs(d()))]); return; }
   $('mode').hidden = false;
   montrer('Paiement', ['Ouverture…']);
   try {
@@ -146,7 +166,7 @@ async function demarrer() {
       return;
     }
     const sb = await supabase();
-    if (session) { await retour(sb, n); return; }
+    if (commande && !refuse) { await retour(sb, n); return; }
     if (await lire(sb.rpc('is_admin')) !== true) {
       if (n === tour) montrer('Réservé à l’équipe', [MESSAGES.reserve], [lien('Voir les tarifs', lienTarifs(d()))]);
       return;
@@ -155,12 +175,12 @@ async function demarrer() {
   } catch (e) {
     console.error(e);
     if (n !== tour) return;
-    montrer('Le service ne répond pas', session ? ['Si vous avez payé, ne payez pas une seconde fois : la confirmation se fait sans cette page.'] : ['Rien n’a été débité depuis cette page.'], [bouton('Réessayer', demarrer)]);
+    montrer('Le service ne répond pas', commande ? ['Si vous avez payé, ne payez pas une seconde fois : la confirmation se fait sans cette page.'] : ['Rien n’a été débité depuis cette page.'], [bouton('Réessayer', demarrer)]);
     $('erreur').textContent = dire(e);
   }
 }
 
-if (config.stripe === 'test') surChangement(demarrer);
-addEventListener('pageshow', (e) => { if (e.persisted) demarrer(); }); // retour arrière depuis Stripe
+if (config.paypal === 'test') surChangement(demarrer);
+addEventListener('pageshow', (e) => { if (e.persisted) demarrer(); }); // retour arrière depuis PayPal
 addEventListener('hashchange', demarrer);
 demarrer();
