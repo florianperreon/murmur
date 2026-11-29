@@ -84,6 +84,7 @@ export function monter(conteneur) {
     }
   }
   bouton.addEventListener('click', garder);
+  addEventListener('deconnexion-faite', () => { if (!enCours) dire(''); }); // l'e-mail affiché ici part aussi
 
   surDossier((d) => {
     if (!d.pret || d.libelle !== analyse?.label) {
