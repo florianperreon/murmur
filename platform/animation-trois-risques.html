@@ -2019,7 +2019,7 @@ function creerScene3(CANVAS) {
     if (debutIntro === null) debutIntro = now;
     const x = Math.min(1, (now - debutIntro) / 1000 / INTRO);
     if (x >= 1) { calqueIntro.style.transform = ""; calqueIntro.style.opacity = ""; introFinie = true; return; }
-    const ech = 0.45 + 0.55 * rebond(x), angle = -9 * (1 - sortieDouce(x));
+    const ech = 0.1 + 0.9 * rebond(x), angle = -9 * (1 - sortieDouce(x));
     calqueIntro.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${ech.toFixed(4)})`;
     calqueIntro.style.opacity = Math.min(1, x / 0.35).toFixed(3);
   }
