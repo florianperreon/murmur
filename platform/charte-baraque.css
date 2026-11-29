@@ -261,7 +261,7 @@ body.scan-en-cours{overflow:hidden}
 /* ---------- rapport : synthèse (jauge + phrase) et chapitres en lignes ---------- */
 .synthese{display:flex;align-items:center;gap:28px;background:#fff;border-radius:16px;padding:22px 26px;margin:0 0 18px;box-shadow:0 1px 2px rgba(22,33,55,.06),0 0 0 1px rgba(22,33,55,.06)}
 .jauge-bloc{display:flex;flex-direction:column;align-items:center;flex:none}
-.syn-jauge{width:190px;height:auto}.syn-jauge path{fill:none;stroke-width:14;stroke-linecap:round}.syn-jauge line{stroke:#162137;stroke-width:4;stroke-linecap:round}.syn-jauge circle{fill:#162137}
+.syn-jauge{width:190px;height:auto}.syn-jauge path{fill:none;stroke-width:16;stroke-linecap:butt}.syn-jauge line{stroke:#162137;stroke-width:4;stroke-linecap:round}.syn-jauge circle{fill:#162137}
 .risque-lib{font-family:var(--titres);font-size:1.1rem;margin-top:-4px}
 .r-eleve .risque-lib{color:#B3261E}.r-modere .risque-lib{color:#7A5300}.r-faible .risque-lib{color:#146C3A}
 .synth-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -286,3 +286,36 @@ body.scan-en-cours{overflow:hidden}
 .apercu #c-impacts .chap:not(.offert) .tldr{filter:blur(5px);user-select:none}
 @media(max-width:640px){#c-impacts .chap>summary{flex-wrap:wrap;gap:10px}#c-impacts .chap-tx{flex-basis:calc(100% - 90px)}#c-impacts .chap .niv{margin-left:52px}#c-impacts .chap .corps{padding:4px 16px 16px}}
 .apercu #c-impacts .chap:not(.offert) .ico{background:#ECEEF1;color:#8a93a2}
+
+/* ---------- carte du rapport : fond OpenStreetMap adouci en tons papier (le temps que le fond de la charte se charge,
+   ou à sa place si le navigateur ne fait pas de WebGL) ; nos données restent seules en couleur ---------- */
+.fond-osm{filter:grayscale(.9) sepia(.22) saturate(.8) brightness(1.05) contrast(.88)}
+#map.leaflet-container{background:var(--fond)}
+#map .leaflet-control-attribution{background:rgba(248,246,240,.85);color:var(--doux)}
+#map .leaflet-control-attribution a{color:var(--doux)}
+
+/* ---------- rapport : synthèse et chapitres en lignes, aux couleurs de la charte ; icônes un quart plus grandes ----------
+   Tuiles d'icône et compteurs : fond pâle du niveau, icône dans la couleur lisible du niveau.
+   Pastilles de niveau des chapitres : aplat de la charte (alerte, balise, soleil, lagon). */
+.ni-alerte{background:var(--alerte-pale);color:var(--alerte)}
+.ni-vigilance{background:var(--balise-pale);color:var(--balise-texte)}
+.ni-document{background:var(--soleil-pale);color:var(--encre)}
+.ni-sans{background:var(--lagon-pale);color:var(--lagon-texte)}
+.ni-indispo{background:var(--fond);color:var(--doux);box-shadow:inset 0 0 0 1px var(--trait)}
+#c-impacts .chap .ico{width:48px;height:48px;border-radius:12px}
+#c-impacts .chap .ico svg{width:26px;height:26px}
+#c-impacts .chap .corps{padding-left:80px}
+#rapport li>svg{width:19px;height:19px}
+.resume .badge svg{width:19px;height:19px}
+.maison .bandeau svg{width:28px;height:28px}
+#c-impacts .chap .niv::before{display:none}
+#c-impacts .chap .n-alerte{background:var(--alerte);color:var(--sur-alerte)}
+#c-impacts .chap .n-vigilance{background:var(--balise);color:var(--encre-fixe)}
+#c-impacts .chap .n-document{background:var(--soleil);color:var(--encre-fixe)}
+#c-impacts .chap .n-sans{background:var(--lagon);color:var(--encre-fixe)}
+#c-impacts .chap .n-indispo{background:var(--fond);color:var(--doux);box-shadow:inset 0 0 0 1px var(--trait)}
+.r-eleve .risque-lib,.r-eleve .phrase em,.r-modere .phrase em{color:var(--alerte)}
+.r-modere .risque-lib{color:var(--balise-texte)}
+.r-faible .risque-lib,.r-faible .phrase em{color:var(--lagon-texte)}
+.apercu #c-impacts .chap:not(.offert) .ico{background:var(--fond);color:var(--donnee-publique)}
+@media(max-width:640px){#c-impacts .chap .niv{margin-left:62px}#c-impacts .chap .corps{padding-left:16px}}

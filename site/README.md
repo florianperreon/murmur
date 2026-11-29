@@ -34,6 +34,11 @@ démo : tout s'affiche, rien n'est envoyé.
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
 | `style.css` | Mise en forme commune |
+| `sw.js`, `fraicheur.js` | Service worker qui revalide chaque fichier du site, inscrit par chaque page ; message si « Ouverture… » dure |
+
+Retirer le service worker : dans la même livraison, enlever son inscription de `fraicheur.js` et remplacer tout `sw.js` par
+`addEventListener('install', () => skipWaiting()); addEventListener('activate', (e) => e.waitUntil(registration.unregister()));`,
+à laisser en ligne : chaque navigateur se désinscrit à sa visite suivante.
 
 ## Commandes
 
