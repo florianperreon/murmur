@@ -497,6 +497,26 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 #mini-carte .maplibregl-ctrl-attrib{font-size:10px}
 
 .scan-analyse:focus{outline:none}
+/* Bandeau « À savoir » entre le logo et les tarifs : des chiffres publics qui défilent, sourcés au survol */
+.choc-defil{flex:1 1 auto;min-width:0;max-width:700px;margin:0 8px;display:flex;align-items:center;gap:10px;height:36px;padding:0 4px 0 12px;border:1px solid rgba(235,239,245,.12);border-radius:999px;background:rgba(235,239,245,.04);font-family:var(--titres,inherit)}
+.cd-label{display:inline-flex;align-items:center;gap:7px;flex:none;font:600 12px/1 var(--titres,inherit);letter-spacing:.06em;text-transform:uppercase;color:#fd9156}
+.cd-label i{width:7px;height:7px;border-radius:50%;background:#fd7837;box-shadow:0 0 0 3px rgba(253,120,55,.18);animation:cd-pouls 1.6s ease-in-out infinite}
+@keyframes cd-pouls{50%{box-shadow:0 0 0 6px rgba(253,120,55,0)}}
+.cd-fenetre{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+.cd-piste{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:cd-defile var(--cd-duree,70s) linear infinite}
+.choc-defil:hover .cd-piste,.choc-defil:focus-within .cd-piste{animation-play-state:paused}
+.cd-piste li{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:13.5px;color:var(--nuit-doux,#a9b2c1);cursor:default}
+.cd-piste li::after{content:"";align-self:center;width:3px;height:3px;margin:0 18px 0 12px;border-radius:50%;background:rgba(235,239,245,.3)}
+.cd-piste b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+@keyframes cd-defile{to{transform:translateX(-50%)}}
+.cd-cta{flex:none;height:28px;padding:0 12px;border:0;border-radius:999px;background:#1dc5ae;color:#0b1423;font:600 13px/1 var(--titres,inherit);cursor:pointer;white-space:nowrap}
+.cd-cta:hover{background:#5fd3b5}
+@media(prefers-reduced-motion:reduce){.cd-piste{animation:none}.cd-fenetre{overflow-x:auto;scrollbar-width:none}.cd-label i{animation:none}}
+@media(max-width:1020px){.cd-label{display:none}.choc-defil{padding-left:6px}}
+@media(max-width:760px){
+  .nuit.barre header.haut{height:auto;flex-wrap:wrap;row-gap:6px;padding:8px 14px 10px} /* plus précis que la charte, chargée après */
+  .choc-defil{order:3;flex:1 0 100%;max-width:none;margin:0;height:32px}.cd-cta{height:24px;font-size:12.5px}
+}
 /* Compteur du scan : sobre, sur une ligne, le chiffre et son libellé côte à côte */
 .scan-compteur{margin:14px auto 0;display:inline-flex;align-items:baseline;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(235,239,245,.06);border:1px solid rgba(235,239,245,.12)}
 .scan-compteur strong{font:500 13.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',Arial,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;min-width:3.4ch;text-align:right}
@@ -516,6 +536,11 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 <div class="nuit barre">
 <header class="haut">
   <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
+  <div class="choc-defil" id="choc-defil" role="region" aria-label="À savoir avant d’acheter">
+    <span class="cd-label"><i aria-hidden="true"></i>À savoir</span>
+    <div class="cd-fenetre"><ul class="cd-piste" id="cd-piste"><li title="Source : Nantes Métropole, mars 2026 (T36)"><b>Février 2026</b> la Loire au plus haut à Nantes depuis 1995</li><li title="Source : arrêté du 3 mars 2026, relayé par la ville de Saint-Sébastien (T37)"><b>26 communes</b> de Loire-Atlantique reconnues en catastrophe naturelle après la crue</li><li title="Source : Service-public.fr, juillet 2026 (T38)"><b>61,5 %</b> des maisons exposées aux fissures de sécheresse</li><li title="Source : SDES, d’après la CCR (T09)"><b>21 000 €</b> en moyenne par maison abîmée par la sécheresse</li><li title="Source : UFC-Que Choisir (T28)"><b>1 sur 2</b> environ : demandes de catastrophe naturelle sécheresse refusées</li><li title="Source : rapport du Sénat (T39)"><b>1 sur 3</b> environ : copropriétés classées F ou G au DPE</li><li title="Source : Service-public.fr (T40)"><b>Depuis 2025</b> un logement classé G ne peut plus être mis en location</li></ul></div>
+    <button class="cd-cta" id="cd-cta" type="button">Vérifier un bien</button>
+  </div>
   <nav id="compte" aria-label="Compte"></nav>
 </header>
 </div>
@@ -2238,6 +2263,25 @@ const hp=location.hash.startsWith('#annonce=')?new URLSearchParams(location.hash
 const init=new URLSearchParams(location.search).get('q');
 if(hp&&hp.get('texte')){history.replaceState(null,'',location.pathname);input.value=hp.get('annonce')||'';analyserAnnonce(hp.get('texte'),hp.get('annonce'))}
 else if(init){input.value=init;traiter(init)}
+/* Bandeau « À savoir » : la liste est doublée pour boucler sans saut, vitesse constante quelle que soit la largeur.
+   Le bouton cherche un bien, ou, si le rapport affiché est en aperçu, mène au déblocage. */
+(()=>{
+  const piste=$('#cd-piste'),bloc=$('#choc-defil'),cta=$('#cd-cta'),barre=$('.nuit.barre');if(!piste)return;
+  const copie=piste.innerHTML;piste.insertAdjacentHTML('beforeend',copie.replace(/<li /g,'<li aria-hidden="true" '));
+  const vitesse=()=>piste.style.setProperty('--cd-duree',Math.max(30,piste.scrollWidth/2/38)+'s');
+  vitesse();if(document.fonts)document.fonts.ready.then(vitesse);
+  const enApercu=()=>{const r=$('#rapport');return !!(r&&r.style.display==='block'&&r.classList.contains('apercu'))};
+  const libelle=()=>{cta.textContent=enApercu()?'Débloquer le rapport':'Vérifier un bien'};
+  cta.addEventListener('click',()=>{
+    if(enApercu()){clicDebloquer();return}
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});input.focus({preventScroll:true});
+  });
+  const r=$('#rapport');if(r)new MutationObserver(libelle).observe(r,{attributes:true,attributeFilter:['class','style']});libelle();
+  /* sur téléphone, le bandeau passe sous le logo : la hauteur de la barre suit, pour le sommaire collant du rapport */
+  const mobile=matchMedia('(max-width:760px)');
+  const haut=()=>{if(mobile.matches)document.documentElement.style.setProperty('--h-barre',barre.offsetHeight+'px');else document.documentElement.style.removeProperty('--h-barre')};
+  if(barre&&'ResizeObserver'in window)new ResizeObserver(haut).observe(barre);mobile.addEventListener('change',haut);
+})();
 }
 </script>
 </body>

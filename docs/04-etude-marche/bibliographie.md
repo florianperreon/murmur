@@ -2,7 +2,7 @@
 
 *Toutes les sources des quatre fichiers `data/sources/*.csv`, consultées le 28/11/2026. Une ligne par source : identifiant, titre, éditeur, date de publication, URL, fichier local (chemin relatif à `docs/04-etude-marche/`). Les identifiants sont ceux cités dans les notes et dans le rapport `synthese-phase-1.md`.*
 
-## Taille du marché et douleur (T, 33 sources)
+## Taille du marché et douleur (T, 38 sources)
 
 - **T01** — Informations rapides IPLA - Prix des logements anciens et transactions, 2e trimestre 2026 — INSEE / Notaires de France — 2026-08 — <https://www.insee.fr/fr/statistiques/fichier/version-html/9040119/IR216_IPLA_2T2026.pdf> — [`data/raw/taille-marche/T01_INSEE_IPLA_2T2026.pdf`](<../../data/raw/taille-marche/T01_INSEE_IPLA_2T2026.pdf>)
 - **T02** — Note de conjoncture immobilière n°72 - juillet 2026 — Notaires de France — 2026-07 — <https://acte3.notaires.fr/wp-content/uploads/2026/09/Note-de-conjoncture-n°72-Juillet-2026.pdf> — [`data/raw/taille-marche/T02_Notaires_note_conjoncture_72_juillet2026.pdf`](<../../data/raw/taille-marche/T02_Notaires_note_conjoncture_72_juillet2026.pdf>)
@@ -37,6 +37,11 @@
 - **T32** — Ventes et cessions de fonds de commerce - bilan 2025 et T1 2026 — Altares — 2026 — <https://www.altares.com/wp-content/uploads/ALTARES_Etude-ventes-et-cessions-de-fonds-de-commerce_Bilan-2025-et-T1-2026.pdf> — [`data/raw/taille-marche/T32_Altares_cessions_fonds_commerce_2025.pdf`](<../../data/raw/taille-marche/T32_Altares_cessions_fonds_commerce_2025.pdf>)
 - **T33** — Note de conjoncture immobilière sur le 2e trimestre 2026 (page web) — Notaires de France — 2026-10 — <https://www.notaires.fr/fr/actualites/note-de-conjoncture-immobiliere-sur-le-2e-trimestre-2026> — [`data/raw/taille-marche/T33_Notaires_note_conjoncture_73_oct2026.html`](<../../data/raw/taille-marche/T33_Notaires_note_conjoncture_73_oct2026.html>)
 - **T35** — Les conditions de logement en France, édition 2017 - fiche 7.7 Travaux (enquête Logement 2013) — INSEE — 2017 — <https://www.insee.fr/fr/statistiques/fichier/2586026/LOGFRA17l7_F7.7.pdf> — [`data/raw/taille-marche/T35_INSEE_FranceLogement2017_fiche7.7_travaux.pdf`](<../../data/raw/taille-marche/T35_INSEE_FranceLogement2017_fiche7.7_travaux.pdf>)
+- **T36** — Après les inondations, les équipes de Nantes Métropole sur le terrain — Nantes Métropole — 2026-03-06 — <https://metropole.nantes.fr/actualites/apres-les-inondations-les-equipes-de-nantes-metropole-sur-le-terrain> — non téléchargé (ajouté le 29/11 pour le bandeau de Previo)
+- **T37** — L'état de catastrophe naturelle reconnu pour Saint-Sébastien — Ville de Saint-Sébastien-sur-Loire — 2026-03-06 — <https://www.saintsebastien.fr/actualites/letat-de-catastrophe-naturelle-reconnu-pour-saint-sebastien/> — non téléchargé (ajouté le 29/11 pour le bandeau de Previo)
+- **T38** — Fissures liées à la sécheresse : de nouvelles aides pour mieux protéger les maisons — Service-public.fr (DILA) — 2026-06-03 (maj 2026-07-08) — <https://www.service-public.gouv.fr/particuliers/actualites/A18807> — non téléchargé (ajouté le 29/11 pour le bandeau de Previo)
+- **T39** — La paupérisation des copropriétés (rapport d'information, synthèse) — Sénat — 2024 — <https://conferenceconsensuslogement.senat.fr/rap/r23-736-1/r23-736-1-syn.pdf> — non téléchargé (ajouté le 29/11 pour le bandeau de Previo)
+- **T40** — Les passoires thermiques les moins bien isolées ne peuvent plus être mises en location — Service-public.fr (DILA) — 2025-01-03 — <https://www.service-public.gouv.fr/particuliers/actualites/A17975> — non téléchargé (ajouté le 29/11 pour le bandeau de Previo)
 
 ## Concurrents directs (C, 68 sources)
 
