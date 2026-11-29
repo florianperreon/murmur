@@ -16,6 +16,8 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
 | `rapport-visite.js`, `rapport-visite.css` | Liste de visite à cocher ; `documentsLus` y ajoute les documents |
 | `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
+| `documents.*`, `documents-*.js` | Dépôt et lecture des PDF dans le navigateur : diagnostics du vendeur |
+| `documents-contrat*.js`, `.css` | Compromis ou promesse de vente : 15 thèmes, lecture factuelle ; textes officiels relus dans `documents-contrat-sources.js` |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `tarifs.html`, `.js` ; `commande.html`, `.js` ; `guichet.js`, `.css` | Offres et faux guichet : ni vente, ni champ de paiement (`AGENTS.md`) |
 | `paiement.html`, `.js` ; `supabase/` | Paiement Stripe, préparé et éteint : voir « Stripe » |

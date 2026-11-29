@@ -194,13 +194,13 @@ technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf 
 |---|---|
 | Finalité | « Retrouver l’adresse probable du logement », « Les lire pour vous » |
 | Base légale (à valider) | Exécution du service |
-| Personnes | Visiteurs ; vendeur, occupant ou diagnostiqueur cités dans un document |
-| Données | Texte d'annonce collé, texte des PDF : lus dans le navigateur, ni envoyés, ni gardés |
+| Personnes | Visiteurs ; vendeur, acquéreur, occupant, notaire, agent ou diagnostiqueur cités dans un document |
+| Données | Texte d'annonce collé, texte des PDF (diagnostics, compromis ou promesse de vente), réponses aux trois questions sur l'achat (prêt avec montant et taux, logement à vendre, habiter) : lus dans le navigateur, ni envoyés, ni gardés. Prix et surface d'une annonce : dans le fragment du rapport ouvert depuis elle, jamais envoyés |
 | Tables | Aucune |
 | Accès | La personne seule |
 | Destinataires | Si la personne lance la recherche : Géoplateforme (commune), ADEME (« le code de la commune, le type, la surface à 5 m² près et les classes DPE et GES » ; ou « le numéro du DPE »). jsDelivr : fichiers de pdf.js et Tesseract, rien du document |
 | Hors UE | jsDelivr |
-| Durée | Aucune : oublié à la fermeture de la page |
+| Durée | Aucune : oublié à la fermeture de la page ; prix et surface : historique du navigateur |
 | Sécurité | Lecture dans un espace isolé, réseau coupé ; envois listés avant la recherche |
 | Écarts | Un texte non reconnu comme annonce est cherché comme une adresse |
 

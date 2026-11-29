@@ -115,7 +115,8 @@ function enLignes(elements, vue) {
       texte += (texte && trou > 1.6 * p.h ? '   ' : texte && trou > 0.12 * p.h ? ' ' : '') + p.s;
       fin = p.x + p.l;
     }
-    return { t: nettoyer(texte), doute: false };
+    // x, fin, largeur : la place de la ligne, pour les pages en colonnes (contrat).
+    return { t: nettoyer(texte), doute: false, x: Math.round(els[0].x), fin: Math.round(fin), largeur: Math.round(vue.width) };
   }).filter((l) => l.t.length > 1);
 }
 

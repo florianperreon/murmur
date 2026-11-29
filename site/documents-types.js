@@ -21,10 +21,12 @@ export const TYPES = [
 ];
 export const TITRES = Object.fromEntries(TYPES.map((t) => [t.cle, t.titre]));
 /** Reconnus, mais dont le contenu n'est pas analysé ici. */
-export const NON_ANALYSES = new Set(['contrat', 'sol', 'carnet']);
+export const NON_ANALYSES = new Set(['sol', 'carnet']);
 /** Toujours dans le tableau, déposés ou non. Les autres n'y sont que déposés. */
 export const ATTENDUS = ['erp', 'plomb', 'elec', 'amiante', 'dpe', 'audit', 'gaz', 'termites', 'assain'];
 
+// Le contrat se reconnaît à part (documents-contrat-lecture.js) : beaucoup de diagnostics citent la promesse de vente.
+const SANS_CONTRAT = TYPES.filter((t) => t.cle !== 'contrat');
 const CITES = 4; // une page qui nomme quatre documents ou plus est un sommaire
 
 function typesCites(lignes) {
@@ -37,11 +39,11 @@ function typePage(lignes) {
   const haut = lignes.slice(0, 12).map((l) => sansAccents(l.t));
   for (let i = 0; i < haut.length; i++) {
     if (haut[i].length > 160) continue;
-    const seule = TYPES.find((t) => t.motif.test(haut[i]));
+    const seule = SANS_CONTRAT.find((t) => t.motif.test(haut[i]));
     if (seule) return seule.cle;
     const suite = haut[i + 1];
-    if (suite && haut[i].length + suite.length <= 160 && !TYPES.some((t) => t.motif.test(suite))) {
-      const deux = TYPES.find((t) => t.motif.test(`${haut[i]} ${suite}`));
+    if (suite && haut[i].length + suite.length <= 160 && !SANS_CONTRAT.some((t) => t.motif.test(suite))) {
+      const deux = SANS_CONTRAT.find((t) => t.motif.test(`${haut[i]} ${suite}`));
       if (deux) return deux.cle;
     }
   }
