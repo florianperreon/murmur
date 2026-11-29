@@ -1,4 +1,3 @@
-import './profil.js';
 import { lienContact, montrerAdresse } from './contact.js';
 import { OFFRES, lienCommande, lienRapport, lireDemande, mesurer, trouver } from './guichet.js';
 
