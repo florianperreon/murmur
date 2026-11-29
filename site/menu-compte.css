@@ -1,0 +1,23 @@
+/* Menu du compte (menu-compte.js) : s'ajoute à style.css, dans un en-tête de nuit. */
+.menu-compte { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; font-family: var(--titres); }
+.menu-compte a.mc-raccourci { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--rayon); color: var(--doux); font: 500 .95rem/1.2 var(--titres); text-decoration: none; white-space: nowrap; }
+.menu-compte a.mc-raccourci:hover { background: var(--creux); color: var(--encre); }
+/* Le rond fait 36 px, la cible 44. */
+.mc-avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--rayon-rond); background: none; cursor: pointer; }
+.mc-avatar span { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: var(--rayon-rond); background: linear-gradient(135deg, var(--nuit-ok), var(--avatar)) border-box; color: var(--nuit); font: 700 .95rem/1 var(--titres); }
+.mc-avatar:hover span, .mc-avatar[aria-expanded=true] span { box-shadow: 0 0 0 3px color-mix(in srgb, var(--nuit-ok) 30%, transparent); }
+.mc-avatar:focus-visible { outline-offset: -2px; }
+.mc-panneau { position: absolute; top: calc(100% + 6px); right: 0; width: max-content; min-width: 230px; max-width: min(320px, calc(100vw - 2 * var(--marge))); max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow: auto; padding: 12px; border: 1px solid var(--trait); border-radius: var(--rayon-tuile); background: var(--carte); color: var(--encre); box-shadow: 0 12px 32px color-mix(in srgb, var(--voile) 60%, transparent); font-size: .95rem; }
+.mc-infos { margin: 0 0 10px; padding: 0 10px 12px; border-bottom: 1px solid var(--trait); overflow-wrap: anywhere; }
+.mc-infos span { display: block; }
+.mc-note { color: var(--doux); font-size: .85rem; }
+.mc-panneau ul { margin: 0; padding: 0; list-style: none; }
+.mc-panneau li:last-child { margin-top: 8px; }
+.menu-compte :is(a, button).mc-ligne { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-radius: var(--rayon); background: none; color: var(--encre); font: 500 .95rem/1.25 var(--titres); text-align: left; text-decoration: none; cursor: pointer; }
+.menu-compte li:last-child > .mc-ligne { background: var(--creux); }
+.menu-compte :is(a, button).mc-ligne:hover { background: var(--trait); }
+.mc-ligne:focus-visible { outline-offset: -2px; }
+.mc-etat { margin: 8px 8px 0; color: var(--doux); }
+.mc-etat:empty { display: none; }
+@media (max-width: 480px) { .menu-compte a.mc-raccourci { display: none; } } /* il est dans le menu */
+@media print { .menu-compte { display: none; } }
