@@ -1,7 +1,7 @@
 # Registre des activités de traitement
 
 Registre de l'article 30 du RGPD pour le site `site/`. Il décrit ce que le code et
-`schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.17.**
+`schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.19.**
 
 - **Pas relu par un juriste.** Les bases légales sont proposées, **à valider**.
 - Ce qui est [entre crochets] reste à remplir. Le dépôt est public : aucune personne
@@ -199,6 +199,24 @@ cartes déjà lues, place dans la page) : liste dans
 | Sécurité | Lecture dans un espace isolé, réseau coupé ; envois listés avant la recherche |
 | Écarts | Un texte non reconnu comme annonce est cherché comme une adresse |
 
+## Fiche 9. Aperçu, tarifs et faux guichet
+
+| | |
+|---|---|
+| Finalité | « Savoir si ce prix convient », sans rien vendre |
+| Base légale (à valider) | Intérêt légitime : améliorer le service |
+| Personnes | Visiteurs et personnes connectées |
+| Données | « offre, prix et moyen de paiement choisis, réponse à « À ce prix, l’auriez-vous pris ? », chapitre d’où vient le clic » ; jamais l'adresse du bien ni un texte saisi. Dans l'onglet : « le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse) » |
+| Tables | Aucune |
+| Accès | La personne, dans son onglet. Mesures : l'équipe, hors du site |
+| Destinataires | Aucun par ces pages. La mesure d'audience (`mesure.js`), si elle est présente, reçoit ces choix |
+| Hors UE | Aucun par ces pages |
+| Durée | « jusqu’à la fermeture de l’onglet ». Mesures : celle de la mesure d'audience |
+| Sécurité | Aucun champ de paiement ; formulaire sans envoi (CSP `form-action 'none'`) ; bien dans le fragment, que l'hébergeur ne reçoit pas ; `no-referrer` |
+| Écarts | Le verrou n'est qu'un affichage, sans protection ; prix affichés sans vente ouverte : à valider par un juriste |
+
+Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour le bien en cours.
+
 ## Hôtes appelés par le site
 
 Lus par `just check`, entre accents graves. Ce qu'ils reçoivent : table « Services
@@ -244,7 +262,8 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
 | `DROITS.md` | Lignes « Accès » |
 | Une durée, une suppression automatique | Lignes « Durée » et « Écarts », politique |
-| Un prix, un crédit, un paiement | CGV entières, nouvelle fiche « Ventes » |
+| `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
+| Un crédit, un paiement, une vente réelle | CGV entières, nouvelle fiche « Ventes » |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
 tables : une nouvelle colonne, une durée ou un hôte construit par morceaux restent à
@@ -274,4 +293,5 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.19 | Fiche 9 : aperçu, tarifs et faux guichet |
 | 29 novembre 2026 | suivant la 0.1.17 | Création : huit fiches, hôtes, règle de mise à jour |
