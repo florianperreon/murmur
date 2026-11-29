@@ -94,6 +94,16 @@ for nom in sorted(noms):
 interdits = [n for n in noms if re.match(r'(docs|data)/', n) or n.endswith(tuple(PRIVES)) and n.split('/')[0] not in EQUIPE]
 erreurs += [f'/{n} : ne doit pas être publié' for n in interdits]
 
+# 5. Une seule adresse de contact : config.js, les liens mailto: des pages et l'e-mail de paiement.
+def lue(chemin, motif):
+    m = re.search(motif, (depot / 'site' / chemin).read_text(encoding='utf-8'))
+    return m[1] if m else ''
+contact = lue('config.js', r"contact:\s*'([^']*)'")
+ailleurs = [(f'site/{n}', m) for n in pages for m in re.findall(r'mailto:([^"]+)', (depot / 'site' / n).read_text(encoding='utf-8'))]
+ailleurs.append(('site/supabase/functions/_shared/stripe.ts', lue('supabase/functions/_shared/stripe.ts', r"CONTACT = '([^']*)'")))
+if not contact: erreurs.append('site/config.js : contact absent')
+erreurs += [f'{ou} : contact « {m} », « {contact} » dans config.js' for ou, m in ailleurs if m != contact]
+
 for a in avis: print(('::warning::' if os.environ.get('GITHUB_ACTIONS') else 'À signaler à l’équipe : ') + a)
 for e in erreurs: print(('::error::' if os.environ.get('GITHUB_ACTIONS') else 'ERREUR ') + e)
 print(f'{len(noms)} fichiers, {len(pages)} pages du site, {len(avis)} avis, {len(erreurs)} erreurs.')

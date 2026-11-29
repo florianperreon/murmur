@@ -1,4 +1,4 @@
-import { config } from './config.js';
+import { contact, ecrire } from './contact.js';
 import { pret, compter, deposer } from './db.js';
 import { utilisateur, deconnecter, surChangement } from './session.js';
 import { monter } from './compte-formulaire.js';
@@ -68,7 +68,7 @@ function signaler(texte = '', conteneur = null) {
   form.querySelectorAll('[aria-invalid]').forEach((c) => { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); });
   const zone = $('#erreur');
   if (conteneur) conteneur.after(zone); else form.querySelector('.pied').prepend(zone);
-  zone.textContent = texte;
+  ecrire(zone, texte);
   const champ = conteneur?.querySelector('input, select, textarea');
   if (!champ) return;
   champ.setAttribute('aria-invalid', 'true');
@@ -349,8 +349,8 @@ form.addEventListener('submit', async (e) => {
     // Le serveur a répondu non (droits, contrainte, fichier refusé) : la connexion n'y est pour rien.
     const refus = /^(22|23|42|PGRST)/.test(err?.code) || /^4/.test(err?.status);
     signaler(refus
-      ? `L’envoi a été refusé.${config.contact ? ` Écrivez-nous : ${config.contact}.` : ' Réessayez plus tard.'} Vos réponses et vos photos sont toujours là.`
-      : 'L’envoi a échoué. Vérifiez votre connexion et réessayez : vos photos sont toujours là.');
+      ? `L’envoi a été refusé.${contact ? ` Écrivez-nous : ${contact}.` : ' Réessayez plus tard.'} Vos réponses et vos photos sont toujours là.`
+      : `L’envoi a échoué. Vérifiez votre connexion et réessayez : vos photos sont toujours là.${contact ? ` Si l’échec se répète, écrivez-nous : ${contact}.` : ''}`);
   } finally {
     boutons.forEach((b) => { b.disabled = false; });
     if (!envoye) { $('#suite').textContent = 'Envoyer'; $('#compte').textContent = ''; }

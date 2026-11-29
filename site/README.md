@@ -40,6 +40,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rgpd/stripe.md` | Textes préparés pour le paiement, pas publiés |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `connexion.js`, `.css` ; `connexion-lien.js` | Fenêtre de connexion (`ouvrirConnexion`) par-dessus une page ; lien « Se connecter » / « Mon compte » des en-têtes |
+| `contact.js` | Adresse de contact (`config.js`) en lien d'e-mail dans les messages |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
@@ -127,7 +128,8 @@ Mettre en route le mode test (l'utilisateur) :
 5. Stripe, Workbench > Webhooks > Ajouter une destination : événements `checkout.session.completed`, `refund.updated`,
    `refund.failed` (instantanés), version `2026-11-18.endive`, adresse
    `https://sizikpzfgymyysgbeqdr.supabase.co/functions/v1/stripe-webhook`. Copier son secret (`whsec_…`) dans le secret `STRIPE_WEBHOOK_SECRET`.
-6. Brevo : domaine `previo.immo` vérifié, expéditeur `contact@previo.immo` qui reçoit aussi, suivi des ouvertures et des clics
+6. Brevo : domaine `previo.immo` vérifié, expéditeur `contact@previo.immo` (une adresse Gmail ne peut pas l'être), réponses vers
+   `previo.immo@gmail.com` (`replyTo`), suivi des ouvertures et des clics
    coupé dans le compte. Clé API dans le secret `BREVO_API_KEY`. Sans elle, paiement et remboursement marchent.
 7. `stripe: 'test'` dans `config.js`, par une livraison. Les retours (`paiement.html`) sont fixés dans `SITE`, rien à déclarer chez Stripe.
 8. Essayer, date future et code quelconques : `4242 4242 4242 4242` ; refus `4000 0000 0000 0002` et `4000 0000 0000 9995` ;
@@ -167,8 +169,9 @@ en http si le certificat est refusé, et le dit. Ensuite, retirer ce repli (`cho
 ## Avant de diffuser le lien
 
 - HTTPS imposé sur previo.immo.
-- Remplir `contact` dans `config.js`, vide pour l'instant : `legal.html` dit alors que l'adresse n'est
-  pas ouverte. Rempli, il s'affiche dans `legal.html` et dans le message d'un envoi refusé.
+- Contact : `previo.immo@gmail.com`, une boîte Gmail. Décider qui la lit, sa durée de conservation et comment vérifier qui écrit, et y activer la
+  double authentification. L'adresse s'écrit dans `config.js` (messages des scripts), en dur dans `legal.html` et `expert.html`
+  (lisibles sans JavaScript) et dans `CONTACT` (`supabase/functions/_shared/stripe.ts`) : `assembler.py` refuse un écart.
 - Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
   à trois mois (`pg_cron`, journal dans `erasures`), pas les fichiers.
 - Faire relire `VUES` et les trois niveaux d'avis par l'expert de l'équipe.

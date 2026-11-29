@@ -1,5 +1,5 @@
 // E-mail de remerciement, envoyé par Brevo. Aucun lien ni image : rien à suivre. L'adresse du compte n'est ni gardée ni journalisée.
-import { cleBrevo } from '../_shared/stripe.ts';
+import { CONTACT, cleBrevo } from '../_shared/stripe.ts';
 
 type Achat = { cle: string; cents: number; offre: number; reel: boolean };
 
@@ -36,7 +36,9 @@ export async function envoyer(adresse: string, achat: Achat): Promise<{ etat: 's
         method: 'POST',
         headers: { 'api-key': cle, 'content-type': 'application/json' },
         body: JSON.stringify({
+          // Expéditeur sur le domaine vérifié chez Brevo : Gmail ne peut pas l'être. Les réponses vont à l'adresse de contact.
           sender: { name: 'Previo', email: 'contact@previo.immo' },
+          replyTo: { name: 'Previo', email: CONTACT },
           to: [{ email: adresse, contactPixelTrackingConsent: false }],
           ...message(achat), headers: { idempotencyKey: achat.cle },
         }),
