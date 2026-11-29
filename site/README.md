@@ -40,7 +40,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rgpd/stripe.md` | Textes préparés pour le paiement, pas publiés |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
 | `connexion.js`, `.css` ; `connexion-lien.js` | Fenêtre de connexion (`ouvrirConnexion`) par-dessus une page ; lien « Se connecter » / « Mon compte » des en-têtes |
-| `contact.js` | Adresse de contact (`config.js`) en lien d'e-mail dans les messages |
+| `contact.js` | Adresse de contact (`config.js`) et e-mails préparés (`lienContact`) ; le site n'envoie rien |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
@@ -171,7 +171,7 @@ en http si le certificat est refusé, et le dit. Ensuite, retirer ce repli (`cho
 
 - HTTPS imposé sur previo.immo.
 - Contact : `previo.immo@gmail.com`, une boîte Gmail. Décider qui la lit, sa durée de conservation et comment vérifier qui écrit, et y activer la
-  double authentification. L'adresse s'écrit dans `config.js` (messages des scripts), en dur dans `legal.html` et `expert.html`
+  double authentification. L'adresse s'écrit dans `config.js` (messages des scripts), en dur dans `legal.html`, `expert.html`, `tarifs.html` et `avis.html`
   (lisibles sans JavaScript) et dans `CONTACT` (`supabase/functions/_shared/stripe.ts`) : `assembler.py` refuse un écart.
 - Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
   à trois mois (`pg_cron`, journal dans `erasures`), pas les fichiers.
