@@ -5,23 +5,24 @@
 .hors-ecran { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Fiche d'identité : la vue du bien à gauche, son titre et ses pastilles à droite. */
-.titre-rapport { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; padding-top: clamp(24px, 4vw, 40px); }
+.titre-rapport { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; padding-top: clamp(24px, 4vw, 40px); }
 .identite { flex: 1 1 22ch; min-width: 0; }
 .titre-rapport h1 { overflow-wrap: anywhere; }
-[data-etat=lecture] .titre-rapport h1, [data-etat=pret] .titre-rapport h1 { font-size: clamp(1.4rem, 2.8vw, 1.8rem); line-height: 1.15; letter-spacing: -.02em; }
-.titre-rapport .note { margin: 8px 0 0; }
-.pastilles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
-.pastilles li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 8px; border: 1px solid var(--trait); border-radius: var(--rayon-rond); background: var(--carte); font-size: .9rem; font-weight: 500; }
+[data-etat=lecture] .titre-rapport h1, [data-etat=pret] .titre-rapport h1 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.2; letter-spacing: -.02em; }
+.titre-rapport .note { margin: 6px 0 0; font-size: .85rem; }
+.pastilles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; }
+.pastilles li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border: 1px solid var(--trait); border-radius: var(--rayon-rond); background: var(--carte); font-size: .85rem; font-weight: 500; }
 .icone { flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.pastilles .icone { width: 22px; height: 22px; color: var(--doux); }
-.outils { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.vue { flex: 0 0 300px; min-width: 0; margin: 0; }
-.vue-boite { position: relative; height: 210px; border-radius: var(--rayon-tuile); overflow: hidden; background: var(--creux); box-shadow: var(--ombre-tuile); isolation: isolate; }
+.pastilles .icone { width: 18px; height: 18px; color: var(--doux); }
+.outils { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 2px; }
+.outils .lien { font-size: .85rem; }
+.vue { flex: 0 0 290px; min-width: 0; margin: 0; }
+.vue-boite { position: relative; height: 180px; border-radius: var(--rayon-tuile); overflow: hidden; background: var(--creux); box-shadow: var(--ombre-tuile); isolation: isolate; }
 .vue-carte { position: absolute; inset: 0; overflow: hidden; }
 /* Ce que MapLibre demande à sa propre feuille, qui n'est pas chargée. */
 .vue-carte canvas { position: absolute; inset: 0; } .vue-carte .maplibregl-canvas-container { width: 100%; height: 100%; }
 .vue-carte canvas:focus-visible { outline-offset: -4px; }
-@media (pointer: fine) { .vue-carte canvas { cursor: grab; } .vue-carte canvas:active { cursor: grabbing; } }
+.vue-carte { cursor: pointer; }
 .maplibregl-control-container, .maplibregl-canary { display: none; }
 .vue-plan { position: absolute; inset: 0; }
 .vue-plan img { position: absolute; max-width: none; filter: grayscale(.9) sepia(.22) saturate(.8) brightness(1.05) contrast(.88); }
@@ -29,11 +30,21 @@
 .vue-legende { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); margin: 0; padding: 4px 10px 4px 8px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); font-size: .8rem; font-weight: var(--gras); line-height: 1.3; }
 .vue-legende i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bien); }
 .sans-point :is(.vue-legende i, .vue-point) { display: none; }
-.vue-choix { position: absolute; left: 4px; bottom: 2px; z-index: 1; display: flex; }
-.vue-choix button { min-height: 44px; min-width: 44px; padding: 0 3px; border: 0; background: none; color: var(--doux); font: var(--gras) .8rem/1.3 var(--police); cursor: pointer; }
-.vue-choix span { display: block; padding: 4px 10px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
+.vue-bas { position: absolute; inset: auto 6px 2px 4px; z-index: 1; display: flex; flex-wrap: wrap; pointer-events: none; }
+.vue-bas > * { pointer-events: auto; }
+.vue-choix { display: flex; }
+.vue-choix button { min-height: 44px; min-width: 44px; padding: 0 3px; border: 0; background: none; color: var(--doux); font: var(--gras) .75rem/1.3 var(--police); cursor: pointer; }
+.vue-choix span { display: block; padding: 4px 9px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
 .vue-choix [aria-pressed=true] span { background: var(--encre); color: var(--carte); }
 .vue-choix button:focus-visible { outline-offset: -4px; }
+/* Au survol ou au clavier ; toujours là quand rien ne survole. */
+.vue-maps { display: flex; margin-left: auto; align-items: center; min-height: 44px; color: var(--encre); font: var(--gras) .75rem/1.3 var(--police); text-decoration: none; }
+.vue-maps > span:first-child { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
+.vue-maps svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vue-maps:hover { text-decoration: underline; }
+.vue-maps:focus-visible { outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) { .vue-maps { opacity: 0; transition: opacity .2s; } .vue-boite:hover .vue-maps, .vue-maps:focus-visible { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .vue-maps { transition: none; } }
 .vue figcaption { margin-top: 6px; color: var(--doux); font-size: .8rem; }
 .annonce, .imprecis { margin: 16px 0 0; padding: 12px 16px; border-radius: var(--rayon-carte); background: var(--teinte); overflow-wrap: anywhere; }
 .annonce p { margin: 0; }
@@ -138,24 +149,22 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .vers-expert p { flex: 1 1 26ch; }
 .chap .src { margin-top: 14px; color: var(--doux); font-size: .88rem; }
 .rapport .suite-photos { margin-top: 32px; padding: 20px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
-.sources { margin: 0 0 14px; padding-left: 20px; }
-.sources li { margin-bottom: 6px; }
+.fin-rapport { margin: 36px 0 0; padding-top: 12px; border-top: 1px solid var(--trait); color: var(--doux); font-size: .85rem; }
 
 @media (max-width: 600px) {
   .r-nav { margin: 14px calc(-1 * var(--marge)) 0; padding: 0 var(--marge); }
   .synthese { flex-direction: column; align-items: stretch; padding: 18px; }
   .jauge { flex: none; width: 190px; align-self: center; }
   .synthese .bouton { width: 100%; }
-  .titre-rapport { gap: 14px; }
+  .titre-rapport { gap: 12px; }
   .vue { flex: 1 0 100%; }
+  .vue-boite { height: auto; aspect-ratio: 16 / 9; max-height: 220px; }
   .chap > summary { display: grid; grid-template-columns: 52px 1fr auto; padding: 14px; }
   .ico { width: 52px; height: 52px; grid-row: span 2; align-self: start; } .ico .icone { width: 31px; height: 31px; }
   .chap-texte { grid-column: 2; }
   .chap > summary .niv { grid-column: 2; grid-row: 2; justify-self: start; }
   .chap > summary::after { grid-column: 3; grid-row: 1; }
   .corps { padding: 2px 16px 16px; }
-  .outils { width: 100%; }
-  .outils .bouton { flex: 1; }
   .chap li, .legende dd { font-size: 1rem; }
 }
 
