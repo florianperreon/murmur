@@ -30,6 +30,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `legal.html`, `legal.css` | Mentions légales, politique de protection des données, conditions d’utilisation et de vente |
 | `rgpd/registre.md` | Registre RGPD, à tenir à jour avec `legal.html` (contrôlé par `just check`) |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
+| `connexion.js`, `.css` ; `connexion-lien.js` | Fenêtre de connexion (`ouvrirConnexion`) par-dessus une page ; lien « Se connecter » / « Mon compte » des en-têtes |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |
