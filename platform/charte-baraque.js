@@ -21,7 +21,7 @@
       f.title = "La maison et ses trois risques : le sol, la chaleur, l’humidité";
       f.tabIndex = -1;
       // « version » change à chaque nouvelle animation : le navigateur ne garde pas l'ancienne en cache
-      f.src = "animation-trois-risques.html?version=34&fond=transparent&theme=nuit" + (extra || "");
+      f.src = "animation-trois-risques.html?version=35&fond=transparent&theme=nuit" + (extra || "");
       // à chaque chargement (y compris le rechargement automatique après un déploiement), le déroulé repart de zéro
       f.addEventListener("load", () => {
         if (cadre !== f) return;
