@@ -51,7 +51,7 @@ export function monter(conteneur) {
     fenetre = ouvrirConnexion({
       titre: 'Un compte pour garder cette analyse',
       raison: 'Le rapport reste ouvert. Dès que vous êtes connecté, cette analyse est enregistrée dans votre compte.',
-      alerte: message, origine: bouton, surConnecte: garder,
+      alerte: message, dejaCompte: Boolean(message), origine: bouton, surConnecte: garder,
     });
   }
 
