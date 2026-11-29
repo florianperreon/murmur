@@ -116,7 +116,9 @@ function filtrer(e) {
 const FORME = /^(class|hidden|open|type|rel|rr_\w+|viewbox|d|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height|points|fill|stroke|stroke-width|xmlns)$/i;
 const attribut = (nom, valeur, element) => (FORME.test(nom) || (nom === 'href' && element?.tagName === 'LINK') || nom === '_cssText' ? valeur : '');
 
-const ALLUMES = { autocapture: true, capture_heatmaps: true, capture_performance: { web_vitals: true, network_timing: false, web_vitals_attribution: false } };
+// Les champs, la liste de visite et les documents ne comptent pas non plus comme des clics.
+const SANS = ['input', 'textarea', 'select', 'label', '#documents', '#visite-liste', '#annonce-collee'];
+const ALLUMES = { autocapture: { css_selector_ignorelist: [...SANS, '.mesure'] }, capture_heatmaps: true, capture_performance: { web_vitals: true, network_timing: false, web_vitals_attribution: false } };
 const ETEINTS = { autocapture: false, capture_heatmaps: false, capture_performance: false };
 const REGLAGES = {
   api_host: HOTE, persistence: 'sessionStorage', // identifiant de visite, jusqu'à la fermeture de l'onglet
@@ -131,8 +133,8 @@ const REGLAGES = {
   session_recording: {
     maskAllInputs: true, maskInputFn: () => '***', maskTextSelector: '*',
     maskAttributeFn: attribut, maskCapturedNetworkRequestFn: () => ({ name: ICI }),
-    // Champs, images, carte et partie documents : remplacés par un rectangle vide.
-    blockSelector: 'input, textarea, select, img, picture, video, audio, canvas, iframe, object, embed, #documents, #carte-boite',
+    // Remplacés par un rectangle vide : champs, images, carte, annonce collée, liste de visite, documents.
+    blockSelector: [...SANS, 'img', 'picture', 'video', 'audio', 'canvas', 'iframe', 'object', 'embed', '#carte-boite'].join(', '),
     recordHeaders: false, recordBody: false, recordCrossOriginIframes: false, collectFonts: false, captureJsonLd: false,
   },
 };
@@ -215,17 +217,17 @@ function peindre() {
   if (bandeau.hidden) return;
   bandeau.querySelector('.mesure-etat').textContent = !ouvert ? '' : {
     accord: arrete ? 'Vous avez accepté. Arrêté sur cette page : un fichier y a été ajouté.' : enregistrable ? 'Vous avez accepté.' : 'Vous avez accepté. Cette page n’est jamais enregistrée.',
-    refus: 'Vous avez refusé. Seules des étapes anonymes sont comptées.', rien: 'Rien n’est mesuré.',
-  }[choix] ?? 'Vous n’avez pas répondu : seules des étapes anonymes sont comptées.';
+    refus: 'Vous avez refusé. Seules des étapes sont comptées, sans cookie.', rien: 'Rien n’est mesuré.',
+  }[choix] ?? 'Vous n’avez pas répondu : seules des étapes sont comptées, sans cookie.';
   bandeau.querySelector('.mesure-plus').hidden = !ouvert;
 }
 
 function monter() {
   document.head.append(creer('link', { rel: 'stylesheet', href: new URL('mesure.css', import.meta.url).href }));
-  const titre = creer('h2', { id: 't-mesure', tabIndex: -1, textContent: 'Pouvons-nous mesurer votre visite ?' });
-  bandeau = creer('section', { className: 'mesure', hidden: true }, creer('div', { className: 'mesure-page' },
+  const titre = creer('h2', { id: 't-mesure', tabIndex: -1, textContent: 'Pouvons-nous enregistrer votre visite ?' });
+  bandeau = creer('section', { className: 'mesure ph-no-capture', hidden: true }, creer('div', { className: 'mesure-page' },
     creer('div', {}, titre,
-      creer('p', {}, 'Avec votre accord, PostHog (Union européenne) reçoit vos clics, des cartes de chaleur, les performances de la page et l’enregistrement de votre visite. Textes, champs et images y sont masqués. Rien n’est enregistré sur vos documents, vos photos ni votre compte. ',
+      creer('p', {}, 'Avec votre accord, PostHog (Union européenne) reçoit vos clics, des cartes de chaleur, les performances de la page et l’enregistrement de votre visite, textes, champs et images masqués. Jamais vos documents, vos photos ni votre compte. Sinon, seules des étapes sont comptées, sans cookie. ',
         creer('a', { href: 'legal.html#audience', target: '_blank', textContent: 'En savoir plus' })),
       creer('p', { className: 'mesure-etat' })),
     creer('div', { className: 'mesure-choix' }, bouton('Refuser', () => repondre('refus')), bouton('Accepter', () => repondre('accord')),
