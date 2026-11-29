@@ -1,5 +1,5 @@
 // Commun aux fonctions de paiement. Sans dépendance : fetch et Web Crypto. Aucun secret ici, ils sont lus dans
-// l'environnement (Supabase > Edge Functions > Secrets) : PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID, BREVO_API_KEY.
+// l'environnement (Supabase > Edge Functions > Secrets) : PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, PAYPAL_WEBHOOK_ID, PAYPAL_WEBHOOK_CLE, BREVO_API_KEY.
 declare const Deno: { env: { get(nom: string): string | undefined } };
 
 export const SITE = 'https://previo.immo/';
@@ -16,6 +16,11 @@ export const PAGE = REEL_AUTORISE ? 'https://www.paypal.com/' : 'https://www.san
 const lire = (nom: string) => Deno.env.get(nom)?.trim() ?? '';
 export const ouvert = (): boolean => Boolean(lire('PAYPAL_CLIENT_ID') && lire('PAYPAL_CLIENT_SECRET'));
 export const idWebhook = (): string => lire('PAYPAL_WEBHOOK_ID');
+/** Clé secrète dans l'adresse du webhook, 32 caractères au moins, ou chaîne vide. */
+export const cleWebhook = (): string => {
+  const lue = lire('PAYPAL_WEBHOOK_CLE');
+  return /^[A-Za-z0-9]{32,128}$/.test(lue) ? lue : '';
+};
 export const cleBrevo = (): string => lire('BREVO_API_KEY');
 
 /** PayPal n'a pas répondu, ou pas clairement : la même demande, avec le même PayPal-Request-Id, sera répétée. */
