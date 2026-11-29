@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,500|ibm-plex-sans:400,500,600|space-grotesk:500,600,700&amp;display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="accueil.css">
+  <link rel="stylesheet" href="menu-compte.css">
   <link rel="stylesheet" href="legal.css">
 </head>
 <body class="legal">
@@ -75,7 +76,7 @@
 
     <section id="confidentialite" aria-labelledby="t-confidentialite">
       <h2 id="t-confidentialite">Politique de protection des données</h2>
-      <p class="note">Version 16, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
+      <p class="note">Version 17, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
       <p><strong>En bref.</strong> Voir un rapport ne demande ni compte, ni e-mail. Vos PDF et textes d’annonce restent dans votre navigateur. Un compte, une demande d’avis ou une analyse enregistrée sont gardés chez Supabase. Rien n’est vendu, et le site ne dépose pas de cookie. Des étapes anonymes sont comptées&nbsp;; clics et visite ne sont enregistrés qu’<a href="#audience">avec votre accord</a>.</p>
       <nav class="sommaire" aria-label="Sommaire de la politique"><ul>
         <li><a href="#responsable">Responsable</a></li>
@@ -136,7 +137,7 @@
         <tbody role="rowgroup">
           <tr role="row"><th role="rowheader" scope="row">GitHub Pages (GitHub, Inc., États-Unis)</th><td role="cell" data-titre="Quand">À chaque page&nbsp;: il héberge le site.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">La page demandée. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">indique</a> enregistrer l’adresse IP pour la sécurité.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">Bunny Fonts (BunnyWay d.o.o., Union européenne)</th><td role="cell" data-titre="Quand">Sur presque toutes les pages&nbsp;: les polices.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Rien d’autre que la police demandée. Bunny <a href="https://fonts.bunny.net/about">indique</a> ne rien enregistrer.</td></tr>
-          <tr role="row"><th role="rowheader" scope="row">jsDelivr (serveurs dans plusieurs pays)</th><td role="cell" data-titre="Quand">Accueil, rapport, compte, envoi de photos, avis, pages de l’expert et de l’équipe, et fenêtre de connexion&nbsp;: bibliothèque Supabase. Après votre accord à l’enregistrement&nbsp;: PostHog. Quand un rapport s’ouvre&nbsp;: MapLibre, pour la vue 3D. Quand vous arrivez à sa carte&nbsp;: Leaflet. Au premier PDF déposé&nbsp;: pdf.js, et Tesseract pour un scan.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Le nom du fichier demandé. Rien de vos données ni de vos documents.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">jsDelivr (serveurs dans plusieurs pays)</th><td role="cell" data-titre="Quand">Accueil, rapport, compte, envoi de photos, avis, pages de l’expert et de l’équipe, fenêtre de connexion et menu du compte, à son ouverture&nbsp;: bibliothèque Supabase. Après votre accord à l’enregistrement&nbsp;: PostHog. Quand un rapport s’ouvre&nbsp;: MapLibre, pour la vue 3D. Quand vous arrivez à sa carte&nbsp;: Leaflet. Au premier PDF déposé&nbsp;: pdf.js, et Tesseract pour un scan.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Le nom du fichier demandé. Rien de vos données ni de vos documents.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">Supabase (Supabase Pte. Ltd., Singapour)</th><td role="cell" data-titre="Quand">Comptage, compte, demandes, photos, avis, analyses enregistrées.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Les données du tableau précédent.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">PostHog, nuage européen (<code>eu.i.posthog.com</code>)</th><td role="cell" data-titre="Quand">Accueil, rapport, tarifs, commande, envoi de photos&nbsp;: à chaque étape comptée. Après votre accord, sur les quatre premières pages.</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Les étapes, avec le nom du site et le type de navigateur&nbsp;; après accord, ce que dit <a href="#audience">cette partie</a>. Ni l’adresse complète de la page, ni cookie.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">Google (États-Unis et Irlande)</th><td role="cell" data-titre="Quand">Seulement si vous cliquez sur «&nbsp;Continuer avec Google&nbsp;» ou, dans un rapport, sur la carte du bien ou sa pastille «&nbsp;Google Maps&nbsp;».</td><td role="cell" data-titre="Ce qu’il reçoit, en plus de l’adresse IP">Votre connexion à ce site&nbsp;; pour Google Maps, l’adresse du logement, dans un nouvel onglet. Rien n’est chargé depuis Google avant ce clic.</td></tr>
@@ -224,6 +225,7 @@
       <table role="table" aria-label="Versions de la politique">
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">Changement</th></tr></thead>
         <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">17, 29 novembre 2026</th><td role="cell" data-titre="Changement">Menu du compte dans la barre du haut, quand vous êtes connecté&nbsp;: à son ouverture, il charge la bibliothèque Supabase et lit combien d’analyses vous avez enregistrées. Aucune donnée en plus.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">16, 29 novembre 2026</th><td role="cell" data-titre="Changement">Toutes les pages sont chiffrées (HTTPS)&nbsp;; publication par GitHub Actions, même hébergeur. Aucune donnée en plus.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">15, 29 novembre 2026</th><td role="cell" data-titre="Changement">Google Maps s’ouvre d’un clic sur la carte du bien et reçoit son adresse, au lieu de sa position. Les sources du rapport sont citées dans ses chapitres et dans cette page.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">14, 29 novembre 2026</th><td role="cell" data-titre="Changement">Demande de devis et mise en relation avec un expert&nbsp;: e-mails préparés, que vous envoyez vous-même. Le site ne collecte rien de plus.</td></tr>
