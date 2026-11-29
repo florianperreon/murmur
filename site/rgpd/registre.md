@@ -290,7 +290,7 @@ la position du logement), `aida.ineris.fr`,
 `leafletjs.com`, `www.ign.fr`. Les liens ordinaires des pages HTML ne sont pas listés.
 
 Préparé, **non activé**, jamais appelé aujourd'hui : paiement par PayPal (`www.sandbox.paypal.com` ou `www.paypal.com`, et
-`api-m.sandbox.paypal.com` côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchases` et `purchase_reports`, absentes de la base.
+`api-m.sandbox.paypal.com` côté serveur), e-mail par Brevo (`api.brevo.com`), tables `purchase_orders`, `purchases` et `purchase_reports`, absentes de la base.
 Textes prêts : [paypal.md](paypal.md).
 
 ## Quand mettre à jour
