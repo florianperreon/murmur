@@ -1,3 +1,4 @@
+@import 'documents-contrat.css';
 /* Dépôt et lecture des documents. S'ajoute à style.css et accueil.css. */
 .doc-page-seule { max-width: 940px !important; }
 .doc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

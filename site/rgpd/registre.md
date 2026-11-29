@@ -184,7 +184,7 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 
 Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans le
 navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
-cartes déjà lues, place dans la page) : liste dans
+cartes déjà lues) : liste dans
 [legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
 technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
 
@@ -194,8 +194,8 @@ technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf 
 |---|---|
 | Finalité | « Retrouver l’adresse probable du logement », « Les lire pour vous » |
 | Base légale (à valider) | Exécution du service |
-| Personnes | Visiteurs ; vendeur, occupant ou diagnostiqueur cités dans un document |
-| Données | Texte d'annonce collé, texte des PDF : lus dans le navigateur, ni envoyés, ni gardés. Prix et surface d'une annonce : dans le fragment du rapport ouvert depuis elle, jamais envoyés |
+| Personnes | Visiteurs ; vendeur, acquéreur, occupant, notaire, agent ou diagnostiqueur cités dans un document |
+| Données | Texte d'annonce collé, texte des PDF (diagnostics, compromis ou promesse de vente), réponses aux trois questions sur l'achat (prêt avec montant et taux, logement à vendre, habiter) : lus dans le navigateur, ni envoyés, ni gardés. Prix et surface d'une annonce : dans le fragment du rapport ouvert depuis elle, jamais envoyés |
 | Tables | Aucune |
 | Accès | La personne seule |
 | Destinataires | Si la personne lance la recherche : Géoplateforme (commune), ADEME (« le code de la commune, le type, la surface à 5 m² près et les classes DPE et GES » ; ou « le numéro du DPE »). jsDelivr : fichiers de pdf.js et Tesseract, rien du document |
@@ -235,7 +235,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Destinataires | PostHog, région UE. jsDelivr : fichier du SDK, après accord |
 | Hors UE | À confirmer avec l'accord de traitement |
 | Durée | « un an pour les étapes et les clics, 30 jours au plus pour les enregistrements » [réglage à confirmer]. Réponse gardée dans le navigateur ; numéro de visite : fermeture de l'onglet ou refus |
-| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté |
+| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté ou que la fenêtre de connexion s'ouvre |
 | Refus | Bannière (Refuser et Accepter pareils), puis lien « Mesure d’audience » : refuser, accepter, « Ne rien mesurer » |
 | Réglages du projet | Déclarés par l'utilisateur le 29 novembre 2026, non vérifiés dans PostHog : région UE, « Cookieless server hash mode », « Discard client IP data » |
 | Écarts | L'adresse IP arrive chez PostHog avec chaque envoi, même si elle n'est pas gardée ; longueur des mots et place des clics visibles dans un enregistrement ; preuve de l'accord gardée seulement dans le navigateur ; durées et accord de traitement à confirmer |
@@ -286,7 +286,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `schema.sql` : `tasks`, `task_comments` ; `roadmap.*` ; outils des agents | Fiche 6 |
 | `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
-| `session.js`, `compte-formulaire.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
+| `session.js`, `compte-formulaire.js`, `connexion*.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
 | `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
@@ -324,7 +324,8 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.34 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
+| 29 novembre 2026 | suivant la 0.1.37 | Fiche 7 : vue 3D du rapport (IGN, MapLibre par jsDelivr), lien Google Maps |
+| 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
 | 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |

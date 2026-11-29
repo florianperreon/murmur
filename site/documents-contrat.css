@@ -1,0 +1,38 @@
+/* Lecture du compromis ou de la promesse. S'ajoute à documents.css, qui l'importe. */
+/* L'en-tête reste en haut de l'écran : un titre visé s'arrête dessous. */
+.doc-page-seule { --barre: var(--h-barre); }
+.doc-contrat { scroll-margin-top: calc(var(--barre, 0px) + 12px); }
+.documents .doc-ct-avis, .documents .doc-ct-attention { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--extrait-trait); border-radius: var(--rayon-carte); background: var(--avertissement); font-weight: var(--gras); overflow-wrap: anywhere; }
+.doc-ct-questions { padding: 18px 20px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); background: var(--carte); }
+.doc-ct-questions h4 { margin: 0 0 4px; font: var(--gras) 1.15rem/1.25 var(--titres); }
+.doc-ct-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin-top: 12px; }
+.doc-ct-grille fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.doc-ct-grille legend { padding: 0; font-weight: var(--gras); }
+.doc-ct-choix { display: flex; gap: 8px 22px; }
+.doc-ct-questions .doc-ct-choix label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.doc-ct-choix input { width: 20px; height: 20px; margin: 0; accent-color: var(--trace); }
+.doc-ct-pret > div { margin-top: 8px; }
+.doc-ct-pret label { display: block; font-size: .95rem; }
+.doc-ct-pret input { width: 100%; max-width: 240px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--contour); border-radius: var(--rayon-carte); background: var(--carte); color: inherit; font: inherit; }
+.doc-ct-resume { margin: 20px 0; padding: 18px 22px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); background: var(--carte); }
+.doc-ct-resume b { font-weight: var(--gras); }
+.documents .doc-ct-resume > * + p { margin-top: 14px; }
+.doc-ct-total { margin: 10px 0 0; }
+.doc-ct-total > div { padding: 8px 0; border-top: 1px solid var(--trait); }
+.doc-ct-total dt { font-weight: var(--gras); }
+.doc-ct-total dd { margin: 0; }
+.documents .doc-ct-table .doc-extrait { margin-top: 8px; }
+.documents .doc-ct-lu::before { background: none; box-shadow: inset 0 0 0 2px var(--indispo-aplat); }
+.doc-ct-nom { margin: 24px 0 8px; font: var(--gras) 1.15rem/1.25 var(--titres); overflow-wrap: anywhere; }
+.doc-contrat .doc-sous { margin: 36px 0 12px; }
+.documents .doc-ct-questions { margin-bottom: 14px; }
+@media (max-width: 700px) {
+  .doc-ct-grille { grid-template-columns: 1fr; }
+  .doc-ct-resume { padding: 16px; }
+  .doc-ct-table .doc-resultat { max-width: 44vw; }
+}
+@media print {
+  .doc-ct-questions { display: none; }
+  .doc-ct-table tr { break-inside: auto; }
+  .doc-ct-avis, .doc-ct-attention, .doc-ct-resume { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

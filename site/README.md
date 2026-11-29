@@ -18,6 +18,8 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
 | `rapport-synthese.js`, `rapport-icones.js` | Pastilles du bien, synthèse et résumés, sans DOM ; icônes |
 | `rapport-vue.js` | Vue 3D du bien (MapLibre, données IGN) ; plan en images sinon |
+| `documents.*`, `documents-*.js` | Dépôt et lecture des PDF dans le navigateur : diagnostics du vendeur |
+| `documents-contrat*.js`, `.css` | Compromis ou promesse de vente : 15 thèmes, lecture factuelle ; textes officiels relus dans `documents-contrat-sources.js` |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `tarifs.html`, `.js` ; `commande.html`, `.js` ; `guichet.js`, `.css` | Offres et faux guichet : ni vente, ni champ de paiement (`AGENTS.md`) |
 | `paiement.html`, `.js` ; `supabase/` | Paiement Stripe, préparé et éteint : voir « Stripe » |
@@ -36,6 +38,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rgpd/registre.md` | Registre RGPD, à tenir à jour avec `legal.html` (contrôlé par `just check`) |
 | `rgpd/stripe.md` | Textes préparés pour le paiement, pas publiés |
 | `session.js`, `compte-formulaire.js` | Compte, et seul client Supabase des pages publiques |
+| `connexion.js`, `.css` ; `connexion-lien.js` | Fenêtre de connexion (`ouvrirConnexion`) par-dessus une page ; lien « Se connecter » / « Mon compte » des en-têtes |
 | `db.js` | Dépôt des demandes, lecture d'un avis, comptage |
 | `config.js` | Adresse et clé publique Supabase (l'adresse est aussi dans la CSP de `rapport.html`), contact, prix affiché, clé publique PostHog |
 | `schema.sql`, `tests/` | Tables, droits, stockage des photos, et leurs contrôles |

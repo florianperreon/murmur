@@ -1,8 +1,8 @@
 // « Enregistrer dans mon compte », pour le rapport affiché. Rien ne part avant le clic, pas même la lecture
-// du compte. Déconnecté : le formulaire de compte s'ouvre par-dessus le rapport, qui reste en place.
+// du compte. Déconnecté : la fenêtre de connexion s'ouvre par-dessus le rapport, qui reste en place ; une fois
+// connecté, l'enregistrement demandé se fait, une seule fois.
 import { enregistrer } from './analyses.js';
-import { monter as monterCompte } from './compte-formulaire.js';
-import { compter } from './db.js';
+import { ouvrirConnexion } from './connexion.js';
 import { surDossier } from './rapport-dossier.js';
 import { aRegarder } from './rapport-chapitres.js';
 import { pret } from './session.js';
@@ -13,10 +13,6 @@ const STYLE = `
 .enregistrer .etat-enr { font-weight: 600; overflow-wrap: anywhere; }
 .enregistrer .etat-enr:empty { display: none; }
 .enregistrer .en-erreur { color: var(--urgent); }
-.enregistrer dialog { width: min(520px, calc(100vw - 32px)); }
-.enregistrer dialog h2:focus { outline: none; }
-.enregistrer dialog > .discret { min-height: 44px; }
-.enregistrer dialog .erreur:empty { display: none; }
 @media print { .enregistrer { display: none !important; } }
 `;
 
@@ -34,21 +30,13 @@ export function monter(conteneur) {
   const etat = creer('p', { className: 'etat-enr' });
   etat.setAttribute('role', 'status');
 
-  const titre = creer('h2', { id: 'enregistrer-titre', tabIndex: -1, textContent: 'Un compte pour garder cette analyse' });
-  titre.autofocus = true;
-  const raison = creer('p', { className: 'erreur' });
-  const place = creer('div');
-  const fermer = creer('button', { type: 'button', className: 'discret', textContent: 'Revenir au rapport' });
-  const boite = creer('dialog', {}, titre, creer('p', { textContent: 'Le rapport reste ouvert. Rien n’est enregistré tant que vous ne cliquez pas sur « Enregistrer dans mon compte ».' }), raison, place, fermer);
-  boite.setAttribute('aria-labelledby', titre.id);
-
   conteneur.classList.add('enregistrer');
-  conteneur.append(creer('style', { textContent: STYLE }), bouton, etat, note, boite);
+  conteneur.append(creer('style', { textContent: STYLE }), bouton, etat, note);
 
   let analyse = null;    // ce qui serait gardé
   let enCours = false;
   let tour = 0;          // une réponse venue pour un autre rapport ne s'affiche pas
-  let formulaire = null;
+  let fenetre = null;    // connexion demandée pour ce rapport
 
   function dire(texte, { erreur = false, lien = false } = {}) {
     etat.classList.toggle('en-erreur', erreur);
@@ -60,22 +48,14 @@ export function monter(conteneur) {
   }
 
   function demanderCompte(message) {
-    raison.textContent = message;
-    formulaire ??= monterCompte(place, {
-      surConnecte({ email }, { nouveau }) {
-        formulaire = null;
-        if (nouveau) compter('compte_cree');
-        boite.close();
-        dire(`Connecté : ${email}. Cliquez sur « Enregistrer dans mon compte » pour garder cette analyse.`);
-        bouton.focus();
-      },
+    fenetre = ouvrirConnexion({
+      titre: 'Un compte pour garder cette analyse',
+      raison: 'Le rapport reste ouvert. Dès que vous êtes connecté, cette analyse est enregistrée dans votre compte.',
+      alerte: message, dejaCompte: Boolean(message), origine: bouton, surConnecte: garder,
     });
-    if (!boite.open) boite.showModal();
   }
-  fermer.addEventListener('click', () => boite.close());
-  boite.addEventListener('close', () => { formulaire?.demonter(); formulaire = null; });
 
-  bouton.addEventListener('click', async () => {
+  async function garder() {
     if (enCours || !analyse) return;
     const cet = ++tour;
     enCours = true;
@@ -94,14 +74,15 @@ export function monter(conteneur) {
     } finally {
       if (cet === tour) enCours = false;
     }
-  });
+  }
+  bouton.addEventListener('click', garder);
 
   surDossier((d) => {
     if (!d.pret || d.libelle !== analyse?.label) {
       tour++;
       enCours = false;
       dire('');
-      if (boite.open) boite.close();
+      fenetre?.fermer();
     }
     analyse = d.pret ? { label: d.libelle, lat: d.lat, lon: d.lon, codeCommune: d.codeCommune, points: aRegarder(d.chapitres) } : null;
     conteneur.hidden = !d.pret;

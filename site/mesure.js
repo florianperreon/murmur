@@ -187,10 +187,13 @@ function appliquer() {
   peindre();
 }
 
-// Un PDF choisi ou lâché : plus rien n'est enregistré sur cette page, même si on accepte ensuite.
+// Un PDF choisi ou lâché, ou la fenêtre de connexion ouverte : plus rien n'est enregistré sur cette page, même si on accepte ensuite.
+function arreterPage() {
+  if (!arrete) { arrete = true; arreter(); peindre(); }
+}
 function siFichier(e) {
   const fichiers = e.type === 'drop' ? [...(e.dataTransfer?.types ?? [])].includes('Files') : e.target?.type === 'file';
-  if (fichiers && !arrete) { arrete = true; arreter(); peindre(); }
+  if (fichiers) arreterPage();
 }
 
 // ---------- La bannière, et le lien « Mesure d'audience » du pied de page ----------
@@ -216,7 +219,7 @@ function peindre() {
   document.body.style.setProperty('padding-bottom', bandeau.hidden ? '' : `${bandeau.offsetHeight + 16}px`);
   if (bandeau.hidden) return;
   bandeau.querySelector('.mesure-etat').textContent = !ouvert ? '' : {
-    accord: arrete ? 'Vous avez accepté. Arrêté sur cette page : un fichier y a été ajouté.' : enregistrable ? 'Vous avez accepté.' : 'Vous avez accepté. Cette page n’est jamais enregistrée.',
+    accord: arrete ? 'Vous avez accepté. Arrêté sur cette page : un fichier ou la fenêtre de connexion y a été ouvert.' : enregistrable ? 'Vous avez accepté.' : 'Vous avez accepté. Cette page n’est jamais enregistrée.',
     refus: 'Vous avez refusé. Seules des étapes sont comptées, sans cookie.', rien: 'Rien n’est mesuré.',
   }[choix] ?? 'Vous n’avez pas répondu : seules des étapes sont comptées, sans cookie.';
   bandeau.querySelector('.mesure-plus').hidden = !ouvert;
@@ -269,6 +272,8 @@ function observerPage() {
 
 if (actif) {
   lireChoix();
+  arrete = Boolean(document.getElementById('connexion')); // déjà ouverte
+  addEventListener('connexion-ouverte', arreterPage);
   for (const nom of ['change', 'drop']) window.addEventListener(nom, siFichier, true);
   addEventListener('storage', (e) => { if (e.key === CHOIX || e.key === null) { lireChoix(); appliquer(); } }); // répondu dans un autre onglet
   addEventListener('pageshow', (e) => { if (e.persisted) { lireChoix(); appliquer(); } });
