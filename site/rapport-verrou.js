@@ -44,7 +44,7 @@ function peindre() {
   $('rapport').classList.toggle('apercu', !ouvert);
   afficherSynthese(liste, ouvert ? null : [liste[0].cle]);
   // Flouté à l'écran : le lecteur d'écran et le papier disent ce qui manque au lieu de le lire.
-  for (const e of document.querySelectorAll('.chap:not(.offert) :is(.resume, .niv, .masque)')) {
+  for (const e of document.querySelectorAll(':is(.chap, .tuile):not(.offert) :is(.resume, .niv, .masque)')) {
     const cache = e.matches('.masque') === Boolean(ouvert);
     if (cache) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden');
   }
@@ -85,12 +85,14 @@ $('gate-compte').addEventListener('click', async (e) => {
 for (const nom of ['connexion-faite', 'storage', 'pageshow', 'focus']) addEventListener(nom, peindreCompte);
 peindreCompte();
 
-// Un chapitre flouté ne s'ouvre pas : il mène au bouton.
-$('chapitres').addEventListener('click', (e) => {
-  const article = e.target.closest?.('.apercu .chap:not(.offert)');
-  if (!article) return;
+// Un chapitre ou un thème flouté ne s'ouvre pas : il mène au bouton.
+$('chapitre-par-chapitre').addEventListener('click', (e) => {
+  const flou = e.target.closest?.('.apercu :is(.chap, .tuile):not(.offert)');
+  if (!flou) return;
   e.preventDefault();
-  bouton.dataset.rang = courant.liste.findIndex((c) => article.id === `ch-${c.cle}`) + 1;
+  e.stopPropagation();
+  const id = flou.id || flou.querySelector('a').dataset.vers;
+  bouton.dataset.rang = courant.liste.findIndex((c) => id === `ch-${c.cle}`) + 1;
   bouton.focus({ preventScroll: true });
   bouton.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
