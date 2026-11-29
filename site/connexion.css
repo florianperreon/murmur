@@ -1,0 +1,13 @@
+/* Fenêtre de connexion : s'ajoute à style.css. */
+#connexion { width: min(480px, calc(100vw - 32px)); overscroll-behavior: contain; overflow-wrap: break-word; }
+#connexion h2 { padding-right: 48px; }
+#connexion h2:focus { outline: none; }
+#connexion > p { margin: 10px 0 20px; }
+#connexion > #connexion-raison { color: var(--doux); }
+#connexion .erreur:empty { display: none; }
+#connexion .champ { margin-bottom: 18px; }
+#connexion .action .bouton { width: 100%; }
+.connexion-croix { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--rayon); background: none; color: var(--doux); font: 400 1.7rem/1 var(--police); cursor: pointer; }
+.connexion-croix:hover { background: var(--creux); color: var(--encre); }
+@media (max-width: 480px) { #connexion { padding: 20px 16px; margin-top: 16px; } }
+@media print { #connexion { display: none; } }
