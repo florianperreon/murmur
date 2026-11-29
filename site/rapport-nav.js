@@ -52,6 +52,8 @@ function suivre() { attente ||= requestAnimationFrame(situer); }
 function situer() {
   attente = 0;
   if ($('rapport').hidden) return;
+  // Collée : son haut a atteint sa valeur « top », qui suit --h-barre.
+  nav.classList.toggle('colle', nav.getBoundingClientRect().top <= (parseFloat(getComputedStyle(nav).top) || 0) + .5);
   const ligne = nav.getBoundingClientRect().bottom + 64;
   const visibles = liens.filter((a) => !a.hidden && $(a.dataset.vers)?.getClientRects().length);
   const actif = visibles.findLast((a) => $(a.dataset.vers).getBoundingClientRect().top <= ligne) ?? visibles[0];
@@ -62,6 +64,7 @@ function situer() {
   nav.scrollTo({ left: actif.offsetLeft - (nav.clientWidth - actif.offsetWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
 }
 addEventListener('scroll', suivre, { passive: true });
+addEventListener('resize', suivre);
 new ResizeObserver(suivre).observe($('rapport'));
 // Les ancres et le défilement au clavier s'arrêtent sous la barre, quelle que soit sa hauteur.
 new ResizeObserver(() => { if (nav.offsetHeight) document.documentElement.style.setProperty('--h-nav', `${nav.offsetHeight}px`); }).observe(nav);
