@@ -12,7 +12,8 @@
 set -Eeuo pipefail
 shopt -s inherit_errexit
 
-URL_PROD=https://previo.immo/site
+URL_PROD=https://previo.immo
+BASE=/site        # ou vide : voir version_en_ligne
 REPLI_HTTP_FIN=2026-12-13 # ensuite, plus de vérification en http : voir choisir_adresse
 DEPOT_PROD='[:/]florianperreon/murmur(\.git)?$'
 DUREE_MAX=540   # toute la commande : le lanceur de l'agent coupe à 600 secondes
@@ -499,7 +500,7 @@ lire_prod() { # chemin, fichier : affiche le code HTTP
   chemin=$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$1")
   reste=$((reste < 1 ? 1 : reste > 20 ? 20 : reste))
   curl -sS --max-time "$reste" -H 'Cache-Control: no-cache' -o "$2" -w '%{http_code}' \
-    "$URL_PROD/$chemin?sans-cache=$RANDOM$RANDOM" 2>/dev/null || true
+    "$URL_PROD$BASE/$chemin?sans-cache=$RANDOM$RANDOM" 2>/dev/null || true
 }
 
 # https, sauf si le certificat est refusé (code 60 de curl) pendant que GitHub émet celui du
@@ -517,6 +518,18 @@ choisir_adresse() {
 }
 dire_http() { [ "$HTTP" = 0 ] || dire "ATTENTION : certificat HTTPS refusé, vérification en http, sans chiffrement ($URL_PROD). Admis jusqu’au $REPLI_HTTP_FIN exclu."; }
 
+# Le site est à la racine (Pages publié par GitHub Actions) si version.json y répond, sinon dans /site
+# (Pages publié depuis la branche). Relu à chaque essai : la bascule peut arriver pendant l'attente.
+version_en_ligne() { # annoncee, code
+  for BASE in "" /site; do
+    rm -f -- "$TMP/version"
+    code=$(lire_prod version.json "$TMP/version")
+    annoncee=
+    [ "$code" != 200 ] || annoncee=$(sed -nE 's/^\{"version":"([0-9.]+)"\}$/\1/p' "$TMP/version" 2>/dev/null || true)
+    [ -z "$annoncee" ] || return 0
+  done
+}
+
 attendre() {
   etape "6/8 déploiement"
   local attendue annoncee code
@@ -524,9 +537,7 @@ attendre() {
   [ -n "$attendue" ] || arret 25 "site/version.json de GitHub est illisible."
   choisir_adresse
   while :; do
-    rm -f -- "$TMP/version"
-    code=$(lire_prod version.json "$TMP/version")
-    annoncee=$(sed -nE 's/^\{"version":"([0-9.]+)"\}$/\1/p' "$TMP/version" 2>/dev/null || true)
+    version_en_ligne
     if [ "$code" = 200 ] && [ "$annoncee" = "$attendue" ]; then dire "Version $attendue en ligne."; return; fi
     [ $((SECONDS + PAUSE)) -lt "$DUREE_MAX" ] || arret 25 "GitHub a reçu la version $VERSION mais le site annonce encore « ${annoncee:-rien, HTTP $code} » au lieu de $attendue." \
       "regardez l’onglet Actions du dépôt, puis relancez la même commande : elle reprend à l’attente."
@@ -571,7 +582,7 @@ resumer() {
   g --no-pager diff --stat "$ORIGINE" "$RESULTAT"
   dire "Modifications locales de murmur/ qui resteraient sur place :"
   g status --short
-  dire "Puis : étiquette v$VERSION, push de main et de l’étiquette, attente de $URL_PROD/version.json, vérification, just sync."
+  dire "Puis : étiquette v$VERSION, push de main et de l’étiquette, attente de version.json sur $URL_PROD/ ou $URL_PROD/site/, vérification, just sync."
   dire "ESSAI version=$VERSION relu=$RELU url=$URL_PROD/"
 }
 
@@ -635,7 +646,7 @@ livrer() {
   verifier_prod
   nettoyer
   dire_http
-  dire "LIVRE version=$VERSION sha=$ORIGINE url=$URL_PROD/"
+  dire "LIVRE version=$VERSION sha=$ORIGINE url=$URL_PROD$BASE/"
 }
 
 # Crée sur main, en local, le commit qui retire ce que la dernière version a apporté.
