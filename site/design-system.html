@@ -410,10 +410,7 @@
   <section class="colonne"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5"/></svg>En cours<span class="agents" role="img" title="1 agent au travail sur 5" aria-label="1 agent au travail sur 5">1/5</span><span class="nombre">1</span></h2><ol class="cartes"><li class="carte"><div class="tete"><h3><a href="#" role="button">Exemple fictif&nbsp;: page roadmap</a></h3></div><p class="qui temps">Temps écoulé&nbsp;: <strong>1&nbsp;h&nbsp;04&nbsp;min&nbsp;09&nbsp;s</strong></p><p class="qui">Agent w2</p></li></ol></section>
   <section class="colonne"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM8 12.2l2.8 2.8L16 9.5"/></svg>Terminé<span class="nombre">0</span></h2><ol class="cartes"></ol><p class="vide">Aucune carte.</p></section>
 </div></template>
-            <template data-nom="Chiffre clé, accueil" data-css="accueil contexte" data-large><section class="chiffre">
-  <p><strong>52&nbsp;%</strong> <span>des acquéreurs récents ont découvert après l’achat des travaux indispensables.</span></p>
-  <p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a>, acquéreurs installés depuis moins de cinq ans.</p>
-</section></template>
+            <template data-nom="Chiffre clé, accueil" data-css="accueil contexte" data-large><p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296">Baromètre Qualitel-Ipsos 2022</a><span class="note">, acquéreurs installés depuis moins de cinq ans</span>.</p></template>
           </div>
         </section>
 
@@ -486,11 +483,12 @@
           <h2>Pied de page</h2>
           <p>Thème Nuit, en bas de l’écran même si la page est courte. Il mène aux pages légales. L’accueil y rappelle aussi les limites de l’avis. Nouvel onglet là où quitter la page perdrait une saisie.</p>
           <div class="ds-variantes">
-            <template data-nom="Accueil" data-css="accueil contexte" data-large data-bord><footer>
-  <nav class="pied-liens" aria-label="Pied de page"><a href="diagnostic.html">Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="legal.html#mentions">Mentions légales</a> <a href="legal.html#confidentialite">Données personnelles</a> <a href="legal.html#cgu">Conditions d’utilisation</a></nav>
-  <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p>
-  <p>Projet du Startup Weekend 2026.</p>
-</footer></template>
+            <template data-nom="Accueil, tarifs, documents, pages légales" data-css="accueil contexte" data-large data-bord><footer class="pied-nuit">
+    <img class="pied-fond" src="fond-pied.svg" width="1600" height="1000" alt="" decoding="async">
+    <div class="pied-tete"><a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg> Previo</a><p>Avant d’acheter ou de vendre une maison, voyez ce que l’annonce ne montre pas.</p></div>
+    <nav class="pied-liens" aria-label="Pied de page"><a href="tarifs.html">Tarifs</a> <a href="diagnostic.html">Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav>
+    <div class="pied-note"><p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p><p>Données publiques&nbsp;: Base adresse nationale, Géorisques, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p></div>
+  </footer></template>
             <template data-nom="Autres pages" data-css="avis" data-corps="parcours" data-large data-bord><footer><nav class="pied-liens" aria-label="Pied de page"><a href="legal.html#mentions">Mentions légales</a> <a href="legal.html#confidentialite">Données personnelles</a> <a href="legal.html#cgu">Conditions d’utilisation</a></nav></footer></template>
           </div>
         </section>

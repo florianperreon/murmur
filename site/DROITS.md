@@ -41,6 +41,10 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Aperçu du rapport, puis rapport complet après le faux guichet (rien n'est vendu ni débité) | Oui | Oui | Oui | Oui | Fait |
 | Être mesuré sans cookie (étapes du parcours) ; clics automatiques, cartes de chaleur, performances et enregistrement de visite seulement après accord, masqués | Oui | Oui | Oui | Oui | Fait |
 | Voir les mesures et enregistrements | Non | Non | Non | Non | Fait (tableau de bord PostHog de l'équipe, hors du site) |
+| Acheter un rapport par Stripe, en mode test (éteint pour l'instant ; remboursé aussitôt) | Non | Sien | Sien | Sien | En cours |
+| Voir ses achats | Non | Siens | Siens | Siens | En cours |
+| Voir les achats de tous | Non | Non | Non | Oui | En cours |
+| Écrire un achat (webhook Stripe seul, jamais un compte) | Non | Non | Non | Non | En cours |
 | Enregistrer une analyse (adresse, position, commune, date, nombre de points ; 50 par compte) | Non | Siennes | Siennes | Siennes | Fait |
 | Voir, rouvrir, supprimer une analyse enregistrée | Non | Siennes | Siennes | Siennes | Fait |
 | Voir les analyses des autres | Non | Non | Non | Non | Fait |

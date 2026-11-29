@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Previo · Faut-il un expert avant d’acheter ?</title>
-  <meta name="description" content="Envoyez les photos du défaut qui vous inquiète. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.">
+  <title>Previo · Ce que le vendeur ne vous dira pas</title>
+  <meta name="description" content="Entrez une adresse ou une annonce : le sol, l’eau, le bâtiment et l’énergie d’un bien en 11 chapitres, d’après les données publiques.">
   <meta name="theme-color" content="#0b1423">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Previo">
-  <meta property="og:title" content="Cette fissure, c’est grave ?">
-  <meta property="og:description" content="Envoyez les photos du défaut qui vous inquiète. Un expert du bâtiment vous dit s’il faut en faire venir un avant d’acheter.">
+  <meta property="og:title" content="Ce que le vendeur ne vous dira pas.">
+  <meta property="og:description" content="Entrez une adresse ou une annonce : le sol, l’eau, le bâtiment et l’énergie d’un bien en 11 chapitres, d’après les données publiques.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1423'/%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='16.0' cy='19.56' rx='12.4' ry='7.16' stroke='%231ec8b4' stroke-width='2'/%3E%3Cpath fill='%230b1423' stroke='%230b1423' stroke-width='3.2' d='M10.56 5.28L21.44 11.56L24.94 14.6L24.94 20.67L17.93 24.72L7.06 18.44L7.06 12.37Z'/%3E%3Cpath stroke='%23ebeff5' stroke-width='2' d='M7.06 12.37L7.06 18.44L17.93 24.72L24.94 20.67L24.94 14.6M17.93 24.72L17.93 18.65'/%3E%3Cpath stroke='%23fd7837' stroke-width='2.3' d='M7.06 12.37L17.93 18.65L21.44 11.56L10.56 5.28ZM21.44 11.56L24.94 14.6'/%3E%3C/g%3E%3C/svg%3E">
   <script src="fraicheur.js" async></script>
@@ -28,26 +28,58 @@
   </div>
 
   <main>
-    <section class="entree">
-      <h1>Ce qu’il faut savoir sur un bien, avant de faire une offre.</h1>
-      <p class="chapo">Du sol au toit&nbsp;: les données publiques d’une adresse en 11 chapitres courts, puis l’avis d’un expert du bâtiment sur les photos d’un défaut.</p>
+    <section class="entree haut-accueil">
+      <div class="accroche">
+      <h1>Ce que le vendeur ne vous dira pas.</h1>
+      <div class="cadre"><div id="maison" class="scene" aria-hidden="true"><noscript><img src="maison.webp" width="750" height="540" alt=""></noscript></div><button hidden id="pause" class="pause" type="button" aria-label="Mettre l’animation en pause"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3v12H4zM11 3h3v12h-3z" fill="currentColor"/></svg></button></div>
       <noscript><p class="bandeau">La recherche par adresse a besoin de JavaScript.</p></noscript>
       <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
       <form id="form-adresse" class="cherche" novalidate>
         <div class="barre">
           <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse, lien ou texte d’annonce">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse du bien ou lien de l’annonce">
             <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
           </div>
-          <button type="submit" class="bouton">Analyser</button>
+          <button type="submit" class="bouton">Voir le bien</button>
         </div>
-        <p class="indice"><span>Exemples&nbsp;:</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
+        <p class="indice"><span>Essayer avec</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <span>ou</span> <button type="button" class="lien" data-exemple="1 place du Capitole 31000 Toulouse">1 place du Capitole, Toulouse</button></p>
         <p id="message-adresse" class="message" role="status"></p>
         <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
-        <p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
       </form>
+      <p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296">Baromètre Qualitel-Ipsos 2022</a><span class="note">, acquéreurs installés depuis moins de cinq ans</span>.</p>
+      <p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
+      <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
+      </div>
       <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
-      <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a class="bouton sec" href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
+      <div id="lecteur" class="lecteur calme">
+        <ol aria-label="Trois risques que Previo cherche">
+          <li class="sol"><span class="nom">Le sol qui bouge</span> <span class="src">argiles, Géorisques</span><i aria-hidden="true"></i></li>
+          <li class="chaleur"><span class="nom">La chaleur qui s’échappe</span> <span class="src">DPE, ADEME</span><i aria-hidden="true"></i></li>
+          <li class="eau"><span class="nom">L’eau qui imbibe</span> <span class="src">inondation, nappes</span><i aria-hidden="true"></i></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sous-accroche">
+      <div class="etapes">
+        <h2>Comment ça marche</h2>
+        <ol>
+          <li><h3>Entrez l’adresse</h3><p>Ou collez l’annonce. Previo lit le sol, l’eau, le bâtiment, l’énergie et les règles de la commune.</p></li>
+          <li><h3>Déposez vos documents</h3><p>Les diagnostics du vendeur, en PDF&nbsp;: ils sont lus dans votre navigateur.</p></li>
+          <li><h3>Lisez l’essentiel</h3><p>Ce qui est à regarder de près, en mots simples, avec quoi regarder et quoi demander.</p></li>
+        </ol>
+      </div>
+      <figure class="fiche apercu-fiche" aria-label="Exemple fictif de rapport">
+        <p class="note">Exemple fictif</p>
+        <p class="verdict">3 points à regarder de près</p>
+        <ul class="niveaux">
+          <li class="urgent">Le sol <span>Alerte</span></li>
+          <li class="attention">Fenêtres <span>Point de vigilance</span></li>
+          <li class="attention">Audit énergétique <span>Manquant</span></li>
+          <li class="ok">Toiture <span>Sans vigilance</span></li>
+        </ul>
+        <blockquote><p><span class="ext">«&nbsp;Sinistres ayant donné lieu à indemnisation&nbsp;: Oui — inondation, 2016&nbsp;»</span></p><p>La maison a déjà été inondée, et l’assurance a payé.</p></blockquote>
+      </figure>
     </section>
 
     <section class="etapes" aria-labelledby="t-etapes">
@@ -83,11 +115,6 @@
       </article>
     </section>
 
-    <section class="chiffre">
-      <p><strong>52&nbsp;%</strong> <span>des acquéreurs récents ont découvert après l’achat des travaux indispensables.</span></p>
-      <p class="note">Baromètre <a href="https://www.ipsos.com/fr-fr/node/948296">Qualitel / Ipsos 2022</a>, acquéreurs installés depuis moins de cinq ans.</p>
-    </section>
-
     <section class="limites" id="limites" aria-labelledby="t-limites">
       <h2 id="t-limites">Ce que cet avis n’est pas</h2>
       <ul>
@@ -112,14 +139,16 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="pied-nuit">
+    <img class="pied-fond" src="fond-pied.svg" width="1600" height="1000" alt="" loading="lazy" decoding="async">
+    <div class="pied-tete"><a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg> Previo</a><p>Avant d’acheter ou de vendre une maison, voyez ce que l’annonce ne montre pas.</p></div>
     <nav class="pied-liens" aria-label="Pied de page"><a href="tarifs.html">Tarifs</a> <a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="#limites">Limites de l’avis</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav>
-    <p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p>
-    <p>Projet du Startup Weekend 2026.</p>
+    <div class="pied-note"><p>Premier avis visuel, donné sur les seules photos reçues. Il ne remplace ni une expertise sur place, ni les documents obligatoires remis par le vendeur.</p><p>Données publiques&nbsp;: Base adresse nationale, Géorisques, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p></div>
   </footer>
 
   <script type="module" src="mesure.js"></script>
   <script type="module" src="accueil.js"></script>
+  <script type="module" src="accueil-maison.js"></script>
   <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'adresse saisie. -->
 </body>
 </html>

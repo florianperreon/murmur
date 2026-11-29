@@ -22,8 +22,13 @@
 .offre p { margin: 0; }
 .offre .prix { margin-top: 14px; }
 .offre .prix strong { display: block; font: var(--gras) 2.2rem/1.1 var(--titres); }
-.offre .total { margin: 6px 0 20px; color: var(--doux); }
+.offre .total { margin: 6px 0 16px; font-weight: var(--gras); }
 .offre .bouton { margin-top: auto; }
+.offre .obtenu { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; padding-top: 14px; border-top: 1px solid var(--trait); font-size: .95rem; }
+.obtenu svg { flex: none; width: 16px; height: 16px; }
+.guichet main > .pourquoi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--trait); }
+.pourquoi h2 { font-size: 1.15rem; }
+.pourquoi p { margin: 4px 0 0; color: var(--doux); }
 .guichet main > .pro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 22px; padding: 20px 22px; border: 1px solid var(--trait); border-radius: var(--rayon-carte); background: var(--carte); }
 .pro > div { flex: 1 1 34ch; }
 .pro p { margin: 4px 0 0; }
@@ -43,7 +48,7 @@
 #merci:focus { outline: none; }
 
 @media (max-width: 760px) {
-  .offres { grid-template-columns: 1fr; gap: 14px; }
+  .offres, .guichet main > .pourquoi { grid-template-columns: 1fr; gap: 14px; }
   .gate .gate-actions, .gate .bouton, .apercu .verrou .bouton, .pro .bouton { width: 100%; }
 }
 @media print {
