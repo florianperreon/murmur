@@ -1,0 +1,59 @@
+// L'aperçu du rapport : le chapitre le plus grave reste lisible, les autres montrent leur titre et leur niveau.
+// Simple affichage (classe « apercu », guichet.css) : rien n'est protégé.
+import { creer } from './rapport-affichage.js';
+import { aRegarder } from './rapport-chapitres.js';
+import { OFFRES, accepterLien, demandeDe, euros, lienTarifs, mesurer, noter, trouver } from './guichet.js';
+
+const $ = (id) => document.getElementById(id);
+let courant = null; // { demande, bien, liste, vu }
+
+function bouton(nom, rang) {
+  const a = creer('a', `bouton debloquer${rang ? ' sec petit' : ''}`, 'Débloquer le rapport');
+  if (nom) a.append(creer('span', 'hors-ecran', ` : ${nom}`));
+  if (rang) a.dataset.rang = rang;
+  return a;
+}
+const verrou = (texte, ...b) => creer('div', 'verrou', ...(texte ? [creer('p', '', texte)] : []), bouton(...b));
+$('visite').append(verrou('Ce qu’il faut regarder sur place, et demander au vendeur.', 'liste de visite'));
+$('autour').append(verrou('La carte, le bâtiment, le sol, l’énergie, les prix de vente et l’environnement proche.', 'autour du bien'));
+
+/** Verrouille ou ouvre le rapport affiché. `demande` : ce que dit le fragment ; `liste` : les chapitres, du plus grave au moins grave. */
+export function verrouiller(demande, bien, liste) {
+  const vu = courant?.demande === demande;
+  courant = { demande, bien, liste };
+  for (const [i, c] of liste.entries()) {
+    const article = $(`ch-${c.cle}`);
+    article.classList.toggle('offert', !i);
+    if (i) article.append(verrou('', c.titre, i + 1));
+  }
+  accepterLien(demandeDe(demande, bien));
+  if (!vu) mesurer('rapport_vu');
+  peindre();
+}
+
+function peindre() {
+  const { demande, bien, liste } = courant, d = demandeDe(demande, bien);
+  const ouvert = trouver(d), n = aRegarder(liste);
+  $('rapport').classList.toggle('apercu', !ouvert);
+  for (const a of document.querySelectorAll('a.debloquer, a[data-tarifs]')) a.href = lienTarifs(d);
+  $('t-gate').textContent = ouvert ? 'Rapport complet' : 'Aperçu gratuit';
+  $('gate-etat').textContent = ouvert ? 'Offert pour ce bien, jusqu’à la fermeture de cet onglet. Rien n’a été débité.'
+    : `${n ? `${n} chapitre${n > 1 ? 's' : ''} sur ${liste.length} avec une alerte ou un point de vigilance. ` : ''}« En bref » et le premier chapitre sont lisibles, et vos documents peuvent être déposés.`;
+  $('gate-prix').textContent = `${euros(OFFRES[1].total)} le rapport, ${euros(OFFRES[3].unite)} l’un pour trois.`;
+  $('gate-prix').hidden = $('gate-actions').hidden = Boolean(ouvert);
+  $('annonce-etat').textContent = `Rapport prêt. ${$('bilan').textContent} ${ouvert ? 'Rapport complet.' : 'Aperçu gratuit.'}`;
+  if (ouvert && !ouvert.vu) {
+    noter(d, { vu: true });
+    mesurer('rapport_debloque', { offre: ouvert.offre, prix: OFFRES[ouvert.offre].total });
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a.debloquer');
+  if (!a) return;
+  if (document.querySelector('#documents .doc-fichiers li') && !e.metaKey && !e.ctrlKey && !e.shiftKey
+    && !confirm('Vos documents ne sont pas gardés : il faudra les déposer à nouveau. Continuer ?')) { e.preventDefault(); return; }
+  mesurer('verrou_clic', a.dataset.rang ? { rang: Number(a.dataset.rang) } : {});
+});
+// Page rendue telle quelle par « Précédent » : elle a pu être débloquée entre-temps.
+addEventListener('pageshow', (e) => { if (e.persisted && courant && document.body.dataset.etat === 'pret') peindre(); });
