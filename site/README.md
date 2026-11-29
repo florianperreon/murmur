@@ -71,7 +71,8 @@ d'interviews. Ouvrir un fichier directement ne marche pas, à cause des modules 
 
 ## Avant de diffuser le lien
 
-- Remplir `contact` dans `config.js` : la mention RGPD l'affiche.
+- Remplir `contact` dans `config.js`, vide pour l'instant : `legal.html` dit alors que l'adresse n'est
+  pas ouverte. Rempli, il s'affiche dans `legal.html` et dans le message d'un envoi refusé.
 - Chaque semaine, effacer dans l'espace expert les photos sans demande : `schema.sql` efface seul les demandes
   à trois mois (`pg_cron`, journal dans `erasures`), pas les fichiers.
 - Faire relire `VUES` et les trois niveaux d'avis par l'expert de l'équipe.
