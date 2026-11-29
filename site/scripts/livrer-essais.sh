@@ -39,13 +39,18 @@ esac
 FAUX
 cat > "$RACINE/bin/curl" <<'FAUX'
 #!/usr/bin/env bash
-# Fichiers : sans-certificat (https refusé, http ouvert), https-coupe (panne), ancienne-adresse (301).
+# Fichiers : racine (publié à la racine, sans /site), sans-certificat (https refusé, http ouvert), https-coupe (panne), ancienne-adresse (301).
 while [ $# -gt 0 ]; do case $1 in -k|--insecure|-L|--location) exit 99 ;; -o) sortie=$2; shift 2 ;; -w|-H|--max-time) shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac; done
 echo "$url" >> "$FIX/curl.log"
 [ -e "$FIX/ancienne-adresse" ] && { printf 301; exit 0; }
 [ -e "$FIX/sans-certificat" ] && { [[ $url != https:* ]] || exit 60; url=https:${url#http:}; }
 [ -e "$FIX/https-coupe" ] && { [[ $url != https:* ]] || exit 7; url=https:${url#http:}; }
-[[ $url == https://prod.invalid/site/* ]] || exit 6
+[[ $url == https://prod.invalid/* ]] || exit 6
+if [ -e "$FIX/racine" ]; then
+  [[ $url != https://prod.invalid/site/* ]] || { printf 404; exit 0; }
+  url=https://prod.invalid/site/${url#https://prod.invalid/}
+fi
+[[ $url == https://prod.invalid/site/* ]] || { printf 404; exit 0; }
 [ -e "$FIX/tuer-curl" ] && { rm "$FIX/tuer-curl"; pkill -9 -f "$FIX/murmur/site/scripts/livrer.sh"; }
 chemin=${url#https://prod.invalid/}; chemin=${chemin%%\?*}; chemin=$(printf '%b' "${chemin//%/\\x}")
 [ -e "$FIX/pages-fige" ] && [[ $chemin == */version.json ]] && { printf 404; exit 0; }
@@ -90,7 +95,7 @@ monter() { # [--schema] : note le schéma comme appliqué
 echo \$\$ >> "$FIX/tiers-clone\$\$/notes.md"; "$VRAI_GIT" -C "$FIX/tiers-clone\$\$" add -A
 "$VRAI_GIT" -C "$FIX/tiers-clone\$\$" commit -qm "Un coéquipier"; "$VRAI_GIT" -C "$FIX/tiers-clone\$\$" push -q origin main
 FIN
-  export LIVRER_ESSAI_URL=https://prod.invalid/site LIVRER_ESSAI_DUREE=4 LIVRER_ESSAI_PAUSE=1
+  export LIVRER_ESSAI_URL=https://prod.invalid LIVRER_ESSAI_DUREE=4 LIVRER_ESSAI_PAUSE=1
 }
 schema_applique() { ecrire "$FIX/murmur/site/schema-applique.txt" "$(sha256sum < "$FIX/murmur/site/schema.sql" | cut -d' ' -f1)"; commit "$FIX/murmur" "Schéma appliqué"; }
 travail() { ecrire "$FIX/murmur-$1/$2" "$3"; commit "$FIX/murmur-$1" "Tâche de $1"; } # branche, fichier, texte
@@ -424,6 +429,17 @@ e_https_en_panne() { # panne sans rapport avec le certificat : jamais de http
   monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1); : > "$FIX/https-coupe"; echo 2026-12-01 > "$FIX/date"
   livrer w1 "$r"; code 25; ! grep -q '^http:' "$FIX/curl.log" || rate "http appelé"
   rm "$FIX/https-coupe"; livrer w1 "$r"; livre 0.1.0; versions 1
+}
+e_bascule_racine() { # publié par Actions : à la racine, sans /site ; puis retour à la branche
+  monter; travail w1 site/app.js 'export const a = 2;'; local r; r=$(sha w1)
+  livrer w1 "$r"; livre 0.1.0
+  : > "$FIX/racine"; livrer w1 "$r"; code 0; [[ ${SORTIE##*$'\n'} =~ url=https://prod.invalid/$ ]] || rate "dernière ligne : ${SORTIE##*$'\n'}"
+  : > "$FIX/pages-casse"; livrer w1 "$r"; code 26; rm "$FIX/pages-casse"
+  : > "$FIX/config-autre"; livrer w1 "$r"; code 26; rm "$FIX/config-autre"
+  : > "$FIX/pages-fige"; livrer w1 "$r"; code 25; rm "$FIX/pages-fige"
+  export LIVRER_ESSAI_DUREE=20; : > "$FIX/pages-fige"; rm "$FIX/racine"; (sleep 3; : > "$FIX/racine"; rm "$FIX/pages-fige") & # bascule pendant l'attente
+  livrer w1 "$r"; wait; code 0; [[ ${SORTIE##*$'\n'} =~ url=https://prod.invalid/$ ]] || rate "bascule : ${SORTIE##*$'\n'}"
+  rm "$FIX/racine"; livrer w1 "$r"; livre 0.1.0; versions 1
 }
 e_changement_adresse() { # main vérifie à une adresse qui redirige ; la branche apporte la nouvelle
   monter; sed -i 's/^PAUSE=10$/PAUSE=10 # nouveau/' "$FIX/murmur-w1/site/scripts/livrer.sh"; commit "$FIX/murmur-w1" "Nouvelle adresse"; local r; r=$(sha w1); : > "$FIX/ancienne-adresse"
