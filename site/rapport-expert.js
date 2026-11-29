@@ -1,5 +1,5 @@
 // L'encart « Expert » du rapport : un e-mail préparé, que la personne relit et envoie. Réductible ; rien n'est gardé.
-import { contact, lienContact } from './contact.js';
+import { lienContact, montrerAdresse } from './contact.js';
 import { surDossier } from './rapport-dossier.js';
 
 const encart = document.getElementById('encart');
@@ -13,7 +13,7 @@ surDossier((d) => {
   encart.hidden = !href;
   if (href) lien.href = href;
 });
-encart.querySelector('.ex-adresse').textContent = contact;
+montrerAdresse(document.getElementById('adresse-equipe')); // au bas du rapport : l'encart n'a pas la place
 
 bouton.addEventListener('click', () => {
   const reduit = encart.classList.toggle('reduit');
