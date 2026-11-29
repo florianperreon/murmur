@@ -184,7 +184,7 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 
 Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans le
 navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
-cartes déjà lues, place dans la page) : liste dans
+cartes déjà lues) : liste dans
 [legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
 technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
 
@@ -322,7 +322,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus |
+| 29 novembre 2026 | suivant la 0.1.31 | Fenêtre de connexion : arrêt de l'enregistrement de visite (fiche 10) ; analyse demandée enregistrée dès la connexion (fiche 4). Aucune donnée ni stockage en plus ; rechargement automatique retiré, sa place gardée dans la page aussi |
 | 29 novembre 2026 | suivant la 0.1.31 | Paiement Stripe préparé, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.30 | Fiche 6 : heure du passage d'une carte En cours |
 | 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
