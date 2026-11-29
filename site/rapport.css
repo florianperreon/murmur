@@ -102,6 +102,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .chap-texte { flex: 1; min-width: 0; }
 .chap h3 { font-size: 1.1rem; }
 .resume { display: block; margin-top: 3px; color: var(--doux); font-size: .94rem; line-height: 1.4; }
+.chap[open] .resume { display: none; } /* la même ligne ouvre le constat */
 .corps { padding: 2px 22px 20px 94px; }
 .chap h4 { margin: 0 0 2px; font: var(--gras) 1rem/1.4 var(--police); }
 .chap p { margin: 0; }
