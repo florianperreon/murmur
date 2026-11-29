@@ -1,0 +1,64 @@
+/* Encart « Expert » du rapport (rapport-expert.js), toujours en Nuit, au bas de l'écran. Jamais pendant le scan, ni sous la
+   bannière de mesure ; la fin de page et le défilement au clavier lui laissent sa place (--h-encart). */
+.encart { position: fixed; z-index: 30; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); width: min(392px, calc(100vw - 48px)); border: 1px solid var(--nuit-trait); border-radius: var(--rayon-tuile); background: var(--nuit-haut); color: var(--nuit-encre); box-shadow: 0 8px 24px rgb(11 20 35 / .25); animation: ex-entree .5s cubic-bezier(.2, .8, .2, 1) .4s both; --focus: var(--nuit-attention); --p: 88px; }
+body:not([data-etat=pret]) .encart, body:has(.mesure:not([hidden])) .encart { display: none; }
+:root:has(.encart:not([hidden])) { scroll-padding-bottom: calc(var(--h-encart, 0px) + 36px); }
+:root:has(.encart:not([hidden])) .pied-note { padding-bottom: calc(var(--h-encart, 0px) + 36px); }
+.encart a { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; min-height: calc(var(--p) + 32px); padding: 16px 60px 16px 16px; border-radius: inherit; color: inherit; text-decoration: none; }
+.encart a:focus-visible, .encart button:focus-visible { outline-color: var(--focus); }
+.ex-pastille { display: block; width: var(--p); height: var(--p); }
+.ex-dessin { display: block; width: 100%; height: 100%; overflow: visible; }
+.ex-texte { display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.ex-texte b { font: var(--gras) 1.06rem/1.3 var(--titres); letter-spacing: -.01em; }
+.ex-texte span { color: var(--nuit-doux); font-size: .84rem; line-height: 1.4; }
+.ex-fleche { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--rayon); background: var(--nuit-ok); color: var(--nuit); transition: transform .2s; }
+.encart a:hover .ex-fleche { transform: translateX(2px); }
+.encart button { position: absolute; top: 4px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--rayon); background: none; color: var(--nuit-doux); cursor: pointer; }
+.encart button:hover { color: var(--nuit-encre); }
+/* Réduit : la pastille seule. */
+.encart.reduit { width: auto; border-radius: var(--rayon-rond); --p: 64px; }
+.encart.reduit a { display: block; min-height: 0; padding: 5px; }
+.encart.reduit :is(.ex-texte, .ex-fleche, button svg) { display: none; }
+.encart.reduit button { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+@media (max-width: 640px) {
+  .encart { --p: 60px; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; }
+  .encart.reduit { left: auto; --p: 54px; }
+  .encart a { gap: 12px; min-height: 0; padding: 12px 54px 12px 12px; }
+  .ex-texte b { font-size: .98rem; }
+  .ex-texte { gap: 3px; } .ex-texte span { font-size: .8rem; }
+  .ex-fleche { right: 8px; bottom: 8px; width: 34px; height: 34px; }
+  .encart button { right: 3px; }
+}
+/* Écran bas : la pastille, pour ne pas couvrir la page. */
+@media (max-height: 500px) { .encart { --p: 54px; } .encart a { min-height: 0; padding-block: 8px; } }
+@keyframes ex-entree { from { opacity: 0; transform: translateY(16px); } }
+@media print { .encart { display: none !important; } }
+
+/* Un seul sourire, à l'arrivée (moins de 5 s) ; puis au survol et au clavier. */
+.ex-dessin { --s: 4.5s; }
+.ex-tete { transform-box: view-box; transform-origin: 60px 86px; animation: ex-tete var(--s) ease-in-out 1; }
+.ex-bouche { transform-box: fill-box; transform-origin: 50% 0; vector-effect: non-scaling-stroke; transform: scale(.55, .14); animation: ex-bouche var(--s) cubic-bezier(.3, .7, .3, 1) 1; }
+.ex-yeux { transform-box: fill-box; transform-origin: 50% 50%; animation: ex-yeux var(--s) linear 1; }
+.ex-yeux-joie { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: ex-joie var(--s) ease-out 1; }
+.ex-sourcils { animation: ex-sourcils var(--s) ease-in-out 1; }
+.ex-plus { opacity: .7; transform: scale(.75); transform-box: fill-box; transform-origin: 50% 50%; animation: ex-plus var(--s) ease-in-out 1; }
+@keyframes ex-bouche { 0%, 14% { transform: scale(.55, .14); } 24% { transform: scale(1.08, 1.14); } 30%, 60% { transform: none; } 72%, 100% { transform: scale(.55, .14); } }
+@keyframes ex-yeux { 0%, 19% { opacity: 1; } 23%, 61% { opacity: 0; transform: scaleY(.4); } 66%, 100% { opacity: 1; transform: none; } }
+@keyframes ex-joie { 0%, 19% { opacity: 0; } 24%, 60% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes ex-tete { 0%, 14% { transform: none; } 26% { transform: rotate(-6deg) translateY(-1.5px); } 38% { transform: rotate(-2deg) translateY(-.5px); } 50% { transform: rotate(-5deg) translateY(-1.2px); } 68%, 100% { transform: none; } }
+@keyframes ex-plus { 0%, 16% { opacity: .7; transform: scale(.75); } 26% { opacity: 1; transform: scale(1.3); } 36%, 58% { opacity: 1; transform: none; } 70%, 100% { opacity: .7; transform: scale(.75); } }
+@keyframes ex-sourcils { 0%, 14%, 70%, 100% { transform: none; } 26% { transform: translateY(-1.8px); } 36%, 58% { transform: translateY(-1.2px); } }
+.encart:is(:hover, :focus-within) .ex-dessin * { animation: none; }
+.encart:is(:hover, :focus-within) .ex-tete { transform: rotate(-4deg) translateY(-1px); }
+.encart:is(:hover, :focus-within) .ex-bouche { transform: none; }
+.encart:is(:hover, :focus-within) .ex-yeux { opacity: 0; }
+.encart:is(:hover, :focus-within) .ex-yeux-joie { opacity: 1; }
+.encart:is(:hover, :focus-within) .ex-plus { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .encart, .encart .ex-dessin * { animation: none; }
+  .ex-fleche { transition: none; }
+  .ex-dessin .ex-tete { transform: rotate(-4deg) translateY(-1px) !important; }
+  .ex-dessin .ex-bouche, .ex-dessin .ex-plus { opacity: 1; transform: none; }
+  .ex-dessin .ex-yeux { opacity: 0; } .ex-dessin .ex-yeux-joie { opacity: 1; }
+  .encart a:hover .ex-fleche { transform: none; }
+}

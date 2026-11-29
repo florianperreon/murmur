@@ -251,7 +251,7 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 | Finalité | « Vous répondre, devis, mise en relation avec un expert et évaluation du bien compris », exercice des droits et mot de passe oublié compris |
 | Base légale (à valider) | Intérêt légitime ; obligation légale pour une demande de droits (articles 12 à 22) |
 | Personnes | Toute personne qui écrit à previo.immo@gmail.com ; celles qu'elle cite |
-| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone) ; évaluation, l’adresse du rapport, le prix et la surface de l’annonce s’ils sont affichés, lignes à compléter (surface, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
+| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone), ou, depuis un rapport, son adresse et lignes à compléter (sujet, disponibilités, téléphone) ; évaluation, l’adresse du rapport, le prix et la surface de l’annonce s’ils sont affichés, lignes à compléter (surface, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
 | Tables | Aucune : « le site n’en voit rien ». Lien `mailto:`, avec un objet, parfois un texte, que la personne relit et envoie de sa messagerie |
 | Accès | L'équipe, hors du site [personnes à confirmer] |
 | Destinataires | Google (Gmail) |
@@ -347,6 +347,7 @@ données et de demande de droits.
 | Date | Version du site | Changement |
 |---|---|---|
 | 29 novembre 2026 | suivant la 0.1.54 | Menu du compte : à son ouverture, bibliothèque Supabase et nombre de ses analyses (fiche 4) ; masqué dans les enregistrements de visite (fiche 10). Aucune donnée ni stockage en plus |
+| 29 novembre 2026 | suivant la 0.1.57 | Fiche 11 : mise en relation proposée aussi dans le rapport (encart) ; aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.54 | Fiche 11 : e-mail préparé, évaluation du bien ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.52 | Bandeau « À savoir » : liens vers cinq sources publiques, aucun appel avant le clic ; aucune donnée ni stockage en plus |
 | 29 novembre 2026 | suivant la 0.1.51 | Prix à l'essai : 1, 3 ou 10 rapports à 1,99, 4,99 et 9,99 €, au lieu de 1, 2 ou 3 à 32,99, 43,98 et 59,97 €. Mesures des offres (fiches 9 et 10) sans comparaison possible d'un prix à l'autre. Aucune donnée en plus |
