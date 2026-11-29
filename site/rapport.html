@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Seuls ces services sont joignables. Nouvelle source, nouvelle version ou autre projet Supabase (config.js) : la mettre à jour. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; worker-src 'self' blob:; connect-src https://eu.i.posthog.com https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; worker-src 'self' blob:; connect-src https://eu.i.posthog.com https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Rapport d’un logement · Previo</title>
@@ -32,13 +32,24 @@
   <main class="rapport">
     <noscript><p class="bandeau">Le rapport a besoin de JavaScript.</p></noscript>
     <div id="entete-rapport" class="titre-rapport">
-      <div>
+      <figure id="vue" class="vue" hidden>
+        <div class="vue-boite">
+          <div id="vue-carte" class="vue-carte"></div>
+          <p class="vue-legende"><i></i><span id="vue-legende"></span></p>
+          <div id="vue-choix" class="vue-choix" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true"><span>3D</span></button><button type="button" data-vue="dessus" aria-pressed="false"><span>Vue du dessus</span></button></div>
+        </div>
+        <figcaption id="vue-source"></figcaption>
+      </figure>
+      <div class="identite">
         <h1 id="titre" tabindex="-1">Quel logement regardez-vous&nbsp;?</h1>
+        <ul id="pastilles" class="pastilles" aria-label="Ce que disent les données publiques du bien" hidden></ul>
+        <p id="pastilles-note" class="note" hidden></p>
         <p id="meta" class="note"></p>
-      </div>
-      <div id="outils" class="outils" hidden>
-        <button type="button" id="copier" class="bouton sec petit">Copier le lien</button>
-        <button type="button" id="imprimer" class="bouton sec petit">Imprimer</button>
+        <div id="outils" class="outils" hidden>
+          <button type="button" id="copier" class="bouton sec petit">Copier le lien</button>
+          <button type="button" id="imprimer" class="bouton sec petit">Imprimer</button>
+          <a id="google-maps" class="bouton sec petit" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps<span class="hors-ecran"> (nouvel onglet)</span></a>
+        </div>
       </div>
     </div>
     <div id="annonce" class="annonce" hidden></div>
@@ -72,9 +83,8 @@
 
     <div id="rapport" hidden>
       <nav class="r-nav" aria-label="Parties du rapport">
-        <a href="#" data-vers="en-bref">En bref</a>
-        <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
         <a href="#" data-vers="chapitre-par-chapitre">Chapitre par chapitre</a>
+        <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
         <a href="#" data-vers="visite">Liste de visite</a>
         <a href="#" data-vers="autour">Autour du bien</a>
         <a href="#" data-vers="sources">Sources</a>
@@ -89,11 +99,20 @@
         <p id="gate-actions" class="gate-actions"><a class="bouton debloquer">Débloquer le rapport</a></p>
       </section>
 
-      <section id="en-bref" class="partie" aria-labelledby="t-bref">
-        <h2 id="t-bref">En bref</h2>
-        <p id="bilan" class="bilan"></p>
-        <div id="pannes" class="pannes" hidden><p id="pannes-texte"></p><button type="button" id="reessayer" class="bouton sec petit">Réessayer ces sources</button></div>
-        <ol id="sommaire" class="sum"></ol>
+      <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
+        <div class="chap-tete"><h2 id="t-chapitres">La maison, chapitre par chapitre</h2><button type="button" id="tout-deplier" class="lien">Tout déplier</button></div>
+        <div id="en-bref">
+          <div class="synthese">
+            <div class="jauge"><div id="jauge"></div><p id="bilan" class="bilan"></p></div>
+            <div class="synthese-texte">
+              <p id="phrase" class="phrase"></p>
+              <ul id="comptes" class="comptes"></ul>
+              <a class="bouton petit" href="#" data-vers="visite">Préparer ma visite</a>
+            </div>
+          </div>
+          <div id="pannes" class="pannes" hidden><p id="pannes-texte"></p><button type="button" id="reessayer" class="bouton sec petit">Réessayer ces sources</button></div>
+        </div>
+        <div id="chapitres"></div>
         <details class="legende">
           <summary>Ce que veulent dire les niveaux</summary>
           <dl>
@@ -105,17 +124,12 @@
         </details>
       </section>
 
-      <section id="documents" class="partie"></section>
-
-      <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
-        <h2 id="t-chapitres">La maison, chapitre par chapitre</h2>
-        <div id="chapitres"></div>
-      </section>
-
       <section class="suite-photos" aria-label="Photos">
         <p><strong>Ces données parlent du lieu et de documents publics, pas de l’état du logement.</strong> Pour un défaut que vous voyez, il faut des photos&nbsp;: un expert du bâtiment les regarde.</p>
         <a class="bouton" href="diagnostic.html" data-commencer>Envoyer mes photos</a>
       </section>
+
+      <section id="documents" class="partie"></section>
 
       <section id="visite" class="partie" aria-labelledby="t-visite">
         <h2 id="t-visite">Votre liste pour la visite</h2>
@@ -155,7 +169,7 @@
           <li>DPE&nbsp;: <a href="https://data.ademe.fr/datasets/dpe03existant">observatoire des DPE de l’ADEME</a>, logements existants, depuis juillet 2021.</li>
           <li>Zones et servitudes d’urbanisme&nbsp;: <a href="https://www.geoportail-urbanisme.gouv.fr/">Géoportail de l’urbanisme</a>. Parcelle&nbsp;: cadastre (API Carto de l’IGN).</li>
           <li>Prix de vente&nbsp;: <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres">demandes de valeurs foncières</a> (DGFiP), par data.gouv.fr, en médianes seulement.</li>
-          <li>Fond de carte&nbsp;: Plan IGN (Géoplateforme), affiché avec Leaflet (chargé depuis jsDelivr).</li>
+          <li>Cartes et vue 3D&nbsp;: Plan IGN et bâtiments de la BD TOPO (IGN, Géoplateforme), affichés avec Leaflet et MapLibre (chargés depuis jsDelivr). Le bâtiment en couleur est celui où tombe le point de l’adresse, ou le plus proche à moins de 20&nbsp;m&nbsp;: ce n’est peut-être pas le logement.</li>
           <li>Documents obligatoires&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798">service-public.gouv.fr</a> (pages F10798, F1142, F742, F31685, F16096), lues le 28/11/2026.</li>
         </ul>
         <p class="note">Ce rapport assemble des données publiques. Il ne remplace ni les diagnostics obligatoires, ni la visite d’un professionnel. Les données peuvent être incomplètes&nbsp;: l’absence d’une information ne vaut pas absence de risque.</p>
