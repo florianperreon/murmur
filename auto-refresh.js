@@ -55,7 +55,6 @@
       .then(function (r) {
         var publiee = r.ok ? Date.parse(r.headers.get('last-modified') || '') : NaN;
         if (!publiee || publiee <= chargee + 1500) return;
-        if (document.querySelector('dialog[open]')) return; // une saisie y est peut-être en cours : au prochain passage
         // Garde-fou : une seule tentative par version, pour ne jamais boucler.
         if (lire().version === publiee) return;
         var ouverts = [].slice.call(document.querySelectorAll('details[open][id]'))
