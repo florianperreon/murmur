@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Seuls ces services sont joignables. Nouvelle source, nouvelle version ou autre projet Supabase (config.js) : la mettre à jour. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; worker-src 'self' blob:; connect-src https://eu.i.posthog.com https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@supabase/ https://cdn.jsdelivr.net/npm/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js https://cdn.jsdelivr.net/npm/posthog-js@1.449.2/dist/array.full.no-external.js; worker-src 'self' blob:; connect-src https://eu.i.posthog.com https://sizikpzfgymyysgbeqdr.supabase.co https://data.geopf.fr https://www.georisques.gouv.fr https://geoservices.brgm.fr https://apicarto.ign.fr https://data.ademe.fr https://api.bdnb.io https://dvf-api.data.gouv.fr https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/ https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/ https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/fra@1.0.0/; style-src 'self' 'unsafe-inline' https://fonts.bunny.net https://cdn.jsdelivr.net/npm/leaflet@1.9.4/; font-src https://fonts.bunny.net; img-src 'self' data: https://data.geopf.fr; frame-src 'self'; form-action 'none'; base-uri 'none'">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Rapport d’un logement · Previo</title>
@@ -32,6 +32,24 @@
 
   <main class="rapport">
     <noscript><p class="bandeau">Le rapport a besoin de JavaScript.</p></noscript>
+    <div class="haut-rapport">
+    <div id="recherche" class="recherche">
+      <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
+      <form id="form-adresse" class="cherche" novalidate>
+        <div class="barre">
+          <div class="combo">
+            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse du bien ou lien de l’annonce">
+            <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
+          </div>
+          <button type="submit" class="bouton">Voir le bien</button>
+        </div>
+        <p id="message-adresse" class="message" role="status"></p>
+        <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
+        <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
+        <details id="vie-privee-bloc" class="vie-privee" open><summary>Ce qui est envoyé, et à qui</summary><p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p></details>
+      </form>
+      <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
+    </div>
     <div id="entete-rapport" class="titre-rapport">
       <figure id="vue" class="vue" hidden>
         <div class="vue-boite">
@@ -53,28 +71,10 @@
         </div>
       </div>
     </div>
+    </div>
     <div id="annonce" class="annonce" hidden></div>
     <p id="imprecis" class="imprecis" hidden></p>
     <div id="enregistrer"></div>
-
-    <details id="autre" class="autre" open>
-      <summary>Adresse, lien ou texte d’annonce</summary>
-      <!-- Le champ n'a pas de name : sans JavaScript, l'adresse ne peut pas partir dans l'URL. -->
-      <form id="form-adresse" class="cherche" novalidate>
-        <div class="barre">
-          <div class="combo">
-            <input id="adresse" type="text" role="combobox" aria-label="Adresse du logement, lien ou texte d’annonce" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-describedby="vie-privee message-adresse" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60000" placeholder="Adresse, lien ou texte d’annonce">
-            <ul id="suggestions" role="listbox" aria-label="Adresses proposées" hidden></ul>
-          </div>
-          <button type="submit" class="bouton">Analyser</button>
-        </div>
-        <p id="message-adresse" class="message" role="status"></p>
-        <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
-        <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
-        <p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p>
-      </form>
-      <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
-    </details>
 
     <div id="progression-bloc" class="progression" hidden>
       <p id="progression-texte"></p>
@@ -97,7 +97,7 @@
           <p id="gate-etat"></p>
           <p id="gate-prix" class="note"></p>
         </div>
-        <p id="gate-actions" class="gate-actions"><a class="bouton debloquer">Débloquer le rapport</a></p>
+        <p id="gate-actions" class="gate-actions"><a class="bouton debloquer">Débloquer le rapport</a> <a id="gate-compte" class="bouton sec" href="compte.html">J’ai déjà un compte</a></p>
       </section>
 
       <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
@@ -184,6 +184,15 @@
     <nav class="pied-liens" aria-label="Pied de page"><a href="./">Accueil</a> <a href="tarifs.html" data-tarifs>Tarifs</a> <a href="diagnostic.html" data-commencer>Envoyer mes photos</a> <a href="compte.html">Mon compte</a> <a href="legal.html#mentions" target="_blank">Mentions légales</a> <a href="legal.html#confidentialite" target="_blank">Données personnelles</a> <a href="legal.html#cgu" target="_blank">Conditions d’utilisation</a></nav>
     <div class="pied-note"><p>Données publiques&nbsp;: Base adresse nationale, Géorisques, BRGM, IGN, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p></div>
   </footer>
+
+  <dialog id="scan" class="scan" aria-labelledby="scan-titre" aria-describedby="scan-lieu">
+    <p id="scan-titre" class="scan-sur">Analyse du bien</p>
+    <p id="scan-lieu" class="scan-lieu"></p>
+    <p class="scan-pastille"><i aria-hidden="true"></i><span id="scan-compte"></span></p>
+    <div id="scan-scene" class="scan-scene"></div>
+    <p id="scan-lent" hidden>Une source tarde. Le rapport s’ouvrira même sans elle.</p>
+    <button type="button" id="scan-passer" autofocus>Passer</button>
+  </dialog>
 
   <script type="module" src="mesure.js"></script>
   <script type="module" src="rapport.js"></script>
