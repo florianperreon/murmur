@@ -920,6 +920,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SCAN&&!SCAN.hidden)fermerSca
 // l'animation se charge dès que le visiteur s'apprête à chercher, pour démarrer sans attente
 input.addEventListener('focus',()=>prechargerScan(),{once:true});
 $('#f').addEventListener('pointerenter',()=>prechargerScan(),{once:true});
+// les exemples « Essayer avec » passent par le même chemin que « Voir le bien » (scan compris), sans recharger la page
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="?q="]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const v=new URLSearchParams(a.getAttribute('href').slice(1)).get('q');if(!v)return;
+  e.preventDefault();input.value=v;closeSugg();demanderScan();traiter(v.trim());
+});
+document.addEventListener('pointerover',e=>{if(e.target.closest&&e.target.closest('a[href^="?q="]'))prechargerScan()});
 
 /* ---------- Rapport ---------- */
 let carte,calque,R,VUE={p:'s-chap',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
