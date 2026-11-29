@@ -100,7 +100,7 @@ commencé), **Écart** (la base permet plus que ce tableau, voir plus bas).
 | Désigner un admin responsable d'une carte | Non | Non | Non | Toutes | Fait |
 | Voir la liste des admins (e-mail compris) | Non | Non | Non | Oui | Fait |
 | Écrire l'agent, le compte rendu et la version d'une carte | Non | Non | Non | Non | Fait (coordinateur seul, hors du site) |
-| Écrire l'heure de départ d'une carte (posée par la base seule) | Non | Non | Non | Non | En cours |
+| Écrire l'heure de départ d'une carte (posée par la base seule) | Non | Non | Non | Non | Fait (base seule) |
 | Lire les commentaires d'une carte (auteur et heure) | Non | Non | Non | Toutes | Fait |
 | Écrire un commentaire, en son nom seulement | Non | Non | Non | Toutes | Fait |
 | Modifier ou supprimer un commentaire | Non | Non | Non | Non | Fait |
