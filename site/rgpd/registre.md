@@ -1,7 +1,7 @@
 # Registre des activités de traitement
 
 Registre de l'article 30 du RGPD pour le site `site/`. Il décrit ce que le code et
-`schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.19.**
+`schema.sql` font vraiment. **À jour au 29 novembre 2026, version 0.1.21.**
 
 - **Pas relu par un juriste.** Les bases légales sont proposées, **à valider**.
 - Ce qui est [entre crochets] reste à remplir. Le dépôt est public : aucune personne
@@ -39,11 +39,12 @@ Les accès sont ceux de [DROITS.md](../DROITS.md), qui fait foi, appliqués par 
 | Google | Responsable de sa connexion | États-Unis, Irlande | La connexion, si la personne la choisit | Vérification de l'application chez Google |
 | jsDelivr | À qualifier | Plusieurs pays | Adresse IP, fichier demandé | Rôle, transferts |
 | Bunny Fonts (BunnyWay d.o.o.) | À qualifier | Union européenne | Adresse IP, police demandée | Rôle |
+| PostHog (société : [à confirmer dans l'accord]) | Sous-traitant : mesure d'audience | Région UE, déclarée par l'utilisateur | Fiche 10 | [accord de traitement à signer], sous-traitants ultérieurs, transferts |
 | Services publics (fiche 7) | Responsables de leur service | France | Adresse IP, ce que la fiche 7 liste | – |
 | Anthropic (Claude) | Sous-traitant : outil de l'équipe, hors du site | États-Unis | Cartes et commentaires de la roadmap, lus par les agents (fiche 6) | [contrat et réglages], accès à la base par l'outil : [étendue] |
 
 **Transferts hors de l'Union européenne** : « GitHub, Supabase, Google et jsDelivr
-peuvent traiter des données hors de l’Union européenne. » Anthropic aussi, pour la
+peuvent traiter des données hors de l’Union européenne. » PostHog : à confirmer. Anthropic aussi, pour la
 fiche 6. Garanties (clauses types, cadre UE–États-Unis) : à confirmer contrat par
 contrat.
 
@@ -56,8 +57,8 @@ contrat.
 - **Mots de passe** : gérés par Supabase, 8 caractères au moins ; l'équipe ne les lit pas.
 - **Aucun secret publié** : seule la clé publique est dans `config.js` ; `just check`
   refuse une clé secrète ou un jeton.
-- **Code tiers figé** : supabase-js et les bibliothèques du rapport à version exacte ; `script-src` et `connect-src`
-  limités (CSP) sur le rapport et la lecture de documents.
+- **Code tiers figé** : supabase-js, posthog-js (avec empreinte, après accord seulement) et les bibliothèques du rapport à version exacte ; `script-src` et `connect-src`
+  limités (CSP) sur le rapport, les tarifs, la commande et la lecture de documents.
 - **Pas de fuite par l'adresse** : le bien et la référence d'avis sont dans le
   fragment, que GitHub ne reçoit pas ; `no-referrer` ; rapport non indexé.
 - **Session** : jetons Google, nom et photo retirés de ce que le navigateur garde ;
@@ -209,13 +210,31 @@ cartes déjà lues, place dans la page) : liste dans
 | Données | « offre, prix et moyen de paiement choisis, réponse à « À ce prix, l’auriez-vous pris ? », chapitre d’où vient le clic » ; jamais l'adresse du bien ni un texte saisi. Dans l'onglet : « le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse) » |
 | Tables | Aucune |
 | Accès | La personne, dans son onglet. Mesures : l'équipe, hors du site |
-| Destinataires | Aucun par ces pages. La mesure d'audience (`mesure.js`), si elle est présente, reçoit ces choix |
-| Hors UE | Aucun par ces pages |
-| Durée | « jusqu’à la fermeture de l’onglet ». Mesures : celle de la mesure d'audience |
+| Destinataires | PostHog : ces choix, comptés comme des étapes (fiche 10) |
+| Hors UE | Voir la fiche 10 |
+| Durée | « jusqu’à la fermeture de l’onglet ». Mesures : fiche 10 |
 | Sécurité | Aucun champ de paiement ; formulaire sans envoi (CSP `form-action 'none'`) ; bien dans le fragment, que l'hébergeur ne reçoit pas ; `no-referrer` |
 | Écarts | Le verrou n'est qu'un affichage, sans protection ; prix affichés sans vente ouverte : à valider par un juriste |
 
 Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour le bien en cours.
+
+## Fiche 10. Mesure d'audience (PostHog)
+
+| | |
+|---|---|
+| Finalité | « Savoir où les visiteurs s’arrêtent et si un prix convient » ; avec accord, « Comprendre ce qui bloque sur le site » |
+| Base légale (à valider) | Étapes : intérêt légitime, à confronter aux règles sur les traceurs. Le reste : consentement |
+| Personnes | Visiteurs et personnes connectées, sans lien avec leur compte |
+| Données | Étapes (liste `ETAPES` de `mesure.js`) : « nom de l’étape, page, offre, prix, moyen de paiement et réponse choisis, chapitre d’où vient le clic », nom du site, type de navigateur. « Seulement avec votre accord : clics, cartes de chaleur, performances de la page, enregistrement de visite », avec un numéro de visite tiré au hasard, la taille d'écran, le navigateur et le système |
+| Tables | Aucune |
+| Accès | L'équipe, dans PostHog, hors du site. Personne sur le site |
+| Destinataires | PostHog, région UE. jsDelivr : fichier du SDK, après accord |
+| Hors UE | À confirmer avec l'accord de traitement |
+| Durée | « un an pour les étapes et les clics, 30 jours au plus pour les enregistrements » [réglage à confirmer]. Réponse gardée dans le navigateur ; numéro de visite : fermeture de l'onglet ou refus |
+| Sécurité | Sans accord : requête écrite par le site, sans SDK, cookie ni stockage. Avec accord : textes, attributs et champs masqués, images, carte, annonce, liste de visite et documents remplacés ; chaque envoi reconstruit par liste blanche (`filtrer`) ; aucun réglage distant ni script de plus. Pages enregistrées : liste fermée (`ENREGISTREES`). Arrêt sur la page dès qu'un PDF est ajouté |
+| Refus | Bannière (Refuser et Accepter pareils), puis lien « Mesure d’audience » : refuser, accepter, « Ne rien mesurer » |
+| Réglages du projet | Déclarés par l'utilisateur le 29 novembre 2026, non vérifiés dans PostHog : région UE, « Cookieless server hash mode », « Discard client IP data » |
+| Écarts | L'adresse IP arrive chez PostHog avec chaque envoi, même si elle n'est pas gardée ; longueur des mots et place des clics visibles dans un enregistrement ; preuve de l'accord gardée seulement dans le navigateur ; durées et accord de traitement à confirmer |
 
 ## Hôtes appelés par le site
 
@@ -226,6 +245,7 @@ appelés par votre navigateur » de la politique. L'adresse IP part toujours.
 |---|---|---|
 | `sizikpzfgymyysgbeqdr.supabase.co` | Supabase | 1 à 6 |
 | `cdn.jsdelivr.net` | jsDelivr | toutes |
+| `eu.i.posthog.com` | PostHog | 9, 10 |
 | `fonts.bunny.net` | Bunny Fonts | toutes |
 | `data.geopf.fr` | Géoplateforme (IGN) | 7, 8 |
 | `www.georisques.gouv.fr` | Géorisques | 7 |
@@ -263,6 +283,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `DROITS.md` | Lignes « Accès » |
 | Une durée, une suppression automatique | Lignes « Durée » et « Écarts », politique |
 | `tarifs.*`, `commande.*`, `guichet.js`, `rapport-verrou.js` | Fiche 9, CGU (faux guichet), CGV |
+| `mesure.js`, `posthogKey`, version de posthog-js, réglages du projet PostHog | Fiche 10, CSP, politique (mesure d'audience) |
 | Un crédit, un paiement, une vente réelle | CGV entières, nouvelle fiche « Ventes » |
 
 Le contrôle de `just check` ne voit que les hôtes écrits en toutes lettres et les
@@ -275,8 +296,8 @@ relire à la main.
 2. Trois mois annoncés, sans suppression automatique ; photos non effacées avec le compte.
 3. Adresses e-mail non vérifiées ; suppression du compte à la main.
 4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
-5. Durées à décider : comptage, roadmap, comptes inactifs, sauvegardes.
-6. Contrats à signer ou confirmer : Supabase, GitHub, Google, Anthropic ; région des serveurs.
+5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
+6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic ; région des serveurs.
 7. Les trois écarts de droits de DROITS.md (experts et admins non distingués).
 8. Hors du site, sans fiche : les entretiens menés par l'équipe (notes gardées hors du
    dépôt, comptes rendus publiés avec un prénom) et les e-mails reçus par l'équipe.
@@ -293,5 +314,6 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.21 | Fiche 10 : mesure d'audience PostHog ; fiche 9 complétée |
 | 29 novembre 2026 | suivant la 0.1.19 | Fiche 9 : aperçu, tarifs et faux guichet |
 | 29 novembre 2026 | suivant la 0.1.17 | Création : huit fiches, hôtes, règle de mise à jour |
