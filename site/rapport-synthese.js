@@ -21,7 +21,7 @@ export function pastilles(ctx, resultats) {
     const d = ctx.type ? 'l’annonce' : bat?.logements === 1 || !dernier?.type ? BDNB : DPE;
     ajouter('type', { maison: 'Maison', appartement: 'Appartement' }[type], d);
   }
-  if (anneeBase && anneeDpe && Math.abs(anneeBase - anneeDpe) > 5) ajouter('annee', `Construit en ${anneeBase} ou ${anneeDpe}, selon la source`, BDNB, DPE);
+  if (anneeBase && anneeDpe && Math.abs(anneeBase - anneeDpe) > 5) ajouter('annee', `Construit en ${Math.min(anneeBase, anneeDpe)} ou ${Math.max(anneeBase, anneeDpe)}, selon la source`, BDNB, DPE);
   else if (annee) ajouter('annee', `Construit en ${annee}`, ...(anneeBase ? [BDNB] : []), ...(anneeDpe ? [DPE] : []));
   else if (periodeTexte) ajouter('annee', `Construit ${/^\d/.test(periodeTexte) ? `entre ${periodeTexte.replace('-', ' et ')}` : periodeTexte}`, DPE);
   // Surface et étiquette du logement : seulement si le DPE est bien le sien.
