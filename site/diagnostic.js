@@ -260,7 +260,7 @@ function montrerMerci(ref, email) {
   document.querySelectorAll('[data-reel]').forEach((p) => { p.hidden = !pret; });
   $('[data-demo]').hidden = pret;
   if (!pret) $('#merci h1').textContent = 'Démo terminée, rien n’a été envoyé';
-  document.title = `${$('#merci h1').textContent} · Baraque O Pourquoi ?`;
+  document.title = `${$('#merci h1').textContent} · Previo`;
   $('#merci').hidden = false;
   $('#merci h1').focus({ preventScroll: true });
   window.scrollTo(0, 0);
