@@ -14,6 +14,8 @@ démo : tout s'affiche, rien n'est envoyé.
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
 | `rapport-visite.js`, `rapport-visite.css` | Liste de visite à cocher ; `documentsLus` y ajoute les documents |
 | `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
+| `rapport-synthese.js`, `rapport-icones.js` | Pastilles du bien, synthèse et résumés, sans DOM ; icônes |
+| `rapport-vue.js` | Vue 3D du bien (MapLibre, données IGN) ; plan en images sinon |
 | `rapport-dossier.js` | Le bien affiché, pour les autres modules (`dossier`, `surDossier`) |
 | `tarifs.html`, `.js` ; `commande.html`, `.js` ; `guichet.js`, `.css` | Offres et faux guichet : ni vente, ni champ de paiement (`AGENTS.md`) |
 | `rapport-verrou.js` | Aperçu du rapport : simple affichage, sans protection |
