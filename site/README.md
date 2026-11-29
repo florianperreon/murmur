@@ -8,6 +8,8 @@ démo : tout s'affiche, rien n'est envoyé.
 |---|---|
 | `DROITS.md`, `AGENTS.md` | Droits d'accès par type d'utilisateur, règles de développement |
 | `index.html`, `accueil.js`, `accueil.css`, `contexte.css` | Accueil et recherche d'une adresse |
+| `accueil-maison.js`, `animation-maison.html`, `maison.webp` | Maison animée de l'accueil, dans un cadre, chargée après la page ; image fixe sinon |
+| `fond-pied.svg` | Fond du pied de page (`.pied-nuit`, dans `accueil.css`) |
 | `contexte.js`, `rapport-recherche.js`, `rapport-lien.js` | Adresses (IGN), champ de recherche, lien d'annonce |
 | `annonce-collee.js`, `annonce-lecture.js`, `annonce-recherche.js` | Texte d'annonce collé, accueil et rapport : lu dans le navigateur, adresses probables par les DPE (ADEME) |
 | `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
