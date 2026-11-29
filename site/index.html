@@ -53,7 +53,10 @@
         <p class="indice"><span>Essayer avec</span> <button type="button" class="lien" data-exemple="20 rue Crébillon 44000 Nantes">20 rue Crébillon, Nantes</button> <span>ou</span> <button type="button" class="lien" data-lien="https://annonce.example/achat/maison/rezé-44/">une annonce d’exemple à Rezé</button></p>
         <p id="message-adresse" class="message" role="status"></p>
       </form>
-      <p class="choc"><strong>68&nbsp;%</strong> des acheteurs récents ont eu au moins une mauvaise surprise après avoir emménagé. <a href="https://www.ipsos.com/fr-fr/node/948296">Baromètre Qualitel-Ipsos 2022</a><span class="note">, acquéreurs installés depuis moins de cinq ans</span>.</p>
+      <div id="choc" class="choc">
+        <div class="choc-une actif"><p class="choc-phrase"><strong>68&nbsp;%</strong> <span>des acheteurs récents découvrent une mauvaise surprise <em>après</em> avoir emménagé.</span></p><p class="choc-src">Source&nbsp;: <a href="https://www.ipsos.com/fr-fr/node/948296">Baromètre Qualitel-Ipsos 2022</a></p></div>
+        <div class="choc-une"><p class="choc-phrase"><strong>62&nbsp;%</strong> <span>des maisons individuelles sont sur un sol qui peut se fissurer à la sécheresse, d’après la carte de l’État du <em>1<sup>er</sup>&nbsp;juillet&nbsp;2026</em>.</span></p><p class="choc-src">Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18807">Service-public.fr, juillet 2026</a></p></div>
+      </div>
       <p class="voie-photos">Un défaut vous inquiète déjà&nbsp;? <a href="diagnostic.html" data-commencer>Envoyer mes photos</a></p>
       <p class="note donnees"><a href="legal.html#confidentialite" target="_blank">Données personnelles</a></p>
       </div>
@@ -167,6 +170,7 @@
   <script type="module" src="accueil.js"></script>
   <script type="module" src="accueil-maison.js"></script>
   <script type="module" src="accueil-icones.js"></script>
+  <script type="module" src="accueil-chiffres.js"></script>
   <!-- Pas d'auto-refresh.js ici : un rechargement effacerait l'adresse saisie. -->
 </body>
 </html>
