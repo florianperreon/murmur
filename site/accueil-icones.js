@@ -1,10 +1,16 @@
-// Les icônes de « Comment ça marche » : SVG animés sans script, arrêtés ici hors de l'écran et sur demande.
-// Mouvement réduit : chacune reste figée sur l'instant de son data-fixe.
+// Les icônes de « Comment ça marche » et de « Montrez-le à un expert » : SVG animés sans script, arrêtés ici hors de
+// l'écran et sur demande.
+// Mouvement réduit : les premières restent figées sur l'instant de leur data-fixe ; les autres le font en CSS.
 const icones = [...document.querySelectorAll('svg.etape-icone')];
 const bouton = document.getElementById('pause-etapes');
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
 const visibles = new Set();
 let enPause = false;
+
+function peindre(b, arret, quoi) {
+  b.setAttribute('aria-label', arret ? `Relancer ${quoi}` : `Mettre ${quoi} en pause`);
+  b.querySelector('path').setAttribute('d', arret ? 'M5 3l10 6-10 6z' : 'M4 3h3v12H4zM11 3h3v12h-3z');
+}
 
 function appliquer() {
   bouton.hidden = calme.matches;
@@ -17,8 +23,7 @@ function appliquer() {
 
 bouton.addEventListener('click', () => {
   enPause = !enPause;
-  bouton.setAttribute('aria-label', enPause ? 'Relancer les icônes animées' : 'Mettre les icônes animées en pause');
-  bouton.querySelector('path').setAttribute('d', enPause ? 'M5 3l10 6-10 6z' : 'M4 3h3v12H4zM11 3h3v12h-3z');
+  peindre(bouton, enPause, 'les icônes animées');
   appliquer();
 });
 
@@ -32,3 +37,11 @@ if (icones[0]?.pauseAnimations) {
   addEventListener('load', appliquer); // avant, l'instant choisi peut être ignoré
   appliquer();
 }
+
+// « Montrez-le à un expert » : animations CSS, arrêtées par une classe (accueil.css).
+const expert = document.getElementById('expert'), pauseExpert = document.getElementById('pause-expert');
+const montrerPause = () => { pauseExpert.hidden = calme.matches; };
+pauseExpert.addEventListener('click', () => peindre(pauseExpert, expert.classList.toggle('en-pause'), 'les icônes de l’expert'));
+calme.addEventListener('change', montrerPause);
+montrerPause();
+new IntersectionObserver(([e]) => expert.classList.toggle('hors-vue', !e.isIntersecting)).observe(expert);

@@ -468,7 +468,7 @@
   }
   addEventListener("resize", () => { redimensionner(); etatScan(xCourant); dessiner(); });
   window.scan = {
-    demarrer(surFin) { cancelAnimationFrame(image); finir = surFin; marche = true; depart = performance.now(); avant = -1e9; image = requestAnimationFrame(boucle); },
+    demarrer(surFin) { cancelAnimationFrame(image); finir = surFin; marche = true; depart = performance.now(); avant = -1e9; etatScan(0); dessiner(); image = requestAnimationFrame(boucle); },
     arreter() { marche = false; cancelAnimationFrame(image); },
     ou: () => ({ x: xCourant, progres, marche }),
   };
