@@ -106,6 +106,8 @@ select essai('A, il en reste un','A',format('V:select unlocked||'' ''||remaining
 select essai('A ouvre le second','A',format('V:select public.unlock_report(%L)',:'R2'),'true');
 select essai('A n''en a plus','A',format('V:select public.unlock_report(%L)',:'R3'),'false');
 select essai('A n''en a plus, état','A',format('V:select unlocked||'' ''||remaining from public.report_state(%L)',:'R3'),'false 0');
+select essai_w('D remboursé','select public.set_purchase_refund(''cs_test_d1'',''refunded'')','true');
+select essai('remboursé : le crédit reste','D',format('V:select unlocked||'' ''||remaining from public.report_state(%L)',:'R2'),'false 1');
 select essai('empreinte refusée','D','V:select public.unlock_report(''1 rue de la Paix'')','23514');
 select essai('rien pour '||w,w,format('V:select public.unlock_report(%L)',:'R1'),'false') from (values ('B'),('M'),('X')) v(w);
 select essai('achats d''un autre, '||w,w,format('V:select unlocked||'' ''||remaining from public.report_state(%L)',:'R1'),'false 0') from (values ('B'),('M'),('vide')) v(w);
