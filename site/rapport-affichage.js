@@ -1,6 +1,8 @@
 // Le rapport à l'écran. Tout texte venu d'une source passe par textContent.
-import { NIVEAUX, aRegarder } from './rapport-chapitres.js';
+import { NIVEAUX } from './rapport-chapitres.js';
+import { icone, tracer } from './rapport-icones.js';
 import { SOURCES, lienSur, pannes } from './rapport-sources.js';
+import { pastilles, resumer, synthese } from './rapport-synthese.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -33,51 +35,80 @@ function lienPhotos(texte) {
   return a;
 }
 
-// « En bref » : les 11 chapitres du plus grave au moins grave.
-function sommaire(chapitres, vers) {
-  const n = aRegarder(chapitres), muets = chapitres.filter((c) => c.niveau === 'indispo').length;
-  const suite = `${muets} chapitre${muets > 1 ? 's' : ''} sur ${chapitres.length} sans donnée disponible`;
-  $('bilan').replaceChildren(...(n
-    ? [creer('strong', 'a-voir', String(n)), ` point${n > 1 ? 's' : ''} à regarder de près, sur ${chapitres.length} chapitres.${muets ? ` ${suite}.` : ''}`]
-    : [muets ? `${suite} : on ne peut pas conclure.` : `Aucun point signalé par ces sources, sur ${chapitres.length} chapitres.`]));
-  $('sommaire').replaceChildren(...chapitres.map((c) => {
-    const a = creer('a', 'ligne', creer('b', '', `${c.numero}. ${c.titre}`), ' ', niveau(c.niveau));
-    a.href = vers(`ch-${c.cle}`);
-    a.dataset.vers = `ch-${c.cle}`;
-    return creer('li', '', a);
+// Demi-anneau : une part par niveau présent, proportionnelle à son nombre de chapitres. Il n'y a pas d'aiguille :
+// rien n'est noté. Le nombre et les mots sont à côté, l'anneau ne porte aucune information seul.
+function anneau(parts) {
+  const total = parts.reduce((t, p) => t + p.nombre, 0), blanc = parts.length > 1 ? 2.5 : 0;
+  const point = (degres) => `${(100 - 80 * Math.cos(Math.PI * degres / 180)).toFixed(1)} ${(96 - 80 * Math.sin(Math.PI * degres / 180)).toFixed(1)}`;
+  let debut = 0;
+  return tracer('svg', { viewBox: '0 0 200 104', 'aria-hidden': 'true' }, ...parts.map((p, i) => {
+    const fin = debut + 180 * p.nombre / total;
+    const arc = tracer('path', { class: `n-${p.niveau}`, d: `M${point(debut + (i ? blanc / 2 : 0))}A80 80 0 0 1 ${point(fin - (i < parts.length - 1 ? blanc / 2 : 0))}` });
+    debut = fin;
+    return arc;
   }));
+}
+
+function afficherSynthese(chapitres) {
+  const s = synthese(chapitres);
+  $('jauge').replaceChildren(anneau(s.parts));
+  $('bilan').replaceChildren(...(s.nombre ? [creer('strong', 'a-voir', String(s.nombre))] : []), s.bilan);
+  $('phrase').replaceChildren(creer('strong', s.nombre ? 'a-voir' : '', s.fort), s.phrase);
+  $('comptes').replaceChildren(...s.parts.toReversed().map((p) => creer('li', `niv n-${p.niveau}`, `${p.nombre} ${p.texte}`)));
+}
+
+/** Les pastilles du bien, sous son titre. `resultats` absent : rien. */
+export function afficherIdentite(ctx, resultats) {
+  const { liste: l, note } = resultats ? pastilles(ctx, resultats) : { liste: [], note: '' };
+  $('pastilles').replaceChildren(...l.map((p) => creer('li', '', icone(p.sorte), p.texte)));
+  $('pastilles').hidden = $('pastilles-note').hidden = !l.length;
+  $('pastilles-note').textContent = note;
+  if (resultats) $('google-maps').href = `https://www.google.com/maps/search/?api=1&query=${ctx.lat},${ctx.lon}`;
 }
 
 const CONSTAT = 5, SIGNES = 5, QUESTIONS = 3;
 
 function chapitre(c) {
-  const titre = creer('h3', '', `${c.numero}. ${c.titre}`);
-  titre.tabIndex = -1;
-  const article = creer('article', `chap c-${c.niveau}`, creer('header', '', titre, niveau(c.niveau)));
+  const ico = creer('span', `ico n-${c.niveau}`, icone(c.cle));
+  const article = creer('details', `chap c-${c.niveau}`, creer('summary', '', ico,
+    creer('span', 'chap-texte', creer('h3', '', c.titre), creer('span', 'resume', resumer(c))), niveau(c.niveau)));
   article.id = `ch-${c.cle}`;
+  const corps = creer('div', 'corps');
+  article.append(corps);
 
   const constat = bloc('Le constat', liste('ul', c.constat.slice(0, CONSTAT)), 'constat');
   if (c.constat.length > CONSTAT) {
     const reste = c.constat.slice(CONSTAT);
     constat.append(creer('details', '', creer('summary', '', `${reste.length} autre${reste.length > 1 ? 's' : ''} ligne${reste.length > 1 ? 's' : ''}`), liste('ul', reste)));
   }
-  article.append(constat);
-  if (c.effet) article.append(bloc('Ce que ça peut faire à la maison', creer('p', '', c.effet)));
-  if (c.regarder.length) article.append(bloc('À regarder pendant la visite', liste('ul', c.regarder.slice(0, SIGNES))));
-  if (c.demander.length) article.append(bloc('À demander au vendeur', liste('ul', c.demander.slice(0, QUESTIONS).map((t) => `${t}.`))));
+  corps.append(constat);
+  if (c.effet) corps.append(bloc('Ce que ça peut faire à la maison', creer('p', '', c.effet)));
+  if (c.regarder.length) corps.append(bloc('À regarder pendant la visite', liste('ul', c.regarder.slice(0, SIGNES))));
+  if (c.demander.length) corps.append(bloc('À demander au vendeur', liste('ul', c.demander.slice(0, QUESTIONS).map((t) => `${t}.`))));
   if (c.photos) {
-    article.append(creer('div', 'vers-expert', creer('p', '', 'Vous voyez une fissure, une trace d’eau, un mur qui penche ? Un expert du bâtiment regarde vos photos.'), lienPhotos('Envoyer mes photos')));
+    corps.append(creer('div', 'vers-expert', creer('p', '', 'Vous voyez une fissure, une trace d’eau, un mur qui penche ? Un expert du bâtiment regarde vos photos.'), lienPhotos('Envoyer mes photos')));
   }
   const sources = creer('p', 'src', `Sources : ${c.sources}`);
   for (const l of c.liens) sources.append(' ', lienExterne(l.texte, l.adresse));
-  article.append(sources);
+  corps.append(sources);
   return article;
 }
 
-/** Affiche les chapitres. `vers(id)` rend l'adresse d'une partie de la page. */
-export function afficherChapitres(chapitres, resultats, vers) {
-  sommaire(chapitres, vers);
+const deplies = () => [...document.querySelectorAll('#chapitres > .chap')];
+function majDeplier() { $('tout-deplier').textContent = deplies().every((d) => d.open) ? 'Tout replier' : 'Tout déplier'; }
+$('tout-deplier').addEventListener('click', () => {
+  const ouvrir = !deplies().every((d) => d.open);
+  for (const d of deplies()) d.open = ouvrir;
+});
+$('chapitres').addEventListener('toggle', majDeplier, true);
+
+/** Affiche la synthèse et les chapitres. `deja` : le même bien est déjà affiché, ce qui est déplié le reste. */
+export function afficherChapitres(chapitres, resultats, deja) {
+  afficherSynthese(chapitres);
+  const ouverts = deja ? deplies().filter((d) => d.open).map((d) => d.id) : [`ch-${chapitres[0].cle}`];
   $('chapitres').replaceChildren(...chapitres.map(chapitre));
+  for (const d of deplies()) d.open = ouverts.includes(d.id);
+  majDeplier();
 
   const enPanne = pannes(resultats);
   $('pannes').hidden = !enPanne.length;
