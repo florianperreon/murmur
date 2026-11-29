@@ -13,7 +13,9 @@
 // La page hôte charge documents.css. Elle devrait porter la même Content-Security-Policy que documents.html.
 
 import { lirePdf, LIMITES, MESSAGES } from './documents-lecture.js';
-import { TYPES, TITRES, ATTENDUS, NON_ANALYSES, pieces, sansAccents } from './documents-types.js';
+import { TYPES, TITRES, ATTENDUS, NON_ANALYSES, sansAccents } from './documents-types.js';
+import { reconnaitre } from './documents-contrat-lecture.js';
+import { monterContrats } from './documents-contrat.js';
 import { chercherDpe, numeroDans, numeroValide } from './documents-ademe.js';
 import { analyser, absent } from './documents-regles.js';
 import { dateFr } from './documents-controles.js';
@@ -34,14 +36,15 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
   const fichiers = el('ul', { class: 'doc-fichiers', 'aria-label': 'Fichiers déposés' });
   const effacer = el('button', { type: 'button', class: 'lien', hidden: true, onclick: toutRetirer }, 'Tout retirer');
   const ademe = el('div', {});
+  const contrats = monterContrats();
   const resultat = el('div', { class: 'doc-resultats' });
   const zone = el('div', { class: 'doc-depot' },
     el('div', { class: 'doc-tete' },
       el('div', {}, el('h3', {}, 'Déposez vos documents'),
-        el('p', { class: 'note' }, 'En PDF : glissez-les ici ou choisissez-les. Chaque fichier est reconnu et lu dans votre navigateur. Rien n’est envoyé, rien n’est gardé : fermez la page, tout disparaît.')),
+        el('p', { class: 'note' }, 'En PDF, diagnostics du vendeur, compromis ou promesse de vente : glissez-les ici ou choisissez-les. Chaque fichier est reconnu et lu dans votre navigateur. Rien n’est envoyé, rien n’est gardé : fermez la page, tout disparaît.')),
       bouton, entree),
     etat, barre, stop, fichiers, effacer);
-  const racine = el('div', { class: 'documents' }, titre && el('h2', {}, titre), zone, ademe, resultat);
+  const racine = el('div', { class: 'documents' }, titre && el('h2', {}, titre), zone, ademe, contrats.racine, resultat);
   conteneur.append(racine);
 
   // ---------- Dépôt ----------
@@ -93,7 +96,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
           if (etape === 'scan') dire(`${rang} : scan, page ${page} sur ${total}. Comptez quelques secondes par page…`);
         } });
         if (!documents.includes(d)) continue; // retiré pendant la lecture
-        Object.assign(d, { etat: 'lu', lecture, pieces: pieces(lecture) });
+        Object.assign(d, { etat: 'lu', lecture, pieces: reconnaitre(lecture) });
         preparerDpe(d);
       } catch (e) {
         Object.assign(d, { etat: 'erreur', erreur: MESSAGES[e?.code] ? e.code : 'abime' });
@@ -110,7 +113,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
     const rates = documents.filter((d) => d.etat === 'erreur').length;
     dire([avis, documents.length ? 'Lecture terminée.' : '', rates ? `${rates} fichier${rates > 1 ? 's' : ''} non lu${rates > 1 ? 's' : ''} : voir la liste.` : ''].filter(Boolean).join(' '));
     // Le bilan est écrit plus bas ; le lecteur d'écran l'entend ici.
-    if (lus().length) etat.append(el('span', { class: 'doc-sr' }, ` ${bilan(cartes(), lus().length)}`));
+    if (lus().length) etat.append(el('span', { class: 'doc-sr' }, ` ${[contrats.bilan(), diags().length || bien?.pret ? bilan(cartes(), diags().length) : ''].filter(Boolean).join(' ')}`));
   }
 
   function retirer(d) {
@@ -180,9 +183,12 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
   // ---------- Analyse et affichage ----------
   const lus = () => documents.filter((d) => d.etat === 'lu');
 
+  // Ce qui n'est pas qu'un contrat : le contrat a sa propre partie, il n'est pas un diagnostic.
+  const diags = () => lus().filter((d) => !d.pieces.length || d.pieces.some((p) => p.type !== 'contrat'));
+
   function cartes() {
     const dpe = lus().map((d) => d.dpe?.trouve).find(Boolean) ?? null;
-    const deposees = lus().flatMap((d) => d.pieces.map((p) => ({
+    const deposees = lus().flatMap((d) => d.pieces.filter((p) => p.type !== 'contrat').map((p) => ({
       ...analyser(p, { dossier: bien, dpe: p.type === 'dpe' ? d.dpe?.trouve ?? null : dpe, numero: p.type === 'dpe' ? (d.dpe?.trouve?.numero ?? d.dpe?.lu ?? null) : null, total: d.lecture.total, nonAnalyse: NON_ANALYSES.has(p.type) }),
       type: p.type, titre: TITRES[p.type], nom: d.nom, id: `${d.id}-${p.type}`, deposee: true,
     })));
@@ -199,7 +205,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
       const dit = { attente: 'en attente', lecture: 'lecture en cours…', erreur: MESSAGES[d.erreur] }[d.etat]
         ?? (vide ? 'Illisible, même comme scan. Lisez-le vous-même.' : types ? `${types}${scan ? ' (scan)' : ''}` : 'type non reconnu');
       const choix = d.etat === 'lu' && !vide && (!d.pieces.length || d.force) ? el('label', { class: 'doc-choix' }, 'Ce document est : ',
-        el('select', { onchange: (e) => { d.force = e.target.value || null; d.pieces = pieces(d.lecture, d.force); preparerDpe(d); peindre(); dire(`« ${d.nom} » : ${d.force ? TITRES[d.force] : 'type non reconnu'}.`); fichiers.querySelector(`[data-id="${d.id}"] select`)?.focus(); } },
+        el('select', { onchange: (e) => { d.force = e.target.value || null; d.pieces = reconnaitre(d.lecture, d.force); preparerDpe(d); peindre(); dire(`« ${d.nom} » : ${d.force ? TITRES[d.force] : 'type non reconnu'}.`); fichiers.querySelector(`[data-id="${d.id}"] select`)?.focus(); } },
           el('option', { value: '' }, 'à choisir'), TYPES.map((t) => el('option', { value: t.cle, selected: d.force === t.cle }, t.titre)))) : null;
       return el('li', { 'data-id': d.id, class: d.etat === 'erreur' ? 'doc-rate' : null }, el('span', {}, el('b', {}, d.nom), ` : ${dit}`, choix),
         el('button', { type: 'button', class: 'lien', onclick: () => retirer(d) }, 'Retirer', el('span', { class: 'doc-sr' }, ` ${d.nom}`)));
@@ -210,7 +216,8 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
   function peindre(focus = null) {
     peindreFichiers();
     peindreAdeme(focus);
-    const l = lus(), liste = cartes();
+    const l = diags(), liste = cartes();
+    contrats.peindre(lus().flatMap((d) => d.pieces.filter((p) => p.type === 'contrat').map((piece) => ({ nom: d.nom, piece, total: d.lecture.total }))));
     if (!l.length && !bien?.pret) resultat.replaceChildren();
     else {
       const plusieurs = (c) => liste.filter((x) => x.deposee && x.type === c.type).length > 1 || l.length > 1;
@@ -227,6 +234,6 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
 
   return {
     majDossier(nouveau) { bien = nouveau; if (documents.length || bien?.pret) peindre(); else resultat.replaceChildren(); },
-    demonter() { fin.abort(); arret?.abort(); documents.forEach((d) => d.dpe?.arret?.abort()); documents = []; racine.remove(); },
+    demonter() { fin.abort(); arret?.abort(); documents.forEach((d) => d.dpe?.arret?.abort()); documents = []; contrats.peindre([]); racine.remove(); },
   };
 }
