@@ -1,16 +1,23 @@
 // Reçoit les événements de PayPal. Signature vérifiée par PayPal lui-même (verify-webhook-signature) : ni certificat à télécharger,
 // ni X.509 à lire ici. L'événement ne sert qu'à savoir quoi relire : le rejouer ne fait rien de plus.
 // 2xx : reçu. 4xx et 5xx : PayPal réessaie, jusqu'à 25 fois en trois jours, puis seulement si on renvoie l'événement.
-import { Panne, idWebhook, ouvert, paypal } from '../_shared/paypal.ts';
+import { Panne, cleWebhook, idWebhook, ouvert, paypal } from '../_shared/paypal.ts';
 import { commandeDe, estId, noterLitige, suivreRemboursement, traiter } from '../_shared/achat.ts';
 declare const Deno: { serve(fn: (r: Request) => Promise<Response>): void };
 
 const dire = (status: number, texte: string) => new Response(texte, { status });
-// Un faux envoi coûte au plus une vérification chez PayPal : tout ce qui peut être refusé avant l'est sans appel, et au-delà de
-// 20 signatures fausses par minute (par instance), on ne vérifie plus. PayPal répète ses vrais envois pendant trois jours.
-const TAILLE = 200_000, FAUX_MAX = 20;
+// L'adresse du webhook se termine par une clé secrète, que seuls PayPal et nous connaissons : un envoi qui ne l'a pas est refusé
+// avant d'être lu, sans un appel à PayPal ni à la base, aussi nombreux soient-ils. Qui a la clé n'est jamais freiné.
+const TAILLE = 200_000;
 const TYPES = /^(CHECKOUT\.ORDER\.APPROVED|PAYMENT\.CAPTURE\.(COMPLETED|PENDING|DENIED|DECLINED|REFUNDED|REVERSED)|PAYMENT\.REFUND\.(PENDING|FAILED)|CUSTOMER\.DISPUTE\.(CREATED|UPDATED|RESOLVED))$/;
-let faux: number[] = [];
+
+// En temps constant, à longueurs égales.
+function bonneAdresse(adresse: string): boolean {
+  const lue = new URL(adresse).pathname.split('/').pop() ?? '', cle = cleWebhook();
+  let ecart = lue.length ^ cle.length;
+  for (let i = 0; i < cle.length; i++) ecart |= cle.charCodeAt(i) ^ (lue.charCodeAt(i) || 0);
+  return ecart === 0;
+}
 
 /** Le corps, lu au plus jusqu'à TAILLE octets, ou null. */
 async function lireCorps(requete: Request): Promise<string | null> {
@@ -59,7 +66,8 @@ const captureVisee = (o: any): string | undefined => {
 
 Deno.serve(async (requete) => {
   if (requete.method !== 'POST') return dire(405, 'methode');
-  if (!ouvert() || !idWebhook()) return dire(503, 'eteint');
+  if (!ouvert() || !idWebhook() || !cleWebhook()) return dire(503, 'eteint');
+  if (!bonneAdresse(requete.url)) return dire(404, 'inconnu');
   const champs = entetesLus(requete.headers);
   if (!champs) return dire(400, 'signature');
   const corps = await lireCorps(requete);
@@ -69,11 +77,9 @@ Deno.serve(async (requete) => {
   if (!evenement || typeof evenement !== 'object' || Array.isArray(evenement)) return dire(400, 'json');
   const o = evenement.resource, type = String(evenement.event_type);
   if (!TYPES.test(type)) return dire(200, 'ignore');
-  faux = faux.filter((t) => t > Date.now() - 60e3);
-  if (faux.length >= FAUX_MAX) return dire(429, 'trop');
 
   try {
-    if (!await signe(champs, corps)) { faux.push(Date.now()); return dire(400, 'signature'); }
+    if (!await signe(champs, corps)) return dire(400, 'signature');
     if (type === 'CHECKOUT.ORDER.APPROVED' || /^PAYMENT\.CAPTURE\.(COMPLETED|PENDING|DENIED|DECLINED)$/.test(type)) {
       const order = type.startsWith('CHECKOUT') ? o?.id : estId(o?.id) ? await commandeDe(o.id) : null;
       if (!estId(order)) return dire(200, 'ignore');
@@ -89,10 +95,13 @@ Deno.serve(async (requete) => {
       const capture = captureVisee(o) ?? (estId(o?.id) ? o.id : undefined);
       return !capture || await noterLitige(capture, 'reversed') ? dire(200, 'litige') : dire(500, 'inconnu');
     }
+    // Toutes les transactions du litige : l'une, illisible ou étrangère, n'empêche pas de noter les suivantes.
+    let tout = true;
     for (const t of Array.isArray(o?.disputed_transactions) ? o.disputed_transactions.slice(0, 20) : []) {
-      if (estId(t?.seller_transaction_id) && !await noterLitige(t.seller_transaction_id, type.endsWith('RESOLVED') ? 'resolved' : 'open')) return dire(500, 'inconnu');
+      if (!estId(t?.seller_transaction_id)) continue;
+      try { tout = await noterLitige(t.seller_transaction_id, type.endsWith('RESOLVED') ? 'resolved' : 'open') && tout; } catch { tout = false; }
     }
-    return dire(200, 'litige');
+    return dire(tout ? 200 : 500, 'litige');
   } catch (e) {
     console.error('webhook', (e as Error)?.name);
     return dire(e instanceof Panne ? 503 : 500, 'serveur');
