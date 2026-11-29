@@ -807,3 +807,28 @@ end $$;
 revoke all on function public.delete_account() from public, anon, authenticated;
 grant execute on function public.delete_account() to authenticated;
 -- ========== SUPPRESSION DE SON COMPTE : fin ==========
+
+-- ========== TEMPS ÉCOULÉ : début ==========
+-- Heure du passage En cours, écrite par la base seule, même contre une écriture du coordinateur : posée à l'entrée,
+-- gardée tant que la carte y reste, bloquée ou non, effacée à la sortie. Une carte déjà En cours reste sans heure :
+-- aucune date gardée ne dit quand elle y est passée.
+alter table public.tasks
+  add column if not exists started_at timestamptz;
+
+create or replace function public.stamp_task_start() returns trigger
+language plpgsql set search_path = ''
+as $$
+begin
+  if new.status is distinct from 'in_progress' then
+    new.started_at := null;
+  elsif tg_op = 'INSERT' or old.status <> 'in_progress' then
+    new.started_at := now();
+  else
+    new.started_at := old.started_at;
+  end if;
+  return new;
+end $$;
+revoke all on function public.stamp_task_start() from public, anon, authenticated;
+create or replace trigger stamp_task_start before insert or update on public.tasks
+  for each row execute function public.stamp_task_start();
+-- ========== TEMPS ÉCOULÉ : fin ==========
