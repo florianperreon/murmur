@@ -21,7 +21,7 @@ const SDK = {
 
 // Les étapes, et pour chacune les seules propriétés et valeurs admises. Jamais de texte libre.
 const parmi = (...valeurs) => (v) => valeurs.includes(v);
-const offre = parmi(1, 2, 3, 'pro'), moyen = parmi('carte', 'paypal', 'virement'), reponse = parmi('oui', 'peut-être', 'non');
+const offre = (v) => v === 'pro' || (Number.isInteger(v) && v > 0 && v <= 100), moyen = parmi('carte', 'paypal', 'virement'), reponse = parmi('oui', 'peut-être', 'non');
 const prix = (v) => nombre(v) && v > 0 && v < 1000, rang = (v) => Number.isInteger(v) && v > 0 && v < 20;
 const nombre = (v) => typeof v === 'number' && Number.isFinite(v);
 const ETAPES = {
