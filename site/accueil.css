@@ -9,6 +9,7 @@ body { overflow-x: clip; }
 .page:has(> .entete) { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--trait); }
 .entete { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: calc(var(--h-barre) - 1px); }
 .marque { font-size: 1.45rem; letter-spacing: -.03em; }
+.toit { fill: var(--accent); } .fente { fill: var(--nuit); }
 .liens { display: flex; align-items: center; gap: 18px; }
 .liens a:not(.bouton) { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); text-decoration: none; }
 .liens a:not(.bouton):hover { color: var(--encre); text-decoration: underline; text-underline-offset: 3px; }
