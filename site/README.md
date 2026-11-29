@@ -97,8 +97,8 @@ Parcours : `paiement.html` envoie l'offre et l'empreinte du bien → `paypal-com
 encaisse ; `paypal-webhook` fait pareil de son côté. Le premier arrivé avance, l'autre ne fait rien. Tous deux suivent `_shared/achat.ts` :
 relire la commande chez PayPal et la comparer à celle notée, encaisser, enregistrer (la base ouvre ce bien-là, et aucun autre), rembourser tout, écrire par Brevo. Chaque étape est notée et se reprend, avec un
 `PayPal-Request-Id` fixe. Le remboursement n'a pas d'interrupteur. Un événement est vérifié par PayPal (`verify-webhook-signature`) :
-pas de certificat à télécharger ni à lire ici, au prix d'un appel par événement. Le rejouer ne fait rien. Un faux envoi bien formé coûte cet appel,
-et rien d'autre ; après 20 signatures fausses en une minute (par instance), on ne vérifie plus jusqu'à la suivante, et PayPal répétera les vrais.
+pas de certificat à télécharger ni à lire ici, au prix d'un appel par événement. Le rejouer ne fait rien. L'adresse du
+webhook se termine par une clé secrète : sans elle, un envoi est refusé sans un appel, aussi nombreux soient-ils.
 Une commande que notre serveur n'a pas ouverte ne vaut rien. Une erreur inattendue de PayPal (400, 403, 404) rend 503 : l'événement sera répété.
 
 | `purchases` | Sens | Que faire |
@@ -107,6 +107,7 @@ Une commande que notre serveur n'a pas ouverte ne vaut rien. Une erreur inattend
 | `status` : `declined` | Refusé, rien de débité | Rien |
 | `status` : `refund_failed` | PayPal a refusé ou rendu une partie | Renvoyer l'événement du paiement ; sinon rembourser dans PayPal (180 jours), puis le renvoyer |
 | `status` : `paid`, `refund_requested` qui durent | Panne | Renvoyer l'événement du paiement |
+| `refund_doubt` | PayPal annonce l'échec d'un remboursement inconnu, et l'encaissement n'est pas remboursé | Regarder dans PayPal ; renvoyer l'événement du paiement |
 | `anomaly` | Encaissé, mais pas comme la page notée (montant, devise, vendeur…) : ni crédit ni e-mail, remboursé | Comprendre pourquoi ; rembourser dans PayPal si `refund_failed` |
 | `dispute` : `open`, `reversed` | Litige, ou paiement repris par PayPal ; les crédits restent | Répondre dans PayPal |
 | `email_status` : `failed` | Brevo a refusé (clé, expéditeur) | Corriger, puis renvoyer l'événement : un seul e-mail part |
@@ -132,7 +133,8 @@ Mettre en route le mode test (l'utilisateur) :
    dans View/Edit Account.
 4. Avec la CLI Supabase, depuis la racine : `supabase login`, puis
    `supabase functions deploy --workdir site --project-ref sizikpzfgymyysgbeqdr`. `supabase/config.toml` règle `verify_jwt`.
-5. Dans l'application bac à sable, ajouter un webhook : `https://sizikpzfgymyysgbeqdr.supabase.co/functions/v1/paypal-webhook`, événements
+5. Choisir une longue clé (`openssl rand -hex 32`) et la mettre dans le secret `PAYPAL_WEBHOOK_CLE`. Dans l'application bac à sable, ajouter un webhook :
+   `https://sizikpzfgymyysgbeqdr.supabase.co/functions/v1/paypal-webhook/CETTE_CLE`, événements
    `CHECKOUT.ORDER.APPROVED`, `PAYMENT.CAPTURE.COMPLETED`, `.PENDING`, `.DENIED`, `.DECLINED`, `.REFUNDED`, `.REVERSED`, `PAYMENT.REFUND.PENDING`, `PAYMENT.REFUND.FAILED`,
    `CUSTOMER.DISPUTE.CREATED`, `.UPDATED`, `.RESOLVED`. Copier son Webhook ID dans `PAYPAL_WEBHOOK_ID`. Le simulateur de PayPal ne sert pas : sa signature ne se vérifie pas ainsi.
 6. Brevo : domaine `previo.immo` vérifié, expéditeur `contact@previo.immo` (une adresse Gmail ne peut pas l'être), réponses vers
