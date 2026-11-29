@@ -28,6 +28,7 @@
 .vue-point { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border: 3px solid var(--carte); border-radius: 50%; background: var(--bien); }
 .vue-legende { position: absolute; top: 10px; right: 10px; z-index: 1; display: flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); margin: 0; padding: 4px 10px 4px 8px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); font-size: .8rem; font-weight: var(--gras); line-height: 1.3; }
 .vue-legende i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bien); }
+.sans-point :is(.vue-legende i, .vue-point) { display: none; }
 .vue-choix { position: absolute; left: 4px; bottom: 2px; z-index: 1; display: flex; }
 .vue-choix button { min-height: 44px; min-width: 44px; padding: 0 3px; border: 0; background: none; color: var(--doux); font: var(--gras) .8rem/1.3 var(--police); cursor: pointer; }
 .vue-choix span { display: block; padding: 4px 10px; border-radius: var(--rayon-rond); background: var(--carte); box-shadow: var(--ombre-tuile); }
@@ -142,6 +143,8 @@ body:has(#documents:empty) .nav-documents { display: none; }
   .rapport { max-width: none; padding: 0; }
   .partie { padding-top: 14pt; }
   .chap { padding: 10pt 12pt; margin-bottom: 10pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
+  .chap:first-child { break-inside: auto; }
+  .chap::details-content { display: block; content-visibility: visible; block-size: auto; }
   .chap > summary, .corps { padding: 0; }
   .chap > summary { justify-content: space-between; margin-bottom: 4pt; }
   .synthese { padding: 10pt 12pt; border: 1px solid var(--trait); box-shadow: none; break-inside: avoid; }
