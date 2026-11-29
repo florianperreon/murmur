@@ -1,5 +1,4 @@
 /* Rapport d'un bien : une colonne de lecture, après accueil.css et contexte.css. */
-.page-rapport { --barre: 52px; }
 .rapport { max-width: calc(880px + 2 * var(--marge)); margin: 0 auto; padding: 0 var(--marge) 40px; }
 .rapport > .bandeau { margin-top: 18px; }
 .hors-ecran { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -96,20 +95,32 @@ body:has(.scan[open]) { overflow: hidden; }
 .progression p { margin: 0 0 8px; font-weight: var(--gras); }
 .progression progress { width: 100%; height: 10px; accent-color: var(--trace); }
 
-.r-nav { position: sticky; top: var(--h-barre); z-index: 4; display: flex; gap: 0 22px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; background: var(--fond); border-bottom: 1px solid var(--trait); }
-.r-nav a { display: inline-flex; align-items: center; flex: none; min-height: var(--barre); color: var(--doux); font-weight: var(--gras); text-decoration: none; }
-.r-nav a:hover { color: var(--encre); text-decoration: underline; }
+/* Navigation en cartes : une icône, un titre, une ligne tirée du rapport (rapport-nav.js, qui tient --h-nav). */
+:root:has(> .page-rapport[data-etat=pret]) { scroll-padding-top: calc(var(--h-barre) + var(--h-nav, 78px)); }
+.r-nav { position: sticky; top: var(--h-barre); z-index: 4; display: flex; gap: 8px; margin-top: 14px; padding: 10px 0; overflow-x: auto; scrollbar-width: none; background: var(--fond); background: color-mix(in srgb, var(--fond) 88%, transparent); -webkit-backdrop-filter: saturate(1.8) blur(14px); backdrop-filter: saturate(1.8) blur(14px); }
+.r-nav a { display: flex; align-items: center; gap: 11px; flex: 1 0 auto; min-height: 58px; padding: 10px 14px; border: 1px solid transparent; border-radius: var(--rayon-tuile); color: var(--doux); text-decoration: none; transition: background .2s, box-shadow .2s, border-color .2s; }
+.r-nav a:hover { background: color-mix(in srgb, var(--carte) 65%, transparent); }
+.r-nav a[aria-current] { border-color: var(--trait); background: var(--carte); box-shadow: 0 1px 2px rgb(11 20 35 / .05), 0 2px 8px rgb(11 20 35 / .08); }
 .r-nav a:focus-visible { outline-offset: -4px; }
+.rn-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--creux); transition: background .2s, color .2s; }
+.rn-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.r-nav a[aria-current] .rn-ic { background: var(--encre); color: var(--carte); }
+.rn-tx { display: flex; flex-direction: column; gap: 2px; }
+.rn-t { color: var(--encre); font: var(--gras) .95rem/1.2 var(--titres); white-space: nowrap; }
+.rn-s { font-size: .78rem; line-height: 1.25; white-space: nowrap; }
+.rn-s b { color: var(--attention); }
+@media (prefers-reduced-motion: reduce) { .r-nav a, .rn-ic { transition: none; } }
+@media (forced-colors: active) { .r-nav a[aria-current] { border-color: Highlight; } }
 /* La partie « Vos documents » n'apparaît que si elle est remplie. */
 #documents:empty { display: none; }
 body:has(#documents:empty) .nav-documents { display: none; }
 
-.partie { padding-top: 36px; scroll-margin-top: calc(var(--barre) - 12px); }
+.partie { padding-top: 36px; scroll-margin-top: -12px; }
 .partie > h2 { margin-bottom: 14px; }
 .partie h2:focus, .chap h3:focus, .titre-rapport h1:focus { outline: none; }
 .chap-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; margin-bottom: 10px; }
 .chap-tete .lien { min-height: 44px; }
-#en-bref { scroll-margin-top: calc(var(--barre) + 12px); }
+#en-bref, #documents-lus { scroll-margin-top: 12px; }
 .synthese { display: flex; align-items: center; gap: 20px 30px; margin-bottom: 14px; padding: 22px 26px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); }
 .jauge { flex: 0 0 190px; text-align: center; }
 .jauge svg { display: block; width: 100%; height: auto; }
@@ -145,7 +156,7 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .legende summary, .constat summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--lien); text-decoration: underline; cursor: pointer; }
 .legende dl { margin: 4px 0 0; } .legende dd:last-child { margin-bottom: 0; }
 
-.chap { margin: 0 0 10px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); scroll-margin-top: calc(var(--barre) + 12px); overflow-wrap: anywhere; }
+.chap { margin: 0 0 10px; background: var(--carte); border-radius: var(--rayon-tuile); box-shadow: var(--ombre-tuile); scroll-margin-top: 12px; overflow-wrap: anywhere; }
 .chap > summary { display: flex; align-items: center; gap: 10px 16px; padding: 14px 18px; border-radius: var(--rayon-tuile); list-style: none; cursor: pointer; }
 .chap > summary::-webkit-details-marker { display: none; }
 .chap > summary:hover { background: var(--creux); }
@@ -173,11 +184,19 @@ body:has(#documents:empty) .nav-documents { display: none; }
 .rapport .suite-photos { margin-top: 32px; padding: 20px 22px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); }
 .fin-rapport { margin: 36px 0 0; padding-top: 12px; border-top: 1px solid var(--trait); color: var(--doux); font-size: .85rem; }
 
+/* Cinq cartes : la barre déborde de la colonne de lecture, pour les montrer toutes. */
+@media (min-width: 1140px) { .r-nav:has([data-vers=documents-lus]:not([hidden])) { margin-inline: -110px; } }
+/* Téléphone, ou écran bas : sans la ligne du dessous, les cartes défilent sur le côté. */
+@media (max-width: 760px), (max-height: 480px) {
+  .r-nav { gap: 6px; margin: 14px calc(-1 * var(--marge)) 0; padding: 8px var(--marge); scroll-padding-inline: var(--marge); scroll-snap-type: x proximity; }
+  .r-nav a { flex: none; gap: 9px; min-height: 48px; padding: 8px 12px 8px 8px; scroll-snap-align: start; }
+  .rn-ic { width: 30px; height: 30px; border-radius: 9px; }
+  .rn-s { display: none; }
+}
 @media (max-width: 820px) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .tuiles { grid-template-columns: 1fr; }
   .tuile a { padding: 12px 14px; }
-  .r-nav { margin: 14px calc(-1 * var(--marge)) 0; padding: 0 var(--marge); }
   .synthese { flex-direction: column; align-items: stretch; padding: 18px; }
   .jauge { flex: none; width: 190px; align-self: center; }
   .synthese .bouton { width: 100%; }

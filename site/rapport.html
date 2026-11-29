@@ -93,10 +93,11 @@
 
     <div id="rapport" hidden>
       <nav class="r-nav" aria-label="Parties du rapport">
-        <a href="#" data-vers="chapitre-par-chapitre">Le rapport</a>
-        <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
-        <a href="#" data-vers="visite">Liste de visite</a>
-        <a href="#" data-vers="autour">Autour du bien</a>
+        <a href="#" data-vers="chapitre-par-chapitre"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg></span><span class="rn-tx"><span class="rn-t">L’état du bien</span> <span id="rn-etat" class="rn-s"></span></span></a>
+        <a href="#" data-vers="documents" class="nav-documents"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="rn-tx"><span class="rn-t">Vos documents</span> <span id="rn-documents" class="rn-s">Lus pour vous</span></span></a>
+        <a href="#" data-vers="documents-lus" hidden><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><span class="rn-tx"><span class="rn-t">Ce qu’ils disent vraiment</span> <span id="rn-lus" class="rn-s"></span></span></a>
+        <a href="#" data-vers="visite"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.3 1.3L7.5 4.6M3.5 12l1.3 1.3 2.7-2.7M3.5 18l1.3 1.3 2.7-2.7"/></svg></span><span class="rn-tx"><span class="rn-t">Préparer la visite</span> <span id="rn-visite" class="rn-s"></span></span></a>
+        <a href="#" data-vers="autour"><span class="rn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg></span><span class="rn-tx"><span class="rn-t">Le quartier</span> <span id="rn-autour" class="rn-s"></span></span></a>
       </nav>
 
       <section id="gate" class="gate" aria-labelledby="t-gate">
@@ -106,7 +107,7 @@
       </section>
 
       <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
-        <div class="chap-tete"><h2 id="t-chapitres">Le rapport, du sol au toit</h2><button type="button" id="tout-deplier" class="lien">Tout déplier</button></div>
+        <div class="chap-tete"><h2 id="t-chapitres">L’état du bien, point par point</h2><button type="button" id="tout-deplier" class="lien">Tout déplier</button></div>
         <div id="en-bref">
           <div class="synthese">
             <div class="jauge"><div id="jauge"></div><p id="bilan" class="bilan"></p></div>
