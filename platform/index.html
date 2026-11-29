@@ -529,17 +529,41 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 }
 .sous-punch{margin:-6px 0 22px;max-width:46ch;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
 body.avec-rapport .sous-punch{display:none}
-/* Le chiffre choc de l'accueil : 68 % en grand, puis la raison en une ligne (une semaine pour décider) */
-.accroche .choc{margin-top:30px;max-width:54ch;font-size:1rem;color:var(--nuit-doux,#a9b2c1)}
-.accroche .choc{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;row-gap:20px;align-items:center}
+/* Les chiffres choc de l'accueil : le chiffre en grand, sa phrase à côté, sa source dessous.
+   Avec le script (classe .diapo), un seul chiffre à la fois : il compte jusqu'à sa valeur, puis laisse la place au suivant.
+   Sans script ou avec « mouvement réduit », les chiffres restent l'un sous l'autre, fixes. */
+.accroche .choc{margin-top:44px;max-width:54ch;font-size:1rem;color:var(--nuit-doux,#a9b2c1)}
+.accroche .choc{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;row-gap:0;align-items:center}
 .choc-une{display:contents}.accroche .choc .choc-src{grid-column:1/-1}
-.accroche .choc-une strong{flex:none;font:700 clamp(3rem,6vw,4.2rem)/.9 var(--titres,inherit);letter-spacing:-.04em;color:#fd7837;margin:0}
-.accroche .choc-une span{font:500 clamp(1.1rem,1.9vw,1.4rem)/1.3 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);max-width:30ch}.choc-une sup{font-size:.6em;line-height:0}
+.accroche .choc-une strong{display:grid;justify-items:end;justify-self:start;font:700 clamp(3rem,6vw,4.2rem)/.9 var(--titres,inherit);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fd7837;margin:0}
+.choc-une strong>[aria-hidden]{grid-area:1/1;white-space:nowrap}.choc-fantome{visibility:hidden} /* le fantôme garde la largeur finale : la phrase ne bouge pas pendant le comptage */
+.accroche .choc-texte{font:500 clamp(1.1rem,1.9vw,1.4rem)/1.3 var(--titres,inherit);color:var(--nuit-encre,#ebeff5);max-width:30ch}.choc-une sup{font-size:.6em;line-height:0}
 .choc-une em{font-style:normal;color:#fd9156}
+.accroche .choc.diapo{grid-template-columns:minmax(0,1fr);align-items:stretch;position:relative} /* diapos empilées, toutes à la hauteur de la plus haute : la source ne saute pas */
+.choc.diapo .choc-une{grid-area:1/1;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:1fr auto;column-gap:18px;align-items:center;
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s ease-in,transform .35s ease-in,visibility 0s .35s}
+.choc.diapo .choc-une.actif{opacity:1;visibility:visible;transform:none;transition:none;animation:choc-entre .6s cubic-bezier(.2,.7,.2,1) .3s backwards}
+@keyframes choc-entre{from{opacity:0;transform:translateY(14px)}}
+.choc-points{display:none}
+.choc.diapo .choc-points{display:flex;gap:6px;position:absolute;left:0;bottom:0;height:24px}
+.choc-points button{display:flex;align-items:center;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.choc-points i{display:block;width:100%;height:3px;border-radius:2px;background:rgba(235,239,245,.2) linear-gradient(#fd7837,#fd7837) left/0% 100% no-repeat}
+.choc-points button.vu i{background-size:100% 100%}
+.choc-points button.actif i{animation:choc-progres var(--choc-duree,7s) linear forwards}
+.choc.diapo:hover .choc-points i,.choc.arret .choc-points i{animation-play-state:paused}
+.choc.diapo:has(:focus-visible) .choc-points i{animation-play-state:paused} /* focus au clavier ; à part : un navigateur sans :has ignorerait toute la règle */
+@keyframes choc-progres{to{background-size:100% 100%}}
 .choc-pourquoi{margin:14px 0 0;padding-left:14px;border-left:2px solid rgba(253,120,55,.55);font-size:1rem;line-height:1.5;color:var(--nuit-doux,#a9b2c1)}
 .choc-pourquoi b{color:var(--nuit-encre,#ebeff5);font-weight:600}
-.accroche .choc .choc-src{margin:14px 0 0;font-size:.78rem;color:var(--nuit-doux,#a9b2c1);opacity:.85}.accroche .choc .choc-src a{color:inherit}
-@media(max-width:760px){.accroche .choc{grid-template-columns:1fr;row-gap:4px}.choc-une span{margin-bottom:12px}}
+.accroche .choc .choc-src{margin:12px 0 22px;font-size:.78rem;color:var(--nuit-doux,#a9b2c1);opacity:.85}.accroche .choc .choc-src a{color:inherit}
+.accroche .choc .choc-une:last-of-type .choc-src{margin-bottom:0}
+.accroche .choc.diapo .choc-src{margin:18px 0 0;padding-left:74px;line-height:24px}
+@media(max-width:760px){
+  .accroche .choc{grid-template-columns:1fr;row-gap:4px;margin-top:36px}.choc-texte{margin-top:6px}
+  .choc.diapo .choc-une{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-items:start}
+  .accroche .choc.diapo .choc-src{margin-top:14px;padding-left:0;line-height:1.4}.choc.diapo .choc-src a{white-space:normal}
+  .choc.diapo .choc-points{position:static;margin-top:8px}
+}
 /* Navigation du rapport : 4 ou 5 cartes collantes, icône, titre et une ligne utile (compteurs réels) ; la partie lue est surlignée */
 html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 #rapport .r-nav{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:22px 0 14px;padding:10px 0;border:0;background:rgba(248,246,240,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px)}
@@ -570,7 +594,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css?v=20261129-11">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-12">
 </head>
 <body>
 <div class="nuit barre">
@@ -578,7 +602,7 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
   <a class="marque" href="./"><svg viewBox="0 0 100 76.45" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50.0" cy="46.82" rx="48.21" ry="27.84" stroke="#21a3bc" stroke-width="3.4"/><ellipse cx="50.0" cy="45.33" rx="40.18" ry="23.2" stroke="#1dc5ae" stroke-width="3.4"/><ellipse cx="50.0" cy="43.84" rx="32.14" ry="18.56" stroke="#95db6c" stroke-width="3.4"/><path fill="#0b1423" stroke="#0b1423" stroke-width="7" d="M33.99 1.79L66.01 20.28L76.34 29.23L76.34 47.12L55.68 59.05L23.66 40.56L23.66 22.66Z"/><path stroke="#ebeff5" stroke-width="3.6" d="M23.66 22.66L23.66 40.56L55.68 59.05L76.34 47.12L76.34 29.23M55.68 59.05L55.68 41.15"/><path stroke="#fd7837" stroke-width="4.2" d="M23.66 22.66L55.68 41.15L66.01 20.28L33.99 1.79ZM66.01 20.28L76.34 29.23"/></g></svg>Previo</a>
   <div class="choc-defil" id="choc-defil" role="region" aria-label="À savoir avant d’acheter">
     <span class="cd-label"><i aria-hidden="true"></i>À savoir</span>
-    <div class="cd-fenetre"><ul class="cd-piste" id="cd-piste"><li title="Source : Nantes Métropole, mars 2026 (T36)"><b>Février 2026</b> la Loire au plus haut à Nantes depuis 1995</li><li title="Source : arrêté du 3 mars 2026, relayé par la ville de Saint-Sébastien (T37)"><b>26 communes</b> de Loire-Atlantique reconnues en catastrophe naturelle après la crue</li><li title="Source : Service-public.fr, juillet 2026 (T38)"><b>61,5 %</b> des maisons exposées aux fissures de sécheresse</li><li title="Source : SDES, d’après la CCR (T09)"><b>21 000 €</b> en moyenne par maison abîmée par la sécheresse</li><li title="Source : UFC-Que Choisir (T28)"><b>1 sur 2</b> environ : demandes de catastrophe naturelle sécheresse refusées</li><li title="Source : rapport du Sénat (T39)"><b>1 sur 3</b> environ : copropriétés classées F ou G au DPE</li><li title="Source : Service-public.fr (T40)"><b>Depuis 2025</b> un logement classé G ne peut plus être mis en location</li></ul></div>
+    <div class="cd-fenetre"><ul class="cd-piste" id="cd-piste"><li title="Source : Nantes Métropole, mars 2026 (T36)"><b>Février 2026</b> la Loire au plus haut à Nantes depuis 1995</li><li title="Source : arrêté du 3 mars 2026, relayé par la ville de Saint-Sébastien (T37)"><b>26 communes</b> de Loire-Atlantique reconnues en catastrophe naturelle après la crue</li><li title="Source : Service-public.fr, juillet 2026 (T38)"><b>62 %</b> des maisons exposées aux fissures de sécheresse</li><li title="Source : SDES, d’après la CCR (T09)"><b>21 000 €</b> en moyenne par maison abîmée par la sécheresse</li><li title="Source : UFC-Que Choisir (T28)"><b>1 sur 2</b> environ : demandes de catastrophe naturelle sécheresse refusées</li><li title="Source : rapport du Sénat (T39)"><b>1 sur 3</b> environ : copropriétés classées F ou G au DPE</li><li title="Source : Service-public.fr (T40)"><b>Depuis 2025</b> un logement classé G ne peut plus être mis en location</li></ul></div>
     <button class="cd-cta" id="cd-cta" type="button">Vérifier un bien</button>
   </div>
   <nav id="compte" aria-label="Compte"></nav>
@@ -600,10 +624,9 @@ html:root{scroll-padding-top:calc(var(--h-barre) + 104px)}
         </div>
       </form>
       <p class="indice">Essayer avec <a href="?q=20+rue+Cr%C3%A9billon+44000+Nantes">20 rue Crébillon, Nantes</a> ou <a href="?q=https%3A%2F%2Fwww.seloger.com%2Fannonces%2Fachat%2Fmaison%2Frez%C3%A9-44%2F123456.htm">une annonce à Rezé</a></p>
-      <div class="choc">
-        <p class="choc-une"><strong>68&nbsp;%</strong><span>des acheteurs découvrent une mauvaise surprise <em>après</em> avoir emménagé.</span></p>
-        <p class="choc-une"><strong>61,5&nbsp;%</strong><span>des maisons sont sur un sol qui se fissure à la sécheresse, d’après la carte de l’État du <em>1<sup>er</sup>&nbsp;juillet 2026</em>.</span></p>
-        <p class="choc-src">Sources&nbsp;: <a href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener" title="Source A17">Baromètre Qualitel-Ipsos 2022</a> · <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18807" target="_blank" rel="noopener" title="Source T38">Service-public.fr, juillet 2026</a></p>
+      <div class="choc" id="choc">
+        <div class="choc-une"><strong><span class="sr">68&nbsp;%</span><span class="choc-fantome" aria-hidden="true">68&nbsp;%</span><span class="choc-compte" aria-hidden="true" data-cible="68">68&nbsp;%</span></strong><span class="choc-texte">des acheteurs découvrent une mauvaise surprise <em>après</em> avoir emménagé.</span><p class="choc-src">Source&nbsp;: <a href="https://www.ipsos.com/fr-fr/node/948296" target="_blank" rel="noopener" title="Source A17">Baromètre Qualitel-Ipsos 2022</a></p></div>
+        <div class="choc-une"><strong><span class="sr">62&nbsp;%</span><span class="choc-fantome" aria-hidden="true">62&nbsp;%</span><span class="choc-compte" aria-hidden="true" data-cible="62">62&nbsp;%</span></strong><span class="choc-texte">des maisons sont sur un sol qui se fissure à la sécheresse, d’après la carte de l’État du <em>1<sup>er</sup>&nbsp;juillet 2026</em>.</span><p class="choc-src">Source&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18807" target="_blank" rel="noopener" title="Source T38">Service-public.fr, juillet 2026</a></p></div>
       </div>
       <div class="precise" id="precise"></div>
       <p class="etat" id="etat" role="status"></p>
@@ -2503,6 +2526,38 @@ else if(init){input.value=init;traiter(init)}
   const mobile=matchMedia('(max-width:760px)');
   const haut=()=>{if(mobile.matches)document.documentElement.style.setProperty('--h-barre',barre.offsetHeight+'px');else document.documentElement.style.removeProperty('--h-barre')};
   if(barre&&'ResizeObserver'in window)new ResizeObserver(haut).observe(barre);mobile.addEventListener('change',haut);
+})();
+/* Chiffres choc de l'accueil en diaporama : un chiffre à la fois, qui compte de 0 à sa valeur.
+   La barre sous le chiffre sert de minuterie (animation CSS) : survol, focus ou bloc hors écran la mettent en pause.
+   « Mouvement réduit » demandé : rien ne bouge, les chiffres restent l'un sous l'autre. */
+(()=>{
+  const bloc=$('#choc');if(!bloc||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver'in window))return;
+  const diapos=[...bloc.querySelectorAll('.choc-une')],n=diapos.length;if(n<2)return;
+  const points=document.createElement('div');points.className='choc-points';
+  const boutons=diapos.map((d,i)=>{
+    const chiffre=d.querySelector('.choc-compte').dataset.cible;
+    d.setAttribute('role','group');d.setAttribute('aria-roledescription','diapositive');d.setAttribute('aria-label',`${i+1} sur ${n}`);
+    const b=document.createElement('button');b.type='button';b.innerHTML='<i></i>';b.setAttribute('aria-label',`Chiffre ${i+1} sur ${n} : ${chiffre} %`);
+    b.addEventListener('click',()=>montrer(i));points.appendChild(b);return b;
+  });
+  bloc.setAttribute('role','region');bloc.setAttribute('aria-roledescription','carrousel');bloc.setAttribute('aria-label','Chiffres clés');
+  bloc.appendChild(points);bloc.classList.add('diapo','arret');
+  let actif=-1,image=0;
+  const compter=d=>{
+    const nb=d.querySelector('.choc-compte'),cible=+nb.dataset.cible,t0=performance.now()+350,duree=1400;
+    cancelAnimationFrame(image);nb.textContent='0\u00a0%';
+    const pas=t=>{const u=Math.max(0,Math.min(1,(t-t0)/duree));nb.textContent=Math.round(cible*(1-Math.pow(1-u,3)))+'\u00a0%';if(u<1)image=requestAnimationFrame(pas)};
+    image=requestAnimationFrame(pas);
+  };
+  function montrer(i){
+    if(i===actif)return;actif=i;
+    diapos.forEach((d,k)=>{d.classList.toggle('actif',k===i);d.inert=k!==i;if(k===i)d.removeAttribute('aria-hidden');else d.setAttribute('aria-hidden','true')});
+    boutons.forEach((b,k)=>{b.classList.toggle('actif',k===i);b.classList.toggle('vu',k<i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+    compter(diapos[i]);
+  }
+  points.addEventListener('animationend',e=>{if(e.animationName==='choc-progres')montrer((actif+1)%n)});
+  /* le premier chiffre compte quand le bloc apparaît (tout de suite sur ordinateur, au défilement sur téléphone) */
+  new IntersectionObserver(([e])=>{bloc.classList.toggle('arret',!e.isIntersecting);if(e.isIntersecting&&actif<0)montrer(0)},{threshold:.35}).observe(bloc);
 })();
 }
 </script>
