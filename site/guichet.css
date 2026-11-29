@@ -3,6 +3,15 @@
 .verrou { display: none; }
 .apercu .chap:not(.offert) .corps, .apercu #tout-deplier, .apercu #visite > :not(h2, .verrou), .apercu #autour > :not(h2, .verrou) { display: none !important; }
 .apercu .verrou { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--doux); }
+/* Les thèmes restent écrits sous l'aperçu, seul leur contenu est flouté (rapport-verrou.js, documents-affichage.js). */
+.apercu .verrou-themes { display: grid; margin-top: 14px; }
+.apercu .verrou-themes .visite-colonne, .rubrique { color: var(--encre); }
+.verrou-themes .flou { list-style: none; margin: 8px 0 0; padding: 0; }
+.verrou-themes .flou li + li { margin-top: 10px; }
+.rubriques { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rubrique { padding: 14px 18px; background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon-carte); overflow: hidden; }
+.rubrique h3 { font-size: 1.1rem; }
+.flou { display: block; filter: blur(6px); user-select: none; -webkit-user-select: none; pointer-events: none; }
 .verrou > .icone { width: 24px; height: 24px; }
 /* Le bouton mord sur le bas du chapitre du dessus, flouté, et s'arrête avant le titre du suivant. */
 .apercu .verrou-bouton { position: relative; z-index: 2; top: 10px; justify-content: center; align-items: flex-end; height: 0; pointer-events: none; }
@@ -63,14 +72,17 @@
   .offres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .rubriques { grid-template-columns: 1fr; }
+  .rubriques .flou li + li { display: none; }
   .offres, .guichet main > .pourquoi { grid-template-columns: 1fr; gap: 14px; }
   .pro .bouton { width: 100%; }
   .gate { padding: 14px 16px; }
 }
 @media print {
-  #gate-compte, .verrou-bouton { display: none !important; }
+  #gate-compte, .verrou-bouton, .verrou-themes, .flou { display: none !important; }
   .apercu :is(.chap, .tuile):not(.offert) :is(.resume, .niv) { display: none; }
   .apercu :is(.chap, .tuile):not(.offert) .masque { position: static; width: auto; height: auto; margin: 0; clip-path: none; display: block; color: var(--doux); }
+  .doc-table .masque { position: static; width: auto; height: auto; clip-path: none; color: var(--doux); }
   .gate { padding: 10pt 12pt; background: none; break-inside: avoid; }
   .guichet .liens, .guichet .pied-liens, .guichet .bouton, .question { display: none !important; }
   .recap, .offre { break-inside: avoid; }
