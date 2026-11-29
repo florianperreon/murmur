@@ -248,10 +248,10 @@ Navigateur qui refuse le stockage : le retour au rapport passe par le lien, pour
 
 | | |
 |---|---|
-| Finalité | « Vous répondre, devis et mise en relation avec un expert compris », exercice des droits et mot de passe oublié compris |
+| Finalité | « Vous répondre, devis, mise en relation avec un expert et évaluation du bien compris », exercice des droits et mot de passe oublié compris |
 | Base légale (à valider) | Intérêt légitime ; obligation légale pour une demande de droits (articles 12 à 22) |
 | Personnes | Toute personne qui écrit à previo.immo@gmail.com ; celles qu'elle cite |
-| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
+| Données | « votre adresse e-mail, votre nom s’il y figure, votre texte et vos pièces jointes ». Message préparé (`contact.js`) : devis, lignes à compléter (profession, société, volume, téléphone) ; mise en relation, ce que l’avis affiche (logement, inquiétude, niveau, 300 premiers signes de « Ce qui se voit ») et lignes à compléter (commune, disponibilités, téléphone) ; évaluation, l’adresse du rapport, le prix et la surface de l’annonce s’ils sont affichés, lignes à compléter (surface, téléphone). Ni référence, ni lien d’avis, ni donnée de compte |
 | Tables | Aucune : « le site n’en voit rien ». Lien `mailto:`, avec un objet, parfois un texte, que la personne relit et envoie de sa messagerie |
 | Accès | L'équipe, hors du site [personnes à confirmer] |
 | Destinataires | Google (Gmail) |
@@ -344,6 +344,7 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
+| 29 novembre 2026 | suivant la 0.1.50 | Fiche 11 : e-mail préparé, évaluation du bien ; aucune donnée collectée en plus par le site |
 | 29 novembre 2026 | suivant la 0.1.43 | Paiement préparé refait avec PayPal, non activé : aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.44 | HTTPS imposé sur previo.immo, écart levé ; publication par GitHub Actions ; aucune donnée en plus |
 | 29 novembre 2026 | suivant la 0.1.43 | Fiche 7 : Google Maps reçoit l'adresse du logement, au clic sur la carte du bien, au lieu de sa position |
