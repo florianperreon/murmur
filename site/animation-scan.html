@@ -456,14 +456,14 @@
     FLASH = x >= T1 && x < T2 ? Math.pow(Math.sin(Math.PI * (x - T1) / (T2 - T1)), 2) : 0;
     SOL_PARTI = Math.min(1, Math.max(0, (x - T2) / (T3 - T2)));
   }
-  // en attente de la page : le plan monte de plus en plus lentement, sans dépasser ATTENTE (en s)
-  const ATTENTE = 2;
+  // en attente de la page : départ vif, puis de plus en plus lent, sans dépasser ATTENTE (en s)
+  const ATTENTE = 2.4;
   let enAttente = false;
   let xCourant = 0, depart = 0, marche = false, avant = -1e9, image, finir = null;
   function boucle(now) {
     if (!marche) return;
     const t = Math.max(0, (now - depart) / 1000);
-    xCourant = enAttente ? ATTENTE * (1 - Math.exp(-t / ATTENTE)) : t;
+    xCourant = enAttente ? ATTENTE * (1 - Math.exp(-4 * t / ATTENTE)) : t;
     const finie = xCourant >= T4;
     if (finie || now - avant >= 1000 / IPS - 4) { avant = now; etatScan(xCourant); dessiner(); }
     if (!finie) { image = requestAnimationFrame(boucle); return; }
@@ -473,7 +473,7 @@
   addEventListener("resize", () => { redimensionner(); etatScan(xCourant); dessiner(); });
   window.scan = {
     // attente : ms déjà passées à attendre la page, qui prendra la suite avec suivre()
-    demarrer(surFin, attente) { cancelAnimationFrame(image); finir = surFin; marche = true; enAttente = attente !== undefined; depart = performance.now() - (attente ?? 0); avant = -1e9; redimensionner(); boucle(performance.now()); image = requestAnimationFrame(boucle); },
+    demarrer(surFin, attente) { cancelAnimationFrame(image); finir = surFin; marche = true; enAttente = attente !== undefined; depart = performance.now() - (attente ?? 0); avant = -1e9; redimensionner(); boucle(performance.now()); },
     suivre(surFin) { finir = surFin; enAttente = false; depart = performance.now() - xCourant * 1000; },
     arreter() { marche = enAttente = false; cancelAnimationFrame(image); },
     ou: () => ({ x: xCourant, progres, marche, attente: enAttente }),
