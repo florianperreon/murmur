@@ -1,6 +1,8 @@
 // Le rapport à l'écran. Tout texte venu d'une source passe par textContent.
+import { lienContact, montrerAdresse } from './contact.js';
 import { NIVEAUX } from './rapport-chapitres.js';
 import { icone, tracer } from './rapport-icones.js';
+import { lireFragment } from './rapport-fragment.js';
 import { SOURCES, lienSur, pannes } from './rapport-sources.js';
 import { pastilles, resumer, synthese } from './rapport-synthese.js';
 
@@ -36,14 +38,15 @@ function lienPhotos(texte) {
 }
 
 // Demi-anneau : une part par niveau présent, proportionnelle à son nombre de chapitres. Il n'y a pas d'aiguille :
-// rien n'est noté. Le nombre et les mots sont à côté, l'anneau ne porte aucune information seul.
+// rien n'est noté. Son nom dit toutes les parts.
 function anneau(parts) {
   const total = parts.reduce((t, p) => t + p.nombre, 0), blanc = parts.length > 1 ? 2.5 : 0;
   const point = (degres) => `${(100 - 80 * Math.cos(Math.PI * degres / 180)).toFixed(1)} ${(96 - 80 * Math.sin(Math.PI * degres / 180)).toFixed(1)}`;
   let debut = 0;
-  return tracer('svg', { viewBox: '0 0 200 104', 'aria-hidden': 'true' }, ...parts.map((p, i) => {
+  return tracer('svg', { viewBox: '0 0 200 104', role: 'img', 'aria-label': parts.toReversed().map((p) => `${p.nombre} ${p.texte}`).join(', ') }, ...parts.map((p, i) => {
     const fin = debut + 180 * p.nombre / total;
     const arc = tracer('path', { class: `n-${p.niveau}`, d: `M${point(debut + (i ? blanc / 2 : 0))}A80 80 0 0 1 ${point(fin - (i < parts.length - 1 ? blanc / 2 : 0))}` });
+    arc.append(tracer('title', {}, `${p.nombre} ${p.texte}`));
     debut = fin;
     return arc;
   }));
@@ -55,7 +58,6 @@ export function afficherSynthese(chapitres, nommes) {
   $('jauge').replaceChildren(anneau(s.parts));
   $('bilan').replaceChildren(...(s.nombre ? [creer('strong', 'a-voir', String(s.nombre))] : []), s.bilan);
   $('phrase').replaceChildren(creer('strong', s.nombre ? 'a-voir' : '', s.fort), s.phrase);
-  $('comptes').replaceChildren(...s.parts.toReversed().map((p) => creer('li', `niv n-${p.niveau}`, `${p.nombre} ${p.texte}`)));
 }
 
 /** Les pastilles du bien, sous son titre. `resultats` absent : rien. */
@@ -147,12 +149,28 @@ export function afficherAnnonce(lien, commune) {
   );
 }
 
+const n = (v) => new Intl.NumberFormat('fr-FR').format(v);
+
+/** « Demander une évaluation du bien » : un e-mail préparé avec ce qui est affiché, rien d'autre. Sans adresse de contact : rien. */
+export function evaluation() {
+  const { prix, surface } = lireFragment(location.hash) ?? {}, affiche = prix && surface; // comme afficherPrix
+  const lien = lienContact({
+    sujet: 'Previo : demande d’évaluation du bien',
+    lignes: ['Bonjour,', '', 'Je souhaite une évaluation de ce bien.', '', `Logement : ${$('titre').textContent}`,
+      ...(affiche ? [`Prix demandé : ${n(prix)} €`] : []), '', `Surface : ${affiche ? `${n(surface)} m²` : ''}`, 'Mon téléphone : '],
+  });
+  if (!lien) return '';
+  const a = Object.assign(creer('a', 'bouton sec petit', 'Demander une évaluation du bien'), { href: lien, target: '_blank', rel: 'noopener' });
+  const adresse = creer('p', 'note');
+  montrerAdresse(adresse);
+  return creer('div', 'evaluation', a, creer('p', 'note', 'Votre messagerie s’ouvre sur un message à l’équipe : relisez-le, complétez-le, puis envoyez-le vous-même. Le rapport ne donne aucune estimation, et nous ne garantissons ni réponse ni délai.'), adresse);
+}
+
 /** Le prix et la surface lus dans l'annonce, s'il y a les deux. */
 export function afficherPrix({ prix, surface }) {
   if (!prix || !surface) return;
-  const n = (v) => new Intl.NumberFormat('fr-FR').format(v);
   $('annonce').append(creer('p', '', creer('strong', '', `Prix affiché dans l’annonce : ${n(prix)} €, soit ${n(Math.round(prix / surface))} €/m²`), ` pour ${n(surface)} m².`),
-    creer('p', 'note', 'C’est le prix demandé, pas une estimation.'));
+    creer('p', 'note', 'C’est le prix demandé, pas une estimation.'), evaluation());
   $('annonce').hidden = false;
 }
 
