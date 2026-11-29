@@ -432,7 +432,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 .pour-qui li{font-size:.9rem;border:1px solid var(--trait);border-radius:999px;padding:5px 12px;color:var(--doux)}.pour-qui b{color:var(--encre)}
 .choc{margin-top:22px;font-size:.98rem;color:var(--doux);max-width:46ch}.choc strong{font-size:1.5rem;color:var(--encre);margin-right:4px}.choc a{color:var(--doux);font-size:.85rem;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="charte-baraque.css">
+<link rel="stylesheet" href="charte-baraque.css?v=20261129-1">
 </head>
 <body>
 <div class="nuit barre">
@@ -638,10 +638,10 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <p class="pied">Ce rapport assemble des données publiques : il ne remplace ni les diagnostics obligatoires, ni la visite d'un professionnel. Les données à l'adresse peuvent être incomplètes, et l'absence d'une information ne vaut pas absence de risque.</p>
   </section>
 </main>
-<footer class="pied-site pied-nuit">
-  <div class="pied-carte" aria-hidden="true">
-    <img src="fond-vue-aerienne.svg" alt="" loading="lazy" decoding="async">
-    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+<footer class="pied-site pied-nuit" style="position:relative;overflow:hidden;background:#0b1423">
+  <div class="pied-carte" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <img src="fond-vue-aerienne.svg" alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" focusable="false" style="position:absolute;inset:0;width:100%;height:100%">
       <g class="pied-repere" fill="none">
         <circle class="onde" cx="988" cy="475" r="30"/>
         <circle cx="988" cy="475" r="58" stroke="#21a3bc"/>
@@ -660,6 +660,12 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
     <p class="pied-note">Données publiques : Base adresse nationale, Géorisques, BDNB, DPE de l’ADEME, DVF. Projet né au Startup Weekend Nantes 2026.</p>
   </div>
 </footer>
+
+<div class="scan-analyse" id="scan-analyse" role="dialog" aria-modal="true" aria-labelledby="scan-sur" aria-describedby="scan-adresse" hidden>
+  <div class="page scan-tete"><p class="scan-sur" id="scan-sur">Analyse du bien</p><p class="scan-adresse" id="scan-adresse"></p></div>
+  <div class="scan-scene" id="scan-scene"></div>
+  <div class="scan-pied"><button class="scan-passer" id="scan-passer" type="button">Voir les résultats</button></div>
+</div>
 
 <dialog id="dlg" aria-labelledby="dlg-titre">
   <button id="dlg-fermer" type="button" aria-label="Fermer">×</button>
@@ -680,7 +686,7 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
 </dialog>
 <div class="tip" id="tip"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="charte-baraque.js" defer></script>
+<script src="charte-baraque.js?v=20261129-1" defer></script>
 <script src="../auto-refresh.js" defer></script>
 <script>
 {
@@ -705,9 +711,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('form.cherche'))close
 async function complete(v){try{const d=await j(GEO+'search?autocomplete=1&limit=5&q='+encodeURIComponent(v),8000);items=d.features||[];sel=-1;sugg.innerHTML=items.map((f,i)=>`<li role="option" id="o${i}" data-i="${i}">${esc(f.properties.label)}</li>`).join('');sugg.style.display=items.length?'block':'none';input.setAttribute('aria-expanded',items.length?'true':'false')}catch(e){closeSugg()}}
 function paint(){[...sugg.children].forEach((li,i)=>li.setAttribute('aria-selected',i===sel));input.setAttribute('aria-activedescendant',sel>=0?'o'+sel:'')}
 sugg.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(+li.dataset.i)});
-function pick(i){const f=items[i];input.value=f.properties.label;closeSugg();lancer(fromFeature(f))}
+function pick(i){const f=items[i];input.value=f.properties.label;closeSugg();demanderScan();lancer(fromFeature(f))}
 function closeSugg(){items=[];sugg.style.display='none';input.setAttribute('aria-expanded','false')}
-$('#f').addEventListener('submit',e=>{e.preventDefault();closeSugg();traiter(input.value.trim())});
+$('#f').addEventListener('submit',e=>{e.preventDefault();closeSugg();demanderScan();traiter(input.value.trim())});
 
 function fromFeature(f){const p=f.properties,[lon,lat]=f.geometry.coordinates;return{label:p.label,lon,lat,street:p.street||(p.type==='street'?p.name:null),housenumber:p.housenumber||null,id:p.type==='housenumber'?p.id:null,citycode:p.citycode,city:p.city,postcode:p.postcode,mode:p.type==='municipality'?'commune':'adresse',precision:p.type}}
 async function geocode(txt,type){const d=await j(GEO+'search?limit=1&q='+encodeURIComponent(txt)+(type?'&type='+type:''),10000);if(!d.features||!d.features.length)throw new Error('introuvable');return fromFeature(d.features[0])}
@@ -746,8 +752,8 @@ function afficherLien(L,commune,url){
   </div>
   ${commune?'<p style="margin-top:12px"><button class="btn sec" id="gocom" type="button">Analyser seulement la commune</button></p>':''}`;
   $('#favori').href=BOOKMARK;$('#favori').onclick=e=>{e.preventDefault();etat('Glissez ce bouton dans la barre de favoris, puis cliquez dessus depuis une annonce.')};
-  $('#lire').onclick=()=>{const t=$('#txt').value.trim();if(t.length<40){etat('Collez le texte complet de l’annonce.');return}analyserAnnonce(t,url)};
-  if(commune)$('#gocom').onclick=()=>{commune.typeHint=L.type;lancer(commune)};
+  $('#lire').onclick=()=>{const t=$('#txt').value.trim();if(t.length<40){etat('Collez le texte complet de l’annonce.');return}demanderScan();analyserAnnonce(t,url)};
+  if(commune)$('#gocom').onclick=()=>{commune.typeHint=L.type;demanderScan();lancer(commune)};
 }
 
 /* Lecture d'une annonce (texte collé ou envoyé par le favori) */
@@ -843,9 +849,50 @@ function ecartPrix(med,lib){
   return e;
 }
 
+/* ---------- Scan de la maison avant le rapport (animation-scan.html) ---------- */
+// « Voir le bien », une adresse choisie dans la liste ou une annonce lue : la maison est scannée pendant que le
+// rapport se prépare derrière, et le rapport apparaît quand la maison a disparu (environ 9 s, « Voir les résultats »
+// ou Échap pour passer). Pas de scan à l'ouverture d'un lien partagé, ni si le visiteur limite les animations.
+const SCAN=$('#scan-analyse');let scanCadre=null,scanPret=null,scanDemandeA=0,scanGarde=null,scanJeton=0;
+const demanderScan=()=>{scanDemandeA=Date.now()};
+function prechargerScan(){
+  if(scanPret)return scanPret;
+  const f=document.createElement('iframe');f.title='Scan de la maison : un plan lumineux la balaie de bas en haut';f.tabIndex=-1;
+  scanPret=new Promise(ok=>f.addEventListener('load',ok,{once:true}));
+  f.src='animation-scan.html?fond=transparent&theme=nuit&bouton=0';
+  $('#scan-scene').replaceChildren(f);scanCadre=f;return scanPret;
+}
+function scanAnalyse(ctx){
+  const demande=Date.now()-scanDemandeA<20000;scanDemandeA=0;
+  if(!demande||!SCAN||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const j=++scanJeton;
+  $('#scan-adresse').textContent=ctx.label||'';
+  SCAN.hidden=false;document.body.classList.add('scan-en-cours');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>SCAN.classList.add('visible')));
+  $('#scan-passer').focus({preventScroll:true});
+  clearTimeout(scanGarde);scanGarde=setTimeout(()=>fermerScan(false),16000); // garde-fou si l'animation ne répond pas
+  prechargerScan().then(()=>{if(j===scanJeton&&!SCAN.hidden)scanCadre.contentWindow.postMessage({type:'analyser'},'*')});
+}
+function fermerScan(fini){
+  if(!SCAN||SCAN.hidden)return;
+  clearTimeout(scanGarde);
+  if(!fini)scanPret=null; // animation interrompue : un nouveau cadre sera chargé au prochain scan
+  const j=++scanJeton;
+  SCAN.classList.remove('visible');document.body.classList.remove('scan-en-cours');
+  const r=$('#rapport');if(r&&r.style.display==='block')r.scrollIntoView({behavior:'auto'});
+  setTimeout(()=>{if(j===scanJeton)SCAN.hidden=true},450);
+}
+addEventListener('message',e=>{if(scanCadre&&e.source===scanCadre.contentWindow&&e.data&&e.data.type==='analyse-terminee')fermerScan(true)});
+$('#scan-passer').addEventListener('click',()=>fermerScan(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&SCAN&&!SCAN.hidden)fermerScan(false)});
+// l'animation se charge dès que le visiteur s'apprête à chercher, pour démarrer sans attente
+input.addEventListener('focus',()=>prechargerScan(),{once:true});
+$('#f').addEventListener('pointerenter',()=>prechargerScan(),{once:true});
+
 /* ---------- Rapport ---------- */
 let carte,calque,R,VUE={p:'s-impacts',t:null};const COCHES=new Set(),grand=()=>matchMedia('(min-width:900px)').matches;
 function lancer(ctx){
+  scanAnalyse(ctx);
   R={ctx,voy:{},chap:null};VUE={p:'s-impacts',t:null};COCHES.clear();document.body.classList.add('avec-rapport');blocAnnonce();$('#r-enr').hidden=true;verrouiller(!estDebloque());majGate();$('#mes').style.display='none';
   $('#precise').style.display='none';etat('');
   const u=new URL(location.href);u.searchParams.set('q',ctx.label);history.replaceState(null,'',u);
