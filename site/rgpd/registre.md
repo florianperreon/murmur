@@ -183,7 +183,8 @@ Aucune décision automatique : l'avis est rédigé par un expert.
 Coches de la liste de visite : finalité « Retrouver où vous en êtes », dans le
 navigateur seulement. Autres stockages du navigateur (connexion, saisie du formulaire,
 cartes déjà lues, place dans la page) : liste dans
-[legal.html](../legal.html#navigateur). Aucun cookie.
+[legal.html](../legal.html#navigateur). Aucun cookie. Le service worker `sw.js` est strictement
+technique (fichiers du site à jour) : aucune donnée gardée ni envoyée, sauf les fichiers redemandés à GitHub.
 
 ## Fiche 8. Lecture locale d'annonces et de PDF
 
@@ -279,7 +280,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
 | `session.js`, `compte-formulaire.js`, `retour-google.*` | Fiche 1, stockage du navigateur |
 | `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
-| `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js` | Politique, « Ce qui reste dans votre navigateur » |
+| `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
 | `DROITS.md` | Lignes « Accès » |
 | Une durée, une suppression automatique (`erase_expired_requests`) | Lignes « Durée », « Effacement » et « Écarts », politique, `diagnostic.html` |
