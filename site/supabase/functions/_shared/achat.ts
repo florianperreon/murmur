@@ -107,12 +107,12 @@ async function ecrire(order: string, e: Ecrite): Promise<boolean> {
   return !reessayer;
 }
 
-/** La commande d'un encaissement, si elle est à nous : d'abord la base, sinon PayPal. */
+/** La commande d'un encaissement, si elle est à nous : d'abord la base, sinon PayPal. Sans commande, il n'est pas à nous. */
 export async function commandeDe(capture: string): Promise<string | null> {
   const [connue]: Ecrite[] = await base('purchase_order', { capture_ref: capture });
   if (connue) return connue.order_id;
   const order = (await lire(`/v2/payments/captures/${capture}`)).supplementary_data?.related_ids?.order_id;
-  if (!estId(order)) throw new Panne();
+  if (!estId(order)) return null;
   const [ecrite]: Ecrite[] = await base('purchase_order', { order_ref: order });
   return ecrite ? order : null;
 }
@@ -120,11 +120,15 @@ export async function commandeDe(capture: string): Promise<string | null> {
 export async function suivreRemboursement(capture: string, remboursement: unknown): Promise<boolean> {
   const order = await commandeDe(capture);
   if (!order) return true;
-  if ((await lire(`/v2/payments/captures/${capture}`)).status === 'REFUNDED') return noter(order, 'refunded', estId(remboursement) ? remboursement : null);
-  if (!estId(remboursement)) return true;
-  const r = await lire(`/v2/payments/refunds/${remboursement}`);
-  if (r.status !== 'FAILED' && r.status !== 'CANCELLED') return true;
-  return await base('fail_purchase_refund', { order_ref: order, refund: remboursement }) === 'ok';
+  const rendu = (await lire(`/v2/payments/captures/${capture}`)).status === 'REFUNDED';
+  if (estId(remboursement)) {
+    const r = await lire(`/v2/payments/refunds/${remboursement}`);
+    if (r.status === 'FAILED' || r.status === 'CANCELLED') {
+      const suite = await base('fail_purchase_refund', { order_ref: order, refund: remboursement, still_paid: !rendu });
+      return suite === 'ok';
+    }
+  }
+  return !rendu || noter(order, 'refunded');
 }
 /** Litige ou paiement repris par PayPal : noté pour l'équipe, sans effet sur les crédits. Faux : achat pas encore enregistré. */
 export async function noterLitige(capture: string, etat: 'open' | 'resolved' | 'reversed'): Promise<boolean> {
