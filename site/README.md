@@ -15,6 +15,7 @@ démo : tout s'affiche, rien n'est envoyé.
 | `annonce-collee.js`, `annonce-lecture.js`, `annonce-recherche.js` | Texte d'annonce collé, accueil et rapport : lu dans le navigateur, adresses probables par les DPE (ADEME) |
 | `rapport.html`, `rapport.js`, `rapport.css`, `rapport-affichage.js` | Rapport d'un bien ; l'adresse est dans le fragment (`rapport-fragment.js`) |
 | `rapport-sources.js`, `rapport-chapitres.js` | Sources publiques, puis les 11 chapitres et leur niveau |
+| `rapport-nav.js` | Navigation du rapport en cartes : une ligne tirée du rapport affiché, partie lue mise en valeur |
 | `rapport-visite.js`, `rapport-visite.css` | Liste de visite à cocher ; `documentsLus` y ajoute les documents |
 | `rapport-autour.js`, `rapport-autour-sources.js`, `rapport-carte.js`, `rapport-autour.css` | « Autour du bien » : carte et données détaillées |
 | `rapport-synthese.js`, `rapport-icones.js` | Pastilles du bien, synthèse et résumés, sans DOM ; icônes |

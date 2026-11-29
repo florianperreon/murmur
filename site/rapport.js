@@ -13,6 +13,7 @@ import { monter as monterEnregistrement } from './rapport-enregistrer.js';
 import { verrouiller } from './rapport-verrou.js';
 import { cacherVue, montrerVue } from './rapport-vue.js';
 import './rapport-visite.js';
+import './rapport-nav.js';
 import './rapport-autour.js';
 
 const $ = (id) => document.getElementById(id);

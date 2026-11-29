@@ -8,7 +8,7 @@
 //
 // `dossier` (tous les champs facultatifs) : { pret, libelle, adresse, echelle, codeCommune, parcelle: { section, numero },
 //   annee, type, dpe: { numero, etiquette, surface, certain }, chapitres }.
-// `surAnalyse({ cartes })` : après chaque lecture. carte : { type, titre, nom, niveau, raison, surprises:
+// `surAnalyse({ lus, cartes })` : après chaque lecture. lus : les fichiers dont du texte a été lu. carte : { type, titre, nom, niveau, raison, surprises:
 //   [{ niveau, lignes: [{ p, t }], sens, effet, regarder, demander }] }. À ne pas conserver.
 // La page hôte charge documents.css. Elle devrait porter la même Content-Security-Policy que documents.html.
 
@@ -227,7 +227,7 @@ export function monter(conteneur, { dossier = null, surAnalyse = null, titre = n
         ...(details.length ? [el('h3', { class: 'doc-sous' }, 'Le détail'), ...details] : []),
         el('p', { class: 'note' }, 'Lecture automatique d’une liste fermée de points. Elle ne remplace ni la lecture des documents, ni un professionnel, et ne dit pas s’il faut acheter.'));
     }
-    try { surAnalyse?.({ cartes: liste.map(({ type, titre, nom, niveau, raison, surprises, deposee, perime }) => ({ type, titre, nom, niveau, raison, deposee, perime: !!perime, surprises })) }); } catch { /* un abonné en panne ne gêne pas la lecture */ }
+    try { surAnalyse?.({ lus: lus().filter((d) => d.lecture.pages.some((p) => p.lignes.length)).length, cartes: liste.map(({ type, titre, nom, niveau, raison, surprises, deposee, perime }) => ({ type, titre, nom, niveau, raison, deposee, perime: !!perime, surprises })) }); } catch { /* un abonné en panne ne gêne pas la lecture */ }
   }
 
   if (bien?.pret) peindre();
