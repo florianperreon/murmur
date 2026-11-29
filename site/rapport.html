@@ -46,7 +46,7 @@
         <p id="message-adresse" class="message" role="status"></p>
         <p><button type="button" id="reprendre" class="bouton sec petit" hidden>Réessayer</button></p>
         <p><button type="button" id="ouvrir-annonce" class="lien" aria-expanded="false" aria-controls="annonce-collee" hidden>Coller le texte d’une annonce</button></p>
-        <details id="vie-privee-bloc" class="vie-privee" open><summary>Ce qui est envoyé, et à qui</summary><p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p></details>
+        <details id="vie-privee-bloc" class="vie-privee" open><summary>Ce qui est envoyé, et à qui</summary><p id="vie-privee" class="note">Aperçu gratuit, sans compte. L’adresse est envoyée à la Géoplateforme (IGN), sa position ou son numéro à Géorisques, au BRGM, à l’IGN, à l’ADEME et à la BDNB (CSTB), et ses sections cadastrales à data.gouv.fr si vous ouvrez les prix, des organismes publics. Un clic sur la carte du bien ouvre Google Maps avec son adresse. Nous ne la conservons pas, sauf si vous l’enregistrez dans votre compte. Le texte d’une annonce est lu dans votre navigateur, sans être envoyé.</p></details>
       </form>
       <div id="annonce-collee" class="an-bloc" role="region" aria-labelledby="t-annonce" hidden></div>
     </div>
@@ -55,19 +55,21 @@
         <div class="vue-boite">
           <div id="vue-carte" class="vue-carte"></div>
           <p class="vue-legende"><i></i><span id="vue-legende"></span></p>
-          <div id="vue-choix" class="vue-choix" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true"><span>3D</span></button><button type="button" data-vue="dessus" aria-pressed="false"><span>Vue du dessus</span></button></div>
+          <div class="vue-bas">
+            <div id="vue-choix" class="vue-choix" role="group" aria-label="Vue"><button type="button" data-vue="3d" aria-pressed="true"><span>3D</span></button><button type="button" data-vue="dessus" aria-pressed="false"><span>Vue du dessus</span></button></div>
+            <a id="google-maps" class="vue-maps" target="_blank" rel="noopener noreferrer"><span>Google Maps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9"/></svg></span><span class="hors-ecran"> : chercher l’adresse (nouvel onglet)</span></a>
+          </div>
         </div>
         <figcaption id="vue-source"></figcaption>
       </figure>
       <div class="identite">
         <h1 id="titre" tabindex="-1">Quel logement regardez-vous&nbsp;?</h1>
+        <p id="meta" class="note"></p>
         <ul id="pastilles" class="pastilles" aria-label="Ce que disent les données publiques du bien" hidden></ul>
         <p id="pastilles-note" class="note" hidden></p>
-        <p id="meta" class="note"></p>
         <div id="outils" class="outils" hidden>
-          <button type="button" id="copier" class="bouton sec petit">Copier le lien</button>
-          <button type="button" id="imprimer" class="bouton sec petit">Imprimer</button>
-          <a id="google-maps" class="bouton sec petit" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps<span class="hors-ecran"> (nouvel onglet)</span></a>
+          <button type="button" id="copier" class="lien">Copier le lien</button>
+          <button type="button" id="imprimer" class="lien">Imprimer</button>
         </div>
       </div>
     </div>
@@ -88,16 +90,12 @@
         <a href="#" data-vers="documents" class="nav-documents">Vos documents</a>
         <a href="#" data-vers="visite">Liste de visite</a>
         <a href="#" data-vers="autour">Autour du bien</a>
-        <a href="#" data-vers="sources">Sources</a>
       </nav>
 
       <section id="gate" class="gate" aria-labelledby="t-gate">
-        <div>
-          <h2 id="t-gate">Aperçu gratuit</h2>
-          <p id="gate-etat"></p>
-          <p id="gate-prix" class="note"></p>
-        </div>
-        <p id="gate-actions" class="gate-actions"><a class="bouton debloquer">Débloquer le rapport</a> <a id="gate-compte" class="bouton sec" href="compte.html">J’ai déjà un compte</a></p>
+        <h2 id="t-gate" tabindex="-1">Aperçu gratuit</h2>
+        <p id="gate-etat"></p>
+        <p id="gate-actions" class="gate-actions"><span id="gate-prix" class="note"></span> <a id="gate-compte" class="lien" href="compte.html">J’ai déjà un compte</a></p>
       </section>
 
       <section id="chapitre-par-chapitre" class="partie" aria-labelledby="t-chapitres">
@@ -160,21 +158,7 @@
         <p id="autour-etat" class="hors-ecran" role="status"></p>
       </section>
 
-      <section id="sources" class="partie" aria-labelledby="t-sources">
-        <h2 id="t-sources">Sources et limites</h2>
-        <ul class="sources">
-          <li>Adresse&nbsp;: <a href="https://adresse.data.gouv.fr/">Base adresse nationale</a>, par le service de la Géoplateforme (IGN).</li>
-          <li>Risques, argiles, catastrophes naturelles, radon, séisme, sols pollués, installations classées, cavités, mouvements de terrain&nbsp;: <a href="https://www.georisques.gouv.fr/">Géorisques</a> (État, BRGM). <span id="rapport-officiel"></span></li>
-          <li>Forages et remontées de nappe&nbsp;: <a href="https://infoterre.brgm.fr/">BRGM</a>.</li>
-          <li>Bâtiment&nbsp;: <a href="https://bdnb.io/">Base de données nationale des bâtiments</a> (CSTB), version ouverte.</li>
-          <li>DPE&nbsp;: <a href="https://data.ademe.fr/datasets/dpe03existant">observatoire des DPE de l’ADEME</a>, logements existants, depuis juillet 2021.</li>
-          <li>Zones et servitudes d’urbanisme&nbsp;: <a href="https://www.geoportail-urbanisme.gouv.fr/">Géoportail de l’urbanisme</a>. Parcelle&nbsp;: cadastre (API Carto de l’IGN).</li>
-          <li>Prix de vente&nbsp;: <a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres">demandes de valeurs foncières</a> (DGFiP), par data.gouv.fr, en médianes seulement.</li>
-          <li>Cartes et vue 3D&nbsp;: Plan IGN et bâtiments de la BD TOPO (IGN, Géoplateforme), affichés avec Leaflet et MapLibre (chargés depuis jsDelivr). Le bâtiment en couleur est celui où tombe le point de l’adresse, ou le plus proche à moins de 20&nbsp;m&nbsp;: ce n’est peut-être pas le logement.</li>
-          <li>Documents obligatoires&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10798">service-public.gouv.fr</a> (pages F10798, F1142, F742, F31685, F16096), lues le 28/11/2026.</li>
-        </ul>
-        <p class="note">Ce rapport assemble des données publiques. Il ne remplace ni les diagnostics obligatoires, ni la visite d’un professionnel. Les données peuvent être incomplètes&nbsp;: l’absence d’une information ne vaut pas absence de risque.</p>
-      </section>
+      <p class="fin-rapport">Ce rapport assemble des données publiques&nbsp;: il ne remplace ni les diagnostics obligatoires, ni la visite d’un professionnel. Elles peuvent être incomplètes&nbsp;: l’absence d’une information ne vaut pas absence de risque. Cartes&nbsp;: Plan IGN et BD TOPO (IGN), avec Leaflet et MapLibre. <a href="legal.html#licences" target="_blank">Sources et licences<span class="hors-ecran"> (nouvel onglet)</span></a> <span id="rapport-officiel"></span></p>
     </div>
   </main>
 
