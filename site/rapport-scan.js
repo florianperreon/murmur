@@ -1,5 +1,5 @@
 // Le scan de la maison, pendant la lecture des sources (animation-scan.html, dans un cadre). Décoratif : il se joue en
-// entier, à sa vitesse, et se passe à tout moment ; les sources plus lentes que lui finissent sur la barre de progression.
+// entier, à sa vitesse, et se ferme seul à sa fin, une fois le rapport prêt (règle de la démo, AGENTS.md) ; au plus tard à GARDE.
 // scan-depart.js le montre avant l'arrivée de ce module. Ses comptes finissent sur le vrai nombre. Mouvement réduit ou économie de données : pas de scan, la barre suffit.
 // Rien n'est annoncé à chaque pas au lecteur d'écran.
 const $ = (id) => document.getElementById(id);
@@ -9,7 +9,7 @@ const GARDE = 15000;  // ms : l'animation ne répond pas
 const LENTE = 5000;   // ms sans nouvelle source
 
 const racine = document.documentElement;
-let cadre = null, lenteur, garde, echec, image, debut = 0, recu = null, montre = 0, liberer = null;
+let cadre = null, lenteur, garde, echec, image, finie = false, debut = 0, recu = null, montre = 0, liberer = null;
 const scene = $('scan-scene');
 const scan = () => (cadre?.contentDocument ? cadre.contentWindow.scan : null); // page d'erreur du navigateur : illisible
 // Page d'erreur comprise ; le cadre passe par about:blank avant.
@@ -20,15 +20,21 @@ function animer() {
   if (!scan()) { // pas d'animation : l'image reste, le temps du compte, et l'analyse suivante réessaie
     cadre.remove();
     cadre = null;
-    echec = setTimeout(() => boite.close(), Math.max(0, debut + MONTEE - performance.now()));
+    echec = setTimeout(finir, Math.max(0, debut + MONTEE - performance.now()));
     return;
   }
   const { attente, x } = scan().ou();
   debut = performance.now() - (attente ? x * 1000 : 0);
-  if (attente) scan().suivre(() => boite.close()); // lancée sur l'accueil ou par scan-depart.js
-  else scan().demarrer(() => boite.close());
+  if (attente) scan().suivre(finir); // lancée sur l'accueil ou par scan-depart.js
+  else scan().demarrer(finir);
   // L'animation prend la place de l'image une fois dessinée.
-  requestAnimationFrame(() => requestAnimationFrame(() => { if (cadre) scene.classList.add('anime'); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (cadre && !finie) scene.classList.add('anime'); }));
+}
+// Fin de l'animation. Rapport pas prêt : l'image revient, et il fermera le scan.
+function finir() {
+  finie = true;
+  if (liberer) boite.close();
+  else scene.classList.remove('anime');
 }
 function charger() {
   if (!cadre) {
@@ -45,7 +51,7 @@ function charger() {
 
 /** Ouvre le scan d'une nouvelle analyse. `lieu` : ce qui est cherché. */
 export function ouvrirScan(lieu) {
-  const passe = racine.dataset.scan === 'passe';
+  const leve = racine.dataset.scan === 'leve';
   arreter();
   recu = null;
   montre = 0;
@@ -54,13 +60,14 @@ export function ouvrirScan(lieu) {
   $('scan-dit').textContent = '';
   $('scan-pastille').classList.remove('fini');
   if (boite.open) { lancer(); return; }
-  if (passe || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  if (leve || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   if (document.querySelector('dialog[open]')) return; // la fenêtre de connexion passe avant
   boite.showModal();
   lancer();
 }
 
 function lancer() {
+  finie = false;
   debut = performance.now();
   garde = setTimeout(() => boite.close(), GARDE);
   charger();
@@ -97,9 +104,9 @@ export function avancerScan(faites, total, lus) {
   surveiller();
 }
 
-/** Attend la fin du scan, s'il y en a un : l'animation, « Passer » ou Échap. Le rapport est alors prêt. */
+/** Le rapport est prêt : attend la fin de l'animation, s'il y en a une. */
 export function tenirScan() {
-  return boite.open ? new Promise((ok) => { liberer = ok; }) : undefined;
+  return boite.open && !finie ? new Promise((ok) => { liberer = ok; }) : undefined;
 }
 function lacher() {
   liberer?.();
@@ -123,15 +130,16 @@ export function fermerScan() {
   arriver();
 }
 
-$('scan-passer').addEventListener('click', () => boite.close());
+// Échap ne ferme pas : closedby="none" dans la page, et ceci pour les navigateurs qui l'ignorent.
+boite.addEventListener('cancel', (e) => e.preventDefault());
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && boite.open) e.preventDefault(); }, true);
 boite.addEventListener('close', () => {
   if (boite.open) return; // une nouvelle analyse a pris la suite
   arreter();
   arriver();
 });
 
-// Fin de l'animation, bouton, Échap ou rapport prêt : on arrive sur le titre, sans faire bouger la page.
-// Le focus, déjà sur « Passer » avant l'ouverture en fenêtre, y revient à la fermeture.
+// Fin de l'animation, garde-fou ou rapport prêt : on arrive sur le titre, sans faire bouger la page.
 function arriver() {
   if (document.activeElement === document.body || boite.contains(document.activeElement)) $('titre').focus({ preventScroll: true });
 }
