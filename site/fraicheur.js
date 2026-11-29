@@ -2,7 +2,11 @@
 // En https seulement : sur 127.0.0.1, sw.js resterait inscrit pour les autres projets.
 if (location.protocol === 'https:') {
   // Refusé ou absent (navigation privée, réglage) : le site marche comme avant.
-  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* rien à faire */ }
+  try {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Celui de l'ancienne adresse /site/, vu depuis la racine : sans effet ailleurs.
+    navigator.serviceWorker.getRegistration('site/').then((r) => { if (r?.scope === new URL('site/', location.href).href) r.unregister(); }).catch(() => {});
+  } catch { /* rien à faire */ }
 }
 
 setTimeout(() => {
