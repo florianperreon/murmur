@@ -340,6 +340,18 @@ body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}bod
 .sum .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 16px;border-bottom:1px solid var(--trait);text-decoration:none;color:inherit}
 .sum .ligne:last-child{border-bottom:0}.sum a.ligne:hover{background:var(--fond)}
 .sum .ligne>span:first-child{flex:1}.sum .ligne b{font-weight:600}.sum .ligne small{display:block;color:var(--doux);font-size:.88rem;margin-top:2px}
+.sum details.ligne{display:block;padding:0}
+.sum details.ligne>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;cursor:pointer}
+.sum details.ligne>summary::-webkit-details-marker{display:none}
+.sum details.ligne>summary:hover{background:var(--fond)}
+.sum details.ligne>summary>span:first-child{flex:1}
+.sum .chev,.resume .chev{flex:none;width:9px;height:9px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);transition:transform .2s}
+.sum details[open] .chev{transform:rotate(-135deg)}
+.sum .plus{padding:4px 16px 14px;border-top:1px dashed var(--trait)}
+.sum .plus h5{font-size:.85rem;font-weight:700;margin:10px 0 4px}
+.sum .plus ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:.95rem}
+.sum .effet{font-size:.95rem;margin:8px 0 4px}
+.sum .src-d,.sum .verrou{font-size:.85rem;color:var(--doux);margin-top:10px}
 .niv{font-weight:800;white-space:nowrap;font-size:1rem;background:none;padding:0;border-radius:0}
 .n-alerte{color:var(--urgent)}.n-vigilance{color:var(--attention)}.n-sans,.n-protection{color:var(--ok)}.n-indispo,.n-document{color:var(--doux)}
 .chap,.dchap{background:var(--carte);border:1px solid var(--trait);border-left:10px solid var(--doux);border-radius:8px;padding:18px 22px;margin:0 0 18px;scroll-margin-top:64px}
@@ -1319,6 +1331,7 @@ const question=t=>t.replace(/^Demandez : /,'').replace(/\.$/,'').replace(/^./,c=
 /* Une seule colonne : les liens du rapport font défiler jusqu'à la partie ou au chapitre */
 function montrer(p,t){VUE.p=p;if(t){VUE.t=t;VUE.choisi=true}}
 document.addEventListener('click',e=>{const b=e.target.closest('#rapport [data-p],#rapport [data-ch]');if(!b)return;e.preventDefault();
+  if(b.dataset.ch){const d=document.querySelector(`#voyants details[data-k="${CSS.escape(b.dataset.ch)}"]`);if(d){d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});return}}
   montrer(b.dataset.p||'s-chap',b.dataset.ch);const cible=b.dataset.ch?document.querySelector(`#c-impacts .chap[data-t="${CSS.escape(b.dataset.ch)}"]`):document.getElementById(b.dataset.p);
   if(cible)cible.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 document.addEventListener('change',e=>{const i=e.target;if(!i.matches||!i.matches('input[data-k]'))return;const k=i.dataset.k;
@@ -1337,22 +1350,32 @@ function impact(c,n=170){
   if(c.niv==='indispo')return 'Aucune donnée publique : demandez le diagnostic au vendeur.';
   return c.effet?court(c.effet):court(c.constat&&c.constat[0]);
 }
+/* Détail d'un chapitre, affiché dans les lignes dépliables (pas de renvoi ailleurs dans la page) */
+function detailChap(c,avecTitre){
+  const liste=(t,a)=>a&&a.length?`<h5>${t}</h5><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';const[ic,lib]=BADGE[c.niv];
+  return `<div class="sous">${avecTitre?`<div class="sous-t"><b>${esc(c.titre)}</b><span class="badge b-${c.niv}">${ic}${lib}</span></div>`:''}
+    ${c.effet&&c.niv!=='sans'?`<p class="effet">${esc(c.effet)}</p>`:''}${liste('Ce que disent les données',c.constat)}${liste('À regarder pendant la visite',c.regarder)}${liste('À demander au vendeur',(c.demander||[]).map(question))}${liste('Documents utiles',c.docs)}
+    ${CH_SRC[c.titre]?`<p class="src-d">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div>`;
+}
+const VERROU='<p class="verrou">Le détail est inclus dans le rapport complet.</p>';
+/* Garde ouvertes les lignes dépliées quand le résumé est recalculé */
+const ouverts=sel=>new Set([...document.querySelectorAll(sel+' details[open]')].map(d=>d.dataset.k));
+const rouvrir=(sel,set)=>document.querySelectorAll(sel+' details').forEach(d=>{if(set.has(d.dataset.k))d.open=true});
 function renderResume(C){
   const par=Object.fromEntries(C.map(c=>[c.titre,c])),court=t=>{t=String(t||'');return t.length>110?t.slice(0,107).replace(/\s+\S*$/,'')+'…':t};
   const pireDe=cs=>[...cs].sort((a,b)=>RANG[a.niv]-RANG[b.niv]||a.n-b.n)[0];
   const graves=cs=>cs.filter(c=>c.niv==='alerte'||c.niv==='vigilance').length;
   const tri=THEMES.map(([nom,tits],i)=>[nom,tits.map(t=>par[t]).filter(Boolean),i]).filter(x=>x[1].length)
     .sort((a,b)=>{const pa=pireDe(a[1]),pb=pireDe(b[1]);return RANG[pa.niv]-RANG[pb.niv]||graves(b[1])-graves(a[1])||pa.n-pb.n||a[2]-b[2]});
+  const dejaR=ouverts('#resume');
   $('#resume').innerHTML=tri.map(([nom,cs])=>{
     const pire=pireDe(cs),[ic,lib]=BADGE[pire.niv];
     const txt=pire.niv==='sans'?'Rien à signaler dans les données publiques.':pire.niv==='indispo'?'Les données publiques ne disent rien ici : demandez le diagnostic.':court(pire.constat&&pire.constat[0]||pire.effet);
     const dit=['alerte','vigilance','document'].includes(pire.niv)&&pire.effet?impact(pire,150):txt;
     const ouvert=cs.some(c=>c.offert);
-    const liste=(t,a)=>a&&a.length?`<h5>${t}</h5><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-    const detail=ouvert?cs.map(c=>{const[ic2,lib2]=BADGE[c.niv];return `<div class="sous"><div class="sous-t"><b>${esc(c.titre)}</b><span class="badge b-${c.niv}">${ic2}${lib2}</span></div>
-      ${c.effet&&c.niv!=='sans'?`<p class="effet">${esc(c.effet)}</p>`:''}${liste('Ce que disent les données',c.constat)}${liste('À regarder pendant la visite',c.regarder)}${liste('À demander au vendeur',(c.demander||[]).map(question))}${liste('Documents utiles',c.docs)}
-      ${CH_SRC[c.titre]?`<p class="src-d">Sources : ${esc(CH_SRC[c.titre])}</p>`:''}</div>`}).join(''):'<p class="verrou">Le détail est inclus dans le rapport complet.</p>';
-    return `<details class="tuile${ouvert?' offert':''}"><summary><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(dit)}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${detail}</div></details>`}).join('');
+    const detail=ouvert?cs.map(c=>detailChap(c,true)).join(''):VERROU;
+    return `<details class="tuile${ouvert?' offert':''}" data-k="${esc(nom)}"><summary><span class="th">${esc(nom)}</span><span class="badge b-${pire.niv}">${ic}${lib}</span><span class="txt">${esc(dit)}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${detail}</div></details>`}).join('');
+  rouvrir('#resume',dejaR);
 }
 /* La maison, zone par zone : chaque chapitre a sa pièce sur le schéma, colorée selon son niveau */
 const ZCOUL={alerte:['#F7A399','#C2382C'],vigilance:['#FFD84D','#B98900'],document:['#BCD0F8','#2F5BD3'],indispo:['#E6E8EC','#A3ABB6'],sans:['#E9ECEF','#C3C9D1'],gris:['#E6E8EC','#C3C9D1']};
@@ -1395,7 +1418,8 @@ function renderMaison(C){
 function renderSommaire(){
   const C=R.chap,ap=$('#rapport').classList.contains('apercu'),pts=nbPoints();renderResume(C);renderMaison(C);
   $('#b-alerte').textContent=pts;$('#b-texte').textContent=`point${pts>1?'s':''} à regarder de près, sur ${C.length} chapitres.`;
-  $('#voyants').innerHTML=C.map(c=>`<a class="ligne${c.offert?' offert':''}" href="#${c.id}" data-ch="${esc(c.titre)}"><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span></a>`).join('');$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
+  const dejaV=ouverts('#voyants');
+  $('#voyants').innerHTML=C.map(c=>`<details class="ligne${c.offert?' offert':''}" data-k="${esc(c.titre)}"><summary><span><b>${c.n}. ${esc(c.titre)}</b><small>${esc(impact(c))}</small></span><span class="niv n-${c.niv}">${NIVX[c.niv]}</span><span class="chev" aria-hidden="true"></span></summary><div class="plus">${c.offert?detailChap(c,false):VERROU}</div></details>`).join('');rouvrir('#voyants',dejaV);$('#r-debloc').innerHTML=ap&&C.length>1?carteDeblocage(C):'';
 }
 const NIVX={alerte:'Alerte',vigilance:'Point de vigilance',document:'Document à demander',indispo:'Donnée indisponible',sans:'Sans vigilance'};
 function renderChapitres(){
