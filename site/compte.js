@@ -69,8 +69,8 @@ function ouvrir(u) {
   moi = u;
   $('#email').textContent = u.email;
   montrer('demandes');
-  charger();
-  chargerAnalyses();
+  const listes = Promise.all([charger(), chargerAnalyses()]);
+  if (location.hash === '#t-analyses') listes.then(() => { if (moi === u) $('#t-analyses').focus(); }); // « Mes analyses » de l'en-tête
   proposerRoadmap();
 }
 
