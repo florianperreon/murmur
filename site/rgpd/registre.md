@@ -78,9 +78,10 @@ contrat.
 | Accès | Chacun son profil. Les admins voient la liste des admins, e-mail compris. Tous les comptes : tableau de bord Supabase seulement |
 | Destinataires | Supabase ; Google si la personne clique sur « Continuer avec Google » |
 | Hors UE | Voir les destinataires communs |
-| Durée | « jusqu’à ce que sa suppression soit demandée » ; le profil et le rôle partent avec le compte |
+| Durée | « jusqu’à ce que vous le supprimiez dans Mon compte, après confirmation par votre mot de passe ou par Google. » Le profil et les connexions partent avec le compte. Expert ou admin : sur demande, à la main, après retrait du rôle |
+| Effacement | Fonction `delete_account` : la personne elle-même, identité confirmée depuis 10 minutes au plus (session lue chez Supabase), et seulement une fois son dossier de photos vide. Restent : journaux d'authentification et sauvegardes de Supabase [durées à confirmer] ; jeton d'un autre appareil, une heure au plus, sans accès à aucune donnée |
 | Sécurité | Connexion Google protégée (PKCE) ; `profiles` et `members` non modifiables depuis le site ; l'e-mail est recopié par la base seule, aussi quand il change |
-| Écarts | Adresses e-mail non vérifiées ; pas de bouton de suppression ; Google transmet plus que l'e-mail utilisé |
+| Écarts | Adresses e-mail non vérifiées ; choisir un autre compte Google à la confirmation est refusé, mais Supabase peut lui créer un compte vide ; Google transmet plus que l'e-mail utilisé |
 
 ## Fiche 2. Demandes d'avis et photos
 
@@ -97,7 +98,7 @@ contrat.
 | Durée | Demandes et avis : « effacés automatiquement par la base trois mois après l’envoi, pendant la nuit. » Photos : « leurs fichiers ne s’effacent pas encore tout seuls. L’équipe les efface à la main, parfois après trois mois. » La personne peut supprimer le tout plus tôt dans Mon compte |
 | Effacement | Fonction `erase_expired_requests`, chaque nuit par le planificateur de la base (pg_cron) ; aucun compte ne peut la lancer ; 500 demandes au plus par passage ; tout ou rien |
 | Sécurité | Photo redessinée dans le navigateur avant l'envoi, sans position GPS ; compte et e-mail fixés par la base ; 10 demandes et 200 photos par compte |
-| Écarts | Fichiers photo non effacés automatiquement, ni à trois mois, ni avec le compte (un membre les efface dans l'espace expert, « Photos sans demande ») ; experts et admins non distingués par la base (DROITS.md) ; pas de protection contre les robots |
+| Écarts | Fichiers photo non effacés automatiquement à trois mois (un membre les efface dans l'espace expert, « Photos sans demande ») ; avec le compte, la page les efface tous avant lui, demande encore là ou non ; experts et admins non distingués par la base (DROITS.md) ; pas de protection contre les robots |
 
 ## Fiche 3. Avis d'expert
 
@@ -279,7 +280,7 @@ Dans la même livraison que le code, avec `legal.html` (date et historique compr
 | `schema.sql` : `tasks`, `task_comments` ; `roadmap.*` ; outils des agents | Fiche 6 |
 | `contexte.js`, `rapport-*.js`, `rapport.html` (CSP) | Fiche 7, liste des hôtes |
 | `annonce-*.js`, `documents*.js`, `documents.html` (CSP) | Fiche 8, liste des hôtes |
-| `session.js`, `compte-formulaire.js`, `retour-google.*` | Fiche 1, stockage du navigateur |
+| `session.js`, `compte-formulaire.js`, `compte-suppression.js`, `retour-google.*` ; fonctions `deletion_status`, `delete_account`, `my_photos` | Fiches 1 et 2, stockage du navigateur |
 | `config.js` : projet Supabase, contact, prix | Hôtes, responsable, CGV |
 | `localStorage` ou `sessionStorage`, où que ce soit ; `auto-refresh.js`, `sw.js` | Politique, « Ce qui reste dans votre navigateur » |
 | Nouveau service, nouvelle police, nouvelle bibliothèque | Hôtes, destinataires, politique |
@@ -296,8 +297,8 @@ relire à la main.
 ## Écarts connus, à traiter
 
 1. Contact vide dans `config.js` : personne ne peut exercer ses droits par le site.
-2. Fichiers photo effacés à la main : ni à trois mois, ni avec le compte, rien ne les efface seul.
-3. Adresses e-mail non vérifiées ; suppression du compte à la main.
+2. Fichiers photo effacés à la main : à trois mois, rien ne les efface seul.
+3. Adresses e-mail non vérifiées ; comptes de l'équipe supprimés à la main.
 4. E-mail gardé dans les commentaires de la roadmap après la suppression du compte.
 5. Durées à décider : comptage, mesure d'audience, roadmap, comptes inactifs, sauvegardes.
 6. Contrats à signer ou confirmer : Supabase, PostHog, GitHub, Google, Anthropic.
@@ -317,8 +318,9 @@ données et de demande de droits.
 
 | Date | Version du site | Changement |
 |---|---|---|
-| 29 novembre 2026 | suivant la 0.1.25 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
-| 29 novembre 2026 | suivant la 0.1.23 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
+| 29 novembre 2026 | suivant la 0.1.28 | Nom Previo ; responsable, région des serveurs et accords à signer précisés, aucune donnée en plus |
+| 29 novembre 2026 | suivant la 0.1.26 | Fiches 1 et 2 : suppression de son compte, photos comprises |
+| 29 novembre 2026 | suivant la 0.1.24 | Fiches 2 et 3 : demandes et avis effacés automatiquement à trois mois, pas encore les fichiers photo |
 | 29 novembre 2026 | suivant la 0.1.21 | Fiche 10 : mesure d'audience PostHog ; fiche 9 complétée |
 | 29 novembre 2026 | suivant la 0.1.19 | Fiche 9 : aperçu, tarifs et faux guichet |
 | 29 novembre 2026 | suivant la 0.1.17 | Création : huit fiches, hôtes, règle de mise à jour |

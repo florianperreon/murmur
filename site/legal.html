@@ -72,7 +72,7 @@
 
     <section id="confidentialite" aria-labelledby="t-confidentialite">
       <h2 id="t-confidentialite">Politique de protection des données</h2>
-      <p class="note">Version 7, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
+      <p class="note">Version 8, du 29 novembre 2026. Elle décrit ce que le site fait vraiment, et change avec lui&nbsp;: <a href="#versions">historique</a>.</p>
       <p><strong>En bref.</strong> Voir un rapport ne demande ni compte, ni e-mail. Vos PDF et textes d’annonce restent dans votre navigateur. Un compte, une demande d’avis ou une analyse enregistrée sont gardés chez Supabase. Rien n’est vendu, et le site ne dépose pas de cookie. Des étapes anonymes sont comptées&nbsp;; clics et visite ne sont enregistrés qu’<a href="#audience">avec votre accord</a>.</p>
       <nav class="sommaire" aria-label="Sommaire de la politique"><ul>
         <li><a href="#responsable">Responsable</a></li>
@@ -150,6 +150,7 @@
         <li>votre connexion, jusqu’à ce que vous vous déconnectiez&nbsp;; celle de l’espace expert, jusqu’à la fermeture de l’onglet&nbsp;;</li>
         <li>vos coches de la liste de visite, sous un code qui ne contient ni l’adresse ni le texte des lignes, jusqu’à ce que vous les effaciez&nbsp;; celles des documents lus ne sont pas gardées&nbsp;;</li>
         <li>le temps d’une connexion Google, les codes qui la sécurisent&nbsp;;</li>
+        <li>le numéro d’une confirmation Google, avant de supprimer un compte, jusqu’au retour de Google&nbsp;; si vous fermez la fenêtre avant, jusqu’à la confirmation suivante ou jusqu’à ce que vous effaciez les données du site&nbsp;;</li>
         <li>les réponses du formulaire photo, jusqu’à l’envoi ou à la fermeture de l’onglet&nbsp;;</li>
         <li>le rapport débloqué (numéro ou texte de l’adresse, ou lien d’annonce, offre choisie, s’il a été vu et si la question a reçu une réponse), jusqu’à la fermeture de l’onglet&nbsp;;</li>
         <li>votre réponse à la mesure d’audience, seulement si vous avez répondu, jusqu’à ce que vous effaciez les données du site&nbsp;;</li>
@@ -177,10 +178,10 @@
       <h3 id="conservation">Durée de conservation</h3>
       <ul>
         <li><strong>Demandes et avis</strong>, publiés ou non&nbsp;: effacés automatiquement par la base trois mois après l’envoi, pendant la nuit. Si un passage échoue, le suivant les efface. Vous pouvez les supprimer plus tôt dans <a href="compte.html">Mon compte</a>.</li>
-        <li><strong>Photos</strong>&nbsp;: leurs fichiers ne s’effacent pas encore tout seuls. L’équipe les efface à la main, parfois après trois mois. Vous pouvez les supprimer plus tôt, avec la demande, dans <a href="compte.html">Mon compte</a>.</li>
+        <li><strong>Photos</strong>&nbsp;: leurs fichiers ne s’effacent pas encore tout seuls. L’équipe les efface à la main, parfois après trois mois. Vous pouvez les supprimer plus tôt, avec la demande, dans <a href="compte.html">Mon compte</a>. Supprimer le compte efface tous ceux qui restent.</li>
         <li><strong>Journal de ces effacements</strong>&nbsp;: l’heure et le nombre de demandes effacées, sans rien sur vous.</li>
         <li><strong>Analyses enregistrées</strong>&nbsp;: jusqu’à ce que vous les supprimiez dans <a href="compte.html">Mon compte</a> ou que votre compte soit supprimé.</li>
-        <li><strong>Compte et profil</strong>&nbsp;: jusqu’à ce que sa suppression soit demandée. Elle supprime aussi vos demandes, avis et analyses, mais pas vos fichiers photo&nbsp;: l’équipe les efface à part.</li>
+        <li><strong>Compte et profil</strong>&nbsp;: jusqu’à ce que vous le supprimiez dans <a href="compte.html">Mon compte</a>, après confirmation par votre mot de passe ou par Google. Toutes vos photos, demandes, avis et analyses partent avec lui&nbsp;; le lien d’un avis ne s’ouvre plus. Un compte de l’équipe (expert ou admin) se supprime en le demandant à l’équipe.</li>
         <li><strong>Comptage, roadmap de l’équipe</strong>&nbsp;: <span class="trou">[durée à décider]</span>. L’e-mail d’un admin reste dans ses commentaires après la suppression de son compte.</li>
         <li><strong>Mesure d’audience</strong>&nbsp;: chez PostHog, un an pour les étapes et les clics, 30 jours au plus pour les enregistrements (offre gratuite, <a href="https://posthog.com/docs/data/events-retention">documentation</a>) <span class="trou">[réglage à confirmer]</span>.</li>
         <li><strong>Comptes inactifs, sauvegardes</strong>&nbsp;: <span class="trou">[durées à décider ou à confirmer]</span>.</li>
@@ -199,23 +200,25 @@
       <h3 id="limites-donnees">Ce qui reste à faire</h3>
       <p>Nous préférons le dire&nbsp;:</p>
       <ul>
-        <li>les demandes et les avis s’effacent seuls à trois mois, mais pas encore les fichiers photo, ni à trois mois, ni avec le compte&nbsp;;</li>
+        <li>les demandes et les avis s’effacent seuls à trois mois, mais pas encore les fichiers photo&nbsp;;</li>
         <li>les adresses e-mail des comptes ne sont pas vérifiées&nbsp;;</li>
-        <li>pas de bouton pour supprimer son compte, ni de contact affiché tant qu’il n’est pas rempli&nbsp;;</li>
+        <li>avant une suppression, confirmer avec un autre compte Google est refusé, mais peut lui créer un compte vide&nbsp;: connectez-vous avec lui pour le supprimer&nbsp;;</li>
+        <li>pas de contact affiché tant qu’il n’est pas rempli&nbsp;;</li>
         <li>la base ne distingue pas encore l’expert de l’équipe pour les demandes et le comptage&nbsp;;</li>
         <li>le formulaire n’a pas de protection contre les robots.</li>
       </ul>
 
       <h3 id="droits">Vos droits</h3>
       <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité, vous opposer à un traitement fondé sur l’intérêt légitime, et retirer un accord donné. Écrivez à <span data-contact class="trou">notre adresse de contact, pas encore ouverte</span>.</p>
-      <p>Le RGPD prévoit une réponse dans un délai d’un mois, qui peut être prolongé de deux mois si la demande est complexe (<a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3#Article12">articles 12</a> et 15 à 21). La suppression d’un compte se demande aussi par ce contact&nbsp;: il n’y a pas encore de bouton pour le faire.</p>
+      <p>Le RGPD prévoit une réponse dans un délai d’un mois, qui peut être prolongé de deux mois si la demande est complexe (<a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3#Article12">articles 12</a> et 15 à 21). Vous supprimez vous-même votre compte dans <a href="compte.html">Mon compte</a>.</p>
       <p>Vous pouvez à tout moment adresser une plainte à la CNIL&nbsp;: <a href="https://www.cnil.fr/fr/plaintes">cnil.fr/fr/plaintes</a>.</p>
 
       <h3 id="versions">Historique des versions</h3>
       <table role="table" aria-label="Versions de la politique">
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Version</th><th role="columnheader" scope="col">Changement</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th role="rowheader" scope="row">7, 29 novembre 2026</th><td role="cell" data-titre="Changement">Le site s’appelle Previo&nbsp;; équipe du prototype, région des serveurs et accords à signer précisés. Aucune donnée en plus.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">8, 29 novembre 2026</th><td role="cell" data-titre="Changement">Le site s’appelle Previo&nbsp;; équipe du prototype, région des serveurs et accords à signer précisés. Aucune donnée en plus.</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">7, 29 novembre 2026</th><td role="cell" data-titre="Changement">Suppression de son compte, photos comprises, dans Mon compte.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">6, 29 novembre 2026</th><td role="cell" data-titre="Changement">Demandes et avis effacés automatiquement à trois mois&nbsp;; les fichiers photo restent effacés à la main.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">5, 29 novembre 2026</th><td role="cell" data-titre="Changement">Mesure d’audience par PostHog&nbsp;: étapes sans cookie, enregistrement masqué seulement avec accord.</td></tr>
           <tr role="row"><th role="rowheader" scope="row">4, 29 novembre 2026</th><td role="cell" data-titre="Changement">Aperçu du rapport, pages Tarifs et Commande, sans paiement&nbsp;; rapport débloqué gardé dans l’onglet.</td></tr>

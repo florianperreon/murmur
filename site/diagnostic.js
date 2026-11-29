@@ -38,7 +38,6 @@ let envoye = false;
 let commence = false;
 
 $('#demo').hidden = pret;
-if (config.contact) document.querySelector('[data-contact]').textContent = config.contact;
 
 const doutes = () => [...form.querySelectorAll('[name=concerns]:checked')].map((c) => c.value);
 const vuesUtiles = () => ['toujours', ...doutes()].flatMap((d) => VUES[d]);

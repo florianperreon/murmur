@@ -108,7 +108,7 @@ const reel = {
     if (!data.length) throw new Error('demande non supprimée');
   },
 
-  // Envois abandonnés, photos remplacées, comptes supprimés : rien ne les efface autrement.
+  // Envois abandonnés, photos remplacées, demandes effacées à trois mois : rien d'autre ne les efface tant que le compte existe.
   async photosSansDemande() {
     const { data, error } = await (await supabase()).rpc('orphan_photos');
     if (error) throw error;
