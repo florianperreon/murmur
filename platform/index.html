@@ -327,7 +327,12 @@ form.cherche>label{display:block;font-weight:600;margin-bottom:8px}
 .etapes li{counter-increment:n;border-top:3px solid var(--encre);padding-top:16px}.etapes li::before{content:counter(n);display:block;font-weight:800;font-size:1.6rem;margin-bottom:8px}.etapes p{margin:8px 0 0}
 body.avec-rapport .accueil-seul,body.avec-rapport .apercu-fiche{display:none}body.avec-rapport .accroche{grid-template-columns:1fr;max-width:840px;margin:0 auto;padding:8px 0 28px}body.avec-rapport .accroche h1,body.avec-rapport .chapeau{display:none}
 /* Rapport ouvert : en haut, seulement la barre de recherche sur une ligne ; l'adresse est dans la fiche d'identité */
-body.avec-rapport .accroche{padding:2px 0 16px}
+body.avec-rapport .accroche{padding:28px 0 6px}
+body.avec-rapport .nuit:not(.barre){background:#f8f6f0;color:#162137;--encre:#162137;--doux:#535e72;--trait:#dad7cf}
+body.avec-rapport .nuit:not(.barre) .combo input{background:#fff;border:1px solid #dad7cf;color:#162137;box-shadow:0 1px 2px rgba(12,18,34,.05)}
+body.avec-rapport .nuit:not(.barre) .combo input::placeholder{color:#535e72}
+body.avec-rapport .nuit:not(.barre) .sugg{background:#fff;border-color:#dad7cf;color:#162137}
+body.avec-rapport .nuit:not(.barre) .sugg li:hover{background:#f3f1ea}body.avec-rapport .nuit:not(.barre) .sugg li[aria-selected=true]{background:#162137;color:#fff}
 body.avec-rapport .accroche .indice,body.avec-rapport .accroche .choc,body.avec-rapport .accroche .pour-qui,body.avec-rapport form.cherche>label{display:none}
 body.avec-rapport form.cherche{max-width:none}
 body.avec-rapport .saisie{flex-direction:row!important;gap:8px}

@@ -1,7 +1,8 @@
 import { lienRapport, mesAnalyses, supprimerAnalyse } from './analyses.js';
 import { compter } from './db.js';
 import { monter } from './compte-formulaire.js';
-import { deconnecter, mesDemandes, pret, supabase, supprimerDemande, surChangement, utilisateur } from './session.js';
+import { fermerSuppression, ouvrirSuppression, suppressionEnCours } from './compte-suppression.js';
+import { deconnecter, mesDemandes, oublierCompte, pret, supabase, supprimerDemande, surChangement, utilisateur } from './session.js';
 
 const BIENS = { maison: 'Maison', appartement: 'Appartement' };
 const DOUTES = { fissures: 'fissures', humidite: 'humidité', electricite: 'électricité', toiture: 'toiture', autre: 'autre chose' };
@@ -43,6 +44,7 @@ function vider() {
   $('#analyses').replaceChildren();
   $('#vide-analyses').hidden = true;
   if ($('#confirmer').open) $('#confirmer').close('');
+  fermerSuppression();
 }
 
 function demanderConnexion(raison = '') {
@@ -223,6 +225,19 @@ async function demarrer() {
   }
 }
 
+$('#ouvrir-suppression').addEventListener('click', () => {
+  const compte = moi;
+  ouvrirSuppression(compte, {
+    surFini() {
+      if (moi === compte) {
+        vider();
+        montrer('supprime');
+      }
+      oublierCompte(compte).catch((e) => console.error(e)); // la base ne connaît plus ce compte : rien à attendre
+    },
+    surSession(message) { if (moi === compte) demanderConnexion(message); },
+  });
+});
 $('#sortir').addEventListener('click', () => {
   deconnecter().catch((e) => console.error(e)); // efface la session d'ici sans attendre le réseau
   demanderConnexion();
@@ -230,7 +245,16 @@ $('#sortir').addEventListener('click', () => {
 $('[data-vue=panne] [data-reessayer]').addEventListener('click', demarrer);
 $('[data-vue=demandes] [data-reessayer]').addEventListener('click', async () => { dire(); if (await charger()) dire('Liste à jour.'); });
 $('#relire-analyses').addEventListener('click', async () => { if (await chargerAnalyses()) direAnalyses('Liste à jour.'); });
-surChangement((u) => { if (u) ouvrir(u); else if (moi) demanderConnexion('Vous êtes déconnecté.'); });
+// Pendant la suppression, une déconnexion est le cours normal : c'est elle qui rend compte.
+surChangement((u) => { if (u) ouvrir(u); else if (moi && !suppressionEnCours()) demanderConnexion('Vous êtes déconnecté.'); });
+// Retour arrière sur une page gardée telle quelle : le compte a pu être supprimé ou changé depuis.
+addEventListener('pageshow', async (e) => {
+  if (!e.persisted || !moi) return;
+  const compte = moi;
+  const u = await utilisateur().catch(() => compte);
+  if (moi !== compte || suppressionEnCours()) return;
+  if (u) ouvrir(u); else demanderConnexion('Vous êtes déconnecté.');
+});
 
 if (!pret) $('#demo').hidden = false;
 demarrer();

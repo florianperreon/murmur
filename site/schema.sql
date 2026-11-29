@@ -198,11 +198,12 @@ values ('photos', 'photos', false, 5242880, array['image/jpeg'])
 on conflict (id) do update set public = false,
   file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
--- Au plus 200 photos par compte (10 demandes de 12 photos, et de la marge pour les essais).
+-- Au plus 200 photos par compte (10 demandes de 12 photos, et de la marge pour les essais). Aucune pour un
+-- compte supprimé, dont le jeton reste valable jusqu'à une heure.
 create or replace function public.has_photo_quota() returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select count(*) < 200 from storage.objects o
+  select count(*) < 200 and exists (select 1 from auth.users u where u.id = auth.uid()) from storage.objects o
   where o.bucket_id = 'photos' and split_part(o.name, '/', 1) = auth.uid()::text
 $$;
 revoke all on function public.has_photo_quota() from public, anon, authenticated;
@@ -734,3 +735,75 @@ end $$;
 revoke all on function public.check_analysis() from public, anon, authenticated;
 create or replace trigger check_analysis after insert on public.analyses
   for each row execute function public.check_analysis();
+
+-- ========== SUPPRESSION DE SON COMPTE : début ==========
+-- Chacun le sien : aucune de ces fonctions ne prend d'identifiant, seul auth.uid() compte. Un compte de
+-- l'équipe (expert ou admin) ne se supprime pas d'ici : il faut d'abord lui retirer son rôle.
+-- Les fichiers ne s'effacent que par l'API Storage : la page les efface avant, et la base refuse tant qu'il en
+-- reste. Demandes, avis, analyses, profil et connexions partent avec le compte, d'un bloc. Une carte ou un
+-- commentaire d'un ancien admin reste, sans lien avec le compte.
+
+-- Photos de l'appelant, avec ou sans demande. Droits de l'appelant, sur son seul dossier.
+create or replace function public.my_photos() returns setof text
+language sql stable security invoker set search_path = ''
+as $$
+  select o.name from storage.objects o
+  where o.bucket_id = 'photos' and split_part(o.name, '/', 1) = auth.uid()::text
+  order by o.name limit 1000
+$$;
+revoke all on function public.my_photos() from public, anon, authenticated;
+grant execute on function public.my_photos() to authenticated;
+
+-- 'gone' : compte déjà supprimé. 'team' : compte de l'équipe. 'signin' : identité à confirmer. 'photos' : il reste
+-- des photos. 'ready' : rien ne s'oppose à la suppression.
+-- Identité : la session du jeton, lue chez Supabase, existe toujours et vient d'être ouverte, par mot de passe ou
+-- par Google. Renouveler un jeton garde la session d'origine, donc son âge.
+create or replace function public.deletion_status() returns text
+language plpgsql stable security definer set search_path = ''
+as $$
+declare
+  me uuid := auth.uid();
+  token jsonb := auth.jwt();
+begin
+  if me is null then
+    raise exception 'compte_requis' using errcode = '42501';
+  end if;
+  if not exists (select 1 from auth.users u where u.id = me) then
+    return 'gone';
+  end if;
+  if exists (select 1 from public.members m where m.user_id = me)
+     or exists (select 1 from public.profiles p where p.user_id = me and p.is_admin) then
+    return 'team';
+  end if;
+  if not exists (select 1 from auth.sessions s
+                 where s.user_id = me and s.id::text = token ->> 'session_id' and s.created_at > now() - interval '10 minutes')
+     or not exists (select 1 from jsonb_path_query(token, '$.amr[*].method') a where a #>> '{}' in ('password', 'oauth')) then
+    return 'signin';
+  end if;
+  if exists (select 1 from storage.objects o where o.bucket_id = 'photos' and split_part(o.name, '/', 1) = me::text) then
+    return 'photos';
+  end if;
+  return 'ready';
+end $$;
+revoke all on function public.deletion_status() from public, anon, authenticated;
+grant execute on function public.deletion_status() to authenticated;
+
+-- 'deleted', ou la raison pour laquelle rien n'a changé (deletion_status).
+create or replace function public.delete_account() returns text
+language plpgsql volatile security definer set search_path = ''
+as $$
+declare
+  state text;
+begin
+  -- Même verrou que prepare_request : un second appel attend, puis trouve le compte supprimé.
+  perform pg_advisory_xact_lock(hashtextextended(auth.uid()::text, 0));
+  state := public.deletion_status();
+  if state <> 'ready' then
+    return state;
+  end if;
+  delete from auth.users u where u.id = auth.uid();
+  return 'deleted';
+end $$;
+revoke all on function public.delete_account() from public, anon, authenticated;
+grant execute on function public.delete_account() to authenticated;
+-- ========== SUPPRESSION DE SON COMPTE : fin ==========
