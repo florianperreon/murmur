@@ -78,16 +78,19 @@ export function resumer(c, max = 160) {
   return t.length > max ? `${t.slice(0, max - 1).replace(/\s+\S*$/, '')}…` : t;
 }
 
+// Un intitulé de zone coupé à la lecture de la source est retiré plutôt que montré à moitié.
+const entier = (t) => (/…\.?$/.test(t) && t.includes(' : ') ? `${t.slice(0, t.indexOf(' : '))}.` : t);
+
 const THEMES = [
   ['Sol et eau', ['sol']], ['Structure', ['murs', 'toiture', 'fenetres']], ['Énergie', ['energie', 'chauffage']],
   ['Air et santé', ['aeration', 'plomb-amiante']], ['Installations', ['electricite', 'eaux-usees']], ['Urbanisme', ['commune']],
 ];
 /**
- * Le rapport par thème, du plus grave au moins grave : [{ titre, chapitre, texte }]. `chapitre` : le plus grave du thème,
- * dont la tuile prend le niveau et le premier constat. `liste` : les chapitres, déjà triés.
+ * Le rapport par thème, du plus grave au moins grave : [{ titre, icone, chapitre, texte }]. `chapitre` : le plus grave du thème,
+ * dont la tuile prend le niveau, le premier constat et l'impact, entiers. `icone` ne dit pas lequel c'est. `liste` : les chapitres, déjà triés.
  */
 export function themes(liste) {
-  return THEMES.map(([titre, cles]) => ({ titre, chapitre: liste.find((c) => cles.includes(c.cle)) }))
+  return THEMES.map(([titre, cles]) => ({ titre, icone: cles[0], chapitre: liste.find((c) => cles.includes(c.cle)) }))
     .filter((t) => t.chapitre).sort((a, b) => liste.indexOf(a.chapitre) - liste.indexOf(b.chapitre))
-    .map((t) => ({ ...t, texte: resumer(t.chapitre, 130) }));
+    .map((t) => ({ ...t, texte: entier(resumer(t.chapitre, Infinity)) }));
 }
