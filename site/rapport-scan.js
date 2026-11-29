@@ -24,13 +24,14 @@ function animer() {
     echec = setTimeout(() => boite.close(), Math.max(0, debut + MONTEE - performance.now()));
     return;
   }
-  debut = performance.now();
-  scan().demarrer(() => boite.close());
+  const { attente, x } = scan().ou();
+  debut = performance.now() - (attente ? x * 1000 : 0);
+  if (attente) scan().suivre(() => boite.close()); // lancée sur l'accueil ou par scan-depart.js
+  else scan().demarrer(() => boite.close());
   // L'animation prend la place de l'image une fois dessinée.
   requestAnimationFrame(() => requestAnimationFrame(() => { if (cadre) scene.classList.add('anime'); }));
 }
 function charger() {
-  scene.classList.remove('anime');
   if (!cadre) {
     cadre = scene.querySelector('iframe'); // déjà lancé par scan-depart.js
     if (!cadre) {
@@ -39,6 +40,7 @@ function charger() {
     }
     cadre.addEventListener('load', animer);
   }
+  if (!scan()?.ou().attente) scene.classList.remove('anime');
   if (charge()) animer();
 }
 
