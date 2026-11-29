@@ -92,7 +92,7 @@ Un événement répété reprend là où il en était. Le remboursement n'a pas 
 
 | `purchases` | Sens | Que faire |
 |---|---|---|
-| `status` : `refund_failed` | Stripe a refusé ou rendu une partie | Stripe répète trois jours ; sinon rembourser dans Stripe, puis « Renvoyer » l'événement |
+| `status` : `refund_failed` | Stripe a refusé ou rendu une partie | « Renvoyer » l'événement ; sinon rembourser dans Stripe, puis « Renvoyer » |
 | `status` : `paid`, `refund_requested` qui durent | Panne | « Renvoyer » l'événement dans Stripe |
 | `email_status` : `failed` | Brevo a refusé (clé, expéditeur) | Corriger, puis « Renvoyer » l'événement : un seul e-mail part |
 | `email_status` : `unknown`, ou `sending` qui dure | Pas de réponse claire : jamais renvoyé seul | Regarder dans Brevo ; non parti : remettre `none`, puis « Renvoyer » |
@@ -100,6 +100,10 @@ Un événement répété reprend là où il en était. Le remboursement n'a pas 
 **Crédits.** Un achat de 1, 2 ou 3 rapports donne autant de crédits au compte, tenus par la base (règles dans `stripe.sql`).
 `unlock_report` en consomme un, une fois par bien ; un bien, c'est l'adresse telle qu'affichée, ou le lien d'annonce.
 Pas encore fait : le nombre de crédits dans Mon compte, et le rapport qui s'ouvre seul depuis un autre appareil.
+
+Stripe répète seul un événement refusé : en test, trois fois en quelques heures ; en réel, pendant trois jours. Ensuite, cliquer
+« Renvoyer », possible 15 jours ([règles](https://docs.stripe.com/events/how-events-work.md)). Un remboursement fait à la main dans Stripe n'est pas marqué
+comme venant du site : l'état de `purchases` reste en retard jusqu'à ce qu'on renvoie l'événement du paiement.
 
 `needs_action` vaut vrai pour tout ce qui est à traiter. Un changement de prix se fait aussi dans `PRIX`, une heure après avoir éteint.
 
