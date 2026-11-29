@@ -786,6 +786,161 @@ dialog#dlg,.pack[aria-checked="true"],.t-cta .btn,.t-pro-bloc{box-shadow:none}
   <p class="demo">Maquette : la connexion est simulée, aucune donnée ne quitte votre navigateur.</p>
 </dialog>
 <div class="tip" id="tip"></div>
+<!-- Encart Expert · Baraque O Pourquoi ?
+     À coller juste avant </body>. Remplacer href="#specialiste" par la page de prise de contact.
+     Valeurs Nuit de la charte écrites en dur : l'encart garde son thème quelle que soit la page.
+     Polices attendues : Space Grotesk 600, IBM Plex Sans 400 (Google Fonts). -->
+<style>
+/* Encart Expert · Baraque O Pourquoi ? · toujours en thème Nuit.
+   Valeurs Nuit de la charte écrites en dur : l'encart ne lit pas les variables de la page
+   (--encre, --trait… y valent souvent leur version Papier). papier-haut #151f32, trait #293345,
+   encre #ebeff5, encre-douce #a9b2c1, lagon #1ec8b4, encre-fixe #162137, balise-texte #fd9156. */
+.bop-cta{
+ --bop-fond:#151f32;--bop-bord:#293345;--bop-encre:#ebeff5;--bop-douce:#a9b2c1;--bop-lagon:#1ec8b4;--bop-fixe:#162137;
+ --bop-focus:#fd9156;--bop-rayon:12px;--bop-pastille:88px;
+ --bop-titres:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif;--bop-texte:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ position:fixed;z-index:60;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));
+ width:min(392px,calc(100vw - 48px));box-sizing:border-box;
+ background:var(--bop-fond);border:1px solid var(--bop-bord);border-radius:var(--bop-rayon);color:var(--bop-encre);
+ font-family:var(--bop-texte);
+ animation:bop-cta-entree .5s cubic-bezier(.2,.8,.2,1) .4s both;
+ transition:border-color .2s;
+}
+.bop-cta *,.bop-cta *::before,.bop-cta *::after{box-sizing:border-box}
+.bop-cta[hidden]{display:none}
+.bop-cta:hover,.bop-cta:focus-within{border-color:color-mix(in srgb,var(--bop-lagon) 55%,var(--bop-bord))}
+.bop-cta__lien{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;padding:16px 60px 16px 16px;
+ color:inherit;text-decoration:none;border-radius:inherit;min-height:calc(var(--bop-pastille) + 32px)}
+.bop-cta__lien:focus-visible{outline:2px solid var(--bop-focus);outline-offset:2px}
+.bop-cta__pastille{display:block;width:var(--bop-pastille);height:var(--bop-pastille)}
+.bop-cta__pastille svg{display:block;width:100%;height:100%;overflow:visible}
+.bop-cta__texte{display:grid;gap:8px;min-width:0}
+.bop-cta__titre{display:block;font:600 17px/22px var(--bop-titres);letter-spacing:-.01em;text-wrap:balance}
+.bop-cta__plus{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:20px;color:var(--bop-douce)}
+.bop-cta__plus b{font:600 16px/1 var(--bop-titres);color:var(--bop-lagon);margin-right:3px}
+.bop-cta__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bop-cta__fleche{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;
+ border-radius:4px;background:var(--bop-lagon);color:var(--bop-fixe);transition:background .2s,transform .2s}
+.bop-cta__lien:hover .bop-cta__fleche{background:color-mix(in srgb,var(--bop-lagon) 85%,#ffffff);transform:translateX(2px)}
+.bop-cta__reduire{position:absolute;top:8px;right:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;margin:0;
+ border:0;border-radius:4px;background:transparent;color:var(--bop-douce);cursor:pointer;font:inherit}
+.bop-cta__reduire:hover{background:var(--bop-bord);color:var(--bop-encre)}
+.bop-cta__reduire:focus-visible{outline:2px solid var(--bop-focus);outline-offset:2px}
+.bop-cta__reduire svg,.bop-cta__fleche svg{display:block}
+/* Réduit : la pastille seule, toujours visible */
+.bop-cta.est-reduit{width:auto;left:auto;border-radius:999px}
+.bop-cta.est-reduit .bop-cta__lien{display:block;min-height:0;padding:5px}
+.bop-cta.est-reduit .bop-cta__texte,.bop-cta.est-reduit .bop-cta__fleche{display:none}
+.bop-cta.est-reduit .bop-cta__pastille{--bop-pastille:72px}
+.bop-cta.est-reduit .bop-cta__reduire{inset:0;width:100%;height:100%;border-radius:inherit;background:transparent}
+.bop-cta.est-reduit .bop-cta__reduire svg{display:none}
+/* Mobile : pleine largeur en bas de l'écran */
+@media (max-width:640px){
+ .bop-cta{--bop-pastille:64px;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:auto}
+ .bop-cta__lien{gap:12px;padding:12px 56px 12px 12px;min-height:calc(var(--bop-pastille) + 24px)}
+ .bop-cta__titre{font-size:15px;line-height:20px}
+ .bop-cta__plus{font-size:13px;line-height:18px;gap:2px 12px}
+ .bop-cta__plus b{font-size:15px}
+ .bop-cta__fleche{right:10px;bottom:10px;width:34px;height:34px}
+ .bop-cta__reduire{top:6px;right:9px}
+ .bop-cta.est-reduit .bop-cta__pastille{--bop-pastille:60px}
+}
+@media (max-width:360px){
+ .bop-cta{--bop-pastille:52px}
+ .bop-cta__titre{font-size:14px;line-height:19px}
+}
+/* Écran bas (téléphone à l'horizontale) */
+@media (max-height:500px) and (min-width:641px){
+ .bop-cta{--bop-pastille:64px;width:min(360px,calc(100vw - 48px));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+ .bop-cta__titre{font-size:15px;line-height:20px}
+}
+@keyframes bop-cta-entree{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bop-cta{animation:none}.bop-cta__fleche{transition:none}}
+@media print{.bop-cta{display:none}}
+
+/* Pastille Expert : sourire joyeux en boucle de 6 s */
+.bop-expert .bop-ex-tete{transform-box:view-box;transform-origin:60px 86px;animation:bop-ex-tete 6s ease-in-out infinite}
+.bop-expert .bop-ex-bouche{transform-box:fill-box;transform-origin:50% 0;vector-effect:non-scaling-stroke;animation:bop-ex-bouche 6s cubic-bezier(.3,.7,.3,1) infinite}
+.bop-expert .bop-ex-yeux{transform-box:fill-box;transform-origin:50% 50%;animation:bop-ex-yeux 6s linear infinite}
+.bop-expert .bop-ex-yeux-joie{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:bop-ex-joie 6s ease-out infinite}
+.bop-expert .bop-ex-sourcils{animation:bop-ex-sourcils 6s ease-in-out infinite}
+.bop-expert .bop-ex-plus{transform-box:fill-box;transform-origin:50% 50%;animation:bop-ex-plus 6s ease-in-out infinite both}
+.bop-expert .bop-ex-plus-2{animation-delay:.12s}
+.bop-expert .bop-ex-plus-3{animation-delay:.24s}
+.bop-expert .bop-ex-plus-4{animation-delay:.36s}
+@keyframes bop-ex-bouche{0%,14%{transform:scale(.55,.14)}24%{transform:scale(1.08,1.14)}30%,60%{transform:scale(1,1)}72%,100%{transform:scale(.55,.14)}}
+@keyframes bop-ex-yeux{0%,19%{opacity:1;transform:scaleY(1)}23%,61%{opacity:0;transform:scaleY(.4)}66%,86%{opacity:1;transform:scaleY(1)}88%{transform:scaleY(.1)}90%,100%{opacity:1;transform:scaleY(1)}}
+@keyframes bop-ex-joie{0%,19%{opacity:0;transform:translateY(1px) scaleY(.6)}24%,60%{opacity:1;transform:none}65%,100%{opacity:0;transform:translateY(1px) scaleY(.6)}}
+@keyframes bop-ex-tete{0%,14%{transform:none}26%{transform:rotate(-6deg) translateY(-1.5px)}38%{transform:rotate(-2deg) translateY(-.5px)}50%{transform:rotate(-5deg) translateY(-1.2px)}68%,100%{transform:none}}
+@keyframes bop-ex-plus{0%,16%{opacity:.7;transform:scale(.75)}26%{opacity:1;transform:scale(1.3)}36%,58%{opacity:1;transform:scale(1)}70%,100%{opacity:.7;transform:scale(.75)}}
+@keyframes bop-ex-sourcils{0%,14%{transform:none}26%{transform:translateY(-1.8px)}36%,58%{transform:translateY(-1.2px)}70%,100%{transform:none}}
+/* État joyeux fixe : survol de l'encart, et visiteurs qui limitent les animations */
+.bop-expert.est-joyeux *{animation:none!important}
+.bop-expert.est-joyeux .bop-ex-tete{transform:rotate(-4deg) translateY(-1px)}
+.bop-expert.est-joyeux .bop-ex-bouche{transform:none}
+.bop-expert.est-joyeux .bop-ex-yeux{opacity:0}
+.bop-expert.est-joyeux .bop-ex-yeux-joie{opacity:1;transform:none}
+.bop-expert.est-joyeux .bop-ex-plus{opacity:1;transform:none}
+.bop-expert.est-joyeux .bop-ex-sourcils{transform:translateY(-1.2px)}
+@media (prefers-reduced-motion:reduce){
+ .bop-expert *{animation:none!important}
+ .bop-expert .bop-ex-tete{transform:rotate(-4deg) translateY(-1px)}
+ .bop-expert .bop-ex-bouche{transform:none}
+ .bop-expert .bop-ex-yeux{opacity:0}
+ .bop-expert .bop-ex-yeux-joie{opacity:1;transform:none}
+ .bop-expert .bop-ex-plus{opacity:1;transform:none}
+ .bop-expert .bop-ex-sourcils{transform:translateY(-1.2px)}
+}
+</style>
+<aside class="bop-cta" data-theme="dark" aria-label="Consulter un spécialiste">
+ <a class="bop-cta__lien" href="#specialiste">
+  <span class="bop-cta__pastille"><svg class="bop-expert" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="bop-cta-deg" gradientUnits="userSpaceOnUse" x1="0" y1="114" x2="0" y2="28"><stop offset="0" stop-color="#21a3bc"/><stop offset="0.2" stop-color="#1dc5ae"/><stop offset="0.45" stop-color="#95db6c"/><stop offset="0.66" stop-color="#ffd24b"/><stop offset="0.82" stop-color="#ffa14c"/><stop offset="1" stop-color="#fd7837"/></linearGradient><clipPath id="bop-cta-disque"><circle cx="60" cy="60" r="51"/></clipPath><clipPath id="bop-cta-buste"><path d="M12 124 C13 103 29 91.5 51 86.5 L60 116 L69 86.5 C91 91.5 107 103 108 124 Z"/></clipPath></defs><circle cx="60" cy="60" r="57" fill="#0b1423"/><circle cx="60" cy="60" r="56.5" fill="none" stroke="url(#bop-cta-deg)" stroke-width="3"/><circle cx="60" cy="60" r="51.5" fill="none" stroke="url(#bop-cta-deg)" stroke-width="1.4" stroke-linecap="round" pathLength="96" stroke-dasharray="0.001 1" opacity=".75"/><g clip-path="url(#bop-cta-disque)" fill="none" stroke="url(#bop-cta-deg)" stroke-linecap="round" stroke-linejoin="round"><g clip-path="url(#bop-cta-buste)"><path d="M-40 126 L4 84 M-33.5 126 L10.5 84 M-27 126 L17 84 M-20.5 126 L23.5 84 M-14 126 L30 84 M-7.5 126 L36.5 84 M-1 126 L43 84 M5.5 126 L49.5 84 M12 126 L56 84 M18.5 126 L62.5 84 M25 126 L69 84 M31.5 126 L75.5 84 M38 126 L82 84 M44.5 126 L88.5 84 M51 126 L95 84 M57.5 126 L101.5 84 M64 126 L108 84 M70.5 126 L114.5 84 M77 126 L121 84 M83.5 126 L127.5 84 M90 126 L134 84 M96.5 126 L140.5 84 M103 126 L147 84 M109.5 126 L153.5 84" stroke-width="1.6"/></g><path d="M12 124 C13 103 29 91.5 51 86.5 L60 116 L69 86.5 C91 91.5 107 103 108 124" stroke-width="2.6"/><path d="M57.4 89 H62.6 L61.6 93 H58.4 Z M58.4 93 L56.9 102 L60 105.5 L63.1 102 L61.6 93" stroke-width="1.8"/><path d="M54.5 74.5 V84 L57.4 89 M65.5 74.5 V84 L62.6 89" stroke-width="2.4"/><g class="bop-ex-tete"><path d="M44.5 51.5 C44.5 66 51 76.5 60 76.5 C69 76.5 75.5 66 75.5 51.5" stroke-width="2.6"/><path d="M44.6 57.5 C41.2 57 40.6 65 45 65.5 M75.4 57.5 C78.8 57 79.4 65 75 65.5" stroke-width="2.2"/><path d="M56 28.8 C54.6 35 54.4 43 54.8 50.5 M64 28.8 C65.4 35 65.6 43 65.2 50.5" stroke-width="1.8"/><path d="M42 50 C42 36.5 50 28 60 28 C70.5 28 78 36.5 78 50" stroke-width="2.6"/><path class="bop-ex-sourcils" d="M50.8 55 Q54 53.4 57.2 54.8 M62.8 54.8 Q66 53.4 69.2 55" stroke-width="1.8"/><path d="M36.5 50 Q60 55.5 83.5 50" stroke-width="3"/><g class="bop-ex-yeux" fill="url(#bop-cta-deg)" stroke="none"><circle cx="54" cy="59.8" r="2.1"/><circle cx="66" cy="59.8" r="2.1"/></g><path class="bop-ex-yeux-joie" d="M51 61.2 Q54 56.8 57 61.2 M63 61.2 Q66 56.8 69 61.2" stroke-width="2.2"/><path class="bop-ex-bouche" d="M52.5 66.2 Q60 76 67.5 66.2 Z" stroke-width="2.2" fill="url(#bop-cta-deg)" fill-opacity=".22"/></g><path class="bop-ex-plus bop-ex-plus-1" d="M22 42 H30 M26 38 V46" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-2" d="M89.4 37 H98.6 M94 32.4 V41.6" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-3" d="M96 65 H102 M99 62 V68" stroke-width="2"/><path class="bop-ex-plus bop-ex-plus-4" d="M18.2 68 H23.8 M21 65.2 V70.8" stroke-width="2"/></g></svg></span>
+  <span class="bop-cta__texte">
+   <span class="bop-cta__titre">Consulter un spécialiste pour certifier votre résultat</span>
+   <span class="bop-cta__plus"><span><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>de sécurité</span><span class="bop-cta__sr">, </span><span><b aria-hidden="true">+</b><span class="bop-cta__sr">plus </span>de garantie</span></span>
+  </span>
+  <span class="bop-cta__fleche"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5"/></svg></span>
+ </a>
+ <button class="bop-cta__reduire" type="button" aria-expanded="true" aria-label="Réduire l’encart"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg></button>
+</aside>
+<script>
+(function(){
+ var encarts=document.querySelectorAll('.bop-cta:not(.bop-cta--statique)');
+ Array.prototype.forEach.call(encarts,function(el){
+  var btn=el.querySelector('.bop-cta__reduire'),lien=el.querySelector('.bop-cta__lien'),
+      expert=el.querySelector('.bop-expert'),cle='bop-cta-reduit';
+  function hauteur(){document.documentElement.style.setProperty('--bop-cta-hauteur',el.offsetHeight+'px');}
+  function regler(reduit,memoriser){
+   el.classList.toggle('est-reduit',reduit);
+   btn.setAttribute('aria-expanded',String(!reduit));
+   btn.setAttribute('aria-label',reduit?'Afficher : consulter un spécialiste':'Réduire l\u2019encart');
+   if(reduit){lien.setAttribute('tabindex','-1');lien.setAttribute('aria-hidden','true');}
+   else{lien.removeAttribute('tabindex');lien.removeAttribute('aria-hidden');}
+   if(memoriser){try{sessionStorage.setItem(cle,reduit?'1':'0');}catch(e){}}
+   hauteur();
+  }
+  btn.addEventListener('click',function(){
+   var reduit=!el.classList.contains('est-reduit');
+   regler(reduit,true);
+   (reduit?btn:lien).focus();
+  });
+  /* Au survol ou au focus, l'expert garde son sourire */
+  lien.addEventListener('mouseenter',function(){expert.classList.add('est-joyeux');});
+  lien.addEventListener('mouseleave',function(){expert.classList.remove('est-joyeux');});
+  lien.addEventListener('focus',function(){expert.classList.add('est-joyeux');});
+  lien.addEventListener('blur',function(){expert.classList.remove('est-joyeux');});
+  var deja=false;try{deja=sessionStorage.getItem(cle)==='1';}catch(e){}
+  regler(deja,false);
+  if('ResizeObserver' in window){new ResizeObserver(hauteur).observe(el);}
+ });
+})();
+</script>
+<style>
+/* Encart Expert sur Previo : seulement quand un rapport est affiché, jamais pendant le scan ;
+   le pied de page garde de la place pour qu'aucun lien ne reste caché sous l'encart. */
+body:not(.avec-rapport) .bop-cta,body.scan-en-cours .bop-cta{display:none}
+body.avec-rapport .pied-nuit .pied-contenu{padding-bottom:calc(var(--bop-cta-hauteur,0px) + 36px)}
+</style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="charte-baraque.js?v=20261129-10" defer></script>
 <script src="../auto-refresh.js" defer></script>
