@@ -13,6 +13,6 @@ Le deck du pitch final du Startup Weekend Nantes 2026 (11 slides, 5 minutes, pr�
 | `deck/deck.json` | Ordre des slides, sections, polices |
 | `deck/deck.css` | Styles communs (charte Previo, piste « Code gravité ») |
 | `deck/slides/<id>.html` | Une slide par fichier, notes de l'orateur dans `<aside>` |
-| `media/previo-film.mp4` | Le film du produit (slide 6) et son image fixe |
+| `media/previo-film.mp4` | Le film du produit (slide 6) |
 
 Les chiffres de la slide 8 (« Sur 1 000 analyses ») et de la slide 9 (3 prochaines années) sont des hypothèses, signalées comme telles sur les slides.
