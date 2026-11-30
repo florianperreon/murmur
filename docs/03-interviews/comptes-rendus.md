@@ -258,7 +258,7 @@ la fois.
 - L'assurance d'achat : un assureur y voit-il un produit possible ?
 - Les convocations d'assemblée sont-elles faciles à obtenir avant une offre ?
 
-## L'expert : une agente immobilière
+## l'expert : une agente immobilière
 
 **Agente immobilière, mandataire d'un réseau · samedi 28/11, 12 h 11 · trois questions**
 
@@ -297,7 +297,7 @@ Toute la trame agence en entonnoir (G1 à G15), le prix, la note sur 10.
 - Que fait-elle quand elle a un doute : artisan, expert, rien ?
 - Paierait-elle pour un avis, et le répercuterait-elle ?
 
-## L'expert : Sophie
+## l'expert : Sophie
 
 **Acheteuse · samedi 28/11 au matin · échange informel**
 
@@ -1004,7 +1004,7 @@ La note sur 10. Combien la mauvaise surprise lui a coûté, à lui. Si un proche
 - Quels documents de copropriété lui auraient montré le problème : convocations, carnet d'entretien, comptes ?
 - Un bailleur qui gère beaucoup de biens a-t-il le même besoin, et qui paie chez lui ?
 
-## L'expert : la demande d'un agent, par SMS
+## l'expert : la demande d'un agent, par SMS
 
 **Signal de terrain, pas un entretien · agent immobilier · date du message non précisée**
 
